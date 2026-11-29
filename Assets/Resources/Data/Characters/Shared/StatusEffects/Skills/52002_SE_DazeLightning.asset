@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 52002_SE_DazeLightning
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
   _id: 52002
-  _key: SE_DAZE_LIGHTNING
+  _key: STATUS_EFFECT_DAZE_LIGHTNING
   _displayName: Daze Lightning
   _description: 
   _icon: {fileID: 21300000, guid: 8dfa163736ecc364b807cd5d535e81d3, type: 3}

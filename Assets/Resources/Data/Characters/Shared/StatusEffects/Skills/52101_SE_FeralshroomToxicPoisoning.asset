@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 52101_SE_FeralshroomToxicPoisoning
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
   _id: 52101
-  _key: SE_TOXIC_POISONING
+  _key: STATUS_EFFECT_TOXIC_POISONING
   _displayName: Toxic Poisoning
   _description: Toxic Poisoning caused by a Feralshroom
   _icon: {fileID: 21300000, guid: dac6df36fbc810a408075865553237e3, type: 3}

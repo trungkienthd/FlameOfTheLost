@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 52005_SE_Exposed
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
   _id: 52005
-  _key: SE_EXPOSED
+  _key: STATUS_EFFECT_EXPOSED
   _displayName: Exposed
   _description: Defensive openings increase damage received from incoming attacks.
   _icon: {fileID: 0}

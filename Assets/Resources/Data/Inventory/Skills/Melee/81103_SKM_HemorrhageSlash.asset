@@ -34,7 +34,7 @@ MonoBehaviour:
   _resourceCost:
     _hp: 5
     _fp: 10
-    _stamina: 25
+    _stamina: 14
     _hpPercentOfMax: 0
     _fpPercentOfMax: 0
     _staminaPercentOfMax: 0

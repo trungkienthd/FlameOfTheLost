@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 507b2b395c74c5c42b09448764d6e972, type: 3}
-  m_Name: Prg_Player
+  m_Name: Prg_Chr_SirAldric
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionConfig
   _attributeDisplayEntries:
   - _attributeType: 0
@@ -54,21 +54,21 @@ MonoBehaviour:
     _maximumValue: 0
     _contributions:
     - _attributeType: 0
-      _valuePerStep: 7
+      _valuePerStep: 0
       _attributePointsPerStep: 1
     - _attributeType: 3
-      _valuePerStep: 2
+      _valuePerStep: 0
       _attributePointsPerStep: 1
   - _derivedStatType: 1
-    _baseValue: 50
+    _baseValue: 0
     _hasMaximumValue: 0
     _maximumValue: 0
     _contributions:
     - _attributeType: 1
-      _valuePerStep: 5
+      _valuePerStep: 0
       _attributePointsPerStep: 1
     - _attributeType: 3
-      _valuePerStep: 3
+      _valuePerStep: 0
       _attributePointsPerStep: 1
   - _derivedStatType: 2
     _baseValue: 100
@@ -76,10 +76,10 @@ MonoBehaviour:
     _maximumValue: 0
     _contributions:
     - _attributeType: 0
-      _valuePerStep: 2
+      _valuePerStep: 0
       _attributePointsPerStep: 1
     - _attributeType: 2
-      _valuePerStep: 5
+      _valuePerStep: 0
       _attributePointsPerStep: 1
   - _derivedStatType: 10
     _baseValue: 1
@@ -87,22 +87,22 @@ MonoBehaviour:
     _maximumValue: 1
     _contributions:
     - _attributeType: 2
-      _valuePerStep: 1
-      _attributePointsPerStep: 10
+      _valuePerStep: 0
+      _attributePointsPerStep: 1
   - _derivedStatType: 11
     _baseValue: 1
     _hasMaximumValue: 1
     _maximumValue: 1
     _contributions:
     - _attributeType: 2
-      _valuePerStep: 1
-      _attributePointsPerStep: 3
+      _valuePerStep: 0
+      _attributePointsPerStep: 1
   - _derivedStatType: 12
-    _baseValue: 2
+    _baseValue: 1
     _hasMaximumValue: 1
-    _maximumValue: 6
+    _maximumValue: 1
     _contributions:
     - _attributeType: 2
-      _valuePerStep: 1
-      _attributePointsPerStep: 3
-  _upgradeConfig: {fileID: 11400000, guid: 0656340d436a57f45a848cbae7c5215b, type: 2}
+      _valuePerStep: 0
+      _attributePointsPerStep: 1
+  _upgradeConfig: {fileID: 11400000, guid: ff4c70972face4742860645c5ab2826c, type: 2}

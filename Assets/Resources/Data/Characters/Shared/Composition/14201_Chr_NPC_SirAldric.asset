@@ -17,14 +17,14 @@ MonoBehaviour:
   _displayName: Sir Aldric - The Oathbound
   _description: 
   _icon: {fileID: -321444532, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
-  _prefab: {fileID: 0}
+  _prefab: {fileID: 1569228142698303259, guid: 928610ef625929344bff580aac182570, type: 3}
   _characterType: 14201
   _faction: 0
   _traversalType: 0
-  _movementConfig: {fileID: 0}
-  _dodgeConfig: {fileID: 0}
-  _defaultVisualConfig: {fileID: 0}
-  _combatConfig: {fileID: 0}
+  _movementConfig: {fileID: 11400000, guid: 0a63dd28990a08b46bdf6a95f567459f, type: 2}
+  _dodgeConfig: {fileID: 11400000, guid: 198e41c6dc8d48b4d8f9fedc3c644bea, type: 2}
+  _defaultVisualConfig: {fileID: 11400000, guid: c1458a963c0988d48a005759eb55bd94, type: 2}
+  _combatConfig: {fileID: 11400000, guid: 9277124938ff59b4c93035cc2a723c35, type: 2}
   _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}
-  _progressionConfig: {fileID: 0}
+  _progressionConfig: {fileID: 11400000, guid: f80275f35a53a7642a8ebbd5a95d3ce8, type: 2}
   _hostilityResponseType: 2

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 52004_SE_Hampered
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
   _id: 52004
-  _key: SE_HAMPERED
+  _key: STATUS_EFFECT_HAMPERED
   _displayName: Hampered
   _description: Movement is temporarily hindered, reducing movement speed.
   _icon: {fileID: 0}

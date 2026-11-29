@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 507b2b395c74c5c42b09448764d6e972, type: 3}
+  m_Name: Prg_Chr_Player
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionConfig
+  _attributeDisplayEntries:
+  - _attributeType: 0
+    _icon: {fileID: -888288611, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
+    _displayName: Might
+    _description: Increases physical strength and improves health-related capabilities.
+    _costScalingExplanation: 'Base cost: 10 Lost Embers. Cost increases by 5 for
+      each current Attribute level.'
+  - _attributeType: 1
+    _icon: {fileID: 1824045904, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
+    _displayName: Focus
+    _description: Improves mental focus and increases focus-related capabilities.
+    _costScalingExplanation: 'Base cost: 10 Lost Embers. Cost increases by 5 for
+      each current Attribute level.'
+  - _attributeType: 2
+    _icon: {fileID: -1944351425, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
+    _displayName: Technique
+    _description: Improves precision, control, and equipment-handling capabilities.
+    _costScalingExplanation: 'Base cost: 10 Lost Embers. Cost increases by 5 for
+      each current Attribute level.'
+  - _attributeType: 3
+    _icon: {fileID: -1465473246, guid: 97674d34c3046274f9cee23fa0f2aec1, type: 3}
+    _displayName: Attunement
+    _description: Strengthens the player's connection to energy and improves stamina-related
+      capabilities.
+    _costScalingExplanation: 'Base cost: 10 Lost Embers. Cost increases by 5 for
+      each current Attribute level.'
+  _baseAttributeEntries:
+  - _attributeType: 0
+    _baseValue: 1
+  - _attributeType: 1
+    _baseValue: 1
+  - _attributeType: 2
+    _baseValue: 1
+  - _attributeType: 3
+    _baseValue: 1
+  _derivedStatEntries:
+  - _derivedStatType: 0
+    _baseValue: 50
+    _hasMaximumValue: 0
+    _maximumValue: 0
+    _contributions:
+    - _attributeType: 0
+      _valuePerStep: 7
+      _attributePointsPerStep: 1
+    - _attributeType: 3
+      _valuePerStep: 2
+      _attributePointsPerStep: 1
+  - _derivedStatType: 1
+    _baseValue: 50
+    _hasMaximumValue: 0
+    _maximumValue: 0
+    _contributions:
+    - _attributeType: 1
+      _valuePerStep: 5
+      _attributePointsPerStep: 1
+    - _attributeType: 3
+      _valuePerStep: 3
+      _attributePointsPerStep: 1
+  - _derivedStatType: 2
+    _baseValue: 100
+    _hasMaximumValue: 0
+    _maximumValue: 0
+    _contributions:
+    - _attributeType: 0
+      _valuePerStep: 2
+      _attributePointsPerStep: 1
+    - _attributeType: 2
+      _valuePerStep: 5
+      _attributePointsPerStep: 1
+  - _derivedStatType: 10
+    _baseValue: 1
+    _hasMaximumValue: 1
+    _maximumValue: 1
+    _contributions:
+    - _attributeType: 2
+      _valuePerStep: 1
+      _attributePointsPerStep: 10
+  - _derivedStatType: 11
+    _baseValue: 1
+    _hasMaximumValue: 1
+    _maximumValue: 1
+    _contributions:
+    - _attributeType: 2
+      _valuePerStep: 1
+      _attributePointsPerStep: 3
+  - _derivedStatType: 12
+    _baseValue: 2
+    _hasMaximumValue: 1
+    _maximumValue: 6
+    _contributions:
+    - _attributeType: 2
+      _valuePerStep: 1
+      _attributePointsPerStep: 3
+  _upgradeConfig: {fileID: 11400000, guid: 0656340d436a57f45a848cbae7c5215b, type: 2}

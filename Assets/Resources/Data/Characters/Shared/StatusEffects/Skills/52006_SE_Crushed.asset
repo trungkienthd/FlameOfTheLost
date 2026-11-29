@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 52006_SE_Crushed
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
   _id: 52006
-  _key: SE_CRUSHED
+  _key: STATUS_EFFECT_CRUSHED
   _displayName: Crushed
   _description: Heavy impact impairs movement and increases susceptibility to knockback.
   _icon: {fileID: 0}

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7287a1f981554f14f988778fed0a6c5c, type: 3}
+  m_Name: 71203_WP_OathkeepersBlade
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.WeaponProfile
+  _id: 71203
+  _key: WEAPON_SWORD_OATHKEEPERS_BLADE
+  _displayName: Oathkeeper's Blade
+  _description: A knight's blade tempered by duty and marked by an oath left unfulfilled.
+    Though its edge has weathered countless battles, it remains steadfast in the
+    hands of its rightful wielder.
+  _icon: {fileID: 0}
+  _isStackable: 0
+  _maxStackSize: 1
+  _type: 0
+  _normalSkill: {fileID: 11400000, guid: 82220b095154c774eb1e51fa61cdee4d, type: 2}
+  _innateSpecialSkill: {fileID: 11400000, guid: 779ea573f1e883e46a144671514121a2, type: 2}
+  _requirements: []
