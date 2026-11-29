@@ -20,7 +20,7 @@ MonoBehaviour:
     Sealstone.
   _icon: {fileID: 21300000, guid: c7fed66a71a68b246a6b5692afbb188c, type: 3}
   _configureInitialTransformAtStart: 1
-  _initialPosition: {x: 0, y: 0, z: 0}
+  _initialPosition: {x: 31, y: 13, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}
   _initialLocalScale: {x: 1, y: 1, z: 1}
   _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
