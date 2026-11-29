@@ -1,0 +1,1703 @@
+fileFormatVersion: 2
+guid: c7fed66a71a68b246a6b5692afbb188c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 878176213293397236
+    second: FOTL_AI_PixelArtPurpleRuneSeal_0
+  - first:
+      213: 2984247258841286998
+    second: FOTL_AI_PixelArtPurpleRuneSeal_1
+  - first:
+      213: 1521222940649589979
+    second: FOTL_AI_PixelArtPurpleRuneSeal_2
+  - first:
+      213: -9036549329612050715
+    second: FOTL_AI_PixelArtPurpleRuneSeal_3
+  - first:
+      213: -7800450654434298492
+    second: FOTL_AI_PixelArtPurpleRuneSeal_4
+  - first:
+      213: -4639606210236235221
+    second: FOTL_AI_PixelArtPurpleRuneSeal_5
+  - first:
+      213: 4397399106269638173
+    second: FOTL_AI_PixelArtPurpleRuneSeal_6
+  - first:
+      213: 3853692063628830850
+    second: FOTL_AI_PixelArtPurpleRuneSeal_7
+  - first:
+      213: -8374236734490624804
+    second: FOTL_AI_PixelArtPurpleRuneSeal_8
+  - first:
+      213: -6623371090442377836
+    second: FOTL_AI_PixelArtPurpleRuneSeal_9
+  - first:
+      213: -2726103251573069099
+    second: FOTL_AI_PixelArtPurpleRuneSeal_10
+  - first:
+      213: 9016503453851096380
+    second: FOTL_AI_PixelArtPurpleRuneSeal_11
+  - first:
+      213: -1731263087221369929
+    second: FOTL_AI_PixelArtPurpleRuneSeal_12
+  - first:
+      213: -8946263790779473066
+    second: FOTL_AI_PixelArtPurpleRuneSeal_13
+  - first:
+      213: -1403938403284734729
+    second: FOTL_AI_PixelArtPurpleRuneSeal_14
+  - first:
+      213: 2511173599209745134
+    second: FOTL_AI_PixelArtPurpleRuneSeal_15
+  - first:
+      213: 7642558438765231527
+    second: FOTL_AI_PixelArtPurpleRuneSeal_16
+  - first:
+      213: 4646563767308401138
+    second: FOTL_AI_PixelArtPurpleRuneSeal_17
+  - first:
+      213: 9215458479768088113
+    second: FOTL_AI_PixelArtPurpleRuneSeal_18
+  - first:
+      213: 7893391872339203286
+    second: FOTL_AI_PixelArtPurpleRuneSeal_19
+  - first:
+      213: -9028572763614458971
+    second: FOTL_AI_PixelArtPurpleRuneSeal_20
+  - first:
+      213: -2942613567765881625
+    second: FOTL_AI_PixelArtPurpleRuneSeal_21
+  - first:
+      213: 512258006751606062
+    second: FOTL_AI_PixelArtPurpleRuneSeal_22
+  - first:
+      213: -7154016787913986564
+    second: FOTL_AI_PixelArtPurpleRuneSeal_23
+  - first:
+      213: 6506476305996461163
+    second: FOTL_AI_PixelArtPurpleRuneSeal_24
+  - first:
+      213: -3632595346174036298
+    second: FOTL_AI_PixelArtPurpleRuneSeal_25
+  - first:
+      213: -3129098173005873636
+    second: FOTL_AI_PixelArtPurpleRuneSeal_26
+  - first:
+      213: 736857988360171679
+    second: FOTL_AI_PixelArtPurpleRuneSeal_27
+  - first:
+      213: -3193635942947032647
+    second: FOTL_AI_PixelArtPurpleRuneSeal_28
+  - first:
+      213: 2013705695056986865
+    second: FOTL_AI_PixelArtPurpleRuneSeal_29
+  - first:
+      213: 5796183568793445396
+    second: FOTL_AI_PixelArtPurpleRuneSeal_30
+  - first:
+      213: 8127869379785428749
+    second: FOTL_AI_PixelArtPurpleRuneSeal_31
+  - first:
+      213: -2407787124426669421
+    second: FOTL_AI_PixelArtPurpleRuneSeal_32
+  - first:
+      213: -5032455091156329390
+    second: FOTL_AI_PixelArtPurpleRuneSeal_33
+  - first:
+      213: -6017809230088011212
+    second: FOTL_AI_PixelArtPurpleRuneSeal_34
+  - first:
+      213: 1088280322556294776
+    second: FOTL_AI_PixelArtPurpleRuneSeal_35
+  - first:
+      213: -3718797220740989031
+    second: FOTL_AI_PixelArtPurpleRuneSeal_36
+  - first:
+      213: -303488472851280850
+    second: FOTL_AI_PixelArtPurpleRuneSeal_37
+  - first:
+      213: -4385663522347672139
+    second: FOTL_AI_PixelArtPurpleRuneSeal_38
+  - first:
+      213: -8595532858032958228
+    second: FOTL_AI_PixelArtPurpleRuneSeal_39
+  - first:
+      213: -4478721201693189663
+    second: FOTL_AI_PixelArtPurpleRuneSeal_40
+  - first:
+      213: -8910248341354940029
+    second: FOTL_AI_PixelArtPurpleRuneSeal_41
+  - first:
+      213: 1504389034519651252
+    second: FOTL_AI_PixelArtPurpleRuneSeal_42
+  - first:
+      213: 6885201445175954871
+    second: FOTL_AI_PixelArtPurpleRuneSeal_43
+  - first:
+      213: -5604685541242157495
+    second: FOTL_AI_PixelArtPurpleRuneSeal_44
+  - first:
+      213: -4756000550953211670
+    second: FOTL_AI_PixelArtPurpleRuneSeal_45
+  - first:
+      213: -5340202652687077801
+    second: FOTL_AI_PixelArtPurpleRuneSeal_46
+  - first:
+      213: 6454302802484244094
+    second: FOTL_AI_PixelArtPurpleRuneSeal_47
+  - first:
+      213: -6768238883111483391
+    second: FOTL_AI_PixelArtPurpleRuneSeal_48
+  - first:
+      213: -254373876510250018
+    second: FOTL_AI_PixelArtPurpleRuneSeal_49
+  - first:
+      213: -7825981284909937253
+    second: FOTL_AI_PixelArtPurpleRuneSeal_50
+  - first:
+      213: -7726803039294159490
+    second: FOTL_AI_PixelArtPurpleRuneSeal_51
+  - first:
+      213: 3975230666427544622
+    second: FOTL_AI_PixelArtPurpleRuneSeal_52
+  - first:
+      213: 4111694952997603484
+    second: FOTL_AI_PixelArtPurpleRuneSeal_53
+  - first:
+      213: -8776516883439109641
+    second: FOTL_AI_PixelArtPurpleRuneSeal_54
+  - first:
+      213: -7139033287384166453
+    second: FOTL_AI_PixelArtPurpleRuneSeal_55
+  - first:
+      213: -3175454728088262301
+    second: FOTL_AI_PixelArtPurpleRuneSeal_56
+  - first:
+      213: -6146077733715064536
+    second: FOTL_AI_PixelArtPurpleRuneSeal_57
+  - first:
+      213: 8809785932875647508
+    second: FOTL_AI_PixelArtPurpleRuneSeal_58
+  - first:
+      213: -8910099648924769422
+    second: FOTL_AI_PixelArtPurpleRuneSeal_59
+  - first:
+      213: -552975368154713772
+    second: FOTL_AI_PixelArtPurpleRuneSeal_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 250
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_0
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1189
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4fc8bfc98ef2c00800000000000000
+      internalID: 878176213293397236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_1
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1183
+        width: 33
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6590b29121d2a6920800000000000000
+      internalID: 2984247258841286998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_2
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1205
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc089964387c1510800000000000000
+      internalID: 1521222940649589979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_3
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1186
+        width: 46
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eeed2d234ab79280800000000000000
+      internalID: -9036549329612050715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485fa76557b3fb390800000000000000
+      internalID: -7800450654434298492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_5
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 1177
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b224c25cbbecc9fb0800000000000000
+      internalID: -4639606210236235221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_6
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 1154
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e62d05033b60d30800000000000000
+      internalID: 4397399106269638173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_7
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288a65e93801b7530800000000000000
+      internalID: 3853692063628830850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_8
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 1152
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcb8affe0cb8cb80800000000000000
+      internalID: -8374236734490624804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_9
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1154
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495279ad51f0514a0800000000000000
+      internalID: -6623371090442377836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_10
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1120
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da23f4498fea2ad0800000000000000
+      internalID: -2726103251573069099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_11
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 1133
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3590eaae1e012d70800000000000000
+      internalID: 9016503453851096380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_12
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1140
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b39c61156159f7e0800000000000000
+      internalID: -1731263087221369929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_13
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1093
+        width: 7
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65366ab4b7c78d380800000000000000
+      internalID: -8946263790779473066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_14
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1106
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc2fa9e575348ce0800000000000000
+      internalID: -1403938403284734729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_15
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1108
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea6c3e651b79d220800000000000000
+      internalID: 2511173599209745134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_16
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1100
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adf3c57862df0a60800000000000000
+      internalID: 7642558438765231527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_17
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 1100
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f93e98b029eb7040800000000000000
+      internalID: 4646563767308401138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_18
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1078
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e20f869a2e3ef70800000000000000
+      internalID: 9215458479768088113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_19
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1072
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4dbbf3616fa8d60800000000000000
+      internalID: 7893391872339203286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_20
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1067
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab4efb28e014b280800000000000000
+      internalID: -9028572763614458971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 822
+        width: 10
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ecd11efc8cb927d0800000000000000
+      internalID: -2942613567765881625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_22
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 584
+        width: 6
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2577cd61f7eb1700800000000000000
+      internalID: 512258006751606062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 417
+        width: 33
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfda43f82a3d7bc90800000000000000
+      internalID: -7154016787913986564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 323
+        width: 69
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b643a6e3ab5ab4a50800000000000000
+      internalID: 6506476305996461163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_25
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 416
+        width: 50
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b63f8a67cd669dc0800000000000000
+      internalID: -3632595346174036298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_26
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 353
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e39a25ac53394d0800000000000000
+      internalID: -3129098173005873636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_27
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 352
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90fd16bf68d93a00800000000000000
+      internalID: 736857988360171679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_28
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 148
+        width: 51
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1f8bec70deda3d0800000000000000
+      internalID: -3193635942947032647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_29
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 109
+        width: 58
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f28d0c19ae12fb10800000000000000
+      internalID: 2013705695056986865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_30
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 95
+        width: 83
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414a3ee0f3e207050800000000000000
+      internalID: 5796183568793445396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_31
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 134
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f82ea332efbc070800000000000000
+      internalID: 8127869379785428749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_32
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 134
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3920ac90e52d59ed0800000000000000
+      internalID: -2407787124426669421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_33
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 126
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c5587f1c0292ab0800000000000000
+      internalID: -5032455091156329390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_34
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 128
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432898293627c7ca0800000000000000
+      internalID: -6017809230088011212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_35
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 139
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876f30aff295a1f00800000000000000
+      internalID: 1088280322556294776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_36
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 35
+        width: 150
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ff50a71ad246cc0800000000000000
+      internalID: -3718797220740989031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_37
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 93
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c064687dac9cbf0800000000000000
+      internalID: -303488472851280850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_38
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 118
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd141e334ef223c0800000000000000
+      internalID: -4385663522347672139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_39
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 111
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce45fbd186886b880800000000000000
+      internalID: -8595532858032958228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_40
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 109
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9111ddbc268d1c0800000000000000
+      internalID: -4478721201693189663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_41
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 111
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38976019750785480800000000000000
+      internalID: -8910248341354940029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_42
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 77
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b369863bd9a0e410800000000000000
+      internalID: 1504389034519651252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_43
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 99
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd08ba2c362d8f50800000000000000
+      internalID: 6885201445175954871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_44
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 83
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9464e74f1382832b0800000000000000
+      internalID: -5604685541242157495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_45
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 95
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae82fd082ba4ffdb0800000000000000
+      internalID: -4756000550953211670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_46
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 93
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75eecf12bf9c3e5b0800000000000000
+      internalID: -5340202652687077801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_47
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 85
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ea1e6d33a429950800000000000000
+      internalID: 6454302802484244094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_48
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 97
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108472178926212a0800000000000000
+      internalID: -6768238883111483391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_49
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 88
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edba77a9e48487cf0800000000000000
+      internalID: -254373876510250018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_50
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 59
+        width: 54
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d86163c77846390800000000000000
+      internalID: -7825981284909937253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_51
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 62
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e758679f291e4c490800000000000000
+      internalID: -7726803039294159490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_52
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 59
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2437acba3bda2730800000000000000
+      internalID: 3975230666427544622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_53
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 69
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98403a66ccaf0930800000000000000
+      internalID: 4111694952997603484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_54
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 63
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9b46df46c833680800000000000000
+      internalID: -8776516883439109641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_55
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 63
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf07c1ac0f0dec90800000000000000
+      internalID: -7139033287384166453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_56
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 69
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369e6f3cfb48ee3d0800000000000000
+      internalID: -3175454728088262301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_57
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 43
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829c9ff4ddeb4baa0800000000000000
+      internalID: -6146077733715064536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_58
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 53
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a494431a5a24a70800000000000000
+      internalID: 8809785932875647508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_59
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273a188b397f85480800000000000000
+      internalID: -8910099648924769422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FOTL_AI_PixelArtPurpleRuneSeal_60
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 31
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451f89b15df6358f0800000000000000
+      internalID: -552975368154713772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FOTL_AI_PixelArtPurpleRuneSeal_0: 878176213293397236
+      FOTL_AI_PixelArtPurpleRuneSeal_1: 2984247258841286998
+      FOTL_AI_PixelArtPurpleRuneSeal_10: -2726103251573069099
+      FOTL_AI_PixelArtPurpleRuneSeal_11: 9016503453851096380
+      FOTL_AI_PixelArtPurpleRuneSeal_12: -1731263087221369929
+      FOTL_AI_PixelArtPurpleRuneSeal_13: -8946263790779473066
+      FOTL_AI_PixelArtPurpleRuneSeal_14: -1403938403284734729
+      FOTL_AI_PixelArtPurpleRuneSeal_15: 2511173599209745134
+      FOTL_AI_PixelArtPurpleRuneSeal_16: 7642558438765231527
+      FOTL_AI_PixelArtPurpleRuneSeal_17: 4646563767308401138
+      FOTL_AI_PixelArtPurpleRuneSeal_18: 9215458479768088113
+      FOTL_AI_PixelArtPurpleRuneSeal_19: 7893391872339203286
+      FOTL_AI_PixelArtPurpleRuneSeal_2: 1521222940649589979
+      FOTL_AI_PixelArtPurpleRuneSeal_20: -9028572763614458971
+      FOTL_AI_PixelArtPurpleRuneSeal_21: -2942613567765881625
+      FOTL_AI_PixelArtPurpleRuneSeal_22: 512258006751606062
+      FOTL_AI_PixelArtPurpleRuneSeal_23: -7154016787913986564
+      FOTL_AI_PixelArtPurpleRuneSeal_24: 6506476305996461163
+      FOTL_AI_PixelArtPurpleRuneSeal_25: -3632595346174036298
+      FOTL_AI_PixelArtPurpleRuneSeal_26: -3129098173005873636
+      FOTL_AI_PixelArtPurpleRuneSeal_27: 736857988360171679
+      FOTL_AI_PixelArtPurpleRuneSeal_28: -3193635942947032647
+      FOTL_AI_PixelArtPurpleRuneSeal_29: 2013705695056986865
+      FOTL_AI_PixelArtPurpleRuneSeal_3: -9036549329612050715
+      FOTL_AI_PixelArtPurpleRuneSeal_30: 5796183568793445396
+      FOTL_AI_PixelArtPurpleRuneSeal_31: 8127869379785428749
+      FOTL_AI_PixelArtPurpleRuneSeal_32: -2407787124426669421
+      FOTL_AI_PixelArtPurpleRuneSeal_33: -5032455091156329390
+      FOTL_AI_PixelArtPurpleRuneSeal_34: -6017809230088011212
+      FOTL_AI_PixelArtPurpleRuneSeal_35: 1088280322556294776
+      FOTL_AI_PixelArtPurpleRuneSeal_36: -3718797220740989031
+      FOTL_AI_PixelArtPurpleRuneSeal_37: -303488472851280850
+      FOTL_AI_PixelArtPurpleRuneSeal_38: -4385663522347672139
+      FOTL_AI_PixelArtPurpleRuneSeal_39: -8595532858032958228
+      FOTL_AI_PixelArtPurpleRuneSeal_4: -7800450654434298492
+      FOTL_AI_PixelArtPurpleRuneSeal_40: -4478721201693189663
+      FOTL_AI_PixelArtPurpleRuneSeal_41: -8910248341354940029
+      FOTL_AI_PixelArtPurpleRuneSeal_42: 1504389034519651252
+      FOTL_AI_PixelArtPurpleRuneSeal_43: 6885201445175954871
+      FOTL_AI_PixelArtPurpleRuneSeal_44: -5604685541242157495
+      FOTL_AI_PixelArtPurpleRuneSeal_45: -4756000550953211670
+      FOTL_AI_PixelArtPurpleRuneSeal_46: -5340202652687077801
+      FOTL_AI_PixelArtPurpleRuneSeal_47: 6454302802484244094
+      FOTL_AI_PixelArtPurpleRuneSeal_48: -6768238883111483391
+      FOTL_AI_PixelArtPurpleRuneSeal_49: -254373876510250018
+      FOTL_AI_PixelArtPurpleRuneSeal_5: -4639606210236235221
+      FOTL_AI_PixelArtPurpleRuneSeal_50: -7825981284909937253
+      FOTL_AI_PixelArtPurpleRuneSeal_51: -7726803039294159490
+      FOTL_AI_PixelArtPurpleRuneSeal_52: 3975230666427544622
+      FOTL_AI_PixelArtPurpleRuneSeal_53: 4111694952997603484
+      FOTL_AI_PixelArtPurpleRuneSeal_54: -8776516883439109641
+      FOTL_AI_PixelArtPurpleRuneSeal_55: -7139033287384166453
+      FOTL_AI_PixelArtPurpleRuneSeal_56: -3175454728088262301
+      FOTL_AI_PixelArtPurpleRuneSeal_57: -6146077733715064536
+      FOTL_AI_PixelArtPurpleRuneSeal_58: 8809785932875647508
+      FOTL_AI_PixelArtPurpleRuneSeal_59: -8910099648924769422
+      FOTL_AI_PixelArtPurpleRuneSeal_6: 4397399106269638173
+      FOTL_AI_PixelArtPurpleRuneSeal_60: -552975368154713772
+      FOTL_AI_PixelArtPurpleRuneSeal_7: 3853692063628830850
+      FOTL_AI_PixelArtPurpleRuneSeal_8: -8374236734490624804
+      FOTL_AI_PixelArtPurpleRuneSeal_9: -6623371090442377836
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

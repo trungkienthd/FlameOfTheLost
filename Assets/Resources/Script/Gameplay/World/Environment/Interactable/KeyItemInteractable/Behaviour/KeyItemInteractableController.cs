@@ -13,9 +13,10 @@ namespace FlameOfTheLost
         // --- References ---
         //  1. Sub-Behaviours
         [Header("References - Sub-Behaviours")]
-        [SerializeField]
-        private KeyItemInteractableVisualHandler _visualHandler;
+        [SerializeField] private KeyItemInteractableVisualHandler _visualHandler;
+        [SerializeField] private KeyItemInteractableColliderHandler _colliderHandler;
         private KeyItemInteractableVisualHandler VisualHandler => _visualHandler;
+        private KeyItemInteractableColliderHandler ColliderHandler => _colliderHandler;
 
         //  2. External
         private GameConditionController _conditionController;
@@ -299,6 +300,12 @@ namespace FlameOfTheLost
         {
             if (!this.IsReady) return;
 
+            bool isCompleted = this.IsCompleted;
+
+            // a. Synchronize physical collision state.
+            this.ColliderHandler?.ApplyColliderState(isCompleted: isCompleted);
+
+            // b. Synchronize visual presentation.
             this.VisualHandler?.ApplyVisualState
             (
                 isCompleted: this.IsCompleted,
@@ -385,7 +392,8 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            if (this.VisualHandler == null) _visualHandler = this.GetComponent<KeyItemInteractableVisualHandler>();
+            if (this.VisualHandler      == null) _visualHandler     = this.GetComponent<KeyItemInteractableVisualHandler>();
+            if (this.ColliderHandler    == null) _colliderHandler   = this.GetComponent<KeyItemInteractableColliderHandler>();
         }
         protected override void ValidateInternalReferences()
         {
@@ -396,6 +404,11 @@ namespace FlameOfTheLost
                 Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] {nameof(VisualHandler)} is not assigned.", this);
             }
 
+            if (this.Profile != null && this.Profile.DisablePhysicalCollidersWhenCompleted && this.ColliderHandler == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] {nameof(ColliderHandler)} is required by the Profile configuration.", this);
+            }
+
             this.IsProfileConfigurationValid(logErrors: true);
         }
         protected override void BindInternalReferences()
@@ -403,6 +416,7 @@ namespace FlameOfTheLost
             base.BindInternalReferences();
 
             this.VisualHandler?.Bind(this);
+            this.ColliderHandler?.Bind(this);
         }
         protected override void InitializeInternalState()
         {
@@ -449,16 +463,26 @@ namespace FlameOfTheLost
             if (!this.IsProfileConfigurationValid(logErrors: false)) return;
 
             if (this.ConditionController == null) return;
-
             if (!this.ConditionController.CanApplyConditionOperations(this.Profile.ConditionOperations)) return;
 
+            // a. Validate required Sub-Behaviours.
             if (this.VisualHandler == null) return;
 
-            // Initialize the Visual Handler explicitly after the base World Object visual setup has completed.
+            if (this.Profile.DisablePhysicalCollidersWhenCompleted && this.ColliderHandler == null) return;
+
+            // b. Initialize Visual Handler.
             if (!this.VisualHandler.TryInitializeVisualState(this.VisualSpriteRenderer)) return;
 
+            // c. Initialize Collider Handler.
+            if (this.ColliderHandler != null)
+            {
+                if (!this.ColliderHandler.TryInitializeColliderState()) return;
+            }
+
+            // d. Mark the World Object as ready.
             _isReady = true;
 
+            // e. Apply authoritative World Object state.
             this.RefreshWorldObjectState(playSuccessEffect: false);
 
             this.PromptRefreshRequested?.Invoke();
@@ -474,6 +498,7 @@ namespace FlameOfTheLost
         }
         protected override void UnbindInternalReferences()
         {
+            this.ColliderHandler?.Unbind(this);
             this.VisualHandler?.Unbind(this);
 
             base.UnbindInternalReferences();

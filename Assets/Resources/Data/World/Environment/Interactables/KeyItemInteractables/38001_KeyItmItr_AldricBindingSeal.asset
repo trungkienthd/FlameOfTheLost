@@ -18,7 +18,7 @@ MonoBehaviour:
   _description: An ancient magical seal that confines Sir Aldric within the Forsaken
     Cells. Its intertwined runes respond only to the power contained within the Warden's
     Sealstone.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c7fed66a71a68b246a6b5692afbb188c, type: 3}
   _configureInitialTransformAtStart: 1
   _initialPosition: {x: 0, y: 0, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}
@@ -27,19 +27,24 @@ MonoBehaviour:
   _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
   _initialVisualLocalScale: {x: 1, y: 1, z: 1}
   _configureIconAtStart: 0
-  _requiredKeyItem: {fileID: 0}
+  _requiredKeyItem: {fileID: 11400000, guid: e2f1367684a40d94db0d4d0d99026758, type: 2}
   _consumeRequiredKeyItem: 1
   _interactionRequirementCombinationType: 0
   _interactionRequirements: []
   _interactionType: 1
   _holdDuration: 3
-  _conditionOperations: []
+  _conditionOperations:
+  - _conditionKey: 142011120
+    _value: 1
   _completionConditionCombinationType: 0
-  _completionConditions: []
+  _completionConditions:
+  - _conditionKey: 142011120
+    _requiredValue: 1
   _disableInteractionWhenCompleted: 1
-  _completionVisualType: 0
+  _completionVisualType: 1
   _completedSprite: {fileID: 0}
+  _disablePhysicalCollidersWhenCompleted: 1
   _interactionPromptPriority: 100
-  _interactionPromptText: Interact
-  _requirementsNotSatisfiedPromptText: Interaction unavailable
+  _interactionPromptText: Release Seal
+  _requirementsNotSatisfiedPromptText: The seal cannot be released.
   _completedPromptText: 

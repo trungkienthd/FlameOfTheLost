@@ -49,7 +49,12 @@ namespace FlameOfTheLost
         public KeyItemInteractableCompletionVisualType CompletionVisualType => _completionVisualType;
         public Sprite CompletedSprite => _completedSprite;
 
-        //  7. Interaction Prompt
+        //  7. Completion Collision
+        [Header("Completion Collision")]
+        [SerializeField] private bool _disablePhysicalCollidersWhenCompleted = false;
+        public bool DisablePhysicalCollidersWhenCompleted => _disablePhysicalCollidersWhenCompleted;
+
+        //  8. Interaction Prompt
         [Header("Interaction Prompt")]
         [SerializeField] private int _interactionPromptPriority = 100;
         [SerializeField] private string _interactionPromptText = "Interact";
