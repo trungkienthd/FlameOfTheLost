@@ -123,7 +123,7 @@ namespace FlameOfTheLost
         private HPController HPController => this.CharacterRootController != null
             ? this.CharacterRootController.HPController
             : null;
-        private MovementHandler MovementHandler => this.CharacterRootController != null
+        private CharacterMovementHandler MovementHandler => this.CharacterRootController != null
             ? this.CharacterRootController.MovementHandler
             : null;
         private CharacterAITargetDetectionHandler TargetHandler => this.EnemyRoot != null

@@ -26,12 +26,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144090062848065892}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5507830489433799643}
+  m_Father: {fileID: 5122006617524987743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &7296007160329736246
 BoxCollider2D:
@@ -93,7 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
   _characterRootController: {fileID: 5013856377803996316}
-  _targetDetectionHandler: {fileID: 0}
+  _targetDetectionHandler: {fileID: 1334727028268706098}
   _triggerCollider: {fileID: 7296007160329736246}
   _rangeType: 1
 --- !u!1 &326665471017654876
@@ -249,10 +249,11 @@ MonoBehaviour:
   _damageDealtAddFlat: 0
   _knockbackDealtMultiplier: 1
   _knockbackDealtAddFlat: 0
-  _sourceCharacterFaction: 3
   _originTransform: {fileID: 5963968130057620577}
+  _sourceCharacterFaction: 3
   _sourceCharacterRootController: {fileID: 5013856377803996316}
-  _ignoresSameFaction: 1
+  _hasExplicitSourceFaction: 0
+  _respectFactionTargetMatrix: 1
 --- !u!1 &333170155362222021
 GameObject:
   m_ObjectHideFlags: 0
@@ -1408,12 +1409,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2217864604805964580}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5507830489433799643}
+  m_Father: {fileID: 5122006617524987743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2824026965855872081
 BoxCollider2D:
@@ -1475,9 +1476,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
   _characterRootController: {fileID: 5013856377803996316}
-  _targetDetectionHandler: {fileID: 0}
+  _targetDetectionHandler: {fileID: 1334727028268706098}
   _triggerCollider: {fileID: 2824026965855872081}
   _rangeType: 0
+--- !u!1 &2662986609208132897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5122006617524987743}
+  - component: {fileID: 1334727028268706098}
+  m_Layer: 9
+  m_Name: TargetDetection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5122006617524987743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2662986609208132897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8587348362449259113}
+  - {fileID: 2509999952911459157}
+  m_Father: {fileID: 5963968130057620577}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1334727028268706098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2662986609208132897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a9d2dc120c467489deb2f69925fd24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAITargetDetectionHandler
+  _enableDebugLogs: 0
+  _characterRootController: {fileID: 5013856377803996316}
+  _synchronizationInterval: 0.25
+  _isDeathDisabled: 0
+  _nextSynchronizationTime: 0
 --- !u!1 &2684845279859087408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1555,6 +1607,7 @@ Transform:
   - {fileID: 4267892747929104668}
   - {fileID: 926192897596052555}
   - {fileID: 8430244051752340261}
+  - {fileID: 5122006617524987743}
   - {fileID: 5507830489433799643}
   - {fileID: 483598570077588012}
   - {fileID: 7836677137731446859}
@@ -1604,7 +1657,9 @@ MonoBehaviour:
   _progressionUpgradeHandler: {fileID: 7109462879358384833}
   _rewardWalletController: {fileID: 1482769842203035230}
   _inventoryController: {fileID: 9039944795399646901}
-  _targetDetectionHandler: {fileID: 8768203270480612390}
+  _targetDetectionHandler: {fileID: 1334727028268706098}
+  _detectionIdentityCollider: {fileID: 6947550545768482147}
+  _targetDetectionHandler: {fileID: 0}
   _profile: {fileID: 11400000, guid: 19adaf6e58359e74ea59a97b066f486d, type: 2}
   _enemyBrainController: {fileID: 9076757766696690799}
   _rewardDropProvider: {fileID: 5302589758685020755}
@@ -2154,6 +2209,10 @@ MonoBehaviour:
   _cannotCastSpecialSkill: 0
   _ignoreAttackLock: 0
   _isDeathDisabled: 0
+  _attackSequence: 0
+  _attackStartedTime: 0
+  _attackHitboxActivationTime: 0
+  _attackExpectedEndTime: 0
 --- !u!114 &783385799977608782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2272,7 +2331,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5507830489433799643}
   - component: {fileID: 9076757766696690799}
-  - component: {fileID: 8768203270480612390}
   m_Layer: 9
   m_Name: AI
   m_TagString: Untagged
@@ -2292,9 +2350,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8587348362449259113}
-  - {fileID: 2509999952911459157}
+  m_Children: []
   m_Father: {fileID: 5963968130057620577}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9076757766696690799
@@ -2310,7 +2366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyBrainController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 0}
+  _characterRootController: {fileID: 5013856377803996316}
   _isDeathDisabled: 0
   _roamingConfig: {fileID: 0}
   _engagementConfig: {fileID: 0}
@@ -2337,21 +2393,6 @@ MonoBehaviour:
   _retreatEndTime: 0
   _hasHomeReturnPoint: 0
   _homeReturnPoint: {x: 0, y: 0}
---- !u!114 &8768203270480612390
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5469258335560337984}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4a9d2dc120c467489deb2f69925fd24, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionHandler
-  _enableDebugLogs: 0
-  _characterRootController: {fileID: 5013856377803996316}
-  _isDeathDisabled: 0
 --- !u!1 &6460524695558877784
 GameObject:
   m_ObjectHideFlags: 0

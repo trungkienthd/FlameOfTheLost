@@ -10,9 +10,9 @@ namespace FlameOfTheLost
         IStatusEffectStatModifierMultiplierConsumer,
         IStatusEffectStatModifierAdditiveConsumer
     {
-        // --- State ---
+        // --- Runtime ---
         //  1. Data Fields (Base)
-        [Header("Damage Payload (Base)")]
+        [Header("Runtime - Damage Payload (Base)")]
         [SerializeField] private int _baseDamageAmount = 0;
         [SerializeField] private float _baseKnockbackForce = 0f;
         public int BaseDamageAmount
@@ -27,7 +27,7 @@ namespace FlameOfTheLost
         }
 
         //  2. Effective Payload
-        [Header("Damage Payload (Final)")]
+        [Header("Runtime - Damage Payload (Final)")]
         [SerializeField] private int _damageAmount = 0;
         [SerializeField] private float _knockbackForce = 0f;
         public int EffectiveDamageAmount
@@ -42,7 +42,7 @@ namespace FlameOfTheLost
         }
 
         //  3. Stat Modifiers
-        [Header("Status Effects Stat Modifier (Runtime Channels)")]
+        [Header("Runtime - Status Effects Stat Modifier")]
         [SerializeField] private float _damageDealtMultiplier = 1f;
         [SerializeField] private float _damageDealtAddFlat = 0f;
         [SerializeField] private float _knockbackDealtMultiplier = 1f;
@@ -69,19 +69,19 @@ namespace FlameOfTheLost
         }
 
         //  4. Source
-        [Header("Source")]
-        [SerializeField] private CharacterFaction _sourceCharacterFaction = CharacterFaction.Neutral;
+        [Header("Runtime - Source")]
         [SerializeField] private Transform _originTransform;
+        [SerializeField] private CharacterFaction _sourceCharacterFaction = CharacterFaction.Neutral;
         [SerializeField] private CharacterRootController _sourceCharacterRootController;
-        public CharacterFaction SourceCharacterFaction
-        {
-            get => _sourceCharacterFaction;
-            private set => _sourceCharacterFaction = value;
-        }
         public Transform OriginTransform
         {
             get => _originTransform;
             private set => _originTransform = value;
+        }
+        public CharacterFaction SourceCharacterFaction
+        {
+            get => _sourceCharacterFaction;
+            private set => _sourceCharacterFaction = value;
         }
         public CharacterRootController SourceCharacter
         {
@@ -89,17 +89,26 @@ namespace FlameOfTheLost
             private set => _sourceCharacterRootController = value;
         }
 
+        //      4.1. Faction Configuration
+        [Header("Runtime - Faction Configuration")]
+        [SerializeField]
+        private bool _hasExplicitSourceFaction;
+        public bool HasExplicitSourceFaction => _hasExplicitSourceFaction;
+
         //  5. Hit Rules
-        [Header("Hit Rules")]
-        [SerializeField] private bool _ignoresSameFaction = true;
-        private bool IgnoresSameFaction => _ignoresSameFaction;
+        [Header("Runtime - Hit Rules")]
+        [SerializeField] private bool _respectFactionTargetMatrix = true;
+        private bool RespectFactionTargetMatrix => _respectFactionTargetMatrix;
 
         // --- Public APIs ---
         //  1. IHitFilter implementation
         public bool CanHit(IDamageable target)
         {
-            if (!this.IgnoresSameFaction) return true;
-            return (target.CharacterFaction != this.SourceCharacterFaction);
+            if (target == null) return false;
+
+            if (!this.RespectFactionTargetMatrix) return true;
+
+            return CharacterAITargetValidationUtility.CanTarget(this.SourceCharacterFaction, target.CharacterFaction);
         }
 
         //  2. IHitPostProcessor implementation
@@ -111,16 +120,19 @@ namespace FlameOfTheLost
         public void SetDamageAmount(int value) 
         { 
             this.BaseDamageAmount = Mathf.Max(0, value); 
+
             this.RecomputePayload();
         }
         public void SetKnockbackForce(float force) 
         { 
             this.BaseKnockbackForce = Mathf.Max(0f, force); 
+
             this.RecomputePayload();
         }
         public void SetSourceCharacterFaction(CharacterFaction characterFaction)
         {
             this.SourceCharacterFaction = characterFaction;
+            _hasExplicitSourceFaction = true;
         }
         public void SetOrigin(Transform origin)
         {
@@ -168,14 +180,11 @@ namespace FlameOfTheLost
         // --- Helpers ---
         private void RecomputePayload()
         {
-            float dmg = ((float)this.BaseDamageAmount * this.DamageDealtMultiplier) + this.DamageDealtAddFlat;
-            int finalDmg = Mathf.Max(0, Mathf.RoundToInt(dmg));
+            float damage = ((float)this.BaseDamageAmount * this.DamageDealtMultiplier) + this.DamageDealtAddFlat;
+            this.EffectiveDamageAmount = Mathf.Max(0, Mathf.RoundToInt(damage));
 
-            float kb = (this.BaseKnockbackForce * this.KnockbackDealtMultiplier) + this.KnockbackDealtAddFlat;
-            float finalKb = Mathf.Max(0f, kb);
-
-            this.EffectiveDamageAmount = finalDmg;
-            this.EffectiveKnockbackForce = finalKb;
+            float knockback = (this.BaseKnockbackForce * this.KnockbackDealtMultiplier) + this.KnockbackDealtAddFlat;
+            this.EffectiveKnockbackForce = Mathf.Max(0f, knockback);
         }
 
         protected override void CacheInternalReferences()
@@ -203,6 +212,8 @@ namespace FlameOfTheLost
         protected override void InitializeInternalState()
         {
             base.InitializeInternalState();
+
+            _hasExplicitSourceFaction = false;
 
             if (this.SourceCharacter != null) this.SourceCharacterFaction = this.SourceCharacter.Faction;
             

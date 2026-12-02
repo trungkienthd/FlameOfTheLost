@@ -118,6 +118,31 @@ namespace FlameOfTheLost
             private set => _isDeathDisabled = value;
         }
 
+
+        //  6. Attack Observation
+        [Header("Runtime - Attack Observation")]
+        [SerializeField] private uint _attackSequence;
+        [SerializeField] private float _attackStartedTime;
+        [SerializeField] private float _attackHitboxActivationTime;
+        [SerializeField] private float _attackExpectedEndTime;
+        public uint AttackSequence => _attackSequence;
+        public float AttackStartedTime => _attackStartedTime;
+        public float AttackHitboxActivationTime => _attackHitboxActivationTime;
+        public float AttackExpectedEndTime => _attackExpectedEndTime;
+
+        public bool HasObservableAttack =>
+            !this.IsDeathDisabled &&
+            this.IsInAttackWindow &&
+            this.ActiveRuntimeSkill != null;
+
+        public SkillStyle ObservableAttackStyle => this.ActiveRuntimeSkill != null
+            ? this.ActiveRuntimeSkill.Style
+            : SkillStyle.Default;
+
+        public float TimeUntilExpectedHitboxActivation => this.HasObservableAttack
+            ? Mathf.Max(0f, this.AttackHitboxActivationTime - Time.time)
+            : 0f;
+
         // --- Public APIs ---
         //      1.1. Try to perform a normal attack with the given side. Returns true if the attack was initiated.
         public bool TryDoNormalAttack(AttackSide attackSideType = AttackSide.Left)
@@ -169,6 +194,10 @@ namespace FlameOfTheLost
         //      2.1. Attack window start
         public void OnAttackWindowStart()
         {
+            if (this.IsDeathDisabled) return;
+
+            if (this.IsInAttackWindow) return;
+
             // Resolve cached skill
             if (this.ActiveRuntimeSkill == null)
             {
@@ -179,6 +208,28 @@ namespace FlameOfTheLost
 
             // Start window now
             this.IsInAttackWindow = true;
+
+            // Publish this attack instance for AI observation.
+            unchecked
+            {
+                _attackSequence++;
+            }
+
+            _attackStartedTime = Time.time;
+
+            CharacterAttackAnimationClipHitboxSetProfile hitboxSet = this.ActiveRuntimeSkill.AttackAnimationClipHitboxSetProfile;
+
+            float attackDuration = hitboxSet != null
+                ? Mathf.Max(0f, hitboxSet.AttackWindowDuration)
+                : 0f;
+
+            float activationDelay = hitboxSet != null
+                ? Mathf.Min(Mathf.Max(0f, hitboxSet.HitboxActivationDelay), attackDuration)
+                : 0f;
+
+            _attackHitboxActivationTime = _attackStartedTime + activationDelay;
+
+            _attackExpectedEndTime = _attackStartedTime + attackDuration;
 
             // Lock facing direction during attack
             this.CombatAimingHandler?.ResolveOnAttackWindowStart();
@@ -204,6 +255,8 @@ namespace FlameOfTheLost
         //      2.2. Attack window end
         public void OnAttackWindowEnd()
         {
+            if (!this.IsInAttackWindow) return;
+
             // End window
             this.IsInAttackWindow = false;
 
@@ -718,6 +771,7 @@ namespace FlameOfTheLost
             }
         }
 
+        // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
             base.CacheInternalReferences();
@@ -728,7 +782,6 @@ namespace FlameOfTheLost
             if (this.RangedAnchorSide   == null) _rangedAnchorSide  = this.transform.Find("RangedAnchors/RangedAnchor_Side");
             if (this.RangedAnchorUp     == null) _rangedAnchorUp    = this.transform.Find("RangedAnchors/RangedAnchor_Up");
         }
-
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();

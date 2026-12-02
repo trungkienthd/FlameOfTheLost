@@ -3,7 +3,7 @@ using UnityEngine;
 namespace FlameOfTheLost
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class MovementHandler : CharacterConfiguredBehaviourBase<CharacterMovementConfig>, 
+    public class CharacterMovementHandler : CharacterConfiguredBehaviourBase<CharacterMovementConfig>, 
         IStatusEffectFlagConsumer, 
         IStatusEffectStatModifierMultiplierConsumer,
         ICharacterRefreshable,

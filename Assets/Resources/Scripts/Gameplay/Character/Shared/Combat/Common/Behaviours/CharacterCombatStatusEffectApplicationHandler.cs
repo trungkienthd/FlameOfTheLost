@@ -5,26 +5,21 @@ namespace FlameOfTheLost
 {
     public class CharacterCombatStatusEffectApplicationHandler : CharacterBehaviourControllerBase
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
         private StatusEffectController StatusEffectController => this.CharacterRootController.StatusEffectController;
 
-        //  2. Limit tracking (per attack-instance = hitboxObject)
-        // hitboxID
-        //     → receiver type
-        //         → applied status-effect profiles
+        // --- Runtime ---
+        //  1. Application-Limit Tracking
+        //      1.1. Hitbox ID -> Receiver -> Applied Status Effects
         private readonly Dictionary<int, Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>>> _firstHitAppliedMap = new();
         private IReadOnlyDictionary<int, Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>>> FirstHitAppliedMap => _firstHitAppliedMap;
 
-        // hitboxID
-        //     → receiver type
-        //         → target ID
-        //             → applied status-effect profiles
+        //      1.2. Hitbox ID -> Receiver -> Target ID -> Status Effects
         private readonly Dictionary<int, Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>>> _oncePerTargetMap = new();
         private IReadOnlyDictionary<int, Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>>> OncePerTargetMap => _oncePerTargetMap;
 
         // --- Public APIs ---
-        //  1. Generic apply-to-self for non-skill systems (e.g. ConsumableItem, Terrain)
+        //  1. Generic apply-to-self
         public bool TryApplyStatusEffectApplicationToSelf(StatusEffectApplicationEntry application)
         {
             return this.TryApplyStatusEffectApplicationToSelf(application, this.gameObject);
@@ -44,8 +39,6 @@ namespace FlameOfTheLost
 
             return runtimeId != 0;
         }
-
-        //      1.1. 
         public int TryApplyStatusEffectApplicationsToSelf(IEnumerable<StatusEffectApplicationEntry> applications)
         {
             return this.TryApplyStatusEffectApplicationsToSelf(applications, this.gameObject);
@@ -68,11 +61,12 @@ namespace FlameOfTheLost
             return appliedCount;
         }
 
-        //  2. Apply to Self: SkillStatusEffectApplication (OnAttackStart, OnAttackEnd)
+        //  2. Self Effects on Attack Start / End
         public void ApplySkillStatusEffectsToSelf(RuntimeSkill runtimeSkill, SkillStatusEffectTriggerType trigger)
         {
             if (runtimeSkill == null) return;
             if (this.StatusEffectController == null) return;
+
             if (trigger != SkillStatusEffectTriggerType.OnAttackStart && trigger != SkillStatusEffectTriggerType.OnAttackEnd) return;
 
             foreach (var application in runtimeSkill.EnumerateStatusEffectApplications(trigger, SkillStatusEffectReceiverType.Self))
@@ -86,7 +80,7 @@ namespace FlameOfTheLost
             }
         }
 
-        //  3. Apply when the hit is confirmed: SkillStatusEffectApplication (OnHitConfirmed)
+        //  3. Self Effects on Confirmed Hit
         public void ApplySkillStatusEffectsToSelfOnHitConfirmed(RuntimeSkill runtimeSkill, GameObject hitboxGameObject, int hitTargetID)
         {
             if (runtimeSkill == null) return;
@@ -104,6 +98,8 @@ namespace FlameOfTheLost
                 targetID: hitTargetID
             );
         }
+
+        //  4. Target Effects on Confirmed Hit
         public void ApplySkillStatusEffectsToTargetOnHitConfirmed(RuntimeSkill runtimeSkill, CharacterRootController characterTarget, GameObject hitboxGameObject)
         {
             if (runtimeSkill == null) return;
@@ -111,43 +107,32 @@ namespace FlameOfTheLost
             if (hitboxGameObject == null) return;
 
             // Apply to TARGET
-            StatusEffectController receiverStatusEffectController = characterTarget.StatusEffectController;
-
-            if (receiverStatusEffectController == null) return;
+            StatusEffectController targetStatusEffectController = characterTarget.StatusEffectController;
+            if (targetStatusEffectController == null) return;
 
             int hitboxId = hitboxGameObject.GetInstanceID();
             int targetId = characterTarget.GetInstanceID();
 
             this.ApplyToReceiverOnHitConfirmed
             (
-                receiverStatusEffectController: receiverStatusEffectController,
+                receiverStatusEffectController: targetStatusEffectController,
                 receiverType: SkillStatusEffectReceiverType.Target,
                 runtimeSkill: runtimeSkill,
                 hitboxID: hitboxId,
                 targetID: targetId
             );
-
-            // Apply to SELF
-            this.ApplyToReceiverOnHitConfirmed
-            (
-                receiverStatusEffectController: this.StatusEffectController,
-                receiverType: SkillStatusEffectReceiverType.Self,
-                runtimeSkill: runtimeSkill,
-                hitboxID: hitboxId,
-                targetID: targetId
-            );
         }
 
-        //      3.1. Clear tracking for a specific hitbox 
+        //  5. Tracking Cleanup
         public void ClearTrackingForHitbox(GameObject hitboxGameObject)
         {
             if (hitboxGameObject == null) return;
+
             int id = hitboxGameObject.GetInstanceID();
+
             _firstHitAppliedMap.Remove(id);
             _oncePerTargetMap.Remove(id);
         }
-
-        //  4. Refresh for respawn: Clear all tracking maps
         public void ClearRuntimeTrackingAfterCharacterRefreshment()
         {
             _firstHitAppliedMap.Clear();
@@ -155,53 +140,92 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
+        //  1. Apply to Receiver
         private void ApplyToReceiverOnHitConfirmed(StatusEffectController receiverStatusEffectController, SkillStatusEffectReceiverType receiverType, RuntimeSkill runtimeSkill, int hitboxID, int targetID)
         {
             if (receiverStatusEffectController == null) return;
+
             if (runtimeSkill == null) return;
 
             foreach (var application in runtimeSkill.EnumerateStatusEffectApplications(SkillStatusEffectTriggerType.OnHitConfirmed, receiverType))
             {
                 if (application == null || !application.IsValid) continue;
 
-                // Limits
-                if (!this.PassesLimit(application.Limit, receiverType, application.StatusEffect, hitboxID, targetID)) continue;
+                // a. Check application limits without registering.
+                if (this.HasReachedApplicationLimit(application.Limit, receiverType, application.StatusEffect, hitboxID, targetID)) continue;
 
-                // Chance
+                // b. Roll application probability.
                 float chance = Mathf.Clamp01(application.Chance);
-                if (chance < 1f && Random.value > chance) continue;
+                if (chance <= 0f) continue;
+                if (chance < 1f && Random.value >= chance) continue;
 
-                // Apply
-                receiverStatusEffectController.ApplyStatusEffect(application.StatusEffect, this.CharacterRootController.gameObject, application.Potency);
+                // c. Attempt actual Status Effect application.
+                uint runtimeID = receiverStatusEffectController.ApplyStatusEffect(application.StatusEffect, this.CharacterRootController.gameObject, application.Potency);
+
+                if (runtimeID == 0) continue;
+
+                // d. Register only after successful application.
+                this.RegisterSuccessfulApplication(application.Limit, receiverType, application.StatusEffect, hitboxID, targetID);
             }
-        }   
-        private bool PassesLimit(SkillStatusEffectApplicationLimitType limit, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect, int hitboxID, int targetID)
+        }
+
+        //  2. Application Limits
+        private bool HasReachedApplicationLimit(SkillStatusEffectApplicationLimitType limit, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect, int hitboxID, int targetID)
         {
-            if (statusEffect == null) return false;
+            if (statusEffect == null) return true;
 
             switch (limit)
             {
                 case SkillStatusEffectApplicationLimitType.EveryValidHit:
-                    return true;
+                    return false;
 
                 case SkillStatusEffectApplicationLimitType.FirstHitOnly:
-                    return this.TryRegisterFirstHitApplication(hitboxID, receiverType, statusEffect);
+                    {
+                        if (!this.FirstHitAppliedMap.TryGetValue(hitboxID, out var receiverMap)) return false;
+
+                        if (!receiverMap.TryGetValue(receiverType, out var appliedSet)) return false;
+
+                        return appliedSet.Contains(statusEffect);
+                    }
 
                 case SkillStatusEffectApplicationLimitType.OncePerTargetPerAttack:
-                    return this.TryRegisterOncePerTargetApplication(hitboxID, receiverType, targetID, statusEffect);
+                    {
+                        if (!this.OncePerTargetMap.TryGetValue(hitboxID, out var receiverMap)) return false;
+
+                        if (!receiverMap.TryGetValue(receiverType, out var targetMap)) return false;
+                        if (!targetMap.TryGetValue(targetID, out var appliedSet)) return false;
+
+                        return appliedSet.Contains(statusEffect);
+                    }
 
                 default:
-                    Debug.LogWarning
-                    (
-                        $"[{this.gameObject.name}." +
-                        $"{nameof(CharacterCombatStatusEffectApplicationHandler)}] " +
-                        $"{nameof(PassesLimit)}: " +
-                        $"Unhandled limit type {limit}.",
-                        this
-                    );
-                    return false;
+                    Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatStatusEffectApplicationHandler)}] Unhandled application limit: {limit}.", this);
+
+                    // Unknown limits should not accidentally allow unlimited Status Effect applications.
+                    return true;
             }
         }
+        private void RegisterSuccessfulApplication(SkillStatusEffectApplicationLimitType limit, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect, int hitboxID, int targetID)
+        {
+            switch (limit)
+            {
+                case SkillStatusEffectApplicationLimitType.EveryValidHit:
+                    return;
+
+                case SkillStatusEffectApplicationLimitType.FirstHitOnly:
+                    this.TryRegisterFirstHitApplication(hitboxID, receiverType, statusEffect);
+                    return;
+
+                case SkillStatusEffectApplicationLimitType.OncePerTargetPerAttack:
+                    this.TryRegisterOncePerTargetApplication(hitboxID, receiverType, targetID, statusEffect);
+                    return;
+
+                default:
+                    return;
+            }
+        }
+
+        //  3. First-Hit Registration
         private bool TryRegisterFirstHitApplication(int hitboxID, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect)
         {
             if (!this.FirstHitAppliedMap.TryGetValue(hitboxID, out Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>> receiverMap))
@@ -238,6 +262,7 @@ namespace FlameOfTheLost
                 appliedSet = new HashSet<StatusEffectProfile>();
                 targetMap[targetID] = appliedSet;
             }
+
             return appliedSet.Add(statusEffect);
         }
     }

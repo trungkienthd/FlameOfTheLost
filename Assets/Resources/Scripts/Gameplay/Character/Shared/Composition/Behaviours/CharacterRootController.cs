@@ -16,6 +16,7 @@ namespace FlameOfTheLost
         public virtual CharacterFaction Faction     => this.Profile != null ? this.Profile.Faction          : default;
         public CharacterTraversalType TraversalType => this.Profile != null ? this.Profile.TraversalType    : default;
 
+        // --- References ---
         public GameObject CharacterRoot => this.gameObject;
 
         [Header("References - Body")]
@@ -33,8 +34,8 @@ namespace FlameOfTheLost
         public CharacterInputHandler InputHandler => _inputHandler;
 
         [Header("References - Movement")]
-        [SerializeField] private MovementHandler _movementHandler;
-        public MovementHandler MovementHandler => _movementHandler;
+        [SerializeField] private CharacterMovementHandler _movementHandler;
+        public CharacterMovementHandler MovementHandler => _movementHandler;
 
         [Header("References - Dodge")]
         [SerializeField] private CharacterDodgeController _dodgeController;
@@ -107,6 +108,13 @@ namespace FlameOfTheLost
         [SerializeField] private InventoryController _inventoryController;
         public InventoryController InventoryController => _inventoryController;
 
+        [Header("References - Target Detection")]
+        [SerializeField] private CharacterAITargetDetectionHandler _targetDetectionHandler;
+        public CharacterAITargetDetectionHandler TargetDetectionHandler => _targetDetectionHandler;
+
+        [SerializeField] private Collider2D _detectionIdentityCollider;
+        public Collider2D DetectionIdentityCollider => _detectionIdentityCollider;
+
         // --- Helpers ---
         protected virtual void CacheCharacterConfigs()
         {
@@ -132,7 +140,7 @@ namespace FlameOfTheLost
 
             if (this.InputHandler == null) _inputHandler = this.GetComponent<CharacterInputHandler>();
 
-            if (this.MovementHandler == null) _movementHandler = this.GetComponent<MovementHandler>();
+            if (this.MovementHandler == null) _movementHandler = this.GetComponent<CharacterMovementHandler>();
 
             if (this.DodgeController == null) _dodgeController = this.GetComponent<CharacterDodgeController>();
 
@@ -174,6 +182,8 @@ namespace FlameOfTheLost
 
             if (this.InventoryController == null) _inventoryController = this.GetComponentInChildren<InventoryController>(true);
 
+            if (this.TargetDetectionHandler == null) _targetDetectionHandler = this.GetComponentInChildren<CharacterAITargetDetectionHandler>(true);
+
             this.CacheCharacterConfigs();
         }
         protected override void ValidateInternalReferences()
@@ -181,6 +191,11 @@ namespace FlameOfTheLost
             base.ValidateInternalReferences();
 
             if (this.Profile == null) Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] No Character Profile assigned.", this);
+
+            if (this.TargetDetectionHandler == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(CharacterAITargetDetectionHandler)} assigned.", this);
+            }
         }
     }
 }

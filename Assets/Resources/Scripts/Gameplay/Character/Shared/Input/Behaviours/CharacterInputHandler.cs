@@ -8,7 +8,7 @@ namespace FlameOfTheLost
     {
         // --- States ---
         //  1. References
-        protected MovementHandler MovementHandler => this.CharacterRootController.MovementHandler;
+        protected CharacterMovementHandler MovementHandler => this.CharacterRootController.MovementHandler;
         protected CharacterDodgeController DodgeController => this.CharacterRootController.DodgeController;
         protected CharacterCombatController CombatController => this.CharacterRootController.CombatController;
         protected CharacterCombatLoadoutController CombatLoadoutController => this.CharacterRootController.CombatLoadoutController;
