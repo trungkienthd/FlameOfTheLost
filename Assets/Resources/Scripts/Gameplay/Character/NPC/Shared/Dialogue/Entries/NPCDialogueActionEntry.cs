@@ -11,7 +11,6 @@ namespace FlameOfTheLost
 
         [Header("Condition")]
         [SerializeField] private GameConditionKey _conditionKey;
-
         [SerializeField] private bool _conditionValue = true;
 
         [Header("Quest")]
@@ -27,15 +26,19 @@ namespace FlameOfTheLost
 
             switch (_actionType)
             {
+
                 case NPCDialogueActionType.SetCondition:
                     {
-                        GameConditionController conditions = UnityEngine.Object.FindFirstObjectByType<GameConditionController>(FindObjectsInactive.Include);
+                        if (_conditionKey == GameConditionKey.None) return false;
+
+                        GameConditionController conditions = GameConditionController.Instance;
                         if (conditions == null) return false;
 
                         conditions.SetConditionState(_conditionKey, _conditionValue);
 
-                        return true;
+                        return conditions.GetConditionState(_conditionKey) == _conditionValue;
                     }
+
 
                 case NPCDialogueActionType.AcceptQuest:
                     return npc.QuestHandler != null && npc.QuestHandler.TryAcceptQuest(_quest, player);

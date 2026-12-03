@@ -3,8 +3,46 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCRootController : CharacterRootController<NPCProfile>
+    public class NPCRootController : CharacterRootController<NPCProfile>, ICharacterRewardDropProviderSource
     {
+        // --- References ---
+        //  1. NPC Brain
+        [Header("References (NPCRootController) - Brain")]
+        [SerializeField] private NPCBrainController _npcBrainController;
+        [SerializeField] private NPCAttackReactionHandler _attackReactionHandler;
+        public NPCBrainController NPCBrainController => _npcBrainController;
+        public NPCAttackReactionHandler AttackReactionHandler => _attackReactionHandler;
+
+        //  2. NPC Interaction
+        [Header("References (NPCRootController) - Interaction")]
+        [SerializeField] private NPCInteractionHandler _npcInteractionHandler;
+        public NPCInteractionHandler NPCInteractionHandler => _npcInteractionHandler;
+
+        //  3. NPC Input
+        public NPCInputHandler NPCInputHandler => this.InputHandler as NPCInputHandler;
+
+        //  4. Common
+        [Header("References (NPCRootController) - Common systems")]
+        [SerializeField] private NPCDialogueHandler _dialogueHandler;
+        [SerializeField] private NPCQuestHandler _questHandler;
+        [SerializeField] private NPCQuestRewardHandler _questRewardHandler;
+        public NPCDialogueHandler DialogueHandler => _dialogueHandler;
+        public NPCQuestHandler QuestHandler => _questHandler;
+        public NPCQuestRewardHandler QuestRewardHandler => _questRewardHandler;
+
+        //  5. Optional Defeat Rewards
+        [Header("References (NPCRootController) - Optional Defeat Rewards")]
+        [SerializeField]
+        private CharacterRewardDropProvider _rewardDropProvider;
+        public CharacterRewardDropProvider RewardDropProvider => _rewardDropProvider;
+
+        //  6. Other optional systems
+        [Header("References (NPCRootController) - Other optional systems")]
+        [SerializeField] private NPCShopHandler _shopHandler;
+        [SerializeField] private NPCSkillTrainingHandler _skillTrainingHandler;
+        public NPCShopHandler ShopHandler => _shopHandler;
+        public NPCSkillTrainingHandler SkillTrainingHandler => _skillTrainingHandler;
+
         // --- Data / Configs ---
         public NPCProfile NPCProfile => this.TypedProfile;
 
@@ -40,38 +78,6 @@ namespace FlameOfTheLost
                 : CharacterFaction.None;
         }
 
-        // --- References ---
-        //  1. NPC Brain
-        [Header("References - Brain")]
-        [SerializeField] private NPCBrainController _npcBrainController;
-        [SerializeField] private NPCAttackReactionHandler _attackReactionHandler;
-        public NPCBrainController NPCBrainController => _npcBrainController;
-        public NPCAttackReactionHandler AttackReactionHandler => _attackReactionHandler;
-
-        //  2. NPC Interaction
-        [Header("References - Interaction")]
-        [SerializeField] private NPCInteractionHandler _npcInteractionHandler;
-        public NPCInteractionHandler NPCInteractionHandler => _npcInteractionHandler;
-
-        //  3. NPC Input
-        public NPCInputHandler NPCInputHandler => this.InputHandler as NPCInputHandler;
-
-        //  4. Common
-        [Header("References - Common")]
-        [SerializeField] private NPCDialogueHandler _dialogueHandler;
-        [SerializeField] private NPCQuestHandler _questHandler;
-        [SerializeField] private NPCQuestRewardHandler _questRewardHandler;
-        public NPCDialogueHandler DialogueHandler => _dialogueHandler;
-        public NPCQuestHandler QuestHandler => _questHandler;
-        public NPCQuestRewardHandler QuestRewardHandler => _questRewardHandler;
-
-        //  5. Optional
-        [Header("References - Optional")]
-        [SerializeField] private NPCShopHandler _shopHandler;
-        [SerializeField] private NPCSkillTrainingHandler _skillTrainingHandler;
-        public NPCShopHandler ShopHandler => _shopHandler;
-        public NPCSkillTrainingHandler SkillTrainingHandler => _skillTrainingHandler;
-
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -79,6 +85,9 @@ namespace FlameOfTheLost
 
             if (this.NPCBrainController     == null) _npcBrainController    = this.GetComponentInChildren<NPCBrainController>(true);
             if (this.NPCInteractionHandler  == null) _npcInteractionHandler = this.GetComponentInChildren<NPCInteractionHandler>(true);
+
+
+            if (this.RewardDropProvider == null) _rewardDropProvider = this.GetComponentInChildren<CharacterRewardDropProvider>(true);
         }
         protected override void ValidateInternalReferences()
         {

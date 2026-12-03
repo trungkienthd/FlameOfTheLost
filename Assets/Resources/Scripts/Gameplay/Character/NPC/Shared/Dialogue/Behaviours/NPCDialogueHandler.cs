@@ -27,15 +27,29 @@ namespace FlameOfTheLost
 
         // --- Public APIs ---
         //  1. Conversation Validation
+
         public bool CanBeginConversation(PlayerRootController player)
         {
             if (!this.isActiveAndEnabled) return false;
             if (this.NPCRootController == null) return false;
             if (player == null) return false;
+
             if (this.IsConversationActive) return false;
             if (this.DialogueProfile == null) return false;
 
-            return true;
+            // Reject dead NPCs.
+            HPController npcHP = this.NPCRootController.HPController;
+            if (npcHP != null && npcHP.IsDead) return false;
+
+            // Reject dead Players.
+            HPController playerHP = player.HPController;
+            if (playerHP != null && playerHP.IsDead) return false;
+
+            GameConditionController conditions = this.GetGameConditionController();
+            if (conditions == null) return false;
+
+            // An NPC is interactable only when a valid starting dialogue node is available.
+            return this.DialogueProfile.SelectStartingNode(conditions) != null;
         }
 
         //  2. Conversation Lifecycle
@@ -136,7 +150,7 @@ namespace FlameOfTheLost
         }
 
         //  5. ICharacterRefreshable implementation
-        public int RefreshmentConfigurePriority => 110;
+        public int RefreshmentConfigurePriority => 80;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.EndConversation();

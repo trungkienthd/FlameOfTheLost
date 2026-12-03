@@ -9,14 +9,6 @@ namespace FlameOfTheLost
         IPlayerInteractionPromptRefreshNotifier,
         ICharacterRefreshable
     {
-        // --- Data / Configs ---
-        //  1. Prompt Settings
-        [Header("Prompt Settings")]
-        [SerializeField] private int _interactionPromptPriority = 100;
-        [SerializeField] private string _interactionVerb = "Talk to";
-        public int InteractionPromptPriority => _interactionPromptPriority;
-        private string InteractionVerb => _interactionVerb;
-
         // --- References ---
         //  1. NPC Root
         private NPCRootController NPCRootController => this.CharacterRootController as NPCRootController;
@@ -27,6 +19,17 @@ namespace FlameOfTheLost
         [Header("References - External")]
         [SerializeField] private NPCDialoguePanelController _dialoguePanelController;
         private NPCDialoguePanelController DialoguePanelController => _dialoguePanelController;
+
+        //  3. Game Condition
+        private GameConditionController _boundConditions;
+
+        // --- Data / Configs ---
+        //  1. Prompt Settings
+        [Header("Configs - Prompt Settings")]
+        [SerializeField] private int _interactionPromptPriority = 120;
+        [SerializeField] private string _interactionVerb = "Talk to";
+        public int InteractionPromptPriority => _interactionPromptPriority;
+        private string InteractionVerb => _interactionVerb;
 
         // --- Runtime ---
         [Header("Runtime")]
@@ -42,24 +45,18 @@ namespace FlameOfTheLost
 
         // --- Public APIs ---
         //  1. IPlayerInteractable implementation
+
         public bool CanInteract(GameObject interactor)
         {
             if (!this.isActiveAndEnabled) return false;
             if (!this.IsInteractionEnabled) return false;
-            if (interactor == null) return false;
+
             if (this.NPCRootController == null) return false;
             if (this.NPCBrainController == null) return false;
             if (this.DialogueHandler == null) return false;
             if (this.DialoguePanelController == null) return false;
 
-            PlayerRootController player = interactor.GetComponent<PlayerRootController>();
-
-            if (player == null)
-            {
-                player = interactor.GetComponentInParent<PlayerRootController>();
-            }
-
-            if (player == null) return false;
+            if (!this.TryGetPlayer(interactor, out PlayerRootController player)) return false;
 
             return this.DialogueHandler.CanBeginConversation(player);
         }
@@ -68,20 +65,19 @@ namespace FlameOfTheLost
         {
             if (!this.CanInteract(interactor)) return false;
 
-            PlayerRootController player = interactor.GetComponent<PlayerRootController>();
-            if (player == null)
-            {
-                player = interactor.GetComponentInParent<PlayerRootController>();
-            }
+            if (!this.TryGetPlayer(interactor, out PlayerRootController player)) return false;
 
-            if (player == null) return false;
-
-            if (!this.DialogueHandler.TryBeginConversation(player))
-            {
-                return false;
-            }
+            if (!this.DialogueHandler.TryBeginConversation(player)) return false;
 
             this.DialoguePanelController.Open(this.NPCRootController, player);
+
+            bool openedSuccessfully = this.DialoguePanelController.IsOpen && this.DialoguePanelController.CurrentNPC == this.NPCRootController && this.DialoguePanelController.CurrentPlayer == player;
+
+            if (!openedSuccessfully)
+            {
+                this.DialogueHandler.EndConversation();
+                return false;
+            }
 
             return true;
         }
@@ -120,11 +116,37 @@ namespace FlameOfTheLost
         }
 
         //  4. ICharacterRefreshable implementation
-        public int RefreshmentConfigurePriority => 100;
+        public int RefreshmentConfigurePriority => 120;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             // Preserve externally configured availability.
             // Persistent quest conditions will govern this later.
+            this.RequestPromptRefresh();
+        }
+
+        // --- Helpers ---
+
+        private bool TryGetPlayer(GameObject interactor, out PlayerRootController player)
+        {
+            player = null;
+
+            if (interactor == null) return false;
+
+            player = interactor.GetComponentInParent<PlayerRootController>();
+
+            return player != null;
+        }
+
+        private void HandleConditionStateChanged(GameConditionKey conditionKey, bool value)
+        {
+            this.RequestPromptRefresh();
+        }
+        private void HandleConversationStarted(PlayerRootController player)
+        {
+            this.RequestPromptRefresh();
+        }
+        private void HandleConversationEnded(PlayerRootController player)
+        {
             this.RequestPromptRefresh();
         }
 
@@ -148,6 +170,37 @@ namespace FlameOfTheLost
             {
                 Debug.LogError($"[{this.gameObject.name}.{nameof(NPCInteractionHandler)}] {nameof(NPCDialoguePanelController)} reference is missing.", this);
             }
+        }
+
+        protected override void BindExternalReferences()
+        {
+            base.BindExternalReferences();
+
+            _boundConditions = GameConditionController.Instance;
+
+            if (_boundConditions != null) _boundConditions.ConditionStateChanged += this.HandleConditionStateChanged;
+
+            if (this.DialogueHandler != null)
+            {
+                this.DialogueHandler.ConversationStarted    += this.HandleConversationStarted;
+                this.DialogueHandler.ConversationEnded      += this.HandleConversationEnded;
+            }
+        }
+        protected override void UnbindExternalReferences()
+        {
+            if (_boundConditions != null)
+            {
+                _boundConditions.ConditionStateChanged -= this.HandleConditionStateChanged;
+                _boundConditions = null;
+            }
+
+            if (this.DialogueHandler != null)
+            {
+                this.DialogueHandler.ConversationStarted    -= this.HandleConversationStarted;
+                this.DialogueHandler.ConversationEnded      -= this.HandleConversationEnded;
+            }
+
+            base.UnbindExternalReferences();
         }
     }
 }

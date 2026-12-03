@@ -1659,7 +1659,6 @@ MonoBehaviour:
   _inventoryController: {fileID: 9039944795399646901}
   _targetDetectionHandler: {fileID: 1334727028268706098}
   _detectionIdentityCollider: {fileID: 6947550545768482147}
-  _targetDetectionHandler: {fileID: 0}
   _profile: {fileID: 11400000, guid: 19adaf6e58359e74ea59a97b066f486d, type: 2}
   _enemyBrainController: {fileID: 9076757766696690799}
   _rewardDropProvider: {fileID: 5302589758685020755}
@@ -2140,7 +2139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardDropProvider
   _enableDebugLogs: 0
   _characterRootController: {fileID: 5013856377803996316}
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: 6c8b15249a159c44b8ad3b700b452b16, type: 2}
   _defaultDropOrigin: {fileID: 5799098014862224348}
   _dropAnchors:
   - {fileID: 7271032496330904339}

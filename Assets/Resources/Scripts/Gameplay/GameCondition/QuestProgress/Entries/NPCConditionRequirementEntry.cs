@@ -12,9 +12,12 @@ namespace FlameOfTheLost
         public GameConditionKey ConditionKey => _conditionKey;
         public bool RequiredState => _requiredState;
 
+        // --- Public APIs ---
         public bool IsSatisfied(GameConditionController controller)
         {
             if (controller == null) return false;
+
+            if (this.ConditionKey == GameConditionKey.None) return false;
 
             return controller.GetConditionState(this.ConditionKey) == this.RequiredState;
         }

@@ -77,9 +77,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.NPCInteractionHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 6865655374679774475}
+  _dialoguePanelController: {fileID: 0}
   _interactionPromptPriority: 100
   _interactionVerb: Talk to
-  _dialoguePanelController: {fileID: 0}
   _isInteractionEnabled: 1
 --- !u!1 &177929156135386954
 GameObject:
@@ -536,7 +536,7 @@ Transform:
   m_GameObject: {fileID: 1569228142698303259}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.99, y: 12, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -605,15 +605,16 @@ MonoBehaviour:
   _targetDetectionHandler: {fileID: 410795112751208632}
   _detectionIdentityCollider: {fileID: 6437229797137315827}
   _profile: {fileID: 11400000, guid: 6297f128d2be71140a7bf18fb0f59a85, type: 2}
-  _runtimeFaction: 0
   _npcBrainController: {fileID: 2580091064458063577}
   _attackReactionHandler: {fileID: 8901842977758741192}
   _npcInteractionHandler: {fileID: 9083621553093819566}
   _dialogueHandler: {fileID: 8900117631247977289}
   _questHandler: {fileID: 3517762825466315278}
   _questRewardHandler: {fileID: 439332730027548858}
+  _rewardDropProvider: {fileID: 7405017638110166796}
   _shopHandler: {fileID: 7004009539039060359}
   _skillTrainingHandler: {fileID: 6116675662884838198}
+  _runtimeFaction: 0
 --- !u!114 &8995055300461640704
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3755,6 +3756,7 @@ GameObject:
   - component: {fileID: 1574444369325604222}
   - component: {fileID: 3517762825466315278}
   - component: {fileID: 439332730027548858}
+  - component: {fileID: 5407765868304198701}
   m_Layer: 9
   m_Name: Quest
   m_TagString: Untagged
@@ -3806,4 +3808,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.NPCQuestRewardHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 6865655374679774475}
-  _rewardGrantServiceBehaviour: {fileID: 0}
+  _rewardGrantServiceBehaviour: {fileID: 5407765868304198701}
+--- !u!114 &5407765868304198701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9094121315894541932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8173195babf0fe8409a1cc820ff9f62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.NPCRewardGrantService
+  _enableDebugLogs: 0

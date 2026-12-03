@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public interface INPCRewardGrantService
+    public interface INPCQuestRewardGrantService
     {
         public bool TryGrantReward(PlayerRootController player, NPCQuestRewardEntry reward);
     }
