@@ -38,18 +38,16 @@ namespace FlameOfTheLost
 
         // --- Public APIs ---
         //  1. Activation
+
         public void SetSpawnPointSpawn(int spawnPointId)
         {
             if (spawnPointId < 0) return;
-            
+
             this.ActiveSpawnPointId = spawnPointId;
 
-            if (!this.HasActiveCheckpoint)
-            {
-                this.SpawnPlacementSourceType = CharacterRefreshOrigin.DefaultSpawnPoint;
-            }
+            // The latest activated Player DSP becomes the preferred respawn location.
+            this.SpawnPlacementSourceType = CharacterRefreshOrigin.DefaultSpawnPoint;
         }
-
         public void SetCheckpointSpawn(int checkpointId)
         {
             if (checkpointId < 0) return;
@@ -90,7 +88,17 @@ namespace FlameOfTheLost
             }
         }
 
-        //  3. ISaveDataHandler implementation
+        //  3. Reset
+        public void ResetToDefaultSpawnPoint(int spawnPointId)
+        {
+            this.ActiveSpawnPointId = spawnPointId >= 0 ? spawnPointId : -1;
+
+            this.ActiveCheckpointId = -1;
+
+            this.SpawnPlacementSourceType = CharacterRefreshOrigin.DefaultSpawnPoint;
+        }
+
+        //  4. ISaveDataHandler implementation
         public PlayerSpawnSaveData CaptureSaveData()
         {
             return new PlayerSpawnSaveData

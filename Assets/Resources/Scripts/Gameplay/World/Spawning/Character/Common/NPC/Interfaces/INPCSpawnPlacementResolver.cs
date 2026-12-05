@@ -4,6 +4,6 @@ namespace FlameOfTheLost
     {
         public int NPCId { get; }
 
-        public bool TryResolveSpawnTarget(NPCSpawnEntry spawnEntry, CharacterRefreshTarget defaultTarget, out CharacterRefreshTarget resolvedTarget);
+        public bool TryResolveSpawnTarget(NPCSpawnEntry spawnEntry, CharacterRefreshTarget defaultTarget, WorldRefreshContext context, out CharacterRefreshTarget resolvedTarget);
     }
 }

@@ -15,11 +15,25 @@ namespace FlameOfTheLost
 
         public void RefreshForSaveReload()
         {
-            this.RefreshWorld
-            (
-                new WorldRefreshContext(isSaveReload: true, isPlayerRespawn: false)
-            );
+            this.RefreshWorld(
+                new WorldRefreshContext(
+                    WorldRefreshReason.SaveReload));
         }
+
+        public void RefreshForSceneArrival()
+        {
+            this.RefreshWorld(
+                new WorldRefreshContext(
+                    WorldRefreshReason.SceneArrival));
+        }
+
+        public void RefreshForInitialSceneEntry()
+        {
+            this.RefreshWorld(
+                new WorldRefreshContext(
+                    WorldRefreshReason.InitialSceneEntry));
+        }
+
 
         private void RefreshWorld(WorldRefreshContext context)
         {

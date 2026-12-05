@@ -317,8 +317,19 @@ namespace FlameOfTheLost
                 this.PlayerSpawnerController.ReloadPlayerFromSave();
             }
 
-            // e. Refresh ordinary world content
-            this.WorldRefreshController.RefreshForSaveReload();
+
+            // e. Refresh world content after Player placement.
+            if (sceneTransitionRequest != null || transitionRequest != null)
+            {
+                // Player has arrived from another scene.
+                this.WorldRefreshController.RefreshForSceneArrival();
+            }
+            else
+            {
+                // Continue Journey or direct save reload.
+                this.WorldRefreshController.RefreshForSaveReload();
+            }
+
 
             // f. Rebind GameCondition gameplay dependencies.
             if (!this.GameConditions.BindGameplayReferences())
@@ -455,6 +466,8 @@ namespace FlameOfTheLost
                 {
                     Debug.LogError($"[{nameof(GameSaveController)}] Failed to initialize GameCondition gameplay references.", this);
                 }
+
+                this.WorldRefreshController.RefreshForInitialSceneEntry();
 
                 yield break;
             }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FlameOfTheLost
@@ -20,6 +21,17 @@ namespace FlameOfTheLost
         public bool SpawnOnStart => _spawnOnStart;
         public bool SpawnWhenPlayerRespawns => _spawnWhenPlayerRespawns;
         public bool SpawnWhenSaveReloads => _spawnWhenSaveReloads;
+
+
+        //  3. Initial Inventory
+        [Header("Configs - Initial Inventory")]
+        [SerializeField] private List<InventoryItemEntry> _initialInventoryEntries = new();
+        public IReadOnlyList<InventoryItemEntry> InitialInventoryEntries => _initialInventoryEntries;
+
+        //  4. Initial Character-Learned Skills
+        [Header("Configs - Initial Learned Skills")]
+        [SerializeField] private List<SkillProfile> _initialLearnedSpecialSkills = new();
+        public IReadOnlyList<SkillProfile> InitialLearnedSpecialSkills => _initialLearnedSpecialSkills;
 
         // --- Public APIs ---
         //  1. Validation

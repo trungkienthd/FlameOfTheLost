@@ -53,21 +53,35 @@ namespace FlameOfTheLost
         // --- Public APIs ---
         //  0. IWorldRefreshable Implementation
         public virtual int WorldRefreshPriority => 100;
+
+
         public void RefreshWorldContent(WorldRefreshContext context)
         {
-            if (!context.IsPlayerRespawn && !context.IsSaveReload) return;
+            if (!context.IsPlayerRespawn &&
+                !context.IsSaveReload &&
+                !context.IsSceneArrival &&
+                !context.IsInitialSceneEntry)
+            {
+                return;
+            }
 
-            this.SpawnNPCs
-            (
-                predicate: spawnEntry => this.ShouldSpawnEntryAfterWorldRefresh(spawnEntry, context), 
-                refreshExisting: true
-            );
+            this.SpawnNPCs(
+                predicate: entry =>
+                    this.ShouldSpawnEntryAfterWorldRefresh(
+                        entry,
+                        context),
+                refreshExisting: true,
+                context: context);
         }
 
         //  1. Spawning
         public void SpawnNPCsOnStart()
         {
-            this.SpawnNPCs(spawnEntry => spawnEntry.SpawnOnStart);
+            this.SpawnNPCs(
+                predicate: entry => entry.SpawnOnStart,
+                refreshExisting: false,
+                context: new WorldRefreshContext(
+                    WorldRefreshReason.InitialSceneEntry));
         }
         public bool TryEnsureNPCForWorldRefresh(int npcId, WorldRefreshContext context, out NPCRootController npc)
         {
@@ -82,7 +96,7 @@ namespace FlameOfTheLost
 
             if (!this.ShouldSpawnEntryAfterWorldRefresh(spawnEntry, context)) return false;
 
-            return this.TrySpawnFromEntry(spawnPoint, spawnEntry, out npc);
+            return this.TrySpawnFromEntry(spawnPoint, spawnEntry, out npc, context);
         }
 
         //  2. Runtime NPC Queries
@@ -194,7 +208,7 @@ namespace FlameOfTheLost
         }
 
         //  2. General Spawning
-        private void SpawnNPCs(Predicate<NPCSpawnEntry> predicate, bool refreshExisting = false)
+        private void SpawnNPCs(Predicate<NPCSpawnEntry> predicate, bool refreshExisting, WorldRefreshContext context)
         {
             if (_isClearingNPCs) return;
 
@@ -229,41 +243,66 @@ namespace FlameOfTheLost
                     {
                         if (_initializedNPCIds.Contains(spawnEntry.NPCProfile.Id))
                         {
-                            this.RefreshExistingNPC(existingNPC, spawnPoint, spawnEntry);
+                            this.RefreshExistingNPC(existingNPC, spawnPoint, spawnEntry, context);
                         }
 
                         // A newly instantiated NPC still pending initialization will receive its Character Refresh in InitializeSpawnedNPC().
                         continue;
                     }
 
-                    this.TrySpawnFromEntry(spawnPoint, spawnEntry, out _);
+                    this.TrySpawnFromEntry(spawnPoint, spawnEntry, out _, context);
                 }
             }
         }
-        private void RefreshExistingNPC(NPCRootController npc, NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry)
+        private void RefreshExistingNPC(
+            NPCRootController npc,
+            NPCDefaultSpawnPointController spawnPoint,
+            NPCSpawnEntry spawnEntry,
+            WorldRefreshContext context)
         {
-            if (npc == null || spawnPoint == null || spawnEntry == null) return;
-
-            CharacterRefreshHandler refreshHandler = npc.RefreshHandler;
-
-            if (refreshHandler == null)
+            if (npc == null ||
+                spawnPoint == null ||
+                spawnEntry == null)
             {
-                refreshHandler = npc.GetComponentInChildren<CharacterRefreshHandler>(true);
-            }
-
-            if (refreshHandler == null)
-            {
-                Debug.LogError($"[{npc.gameObject.name}] {nameof(CharacterRefreshHandler)} is missing.", npc);
                 return;
             }
 
-            CharacterRefreshTarget target = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry);
+            CharacterRefreshHandler refreshHandler =
+                npc.RefreshHandler;
 
-            refreshHandler.Refresh(target, CharacterRefreshOrigin.DefaultSpawnPoint);
+            if (refreshHandler == null)
+            {
+                refreshHandler =
+                    npc.GetComponentInChildren<
+                        CharacterRefreshHandler>(true);
+            }
+
+            if (refreshHandler == null)
+            {
+                Debug.LogError(
+                    $"[{npc.gameObject.name}] " +
+                    $"{nameof(CharacterRefreshHandler)} is missing.",
+                    npc);
+
+                return;
+            }
+
+            CharacterRefreshTarget target =
+                this.ResolveNPCSpawnTarget(
+                    spawnPoint, spawnEntry, context);
+
+            refreshHandler.Refresh(
+                target,
+                CharacterRefreshOrigin.DefaultSpawnPoint);
         }
 
+
         //  3. Entry Spawning
-        protected virtual bool TrySpawnFromEntry(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, out NPCRootController npc)
+        protected virtual bool TrySpawnFromEntry(
+            NPCDefaultSpawnPointController spawnPoint,
+            NPCSpawnEntry spawnEntry,
+            out NPCRootController npc,
+            WorldRefreshContext? context = null)
         {
             npc = null;
 
@@ -280,6 +319,8 @@ namespace FlameOfTheLost
                 Debug.LogError($"[{this.gameObject.name}.{nameof(NPCGroupSpawnerController)}] NPC spawner and group root must be active.", this);
                 return false;
             }
+
+            WorldRefreshContext spawnContext = context ?? new WorldRefreshContext(WorldRefreshReason.InitialSceneEntry);
 
             NPCProfile npcProfile = spawnEntry.NPCProfile;
 
@@ -322,7 +363,7 @@ namespace FlameOfTheLost
                 return false;
             }
 
-            CharacterRefreshTarget spawnResult = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry);
+            CharacterRefreshTarget spawnResult = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry, spawnContext);
 
             // Instantiate at the correct world-space transform.
             GameObject spawnedNPC = UnityEngine.Object.Instantiate
@@ -349,7 +390,7 @@ namespace FlameOfTheLost
 
             this.ConfigureSpawnedNPC(npc, spawnPoint, spawnEntry);
 
-            this.ScheduleNPCInitialization(spawnPoint, spawnEntry, npc);
+            this.ScheduleNPCInitialization(spawnPoint, spawnEntry, npc, spawnContext);
 
             return true;
         }
@@ -357,9 +398,37 @@ namespace FlameOfTheLost
         //  4. Spawned NPC Configuration
         protected virtual void ConfigureSpawnedNPC(NPCRootController npc, NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry)
         {
-            // Reserved for future NPC-specific spawn configuration.
-            //
-            // No variant-specific visual or inventory configuration is required for the current NPC system.
+            if (npc == null || spawnEntry == null) return;
+
+            InventoryController inventory = npc.InventoryController;
+            if (inventory == null)
+            {
+                Debug.LogWarning($"[{npc.gameObject.name}.{nameof(NPCGroupSpawnerController)}] {nameof(InventoryController)} is missing.", npc);
+                return;
+            }
+
+            // 1. Initial Inventory Items.
+            IReadOnlyList<InventoryItemEntry> initialItems = spawnEntry.InitialInventoryEntries;
+            if (initialItems != null && initialItems.Count > 0)
+            {
+                inventory.InitializeInventoryEntries(initialItems);
+            }
+
+            // 2. Character-Learned Special Skills.
+            IReadOnlyList<SkillProfile> initialSkills = spawnEntry.InitialLearnedSpecialSkills;
+            if (initialSkills == null) return;
+
+            foreach (SkillProfile skill in initialSkills)
+            {
+                if (skill == null) continue;
+
+                if (inventory.HasLearnedSpecialSkill(skill)) continue;
+
+                if (!inventory.TryAddLearnedSpecialSkill(skill))
+                {
+                    Debug.LogWarning($"[{npc.gameObject.name}.{nameof(NPCGroupSpawnerController)}] Failed to grant initial skill '{skill.name}'.", npc);
+                }
+            }
         }
 
         private string GetSpawnedNPCGameObjectName(GameObject npcPrefab)
@@ -384,7 +453,7 @@ namespace FlameOfTheLost
         }
 
         //  5. Spawn Initialization
-        private void ScheduleNPCInitialization(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, NPCRootController npc)
+        private void ScheduleNPCInitialization(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, NPCRootController npc, WorldRefreshContext context)
         {
             if (npc == null) return;
 
@@ -400,16 +469,15 @@ namespace FlameOfTheLost
                 _pendingInitializationCoroutines.Remove(npcId);
             }
 
-            Coroutine initializationCoroutine = this.StartCoroutine(this.InitializeSpawnedNPC(spawnPoint, spawnEntry, npc));
+            Coroutine initializationCoroutine = this.StartCoroutine(this.InitializeSpawnedNPC(spawnPoint, spawnEntry, npc, context));
 
             _pendingInitializationCoroutines[npcId] = initializationCoroutine;
         }
-        private IEnumerator InitializeSpawnedNPC(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, NPCRootController npc)
+        private IEnumerator InitializeSpawnedNPC(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, NPCRootController npc, WorldRefreshContext context)
         {
             int npcId = npc.Id;
 
-            // Give the newly spawned NPC an opportunity to complete
-            // its Start callbacks and external reference caching.
+            // Give the newly spawned NPC an opportunity to complete its Start callbacks and external reference caching.
             yield return null;
 
             _pendingInitializationCoroutines.Remove(npcId);
@@ -433,9 +501,17 @@ namespace FlameOfTheLost
                 yield break;
             }
 
-            CharacterRefreshTarget spawnResult = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry);
+            CharacterRefreshTarget spawnResult = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry, context);
 
             refreshHandler.Refresh(spawnResult, CharacterRefreshOrigin.DefaultSpawnPoint);
+
+            // Ensure a newly initialized NPC equips its starting weapon after Inventory configuration.
+            CharacterCombatLoadoutController loadout = npc.CombatLoadoutController;
+            if (loadout != null && loadout.ActiveEquippedRuntimeWeapon == null)
+            {
+                loadout.TryQuickEquipWeapon();
+            }
+
 
             if (npc == null) yield break;
             if (!this.TryGetSpawnedNPC(npcId, out registeredNPC) || registeredNPC != npc) yield break;
@@ -446,7 +522,7 @@ namespace FlameOfTheLost
         }
 
         //  6. Spawn Target Resolving
-        private CharacterRefreshTarget ResolveNPCSpawnTarget(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry)
+        private CharacterRefreshTarget ResolveNPCSpawnTarget(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, WorldRefreshContext context)
         {
             spawnPoint.EnsureSpawnAnchorInitialized();
 
@@ -472,7 +548,7 @@ namespace FlameOfTheLost
             }
 
             if (matchedResolver == null) return defaultTarget;
-            if (matchedResolver.TryResolveSpawnTarget(spawnEntry, defaultTarget, out CharacterRefreshTarget resolvedTarget)) return resolvedTarget;
+            if (matchedResolver.TryResolveSpawnTarget(spawnEntry, defaultTarget, context, out CharacterRefreshTarget resolvedTarget)) return resolvedTarget;
 
             return defaultTarget;
         }
@@ -588,17 +664,25 @@ namespace FlameOfTheLost
         }
 
         //  9. World Refresh
-        protected virtual bool ShouldSpawnEntryAfterWorldRefresh(NPCSpawnEntry spawnEntry, WorldRefreshContext context)
+        protected virtual bool ShouldSpawnEntryAfterWorldRefresh(
+            NPCSpawnEntry spawnEntry,
+            WorldRefreshContext context)
         {
-            if (spawnEntry == null) return false;
-            if (!spawnEntry.IsValid) return false;
+            if (spawnEntry == null || !spawnEntry.IsValid)
+                return false;
 
-            if (context.IsSaveReload) return spawnEntry.SpawnWhenSaveReloads;
+            if (context.IsInitialSceneEntry)
+                return spawnEntry.SpawnOnStart;
 
-            if (context.IsPlayerRespawn) return spawnEntry.SpawnWhenPlayerRespawns;
+            if (context.IsPlayerRespawn)
+                return spawnEntry.SpawnWhenPlayerRespawns;
+
+            if (context.IsSceneArrival || context.IsSaveReload)
+                return spawnEntry.SpawnWhenSaveReloads;
 
             return false;
         }
+
 
         //  10. Validation Helper
         private void ValidateUniqueNPCIds()

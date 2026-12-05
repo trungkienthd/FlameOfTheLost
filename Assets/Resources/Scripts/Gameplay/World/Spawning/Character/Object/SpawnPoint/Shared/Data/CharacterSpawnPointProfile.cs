@@ -20,5 +20,10 @@ namespace FlameOfTheLost
         public Vector3 InitialSpawnAnchorLocalPosition => _initialSpawnAnchorLocalPosition;
         public Vector3 InitialSpawnAnchorLocalEulerAngles => _initialSpawnAnchorLocalEulerAngles;
         public Vector3 InitialSpawnAnchorLocalScale => _initialSpawnAnchorLocalScale;
+
+        //  3. Gameplay Progression
+        [Header("Configs - Gameplay Progression")]
+        [SerializeField, Min(0)] private int _progressionIndex;
+        public int ProgressionIndex => Mathf.Max(0, _progressionIndex);
     }
 }
