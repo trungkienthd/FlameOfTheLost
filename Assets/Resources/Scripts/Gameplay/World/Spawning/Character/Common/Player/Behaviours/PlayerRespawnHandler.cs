@@ -47,8 +47,17 @@ namespace FlameOfTheLost
                 yield break;
             }
 
-            // Reconstruct ordinary world content.
-            this.PlayerSpawner.WorldRefreshController?.RefreshForPlayerRespawn();
+            if (PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(this.PlayerSpawner, out PlayerSpawnPlacementContext spawnContext))
+            {
+                this.PlayerSpawner.WorldRefreshController?.RefreshForPlayerRespawn(spawnContext);
+            }
+            else
+            {
+                Debug.LogWarning($"[{this.BrainBehaviour.gameObject.name}.{nameof(PlayerRespawnHandler)}] Could not resolve Player spawn context after respawn.", this);
+
+                // Compatibility fallback.
+                this.PlayerSpawner.WorldRefreshController?.RefreshForPlayerRespawn();
+            }
 
             this.SetInputBlocked(false);
 

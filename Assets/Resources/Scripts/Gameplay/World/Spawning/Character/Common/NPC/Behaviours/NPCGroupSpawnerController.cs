@@ -254,55 +254,28 @@ namespace FlameOfTheLost
                 }
             }
         }
-        private void RefreshExistingNPC(
-            NPCRootController npc,
-            NPCDefaultSpawnPointController spawnPoint,
-            NPCSpawnEntry spawnEntry,
-            WorldRefreshContext context)
+        private void RefreshExistingNPC(NPCRootController npc, NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, WorldRefreshContext context)
         {
-            if (npc == null ||
-                spawnPoint == null ||
-                spawnEntry == null)
+            if (npc == null || spawnPoint == null || spawnEntry == null) return;
+
+            CharacterRefreshHandler refreshHandler = npc.RefreshHandler;
+            if (refreshHandler == null)
             {
+                refreshHandler = npc.GetComponentInChildren< CharacterRefreshHandler>(true);
+            }
+            if (refreshHandler == null)
+            {
+                Debug.LogError($"[{npc.gameObject.name}] {nameof(CharacterRefreshHandler)} is missing.", npc);
                 return;
             }
 
-            CharacterRefreshHandler refreshHandler =
-                npc.RefreshHandler;
+            CharacterRefreshTarget target = this.ResolveNPCSpawnTarget(spawnPoint, spawnEntry, context);
 
-            if (refreshHandler == null)
-            {
-                refreshHandler =
-                    npc.GetComponentInChildren<
-                        CharacterRefreshHandler>(true);
-            }
-
-            if (refreshHandler == null)
-            {
-                Debug.LogError(
-                    $"[{npc.gameObject.name}] " +
-                    $"{nameof(CharacterRefreshHandler)} is missing.",
-                    npc);
-
-                return;
-            }
-
-            CharacterRefreshTarget target =
-                this.ResolveNPCSpawnTarget(
-                    spawnPoint, spawnEntry, context);
-
-            refreshHandler.Refresh(
-                target,
-                CharacterRefreshOrigin.DefaultSpawnPoint);
+            refreshHandler.Refresh(target, CharacterRefreshOrigin.DefaultSpawnPoint);
         }
 
-
         //  3. Entry Spawning
-        protected virtual bool TrySpawnFromEntry(
-            NPCDefaultSpawnPointController spawnPoint,
-            NPCSpawnEntry spawnEntry,
-            out NPCRootController npc,
-            WorldRefreshContext? context = null)
+        protected virtual bool TrySpawnFromEntry(NPCDefaultSpawnPointController spawnPoint, NPCSpawnEntry spawnEntry, out NPCRootController npc, WorldRefreshContext? context = null)
         {
             npc = null;
 
@@ -549,6 +522,8 @@ namespace FlameOfTheLost
 
             if (matchedResolver == null) return defaultTarget;
             if (matchedResolver.TryResolveSpawnTarget(spawnEntry, defaultTarget, context, out CharacterRefreshTarget resolvedTarget)) return resolvedTarget;
+
+            Debug.LogError($"[{this.gameObject.name}.{nameof(NPCGroupSpawnerController)}] Placement resolver failed for NPC {spawnEntry.NPCProfile.Id}. Falling back to the default NPC DSP.", this);
 
             return defaultTarget;
         }

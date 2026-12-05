@@ -28,3 +28,4 @@ MonoBehaviour:
   _destinationSceneName: GreenvaleCrossroads
   _destinationArrivalKey: FromForgottenSanctum
   _interactionPromptText: Return to Whispering Grove
+  _associatedPlayerSpawnPointProfile: {fileID: 11400000, guid: 340ba1e82f3106449bdd2e77bfab7db1, type: 2}

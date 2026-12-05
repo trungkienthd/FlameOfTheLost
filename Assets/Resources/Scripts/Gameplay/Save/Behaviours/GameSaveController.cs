@@ -216,7 +216,7 @@ namespace FlameOfTheLost
         }
 
         //  3. Restore
-        private bool RestoreIntoCurrentScene(GameSaveData saveData, WorldMapTransitionRequest transitionRequest, MapTransitionPointRequest sceneTransitionRequest = null)
+        private bool RestoreIntoCurrentScene(GameSaveData saveData, WorldMapTransitionRequest transitionRequest, MapTransitionPointRequest mapTransitionRequest = null)
         {
             if (!this.CanRestore()) return false;
 
@@ -245,22 +245,31 @@ namespace FlameOfTheLost
             this.Player.CombatLoadoutController.RestoreSaveData(playerData.CombatLoadout);
             this.Player.PlayerCarryLoadoutController.RestoreSaveData(playerData.CarryLoadout);
 
+            PlayerSpawnPlacementContext playerSpawnContext = default;
+
             // d. Resolve Player placement
-            if (sceneTransitionRequest != null)
+            if (mapTransitionRequest != null)
             {
                 // d.1. Scene Transition Point
-                MapTransitionPointController destinationPoint = GameSaveController.FindArrivalTransitionPoint(sceneTransitionRequest.DestinationArrivalKey);
+                MapTransitionPointController destinationPoint = GameSaveController.FindArrivalTransitionPoint(mapTransitionRequest.DestinationArrivalKey);
 
                 if (destinationPoint == null)
                 {
-                    Debug.LogError($"[{nameof(GameSaveController)}] Cannot find destination transition point '{sceneTransitionRequest.DestinationArrivalKey}' in scene '{currentSceneName}'.", this);
+                    Debug.LogError($"[{nameof(GameSaveController)}] Cannot find destination transition point '{mapTransitionRequest.DestinationArrivalKey}' in scene '{currentSceneName}'.", this);
                     return false;
                 }
 
                 // Refresh the Player at the configured arrival position.
                 bool placed = this.PlayerSpawnerController.PlacePlayerAtWorldLocation(destinationPoint.ArrivalPosition, CharacterRefreshOrigin.WorldMapTransition, destinationPoint.ArrivalFacing);
-
                 if (!placed) return false;
+
+                // Capture effective NPC progression context. This does NOT activate the associated Player DSP.
+                playerSpawnContext = this.CreateArrivalSpawnContext(destinationPoint.AssociatedPlayerSpawnPointProfile, destinationPoint.ArrivalFacing);
+                if (!playerSpawnContext.IsValid)
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Invalid Player spawn context for MTP arrival.", this);
+                    return false;
+                }
             }
             else if(transitionRequest != null)
             {
@@ -303,6 +312,9 @@ namespace FlameOfTheLost
                 // Refresh the Player once at the destination.
                 bool placed = this.PlayerSpawnerController.PlacePlayerAtWorldLocation(destinationPosition, CharacterRefreshOrigin.WorldMapTransition);
                 if (!placed) return false;
+
+                // The destination boundary provides the effective progression reference, not the source boundary.
+                playerSpawnContext = this.CreateArrivalSpawnContext(boundary.AssociatedPlayerSpawnPointProfile, CharacterFacingStatus.Side);
             }
             else
             {
@@ -312,18 +324,22 @@ namespace FlameOfTheLost
                     Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Failed to restore Player to the selected Default Spawn Point or Checkpoint.", this);
                     return false;
                 }
+
+                if (!PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(this.PlayerSpawnerController, out playerSpawnContext))
+                {
+                    Debug.LogError($"[{this.gameObject.name}{nameof(GameSaveController)}] Unable to resolve Player spawn context after save restoration.", this);
+                    return false;
+                }
             }
 
             // e. Refresh world content after Player placement.
-            if (sceneTransitionRequest != null || transitionRequest != null)
+            if (mapTransitionRequest != null || transitionRequest != null)
             {
-                // Player has arrived from another scene.
-                this.WorldRefreshController.RefreshForSceneArrival();
+                this.WorldRefreshController.RefreshForSceneArrival(playerSpawnContext);
             }
             else
             {
-                // Continue Journey or direct save reload.
-                this.WorldRefreshController.RefreshForSaveReload();
+                this.WorldRefreshController.RefreshForSaveReload(playerSpawnContext);
             }
 
             // f. Rebind GameCondition gameplay dependencies.
@@ -334,6 +350,27 @@ namespace FlameOfTheLost
             }
 
             return true;
+        }
+        private PlayerSpawnPlacementContext CreateArrivalSpawnContext(PlayerDefaultSpawnPointProfile associatedProfile, CharacterFacingStatus arrivalFacing)
+        {
+            if (this.Player == null) return default;
+
+            // Player has already been physically placed.
+            CharacterRefreshTarget actualTarget = new CharacterRefreshTarget(this.Player.transform.position, this.Player.transform.rotation, arrivalFacing);
+
+            // Prefer the destination's associated DSP progression.
+            if (PlayerSpawnPlacementContext.TryCreateFromArrival(associatedProfile, actualTarget, out PlayerSpawnPlacementContext result)) return result;
+
+            // Compatibility fallback for transition points without an associated DSP Profile.
+            Debug.LogWarning($"[{this.gameObject.name}{nameof(GameSaveController)}] Arrival has no associated Player DSP. Falling back to the recorded spawn progression.", this);
+
+            if (PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(this.PlayerSpawnerController, out result))
+            {
+                // Preserve the actual arrival position even when progression falls back to the saved spawn point.
+                return new PlayerSpawnPlacementContext(result.ProgressionIndex, actualTarget);
+            }
+
+            return default;
         }
 
         //  4. Lookup

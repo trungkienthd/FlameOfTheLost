@@ -3,8 +3,17 @@ namespace FlameOfTheLost
 {
     public readonly struct WorldRefreshContext
     {
+        // --- Properties ---
         public WorldRefreshReason Reason { get; }
 
+        public PlayerSpawnPlacementContext PlayerSpawnContext
+        {
+            get;
+        }
+
+        public bool HasPlayerSpawnContext => this.PlayerSpawnContext.IsValid;
+
+        // --- Refresh Reason Queries ---
         public bool IsSaveReload => this.Reason == WorldRefreshReason.SaveReload;
 
         public bool IsPlayerRespawn => this.Reason == WorldRefreshReason.PlayerRespawn;
@@ -13,19 +22,23 @@ namespace FlameOfTheLost
 
         public bool IsInitialSceneEntry => this.Reason == WorldRefreshReason.InitialSceneEntry;
 
-        public WorldRefreshContext(WorldRefreshReason reason)
+        // --- Constructors ---
+        public WorldRefreshContext(WorldRefreshReason reason) : this(reason, default)
+        {
+        }
+        public WorldRefreshContext(WorldRefreshReason reason, PlayerSpawnPlacementContext playerSpawnContext)
         {
             this.Reason = reason;
+            this.PlayerSpawnContext = playerSpawnContext;
         }
-
-        // Compatibility with existing callers.
-        public WorldRefreshContext(bool isSaveReload, bool isPlayerRespawn)
+        public WorldRefreshContext(bool isSaveReload, bool isPlayerRespawn) : 
+            this
+            (
+                isPlayerRespawn 
+                    ? WorldRefreshReason.PlayerRespawn 
+                    : isSaveReload  ? WorldRefreshReason.SaveReload  : WorldRefreshReason.InitialSceneEntry
+            )
         {
-            this.Reason = isPlayerRespawn
-                ? WorldRefreshReason.PlayerRespawn
-                : isSaveReload
-                    ? WorldRefreshReason.SaveReload
-                    : WorldRefreshReason.InitialSceneEntry;
         }
     }
 }

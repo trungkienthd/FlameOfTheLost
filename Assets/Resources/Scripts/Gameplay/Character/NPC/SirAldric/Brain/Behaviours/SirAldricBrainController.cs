@@ -324,7 +324,7 @@ namespace FlameOfTheLost
             {
                 nextPhase = SirAldricStoryPhase.AwaitingRelease;
             }
-            else if (completed || bossDefeated)
+            else if (completed && bossDefeated)
             {
                 nextPhase = SirAldricStoryPhase.PostBoss;
             }
