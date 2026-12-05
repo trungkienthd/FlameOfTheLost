@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public readonly struct PlayerResolvedSpawnLocation
+    public readonly struct PlayerResolvedSpawnLocationContext
     {
         public CharacterSpawnPointController SpawnPoint { get; }
 
@@ -14,7 +14,7 @@ namespace FlameOfTheLost
 
         public bool IsValid => this.SpawnPoint != null;
 
-        public PlayerResolvedSpawnLocation(CharacterSpawnPointController spawnPoint, CharacterRefreshOrigin source, CharacterRefreshTarget target)
+        public PlayerResolvedSpawnLocationContext(CharacterSpawnPointController spawnPoint, CharacterRefreshOrigin source, CharacterRefreshTarget target)
         {
             this.SpawnPoint = spawnPoint;
             this.Source = source;

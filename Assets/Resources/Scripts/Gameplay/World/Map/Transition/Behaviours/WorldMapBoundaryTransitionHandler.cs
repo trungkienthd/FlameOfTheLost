@@ -9,7 +9,6 @@ namespace FlameOfTheLost
         [Header("References")]
         [SerializeField] private WorldMapTransitionController _transitionController;
         private WorldMapTransitionController TransitionController => _transitionController;
-
         private BoxCollider2D _boundaryCollider;
         private BoxCollider2D BoundaryCollider => _boundaryCollider;
 
@@ -24,6 +23,11 @@ namespace FlameOfTheLost
         [SerializeField] private string _destinationSceneName;
         [SerializeField] private WorldMapBoundaryDirection _destinationBoundaryDirection;
         [SerializeField] private bool _enableTransition = true;
+
+        //  3. Associated Player Spawn Progression
+        [Header("Configs - Associated Player DSP")]
+        [SerializeField] private PlayerDefaultSpawnPointProfile _associatedPlayerSpawnPointProfile;
+        public PlayerDefaultSpawnPointProfile AssociatedPlayerSpawnPointProfile => _associatedPlayerSpawnPointProfile;
 
         // --- Unity Events ---
         private void OnTriggerEnter2D(Collider2D other)
@@ -144,6 +148,35 @@ namespace FlameOfTheLost
             return 0.5f;
         }
 
+        //  2. Validation
+        private void ValidateAssociatedPlayerDSP()
+        {
+            PlayerDefaultSpawnPointProfile profile = this.AssociatedPlayerSpawnPointProfile;
+            if (profile == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{nameof(WorldMapBoundaryTransitionHandler)}] Associated Player DSP Profile is missing.", this);
+                return;
+            }
+
+            PlayerDefaultSpawnPointController[] spawnPoints = UnityEngine.Object.FindObjectsByType<PlayerDefaultSpawnPointController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+            int matchingCount = 0;
+
+            foreach (PlayerDefaultSpawnPointController point in spawnPoints)
+            {
+                if (point == null) continue;
+                if (point.gameObject.scene != this.gameObject.scene) continue;
+                if (point.PlayerProfile != profile) continue;
+
+                matchingCount++;
+            }
+
+            if (matchingCount != 1)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(WorldMapBoundaryTransitionHandler)}] Associated Player DSP Profile matched {matchingCount} controllers; expected exactly one.", this);
+            }
+        }
+
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -176,6 +209,8 @@ namespace FlameOfTheLost
             {
                 Debug.LogWarning($"[{nameof(WorldMapBoundaryTransitionHandler)}] An enabled transition boundary must be a trigger.", this);
             }
+
+            this.ValidateAssociatedPlayerDSP();
         }
     }
 }

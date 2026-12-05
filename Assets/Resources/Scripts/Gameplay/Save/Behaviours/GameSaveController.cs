@@ -304,19 +304,15 @@ namespace FlameOfTheLost
                 bool placed = this.PlayerSpawnerController.PlacePlayerAtWorldLocation(destinationPosition, CharacterRefreshOrigin.WorldMapTransition);
                 if (!placed) return false;
             }
-            else if (saveData.Version >= 2 && saveData.WorldLocation != null && saveData.WorldLocation.SceneName == currentSceneName
-            )
-            {
-                // d.2. Saved World Location
-                bool placed = this.PlayerSpawnerController.PlacePlayerAtWorldLocation(saveData.WorldLocation.Position, CharacterRefreshOrigin.SavedWorldLocation);
-                if (!placed) return false;
-            }
             else
             {
-                // d.3. Legacy Save Fallback
-                this.PlayerSpawnerController.ReloadPlayerFromSave();
+                // Continue Journey and ordinary Save Reload: restore to the recorded Player DSP or Checkpoint.
+                if (!this.PlayerSpawnerController.PlacePlayer())
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Failed to restore Player to the selected Default Spawn Point or Checkpoint.", this);
+                    return false;
+                }
             }
-
 
             // e. Refresh world content after Player placement.
             if (sceneTransitionRequest != null || transitionRequest != null)
@@ -329,7 +325,6 @@ namespace FlameOfTheLost
                 // Continue Journey or direct save reload.
                 this.WorldRefreshController.RefreshForSaveReload();
             }
-
 
             // f. Rebind GameCondition gameplay dependencies.
             if (!this.GameConditions.BindGameplayReferences())
@@ -492,8 +487,7 @@ namespace FlameOfTheLost
                 }
 
                 // b.2. Validate destination boundary BEFORE restoring.
-                WorldMapBoundaryTransitionHandler destinationBoundary =
-                    GameSaveController.FindArrivalBoundary(request.DestinationBoundary);
+                WorldMapBoundaryTransitionHandler destinationBoundary = GameSaveController.FindArrivalBoundary(request.DestinationBoundary);
 
                 if (destinationBoundary == null)
                 {
@@ -702,12 +696,30 @@ namespace FlameOfTheLost
                 this.GameConditions.UnbindGameplayReferences();
                 this.GameConditions.ResetConditions();
 
-                // d.3. Bind current gameplay dependencies.
-                if (!this.GameConditions.BindGameplayReferences())
+
+                // d.3. Reset Player spawn selection.
+                if (!this.PlayerSpawnerController.ResetSpawnRecordToSceneDefault())
                 {
-                    this.HandleGameplaySessionInitializationFailure("Failed to initialize GameCondition gameplay references for New Journey.");
+                    this.HandleGameplaySessionInitializationFailure("Failed to reset Player spawn record for New Journey.");
                     yield break;
                 }
+
+                // d.4. Place Player at the selected initial DSP.
+                if (!this.PlayerSpawnerController.PlacePlayer())
+                {
+                    this.HandleGameplaySessionInitializationFailure("Failed to place Player at the initial DSP.");
+                    yield break;
+                }
+
+                // d.5. Bind current gameplay dependencies.
+                if (!this.GameConditions.BindGameplayReferences())
+                {
+                    this.HandleGameplaySessionInitializationFailure("Failed to initialize GameCondition gameplay references.");
+                    yield break;
+                }
+
+                // d.6. Refresh the world AFTER Player placement.
+                this.WorldRefreshController.RefreshForInitialSceneEntry();
 
                 Debug.Log($"[{nameof(GameSaveController)}] New Journey initialized in '{currentSceneName}'.", this);
             }

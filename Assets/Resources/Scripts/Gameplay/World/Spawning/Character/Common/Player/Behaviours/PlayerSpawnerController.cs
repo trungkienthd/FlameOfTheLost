@@ -113,11 +113,21 @@ namespace FlameOfTheLost
                 ActiveCheckpointId = -1
             };
         }
+        public bool TryGetSelectedSpawnLocation(out PlayerResolvedSpawnLocationContext result)
+        {
+            result = default;
+
+            return this.LocationHandler != null && this.LocationHandler.TryResolveSpawnLocation(out result);
+        }
 
         //  6. Activation
         public void ActivateSpawnPoint(PlayerDefaultSpawnPointController spawnPoint)
         {
             if (spawnPoint == null) return;
+            if (this.IsSessionInitializing) return;
+            if (this.IsRespawning) return;
+
+            if (this.PlayerSpawnRecord == null) return;
 
             this.PlayerSpawnRecord.SetSpawnPointSpawn(spawnPoint.Id);
 
@@ -126,13 +136,29 @@ namespace FlameOfTheLost
         public void ActivateCheckpoint(CheckpointController checkpoint)
         {
             if (checkpoint == null) return;
+            if (this.IsSessionInitializing) return;
+            if (this.IsRespawning) return;
+
+            if (this.PlayerSpawnRecord == null) return;
 
             this.PlayerSpawnRecord.SetCheckpointSpawn(checkpoint.Id);
 
             this.AutoSaveHandler?.TryAutoSaveAfterActivation();
         }
 
-        //  7. ISaveDataHandler<PlayerSpawnSaveData>
+        //  7. Spawn Record
+        public bool ResetSpawnRecordToSceneDefault()
+        {
+            PlayerDefaultSpawnPointController defaultSpawnPoint = this.GetFirstDefaultSpawnPoint();
+
+            if (defaultSpawnPoint == null || this.PlayerSpawnRecord == null) return false;
+
+            this.PlayerSpawnRecord.ResetToDefaultSpawnPoint(defaultSpawnPoint.Id);
+
+            return true;
+        }
+
+        //  8. ISaveDataHandler<PlayerSpawnSaveData>
         public PlayerSpawnSaveData CaptureSaveData()
         {
             return this.PlayerSpawnRecord?.CaptureSaveData() ?? new PlayerSpawnSaveData();
@@ -146,7 +172,7 @@ namespace FlameOfTheLost
             this.LocationHandler?.ValidateRestoredSpawnRecord();
         }
 
-        //  8. Session Initialization
+        //  9. Session Initialization
         public void CompleteSessionInitialization()
         {
             this.SessionHandler?.CompleteSessionInitialization();
@@ -156,21 +182,18 @@ namespace FlameOfTheLost
         //  1. Sub-Behaviour Coordination
         internal bool PlacePlayer()
         {
-            if (this.PlayerRefreshHandler == null)
+            if (this.PlayerRefreshHandler == null) return false;
+            if (this.LocationHandler == null) return false;
+
+            this.LocationHandler?.ValidateRestoredSpawnRecord();
+
+            if (!this.TryGetSelectedSpawnLocation(out PlayerResolvedSpawnLocationContext location))
             {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerSpawnerController)}] No {nameof(PlayerRefreshHandler)} assigned.", this);
+                Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerSpawnerController)}] Cannot place Player: no valid DSP or Checkpoint.", this);
                 return false;
             }
 
-            if (this.LocationHandler == null)
-            {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerSpawnerController)}] Location handler is missing.", this);
-                return false;
-            }
-
-            CharacterRefreshTarget target = this.LocationHandler.ResolveSpawn();
-
-            this.PlayerRefreshHandler.Refresh(target, this.PlayerSpawnRecord.SpawnPlacementSourceType);
+            this.PlayerRefreshHandler.Refresh(location.Target, location.Source);
 
             return true;
         }

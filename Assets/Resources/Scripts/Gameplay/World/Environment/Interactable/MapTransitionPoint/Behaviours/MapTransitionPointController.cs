@@ -31,6 +31,10 @@ namespace FlameOfTheLost
             ? this.ArrivalPoint.position
             : this.transform.position;
 
+        public PlayerDefaultSpawnPointProfile AssociatedPlayerSpawnPointProfile => this.Profile != null
+            ? this.Profile.AssociatedPlayerSpawnPointProfile
+            : null;
+
         //  2. Transition Destination
         public string DestinationSceneName => this.Profile != null
             ? this.Profile.DestinationSceneName
@@ -90,6 +94,39 @@ namespace FlameOfTheLost
                 : promptText;
         }
 
+        // --- Helpers ---
+        private void ValidateAssociatedPlayerDSP()
+        {
+            PlayerDefaultSpawnPointProfile associatedProfile = this.AssociatedPlayerSpawnPointProfile;
+            if (associatedProfile == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{nameof(MapTransitionPointController)}] Associated Player DSP Profile is missing.", this);
+                return;
+            }
+
+            PlayerDefaultSpawnPointController[] spawnPoints = UnityEngine.Object.FindObjectsByType<PlayerDefaultSpawnPointController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+            int matchingCount = 0;
+
+            foreach (PlayerDefaultSpawnPointController spawnPoint in spawnPoints)
+            {
+                if (spawnPoint == null) continue;
+                if (spawnPoint.gameObject.scene != this.gameObject.scene) continue;
+                if (spawnPoint.PlayerProfile != associatedProfile) continue;
+
+                matchingCount++;
+            }
+
+            if (matchingCount == 0)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(MapTransitionPointController)}] Associated Player DSP Profile does not exist in the current scene.", this);
+            }
+            else if (matchingCount > 1)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(MapTransitionPointController)}] Multiple Player DSPs use the associated Profile. The progression association is ambiguous.", this);
+            }
+        }
+
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -123,6 +160,12 @@ namespace FlameOfTheLost
             base.BindInternalReferences();
 
             this.InteractionHandler?.Bind(this);
+        }
+        protected override void ValidateExternalReferences()
+        {
+            base.ValidateExternalReferences();
+
+            this.ValidateAssociatedPlayerDSP();
         }
         protected override void UnbindInternalReferences()
         {

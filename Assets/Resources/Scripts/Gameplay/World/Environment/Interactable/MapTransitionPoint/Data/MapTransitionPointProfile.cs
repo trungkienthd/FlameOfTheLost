@@ -17,5 +17,10 @@ namespace FlameOfTheLost
         [Header("Configs - Interaction")]
         [SerializeField] private string _interactionPromptText = "Enter";
         public string InteractionPromptText => _interactionPromptText;
+
+        //  3. Associated Player Spawn Progression
+        [Header("Configs - Associated Player DSP")]
+        [SerializeField] private PlayerDefaultSpawnPointProfile _associatedPlayerSpawnPointProfile;
+        public PlayerDefaultSpawnPointProfile AssociatedPlayerSpawnPointProfile => _associatedPlayerSpawnPointProfile;
     }
 }

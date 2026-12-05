@@ -7,7 +7,6 @@ namespace FlameOfTheLost
     public sealed class PlayerSpawnRecord : ISaveDataHandler<PlayerSpawnSaveData>
     {
         // --- Constants ---
-        private const int DEFAULT_SPAWN_POINT_ID = 20001;
         private const int INVALID_CHECKPOINT_ID = -1;
 
         // --- Runtime ---
@@ -18,7 +17,7 @@ namespace FlameOfTheLost
             private set => _spawnPlacementSourceType = value;
         }
 
-        [SerializeField] private int _activeSpawnPointId = PlayerSpawnRecord.DEFAULT_SPAWN_POINT_ID;
+        [SerializeField] private int _activeSpawnPointId = -1;
         public int ActiveSpawnPointId 
         {
             get => _activeSpawnPointId; 
@@ -116,7 +115,7 @@ namespace FlameOfTheLost
             // Restore the complete record first.
             this.ActiveSpawnPointId = saveData.ActiveSpawnPointId >= 0
                 ? saveData.ActiveSpawnPointId
-                : PlayerSpawnRecord.DEFAULT_SPAWN_POINT_ID;
+                : -1;
 
             this.ActiveCheckpointId = saveData.ActiveCheckpointId >= 0
                 ? saveData.ActiveCheckpointId

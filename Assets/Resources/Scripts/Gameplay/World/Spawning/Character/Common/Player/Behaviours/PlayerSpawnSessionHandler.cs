@@ -29,12 +29,8 @@ namespace FlameOfTheLost
         {
             if (!this.EnsureBound()) return;
 
-            // Continue Journey and World Map Transition restore their corresponding spawn records.
-            bool isContinuingJourney = MainMenuSessionRequest.PendingJourneyType == MainMenuJourneyType.Continue;
-            bool isWorldMapTransition = WorldMapTransitionRequest.HasPendingRequest;
-            bool isSceneTransitionPoint = MapTransitionPointRequest.HasPendingRequest;
-
-            if (isContinuingJourney || isWorldMapTransition || isSceneTransitionPoint) return;
+            bool hasPendingSessionRequest = MainMenuSessionRequest.HasPendingRequest || WorldMapTransitionRequest.HasPendingRequest || MapTransitionPointRequest.HasPendingRequest;
+            if (hasPendingSessionRequest) return;
 
             if (this.PlayerSpawner.PlayerSpawnRecord.SpawnPlacementSourceType == CharacterRefreshOrigin.Checkpoint) return;
 
@@ -53,20 +49,18 @@ namespace FlameOfTheLost
         {
             if (!this.EnsureBound()) return;
 
-            bool isContinuingJourney = MainMenuSessionRequest.PendingJourneyType == MainMenuJourneyType.Continue;
-            bool isWorldMapTransition = WorldMapTransitionRequest.HasPendingRequest;
-            bool isSceneTransitionPoint = MapTransitionPointRequest.HasPendingRequest;
-
-            if (isContinuingJourney || isWorldMapTransition || isSceneTransitionPoint)
+            bool hasPendingSessionRequest = MainMenuSessionRequest.HasPendingRequest || WorldMapTransitionRequest.HasPendingRequest || MapTransitionPointRequest.HasPendingRequest;
+            if (hasPendingSessionRequest)
             {
+                // GameSaveController owns Player placement and session completion for all requested journeys.
                 this.PlayerSpawner.PlayerInputHandler?.BlockAllPlayerInputs();
             }
             else if (this.SpawnPlayerOnStart)
             {
+                // Direct Play Mode startup without a pending journey or transition request.
                 this.PlayerSpawner.SpawnPlayer();
             }
 
-            // Allow automatic saving only after initial gameplay setup.
             _hasEnteredGameplay = true;
         }
 
