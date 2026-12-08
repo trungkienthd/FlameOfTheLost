@@ -7,6 +7,7 @@ namespace FlameOfTheLost
         Carry = 1,
         Alert = 2,
         PreAttack = 3,
+        Talking = 9,
 
         // --- Animal Activities ---
         Graze = 4,
