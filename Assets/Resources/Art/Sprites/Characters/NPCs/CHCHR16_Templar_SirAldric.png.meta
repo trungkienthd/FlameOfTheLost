@@ -118,7 +118,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Templar_0
+      name: CHCHR16_SirAldric_Idle_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,7 +126,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,7 +140,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_1
+      name: CHCHR16_SirAldric_Idle_Down_1
       rect:
         serializedVersion: 2
         x: 48
@@ -148,7 +148,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -162,7 +162,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_2
+      name: CHCHR16_SirAldric_Idle_Down_2
       rect:
         serializedVersion: 2
         x: 96
@@ -170,7 +170,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -184,7 +184,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_3
+      name: CHCHR16_SirAldric_Idle_Down_3
       rect:
         serializedVersion: 2
         x: 144
@@ -192,7 +192,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,7 +206,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_4
+      name: CHCHR16_SirAldric_Idle_Down_4
       rect:
         serializedVersion: 2
         x: 192
@@ -214,7 +214,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -228,7 +228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_5
+      name: CHCHR16_SirAldric_Idle_Down_5
       rect:
         serializedVersion: 2
         x: 240
@@ -236,7 +236,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -250,7 +250,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_6
+      name: CHCHR16_SirAldric_Idle_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -258,7 +258,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -272,7 +272,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_7
+      name: CHCHR16_SirAldric_Idle_Side_1
       rect:
         serializedVersion: 2
         x: 48
@@ -280,7 +280,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -294,7 +294,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_8
+      name: CHCHR16_SirAldric_Idle_Side_2
       rect:
         serializedVersion: 2
         x: 96
@@ -302,7 +302,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -316,7 +316,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_9
+      name: CHCHR16_SirAldric_Idle_Side_3
       rect:
         serializedVersion: 2
         x: 144
@@ -324,7 +324,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -338,7 +338,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_10
+      name: CHCHR16_SirAldric_Idle_Side_4
       rect:
         serializedVersion: 2
         x: 192
@@ -346,7 +346,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -360,7 +360,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_11
+      name: CHCHR16_SirAldric_Idle_Side_5
       rect:
         serializedVersion: 2
         x: 240
@@ -368,7 +368,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -382,7 +382,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_12
+      name: CHCHR16_SirAldric_Idle_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -390,7 +390,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -404,7 +404,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_13
+      name: CHCHR16_SirAldric_Idle_Up_1
       rect:
         serializedVersion: 2
         x: 48
@@ -412,7 +412,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -426,7 +426,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_14
+      name: CHCHR16_SirAldric_Idle_Up_2
       rect:
         serializedVersion: 2
         x: 96
@@ -434,7 +434,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -448,7 +448,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_15
+      name: CHCHR16_SirAldric_Idle_Up_3
       rect:
         serializedVersion: 2
         x: 144
@@ -456,7 +456,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -470,7 +470,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_16
+      name: CHCHR16_SirAldric_Idle_Up_4
       rect:
         serializedVersion: 2
         x: 192
@@ -478,7 +478,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -492,7 +492,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_17
+      name: CHCHR16_SirAldric_Idle_Up_5
       rect:
         serializedVersion: 2
         x: 240
@@ -500,7 +500,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -514,7 +514,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_18
+      name: CHCHR16_SirAldric_Walk_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -522,7 +522,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -536,7 +536,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_19
+      name: CHCHR16_SirAldric_Walk_Down_1
       rect:
         serializedVersion: 2
         x: 48
@@ -544,7 +544,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -558,7 +558,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_20
+      name: CHCHR16_SirAldric_Walk_Down_2
       rect:
         serializedVersion: 2
         x: 96
@@ -566,7 +566,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -580,7 +580,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_21
+      name: CHCHR16_SirAldric_Walk_Down_3
       rect:
         serializedVersion: 2
         x: 144
@@ -588,7 +588,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -602,7 +602,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_22
+      name: CHCHR16_SirAldric_Walk_Down_4
       rect:
         serializedVersion: 2
         x: 192
@@ -610,7 +610,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -624,7 +624,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_23
+      name: CHCHR16_SirAldric_Walk_Down_5
       rect:
         serializedVersion: 2
         x: 240
@@ -632,7 +632,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -646,7 +646,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_24
+      name: CHCHR16_SirAldric_Walk_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -654,7 +654,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -668,7 +668,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_25
+      name: CHCHR16_SirAldric_Walk_Side_1
       rect:
         serializedVersion: 2
         x: 48
@@ -676,7 +676,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -690,7 +690,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_26
+      name: CHCHR16_SirAldric_Walk_Side_2
       rect:
         serializedVersion: 2
         x: 96
@@ -698,7 +698,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -712,7 +712,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_27
+      name: CHCHR16_SirAldric_Walk_Side_3
       rect:
         serializedVersion: 2
         x: 144
@@ -720,7 +720,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -734,7 +734,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_28
+      name: CHCHR16_SirAldric_Walk_Side_4
       rect:
         serializedVersion: 2
         x: 192
@@ -742,7 +742,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -756,7 +756,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_29
+      name: CHCHR16_SirAldric_Walk_Side_5
       rect:
         serializedVersion: 2
         x: 240
@@ -764,7 +764,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -778,7 +778,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_30
+      name: CHCHR16_SirAldric_Walk_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -786,7 +786,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -800,7 +800,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_31
+      name: CHCHR16_SirAldric_Walk_Up_1
       rect:
         serializedVersion: 2
         x: 48
@@ -808,7 +808,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -822,7 +822,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_32
+      name: CHCHR16_SirAldric_Walk_Up_2
       rect:
         serializedVersion: 2
         x: 96
@@ -830,7 +830,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -844,7 +844,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_33
+      name: CHCHR16_SirAldric_Walk_Up_3
       rect:
         serializedVersion: 2
         x: 144
@@ -852,7 +852,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -866,7 +866,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_34
+      name: CHCHR16_SirAldric_Walk_Up_4
       rect:
         serializedVersion: 2
         x: 192
@@ -874,7 +874,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -888,7 +888,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_35
+      name: CHCHR16_SirAldric_Walk_Up_5
       rect:
         serializedVersion: 2
         x: 240
@@ -896,7 +896,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -910,7 +910,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_36
+      name: CHCHR16_SirAldric_Attack_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -918,7 +918,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -932,7 +932,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_37
+      name: CHCHR16_SirAldric_Attack_Down_1
       rect:
         serializedVersion: 2
         x: 48
@@ -940,7 +940,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -954,7 +954,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_38
+      name: CHCHR16_SirAldric_Attack_Down_2
       rect:
         serializedVersion: 2
         x: 96
@@ -962,7 +962,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -976,7 +976,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_39
+      name: CHCHR16_SirAldric_Attack_Down_3
       rect:
         serializedVersion: 2
         x: 144
@@ -984,7 +984,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -998,7 +998,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_40
+      name: CHCHR16_SirAldric_Attack_Down_4
       rect:
         serializedVersion: 2
         x: 192
@@ -1006,7 +1006,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1020,7 +1020,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_41
+      name: CHCHR16_SirAldric_Attack_Down_5
       rect:
         serializedVersion: 2
         x: 240
@@ -1028,7 +1028,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1042,7 +1042,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_42
+      name: CHCHR16_SirAldric_Attack_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1050,7 +1050,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1064,7 +1064,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_43
+      name: CHCHR16_SirAldric_Attack_Side_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1072,7 +1072,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1086,7 +1086,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_44
+      name: CHCHR16_SirAldric_Attack_Side_2
       rect:
         serializedVersion: 2
         x: 96
@@ -1094,7 +1094,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1108,7 +1108,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_45
+      name: CHCHR16_SirAldric_Attack_Side_3
       rect:
         serializedVersion: 2
         x: 144
@@ -1116,7 +1116,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1130,7 +1130,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_46
+      name: CHCHR16_SirAldric_Attack_Side_4
       rect:
         serializedVersion: 2
         x: 192
@@ -1138,7 +1138,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1152,7 +1152,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_47
+      name: CHCHR16_SirAldric_Attack_Side_5
       rect:
         serializedVersion: 2
         x: 240
@@ -1160,7 +1160,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1174,7 +1174,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_48
+      name: CHCHR16_SirAldric_Attack_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1182,7 +1182,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1196,7 +1196,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_49
+      name: CHCHR16_SirAldric_Attack_Up_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1204,7 +1204,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1218,7 +1218,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_50
+      name: CHCHR16_SirAldric_Attack_Up_2
       rect:
         serializedVersion: 2
         x: 96
@@ -1226,7 +1226,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1240,7 +1240,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_51
+      name: CHCHR16_SirAldric_Attack_Up_3
       rect:
         serializedVersion: 2
         x: 144
@@ -1248,7 +1248,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1262,7 +1262,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_52
+      name: CHCHR16_SirAldric_Attack_Up_4
       rect:
         serializedVersion: 2
         x: 192
@@ -1270,7 +1270,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1284,7 +1284,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_53
+      name: CHCHR16_SirAldric_Attack_Up_5
       rect:
         serializedVersion: 2
         x: 240
@@ -1292,7 +1292,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1306,7 +1306,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_54
+      name: CHCHR16_SirAldric_Die_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1314,7 +1314,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1328,7 +1328,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_55
+      name: CHCHR16_SirAldric_Die_Side_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1336,7 +1336,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1350,7 +1350,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_56
+      name: CHCHR16_SirAldric_Die_Side_2
       rect:
         serializedVersion: 2
         x: 96
@@ -1358,7 +1358,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1372,7 +1372,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_57
+      name: CHCHR16_SirAldric_Die_Side_3
       rect:
         serializedVersion: 2
         x: 144
@@ -1380,7 +1380,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1394,7 +1394,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_58
+      name: CHCHR16_SirAldric_Hit_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1402,7 +1402,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1416,7 +1416,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_59
+      name: CHCHR16_SirAldric_Hit_Down_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1424,7 +1424,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1438,7 +1438,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_60
+      name: CHCHR16_SirAldric_Hit_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1446,7 +1446,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1460,7 +1460,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_61
+      name: CHCHR16_SirAldric_Hit_Side_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1468,7 +1468,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1482,7 +1482,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_62
+      name: CHCHR16_SirAldric_Hit_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1490,7 +1490,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1504,7 +1504,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Templar_63
+      name: CHCHR16_SirAldric_Hit_Up_1
       rect:
         serializedVersion: 2
         x: 48
@@ -1512,7 +1512,7 @@ TextureImporter:
         width: 48
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1539,70 +1539,70 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Templar_0: -321444532
-      Templar_1: -613011474
-      Templar_10: 1865092510
-      Templar_11: 1142195989
-      Templar_12: 104675456
-      Templar_13: 1437421674
-      Templar_14: -137421977
-      Templar_15: -806576862
-      Templar_16: -1699546316
-      Templar_17: 532583644
-      Templar_18: -488489090
-      Templar_19: -915992697
-      Templar_2: -294170542
-      Templar_20: -757677617
-      Templar_21: 957403900
-      Templar_22: -808309033
-      Templar_23: 1577032325
-      Templar_24: 1528274889
-      Templar_25: -1761385630
-      Templar_26: 713701107
-      Templar_27: -119826249
-      Templar_28: 269806811
-      Templar_29: 2056274949
-      Templar_3: -1575764648
-      Templar_30: -279304214
-      Templar_31: 172593709
-      Templar_32: 1425987153
-      Templar_33: 520918375
-      Templar_34: -1818655486
-      Templar_35: 736594117
-      Templar_36: 1625863402
-      Templar_37: -1419952006
-      Templar_38: 924605158
-      Templar_39: -565910218
-      Templar_4: 455614071
-      Templar_40: 705112480
-      Templar_41: 1431984239
-      Templar_42: 1713462044
-      Templar_43: -191078170
-      Templar_44: -474941493
-      Templar_45: -1584221843
-      Templar_46: -1919691177
-      Templar_47: -811199981
-      Templar_48: 161096132
-      Templar_49: 2020889459
-      Templar_5: 1560076148
-      Templar_50: 1738364067
-      Templar_51: -1099937409
-      Templar_52: 1712120670
-      Templar_53: -1684385948
-      Templar_54: -1522068284
-      Templar_55: -797353738
-      Templar_56: -1721032638
-      Templar_57: 1444355460
-      Templar_58: 1486744836
-      Templar_59: 635196982
-      Templar_6: -1566548994
-      Templar_60: 1643275991
-      Templar_61: -719121607
-      Templar_62: 1273811410
-      Templar_63: -384379154
-      Templar_7: -315451605
-      Templar_8: -1744424763
-      Templar_9: 588459824
+      CHCHR16_SirAldric_Attack_Down_0: 1625863402
+      CHCHR16_SirAldric_Attack_Down_1: -1419952006
+      CHCHR16_SirAldric_Attack_Down_2: 924605158
+      CHCHR16_SirAldric_Attack_Down_3: -565910218
+      CHCHR16_SirAldric_Attack_Down_4: 705112480
+      CHCHR16_SirAldric_Attack_Down_5: 1431984239
+      CHCHR16_SirAldric_Attack_Side_0: 1713462044
+      CHCHR16_SirAldric_Attack_Side_1: -191078170
+      CHCHR16_SirAldric_Attack_Side_2: -474941493
+      CHCHR16_SirAldric_Attack_Side_3: -1584221843
+      CHCHR16_SirAldric_Attack_Side_4: -1919691177
+      CHCHR16_SirAldric_Attack_Side_5: -811199981
+      CHCHR16_SirAldric_Attack_Up_0: 161096132
+      CHCHR16_SirAldric_Attack_Up_1: 2020889459
+      CHCHR16_SirAldric_Attack_Up_2: 1738364067
+      CHCHR16_SirAldric_Attack_Up_3: -1099937409
+      CHCHR16_SirAldric_Attack_Up_4: 1712120670
+      CHCHR16_SirAldric_Attack_Up_5: -1684385948
+      CHCHR16_SirAldric_Die_Side_0: -1522068284
+      CHCHR16_SirAldric_Die_Side_1: -797353738
+      CHCHR16_SirAldric_Die_Side_2: -1721032638
+      CHCHR16_SirAldric_Die_Side_3: 1444355460
+      CHCHR16_SirAldric_Hit_Down_0: 1486744836
+      CHCHR16_SirAldric_Hit_Down_1: 635196982
+      CHCHR16_SirAldric_Hit_Side_0: 1643275991
+      CHCHR16_SirAldric_Hit_Side_1: -719121607
+      CHCHR16_SirAldric_Hit_Up_0: 1273811410
+      CHCHR16_SirAldric_Hit_Up_1: -384379154
+      CHCHR16_SirAldric_Idle_Down_0: -321444532
+      CHCHR16_SirAldric_Idle_Down_1: -613011474
+      CHCHR16_SirAldric_Idle_Down_2: -294170542
+      CHCHR16_SirAldric_Idle_Down_3: -1575764648
+      CHCHR16_SirAldric_Idle_Down_4: 455614071
+      CHCHR16_SirAldric_Idle_Down_5: 1560076148
+      CHCHR16_SirAldric_Idle_Side_0: -1566548994
+      CHCHR16_SirAldric_Idle_Side_1: -315451605
+      CHCHR16_SirAldric_Idle_Side_2: -1744424763
+      CHCHR16_SirAldric_Idle_Side_3: 588459824
+      CHCHR16_SirAldric_Idle_Side_4: 1865092510
+      CHCHR16_SirAldric_Idle_Side_5: 1142195989
+      CHCHR16_SirAldric_Idle_Up_0: 104675456
+      CHCHR16_SirAldric_Idle_Up_1: 1437421674
+      CHCHR16_SirAldric_Idle_Up_2: -137421977
+      CHCHR16_SirAldric_Idle_Up_3: -806576862
+      CHCHR16_SirAldric_Idle_Up_4: -1699546316
+      CHCHR16_SirAldric_Idle_Up_5: 532583644
+      CHCHR16_SirAldric_Walk_Down_0: -488489090
+      CHCHR16_SirAldric_Walk_Down_1: -915992697
+      CHCHR16_SirAldric_Walk_Down_2: -757677617
+      CHCHR16_SirAldric_Walk_Down_3: 957403900
+      CHCHR16_SirAldric_Walk_Down_4: -808309033
+      CHCHR16_SirAldric_Walk_Down_5: 1577032325
+      CHCHR16_SirAldric_Walk_Side_0: 1528274889
+      CHCHR16_SirAldric_Walk_Side_1: -1761385630
+      CHCHR16_SirAldric_Walk_Side_2: 713701107
+      CHCHR16_SirAldric_Walk_Side_3: -119826249
+      CHCHR16_SirAldric_Walk_Side_4: 269806811
+      CHCHR16_SirAldric_Walk_Side_5: 2056274949
+      CHCHR16_SirAldric_Walk_Up_0: -279304214
+      CHCHR16_SirAldric_Walk_Up_1: 172593709
+      CHCHR16_SirAldric_Walk_Up_2: 1425987153
+      CHCHR16_SirAldric_Walk_Up_3: 520918375
+      CHCHR16_SirAldric_Walk_Up_4: -1818655486
+      CHCHR16_SirAldric_Walk_Up_5: 736594117
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

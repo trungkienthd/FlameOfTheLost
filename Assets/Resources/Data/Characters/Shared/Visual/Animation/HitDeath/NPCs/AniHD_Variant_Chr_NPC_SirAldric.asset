@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af94ae79a7b556d4ba94ea40f2f70883, type: 3}
+  m_Name: AniHD_Variant_Chr_NPC_SirAldric
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterHitDeathAnimationProfile
+  _characterType: 14201
+  _hitAnimationClipSet:
+    _down: {fileID: 7400000, guid: 159b70edcd56ad24f91a31dc605faa05, type: 2}
+    _side: {fileID: 7400000, guid: f0f7011db47a4524cb9a915bb49d3855, type: 2}
+    _up: {fileID: 7400000, guid: 8103498b9ee50944996243603167c14a, type: 2}
+  _deathAnimationClipSet:
+    _down: {fileID: 7400000, guid: f926d2fe76014f849880b5f305e27186, type: 2}
+    _side: {fileID: 7400000, guid: bcf2c22554884434ca895df36f5cff09, type: 2}
+    _up: {fileID: 7400000, guid: 61e6ee88182f8364a81b68e16f995817, type: 2}
