@@ -16,7 +16,7 @@ MonoBehaviour:
   _speedForOne: 10
   _speedDampTime: 0.05
   _locomotionAnimationProfile: {fileID: 11400000, guid: 1cbae59b0bbd2944f891051321590d94, type: 2}
-  _attackAnimationProfile: {fileID: 0}
+  _attackAnimationProfile: {fileID: 11400000, guid: 455284da7aa348e48b904e1413099d1f, type: 2}
   _hitDeathAnimationProfile: {fileID: 11400000, guid: 144cf1d2225e71144a20bea57592fc47, type: 2}
   _dodgeAnimationProfile: {fileID: 0}
   _hitCompletionFallbackDelay: 0.3

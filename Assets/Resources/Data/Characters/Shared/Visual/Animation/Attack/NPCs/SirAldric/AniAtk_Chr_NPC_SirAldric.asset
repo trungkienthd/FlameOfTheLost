@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ae294ba8c27c224b9ae5de55b824480, type: 3}
+  m_Name: AniAtk_Chr_NPC_SirAldric
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAttackAnimationProfile
+  _characterType: 14201
+  _elements:
+  - {fileID: 11400000, guid: da6755ce90c695540a514ea874f36334, type: 2}
+  - {fileID: 11400000, guid: f538e5a9c5bd33548a8ef648b9f0f9f1, type: 2}

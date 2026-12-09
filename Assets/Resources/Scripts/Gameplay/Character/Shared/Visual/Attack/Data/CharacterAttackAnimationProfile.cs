@@ -79,7 +79,7 @@ namespace FlameOfTheLost
                             var skillB = b.Skills[s2];
                             if (skillB == null) continue;
 
-                            bool sameSkill = UnityEngine.Object.ReferenceEquals(skillA, skillB) ||(skillA.Id > 0 && skillB.Id > 0 && skillA.Id == skillB.Id);
+                            bool sameSkill = UnityEngine.Object.ReferenceEquals(skillA, skillB) || (skillA.Id > 0 && skillB.Id > 0 && skillA.Id == skillB.Id);
 
                             if (sameSkill)
                             {
@@ -88,7 +88,7 @@ namespace FlameOfTheLost
                                     $"[{this.name}] Duplicate mapping detected:\n" +
                                     $"- Skill: {skillA.name}\n" +
                                     $"- Weapon: {a.Weapon.name}\n" +
-                                    $"- Entries: '{a.name}' and '{b.name}'",
+                                    $"- Entries: '{a.name}' (Skill {skillA.Id}) and '{b.name}' (Skill {skillB.Id})",
                                     this
                                 );
                             }

@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: AniLcm_Chr_NPC_SirAldric
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterLocomotionAnimationProfile
   _defaultLocomotion: {fileID: 11400000, guid: d0c2ac452a922334184bb6bdd45b0b48, type: 2}
-  _locomotionVariants: []
+  _locomotionVariants:
+  - {fileID: 11400000, guid: 8e1690713c925404585b9c5d3e247300, type: 2}
+  - {fileID: 11400000, guid: 737bc445c5bc44249bf5f787b7ca7897, type: 2}
