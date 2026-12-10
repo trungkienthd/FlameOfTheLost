@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d3b9023c5dfeb499619f54ab1144a8, type: 3}
+  m_Name: AClipAtkHb_Chr_NPC_SirAldric_WP_OathkeepersBlade_SKM_GuardiansResolve
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAttackAnimationClipHitboxSetProfile
+  _skills:
+  - {fileID: 11400000, guid: 64f081fa630712b40b1c2cbee12f0c28, type: 2}
+  _weapon: {fileID: 11400000, guid: 1a0687c1415806843aa53b34f5b93771, type: 2}
+  _characterType: 14201
+  _left:
+    _down:
+      _animationClip: {fileID: 7400000, guid: 486fad3ef47cab54ea400d57fb798402, type: 2}
+      _hitboxShape:
+        _points:
+        - {x: 1.5, y: -0.9}
+        - {x: 0, y: -1.8}
+        - {x: -1.5, y: -0.9}
+        - {x: -1.5, y: 0.6}
+        - {x: 0, y: 1.5}
+        - {x: 1.5, y: 0.6}
+        _offset: {x: 0, y: 0}
+    _side:
+      _animationClip: {fileID: 7400000, guid: a51523f322215614e83b674edcdd88a4, type: 2}
+      _hitboxShape:
+        _points:
+        - {x: 1.5, y: -0.9}
+        - {x: 0, y: -1.8}
+        - {x: -1.5, y: -0.9}
+        - {x: -1.5, y: 0.6}
+        - {x: 0, y: 1.5}
+        - {x: 1.5, y: 0.6}
+        _offset: {x: 0, y: 0}
+    _up:
+      _animationClip: {fileID: 7400000, guid: f1dfccf494a156f45a493f7dee0cd079, type: 2}
+      _hitboxShape:
+        _points:
+        - {x: 1.5, y: -0.9}
+        - {x: 0, y: -1.8}
+        - {x: -1.5, y: -0.9}
+        - {x: -1.5, y: 0.6}
+        - {x: 0, y: 1.5}
+        - {x: 1.5, y: 0.6}
+        _offset: {x: 0, y: 0}
+  _right:
+    _down:
+      _animationClip: {fileID: 7400000, guid: 486fad3ef47cab54ea400d57fb798402, type: 2}
+      _hitboxShape:
+        _points: []
+        _offset: {x: 0, y: 0}
+    _side:
+      _animationClip: {fileID: 7400000, guid: a51523f322215614e83b674edcdd88a4, type: 2}
+      _hitboxShape:
+        _points: []
+        _offset: {x: 0, y: 0}
+    _up:
+      _animationClip: {fileID: 7400000, guid: f1dfccf494a156f45a493f7dee0cd079, type: 2}
+      _hitboxShape:
+        _points: []
+        _offset: {x: 0, y: 0}
+  _attackWindowDuration: 0.5
+  _hitboxActivationDelay: 0

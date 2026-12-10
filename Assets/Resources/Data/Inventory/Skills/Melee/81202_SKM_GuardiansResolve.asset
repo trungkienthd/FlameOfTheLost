@@ -21,8 +21,8 @@ MonoBehaviour:
   _defaultProvisionType: 2
   _attachableWeaponTypes: 000000000100000002000000030000000400000008000000
   _requirements: []
-  _damageAmount: 4
-  _knockbackForce: 12
+  _damageAmount: 3
+  _knockbackForce: 15
   _harvestDamage:
     _isEnabled: 0
     _impactType: 0

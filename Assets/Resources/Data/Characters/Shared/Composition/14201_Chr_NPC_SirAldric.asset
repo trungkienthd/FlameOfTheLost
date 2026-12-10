@@ -22,7 +22,7 @@ MonoBehaviour:
   _faction: 0
   _traversalType: 0
   _movementConfig: {fileID: 11400000, guid: 0a63dd28990a08b46bdf6a95f567459f, type: 2}
-  _dodgeConfig: {fileID: 11400000, guid: 198e41c6dc8d48b4d8f9fedc3c644bea, type: 2}
+  _dodgeConfig: {fileID: 11400000, guid: dc5e800e42fd8024ab08c60afaf2bf81, type: 2}
   _defaultVisualConfig: {fileID: 11400000, guid: c1458a963c0988d48a005759eb55bd94, type: 2}
   _combatConfig: {fileID: 11400000, guid: 9277124938ff59b4c93035cc2a723c35, type: 2}
   _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}

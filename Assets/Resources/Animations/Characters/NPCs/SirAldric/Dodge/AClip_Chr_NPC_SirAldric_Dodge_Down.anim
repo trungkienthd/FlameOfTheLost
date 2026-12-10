@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: AClip_Player_Dodge_Up
+  m_Name: AClip_Chr_NPC_SirAldric_Dodge_Down
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -59,15 +59,36 @@ AnimationClip:
     classID: 212
     script: {fileID: 0}
     flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_Color.a
+    path: 
+    classID: 212
+    script: {fileID: 0}
+    flags: 0
   m_PPtrCurves:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -2128822396, guid: d64fdee322d99594386840d1d5369625, type: 3}
+      value: {fileID: -488489090, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
     - time: 0.33333334
-      value: {fileID: -1853515262, guid: d64fdee322d99594386840d1d5369625, type: 3}
+      value: {fileID: -915992697, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
     - time: 0.6666667
-      value: {fileID: 328201571, guid: d64fdee322d99594386840d1d5369625, type: 3}
+      value: {fileID: -757677617, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -107,10 +128,19 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 0
+      attribute: 304273561
+      script: {fileID: 0}
+      typeID: 212
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -2128822396, guid: d64fdee322d99594386840d1d5369625, type: 3}
-    - {fileID: -1853515262, guid: d64fdee322d99594386840d1d5369625, type: 3}
-    - {fileID: 328201571, guid: d64fdee322d99594386840d1d5369625, type: 3}
+    - {fileID: -488489090, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
+    - {fileID: -915992697, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
+    - {fileID: -757677617, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -170,6 +200,27 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_Color.g
+    path: 
+    classID: 212
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_Color.a
     path: 
     classID: 212
     script: {fileID: 0}

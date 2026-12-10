@@ -3414,7 +3414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SirAldricCombatHandler
   _enableDebugLogs: 0
-  _combatConfig: {fileID: 0}
+  _combatConfig: {fileID: 11400000, guid: 72204cd71e8d2e14baad3cb0ceb3a86c, type: 2}
   _targetDetectionHandler: {fileID: 410795112751208632}
   _engagedTarget: {fileID: 0}
   _nextDecisionTime: 0

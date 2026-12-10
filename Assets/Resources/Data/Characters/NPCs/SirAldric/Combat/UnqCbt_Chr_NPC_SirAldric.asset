@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02f93990775ed4469b952e04ce61940, type: 3}
+  m_Name: UnqCbt_Chr_NPC_SirAldric
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SirAldricCombatConfig
+  _oathboundStrike: {fileID: 0}
+  _guardiansResolve: {fileID: 0}
+  _attackSide: 0
+  _detectionRadius: 5
+  _maximumDistanceFromPlayer: 7
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _preferredCombatDistance: 1.15
+  _normalAttackRange: 1.45
+  _heavyAttackRange: 1.8
+  _guardianRange: 1.6
+  _chaseSpeedMultiplier: 1
+  _decisionInterval: 0.35
+  _normalRecoveryDuration: 0.35
+  _specialRecoveryDuration: 0.65
+  _heavyReuseDelay: 3
+  _heavyAttackChance: 0.35
+  _guardianReuseDelay: 7
+  _guardianHealthThreshold: 0.45
+  _guardianEnemyCount: 2
+  _playerProtectionRadius: 2
+  _dodgeHealthThreshold: 0.35
+  _dodgeCooldown: 4
+  _dodgeThreatDistance: 1.5
+  _dodgeObstacleLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _dodgeSafetyRadius: 0.3
+  _attackDodgeConfig: {fileID: 0}

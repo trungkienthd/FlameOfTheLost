@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: AClip_Player_Dodge_Side
+  m_Name: AClip_Chr_NPC_SirAldric_Dodge_Up
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -75,7 +75,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_Color.b
+    attribute: m_Color.a
     path: 
     classID: 212
     script: {fileID: 0}
@@ -84,11 +84,11 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 1763807599, guid: d64fdee322d99594386840d1d5369625, type: 3}
-    - time: 0.35
-      value: {fileID: 418398445, guid: d64fdee322d99594386840d1d5369625, type: 3}
+      value: {fileID: -279304214, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
+    - time: 0.33333334
+      value: {fileID: 172593709, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
     - time: 0.6666667
-      value: {fileID: 1974771264, guid: d64fdee322d99594386840d1d5369625, type: 3}
+      value: {fileID: 1425987153, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -130,7 +130,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 0
-      attribute: 2334886179
+      attribute: 304273561
       script: {fileID: 0}
       typeID: 212
       customType: 0
@@ -138,9 +138,9 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 1763807599, guid: d64fdee322d99594386840d1d5369625, type: 3}
-    - {fileID: 418398445, guid: d64fdee322d99594386840d1d5369625, type: 3}
-    - {fileID: 1974771264, guid: d64fdee322d99594386840d1d5369625, type: 3}
+    - {fileID: -279304214, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
+    - {fileID: 172593709, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
+    - {fileID: 1425987153, guid: 73ef177bfbc89f84db87dc1ab2702285, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -220,7 +220,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: m_Color.b
+    attribute: m_Color.a
     path: 
     classID: 212
     script: {fileID: 0}

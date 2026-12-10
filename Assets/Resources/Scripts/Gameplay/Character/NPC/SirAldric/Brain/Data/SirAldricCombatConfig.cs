@@ -77,7 +77,6 @@ namespace FlameOfTheLost
         public LayerMask DodgeObstacleLayers => _dodgeObstacleLayers;
         public float DodgeSafetyRadius => _dodgeSafetyRadius;
 
-
         // --- Intelligent Dodge ---
         [Header("Intelligent Dodge")]
         [SerializeField] private CharacterAIAttackDodgeConfig _attackDodgeConfig;

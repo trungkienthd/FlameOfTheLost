@@ -18,7 +18,7 @@ MonoBehaviour:
   _locomotionAnimationProfile: {fileID: 11400000, guid: 1cbae59b0bbd2944f891051321590d94, type: 2}
   _attackAnimationProfile: {fileID: 11400000, guid: 455284da7aa348e48b904e1413099d1f, type: 2}
   _hitDeathAnimationProfile: {fileID: 11400000, guid: 144cf1d2225e71144a20bea57592fc47, type: 2}
-  _dodgeAnimationProfile: {fileID: 0}
+  _dodgeAnimationProfile: {fileID: 11400000, guid: fe5c338a4d0835f449f55c9805964100, type: 2}
   _hitCompletionFallbackDelay: 0.3
   _hitCompletionPadding: 0.03
   _hitToDeathDelay: 0.15

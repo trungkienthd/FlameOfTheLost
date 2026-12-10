@@ -36,5 +36,10 @@ MonoBehaviour:
     _spawnOnStart: 1
     _spawnWhenPlayerRespawns: 1
     _spawnWhenSaveReloads: 1
-    _initialInventoryEntries: []
-    _initialLearnedSpecialSkills: []
+    _initialInventoryEntries:
+    - _runtimeId: 
+      _item: {fileID: 11400000, guid: 1a0687c1415806843aa53b34f5b93771, type: 2}
+      _quantity: 1
+      _equipped: 0
+    _initialLearnedSpecialSkills:
+    - {fileID: 11400000, guid: 64f081fa630712b40b1c2cbee12f0c28, type: 2}
