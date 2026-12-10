@@ -18,7 +18,7 @@ MonoBehaviour:
   _characterType: 14201
   _left:
     _down:
-      _animationClip: {fileID: 7400000, guid: fadbaccf790c5484c97f7b089d581597, type: 2}
+      _animationClip: {fileID: 7400000, guid: 11fe522fead1efa44a7b9a3b871bfbb6, type: 2}
       _hitboxShape:
         _points:
         - {x: -0.5, y: -1.2}
@@ -28,7 +28,7 @@ MonoBehaviour:
         - {x: -0.7, y: -1}
         _offset: {x: 0, y: 0}
     _side:
-      _animationClip: {fileID: 7400000, guid: 2efc54199d1bed449b458203c4aefdc3, type: 2}
+      _animationClip: {fileID: 7400000, guid: dfb4372cf9040ff45bfdd18f52457498, type: 2}
       _hitboxShape:
         _points:
         - {x: 1.45, y: -0.25}
@@ -38,7 +38,7 @@ MonoBehaviour:
         - {x: 1.25, y: -0.05}
         _offset: {x: 0, y: 0}
     _up:
-      _animationClip: {fileID: 7400000, guid: 66b49605bee329844b8f50cfd1298818, type: 2}
+      _animationClip: {fileID: 7400000, guid: 401c04a975c59ed43a77823b25a3be38, type: 2}
       _hitboxShape:
         _points:
         - {x: 0.4, y: 1.45}
@@ -49,17 +49,17 @@ MonoBehaviour:
         _offset: {x: 0, y: 0}
   _right:
     _down:
-      _animationClip: {fileID: 7400000, guid: fadbaccf790c5484c97f7b089d581597, type: 2}
+      _animationClip: {fileID: 7400000, guid: 11fe522fead1efa44a7b9a3b871bfbb6, type: 2}
       _hitboxShape:
         _points: []
         _offset: {x: 0, y: 0}
     _side:
-      _animationClip: {fileID: 7400000, guid: 2efc54199d1bed449b458203c4aefdc3, type: 2}
+      _animationClip: {fileID: 7400000, guid: dfb4372cf9040ff45bfdd18f52457498, type: 2}
       _hitboxShape:
         _points: []
         _offset: {x: 0, y: 0}
     _up:
-      _animationClip: {fileID: 7400000, guid: 66b49605bee329844b8f50cfd1298818, type: 2}
+      _animationClip: {fileID: 7400000, guid: 401c04a975c59ed43a77823b25a3be38, type: 2}
       _hitboxShape:
         _points: []
         _offset: {x: 0, y: 0}
