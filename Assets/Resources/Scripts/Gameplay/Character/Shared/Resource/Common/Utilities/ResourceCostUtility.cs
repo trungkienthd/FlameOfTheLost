@@ -39,13 +39,21 @@ namespace FlameOfTheLost
                 return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughFP, runtimeCost);
             }
 
-            // HP check: affordability + self-kill rule
+            // HP check: effective affordability + self-kill rule.
             if (runtimeCost.HPCost > 0)
             {
-                if (context.HP.CurrentValue < runtimeCost.HPCost) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughHP, runtimeCost);
+                int effectiveHPCost = context.HP.ComputeEffectiveCostValue(runtimeCost.HPCost);
 
-                int hpAfterCost = context.HP.CurrentValue - runtimeCost.HPCost;
-                if (hpAfterCost <= 0 && !runtimeCost.AllowSelfKillWithHPCost) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.WouldSelfKill, runtimeCost);
+                if (context.HP.CurrentValue < effectiveHPCost)
+                {
+                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughHP, runtimeCost);
+                }
+
+                int hpAfterCost = context.HP.CurrentValue - effectiveHPCost;
+                if (hpAfterCost <= 0 && !runtimeCost.AllowSelfKillWithHPCost)
+                {
+                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.WouldSelfKill, runtimeCost);
+                }
             }
 
             return ResourceCostUtility.GetAcceptedGateResponse(runtimeCost);

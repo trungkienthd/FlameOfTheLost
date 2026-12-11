@@ -10,8 +10,8 @@ namespace FlameOfTheLost
         private CharacterAIRebirthController RebirthController => (this.CharacterRootController as CharacterAIRootController)?.RebirthController;
 
         // --- Runtime ---
-        //  2. Status Effect Stat Modifier
-        //      2.1. Damage Received Modifiers
+        //  1. Status Effect Stat Modifier
+        //      1.1. Damage Received Modifiers
         [Header("Runtime - Damage Received Modifiers")]
         [SerializeField] private float _damageReceivedMultiplier = 1f;
         [SerializeField] private float _damageReceivedAdditiveFlat = 0f;
@@ -26,7 +26,7 @@ namespace FlameOfTheLost
             private set => _damageReceivedAdditiveFlat = value;
         }
 
-        //      2.2. Virtual HP: External damage affects this first before Current HP, however HP self-cost does not affect this.
+        //      1.2. Virtual HP: External damage affects this first before Current HP, however HP self-cost does not affect this.
         [Header("Runtime - Virtual HP")]
         [SerializeField] private int _currentVirtualHP;
         [SerializeField] private int _maxVirtualHP;
@@ -41,7 +41,7 @@ namespace FlameOfTheLost
             private set => _maxVirtualHP = Mathf.Clamp(value, 0, this.MaxValue);
         }
 
-        //  3. Life State (Runtime)
+        //  2. Life State (Runtime)
         [Header("Runtime - Life State")]
         [SerializeField] private CharacterLifeState _lifeState = CharacterLifeState.Alive;
         public CharacterLifeState LifeState => _lifeState;
@@ -57,10 +57,10 @@ namespace FlameOfTheLost
             private set => _lastDeathCause = value;
         }
 
-        //  4. Character Faction
+        //  3. Character Faction
         public CharacterFaction CharacterFaction => this.CharacterRootController.Faction;
 
-        //  5. Status Effect Stat Periodic (Type)
+        //  4. Status Effect Stat Periodic (Type)
         public override StatusEffectStatPeriodicTarget Target => StatusEffectStatPeriodicTarget.HP;
 
         // --- Events ---
@@ -74,19 +74,12 @@ namespace FlameOfTheLost
         //  1. Primarily spend HP for damage taking (Virtual HP is considered first)
         public void TakeDamage(int damageAmount, CharacterDeathCauseEntry deathCause)
         {
-            if (this.IsDead) return;
+            if (this.IsDead || this.IsDeathDisabled) return;
             if (damageAmount <= 0) return;
 
             // Apply DamageReceived modifiers (external damage only)
             int effectiveDamage = this.ComputeEffectiveDamageReceived(damageAmount);
             if (effectiveDamage <= 0) return;
-
-            // Damage during Rebirth bypasses Virtual HP.
-            if (this.IsRebirthing)
-            {
-                this.FinalizeDeath(deathCause, "Rebirth interrupted by damage");
-                return;
-            }
 
             this.ApplyExternalHPDamage
             (
@@ -175,34 +168,33 @@ namespace FlameOfTheLost
             return base.CanSpendCost(baseCostValue);
         }
 
-        //  6. Virtual HP handling
-        //      6.1. Set Virtual HP granted from Status Effect Modifiers 
+        // 6. Virtual HP handling
+        //      6.1. Set Virtual HP granted from Status Effect Modifiers
         public void SetVirtualHPGranted(int grantedMaxVirtualHP)
         {
             grantedMaxVirtualHP = Mathf.Max(0, grantedMaxVirtualHP);
 
             int oldMaxVirtualHP = this.MaxVirtualHP;
-            int newMaxVirtualHP = grantedMaxVirtualHP;
 
-            // Apply the same delta to remaining shield, regardless of sign
-            int delta = newMaxVirtualHP - oldMaxVirtualHP;
-            this.MaxVirtualHP = newMaxVirtualHP;
+            this.MaxVirtualHP = grantedMaxVirtualHP;
 
-            // Important: if the max virtual value drops (SE expired), remaining (current) virtual value must change and clamp too
-            this.CurrentVirtualHP = Mathf.Clamp(this.CurrentVirtualHP + delta, 0, this.MaxVirtualHP);
+            int delta = this.MaxVirtualHP - oldMaxVirtualHP;
+
+            // Incapacitated characters cannot receive Virtual HP.
+            this.CurrentVirtualHP = this.IsAlive
+                ? Mathf.Clamp(this.CurrentVirtualHP + delta, 0, this.MaxVirtualHP)
+                : 0;
 
             this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
         }
 
-        //      6.2. Add virtual HP 
+        //      6.2. Add Virtual HP
         public void RestoreVirtualHP(int amount)
         {
             if (!this.IsAlive || this.IsDeathDisabled) return;
             if (amount <= 0) return;
 
-            this.CurrentVirtualHP = this.IsAlive
-                ? Mathf.Clamp(this.CurrentVirtualHP + amount, 0, this.MaxVirtualHP)
-                : 0;
+            this.CurrentVirtualHP = Mathf.Clamp(this.CurrentVirtualHP + amount, 0, this.MaxVirtualHP);
 
             this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
         }
@@ -265,16 +257,19 @@ namespace FlameOfTheLost
 
             int resolvedHP = Mathf.Clamp(restoredHP, 1, this.MaxValue);
 
-            // Bypass normal healing restrictions for Rebirth.
-            this.CurrentValue = resolvedHP;
-
             this.LastDeathCause = null;
 
+            // Establish the new life state before publishing HP changes.
             _lifeState = CharacterLifeState.Alive;
+
+            this.CurrentValue = resolvedHP;
+
+            // Protect against a subscriber causing another lifecycle transition.
+            if (!this.IsAlive) return false;
 
             this.OnLifeStateChanged?.Invoke(this.LifeState);
 
-            return true;
+            return this.IsAlive;
         }
 
         // --- Helpers ---
@@ -324,17 +319,20 @@ namespace FlameOfTheLost
         {
             CharacterDeathCauseEntry resolvedCause = deathCause ?? CharacterDeathCauseGenerationUtility.Unknown(fallbackReason);
 
-            // Set authoritative state before invoking external systems.
             _lifeState = CharacterLifeState.Rebirthing;
 
             this.LastDeathCause = null;
 
-            // Existing shields cannot protect the collapsed character.
             this.CurrentVirtualHP = 0;
+
+            // Initialize the Rebirth attempt first.
+            rebirthController.BeginRebirth(resolvedCause);
+
+            if (!this.IsRebirthing) return;
 
             this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
 
-            rebirthController.BeginRebirth(resolvedCause);
+            if (!this.IsRebirthing) return;
 
             this.OnLifeStateChanged?.Invoke(this.LifeState);
         }
@@ -393,7 +391,7 @@ namespace FlameOfTheLost
 
             if (this.IsRebirthing)
             {
-                this.FinalizeDeath(deathCause, fallbackReason);
+                this.FinalizeDeath(deathCause, "Rebirth interrupted: " + fallbackReason);
                 return;
             }
 

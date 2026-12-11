@@ -8,7 +8,8 @@ namespace FlameOfTheLost
     public class CharacterCombatController : CharacterConfiguredBehaviourBase<CharacterCombatConfig>, 
         IStatusEffectFlagConsumer,
         ICharacterRefreshable,
-        ICharacterDeathDisableable
+        ICharacterDeathDisableable,
+        ICharacterIncapacitationHandler
     {
         // --- Data / Configs ---
         //  1. Aiming
@@ -69,8 +70,9 @@ namespace FlameOfTheLost
             get => _ignoreAttackLock;
             set => _ignoreAttackLock = value;
         }
-        public bool IsAttackLocked => this.CannotAttack && !this.IgnoreAttackLock;
-        public bool IsSpecialAttackLocked => (this.CannotAttack || this.CannotCastSpecialSkill) && !this.IgnoreAttackLock;
+
+        public bool IsAttackLocked => this.IsCombatIncapacitated || (this.CannotAttack && !this.IgnoreAttackLock);
+        public bool IsSpecialAttackLocked => this.IsCombatIncapacitated || ((this.CannotAttack || this.CannotCastSpecialSkill) && !this.IgnoreAttackLock);
 
         //  3. Last caching states
         private AttackSide _lastAttackSide;
@@ -109,6 +111,9 @@ namespace FlameOfTheLost
             set => _attackRoutine = value;
         }
 
+        // 4.1. Attack interruption runtime
+        private bool _isInterruptingAttack;
+
         //  5. Death Disable State (Runtime)
         [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
@@ -118,8 +123,10 @@ namespace FlameOfTheLost
             private set => _isDeathDisabled = value;
         }
 
+        //  6. Life State Restriction
+        public bool IsCombatIncapacitated => this.IsDeathDisabled || (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated);
 
-        //  6. Attack Observation
+        //  7. Attack Observation
         [Header("Runtime - Attack Observation")]
         [SerializeField] private uint _attackSequence;
         [SerializeField] private float _attackStartedTime;
@@ -130,10 +137,7 @@ namespace FlameOfTheLost
         public float AttackHitboxActivationTime => _attackHitboxActivationTime;
         public float AttackExpectedEndTime => _attackExpectedEndTime;
 
-        public bool HasObservableAttack =>
-            !this.IsDeathDisabled &&
-            this.IsInAttackWindow &&
-            this.ActiveRuntimeSkill != null;
+        public bool HasObservableAttack => !this.IsCombatIncapacitated && this.IsInAttackWindow && this.ActiveRuntimeSkill != null;
 
         public SkillStyle ObservableAttackStyle => this.ActiveRuntimeSkill != null
             ? this.ActiveRuntimeSkill.Style
@@ -144,11 +148,11 @@ namespace FlameOfTheLost
             : 0f;
 
         // --- Public APIs ---
-        //      1.1. Try to perform a normal attack with the given side. Returns true if the attack was initiated.
+        // 1.1. Normal Attack
         public bool TryDoNormalAttack(AttackSide attackSideType = AttackSide.Left)
         {
-            if (this.IsDeathDisabled) return false;
-
+            if (this.IsCombatIncapacitated) return false;
+            if (_isInterruptingAttack) return false;
             if (this.IsAttackLocked)
             {
                 Debug.Log($"[{this.CharacterName}.{nameof(CharacterCombatController)}] {nameof(this.TryDoNormalAttack)}: Attack is locked.");
@@ -163,15 +167,15 @@ namespace FlameOfTheLost
 
             var skill = runtimeWeapon.NormalSkill;
             if (skill == null) return false;
-            
+
             return this.DoAttack(skill, attackSideType);
         }
 
-        //      1.2. Try to perform a special attack with the given side. Returns true if the attack was initiated.
+        // 1.2. Special Attack
         public bool TryDoSpecialAttack(AttackSide attackSideType = AttackSide.Left)
         {
-            if (this.IsDeathDisabled) return false;
-
+            if (this.IsCombatIncapacitated) return false;
+            if (_isInterruptingAttack) return false;
             if (this.IsSpecialAttackLocked)
             {
                 Debug.Log($"[{this.CharacterName}.{nameof(CharacterCombatController)}] {nameof(this.TryDoSpecialAttack)}: Special attack is locked.");
@@ -185,8 +189,8 @@ namespace FlameOfTheLost
             if (runtimeWeapon == null || runtimeWeapon.Profile == null) return false;
 
             var skill = runtimeWeapon.ActiveSpecialSkill;
-
             if (skill == null) return false;
+
             return this.DoAttack(skill, attackSideType);
         }
 
@@ -194,8 +198,7 @@ namespace FlameOfTheLost
         //      2.1. Attack window start
         public void OnAttackWindowStart()
         {
-            if (this.IsDeathDisabled) return;
-
+            if (this.IsCombatIncapacitated) return;
             if (this.IsInAttackWindow) return;
 
             // Resolve cached skill
@@ -255,6 +258,11 @@ namespace FlameOfTheLost
         //      2.2. Attack window end
         public void OnAttackWindowEnd()
         {
+            if (this.IsCombatIncapacitated)
+            {
+                this.CancelCombatForIncapacitation();
+                return;
+            }
             if (!this.IsInAttackWindow) return;
 
             // End window
@@ -300,32 +308,75 @@ namespace FlameOfTheLost
         //          Ends the attack window immediately (hitbox off) and triggers refund flow.
         public void OnAttackWindowInterrupt()
         {
+            if (_isInterruptingAttack) return;
             if (this.ActiveRuntimeSkill == null) return;
 
+            _isInterruptingAttack = true;
+
+            try
+            {
+                // Cache the original attack before invoking callbacks.
+                RuntimeSkill interruptedSkill = this.ActiveRuntimeSkill;
+
+                SkillStyle interruptedSkillStyle = interruptedSkill.Style;
+
+                ProjectileCostRecord interruptedProjectileCostRecord = this.ActiveRuntimeProjectileCostRecord;
+
+                bool wasInAttackWindow = this.IsInAttackWindow;
+
+                // Stop the attack coroutine.
+                if (this.AttackRoutine != null)
+                {
+                    this.StopCoroutine(this.AttackRoutine);
+                    this.AttackRoutine = null;
+                }
+
+                // Prevent the interrupted attack from continuing.
+                this.IsInAttackWindow = false;
+
+                // Resolve reserved resource costs.
+                if (wasInAttackWindow)
+                {
+                    this.CombatResourcesHandler?.ResolveOnAttackWindowInterrupt(skillStyle: interruptedSkillStyle);
+                }
+
+                // Resolve projectile refund.
+                if (wasInAttackWindow && interruptedSkillStyle == SkillStyle.Ranged && interruptedProjectileCostRecord != null)
+                {
+                    if (interruptedSkill.Profile is RangedSkillProfile rangedSkill && rangedSkill.CostProjectile)
+                    {
+                        this.CombatLoadoutController?.RefundProjectileCost(interruptedProjectileCostRecord);
+                    }
+                }
+            }
+            finally
+            {
+                try
+                {
+                    this.CancelAttackWindowRuntimeState(resolveAiming: true);
+                }
+                finally
+                {
+                    _isInterruptingAttack = false;
+                }
+            }
+        }
+
+        // 2.4. Cancel activities due to temporary incapacitation.
+        public void CancelCombatForIncapacitation()
+        {
+            if (this.ActiveRuntimeSkill != null)
+            {
+                // The existing interruption method already performs resource resolution and runtime cleanup.
+                this.OnAttackWindowInterrupt();
+                return;
+            }
+
+            // Defensive cleanup for inconsistent runtime state.
             if (this.AttackRoutine != null)
             {
                 this.StopCoroutine(this.AttackRoutine);
                 this.AttackRoutine = null;
-            }
-
-            bool wasInAttackWindow = this.IsInAttackWindow;
-
-            SkillStyle interruptedSkillStyle = this.ActiveRuntimeSkill.Style;
-
-            // Resolve reserved costs (interruption/cancel path)
-            if (wasInAttackWindow)
-            {
-                this.CombatResourcesHandler?.ResolveOnAttackWindowInterrupt(skillStyle: interruptedSkillStyle);
-            }
-
-            // Resolve projectile refund (if ranged skill)
-            ProjectileCostRecord interruptedProjectileCostRecord = this.ActiveRuntimeProjectileCostRecord;
-            if (wasInAttackWindow && interruptedSkillStyle == SkillStyle.Ranged)
-            {
-                if (this.ActiveRuntimeSkill.Profile is RangedSkillProfile rangedSkill && rangedSkill.CostProjectile)
-                {
-                    this.CombatLoadoutController?.RefundProjectileCost(interruptedProjectileCostRecord);
-                }
             }
 
             this.CancelAttackWindowRuntimeState(resolveAiming: true);
@@ -338,7 +389,7 @@ namespace FlameOfTheLost
             if (hitTarget == null) return;
             if (hitboxGameObject == null) return;
 
-            // a) Resource resolution
+            // a. Resource resolution
             this.CombatResourcesHandler?.ResolveOnHitConfirmed(skillStyle: runtimeSkill.Style);
 
             int hitTargetID = hitTarget.GetInstanceID();
@@ -365,7 +416,7 @@ namespace FlameOfTheLost
 
             if (characterTarget == null) return;
 
-            // b) Apply skill status effects on hit (to Target), respecting limits
+            // b. Apply skill status effects on hit (to Target), respecting limits
             this.CombatStatusEffectHandler.ApplySkillStatusEffectsToTargetOnHitConfirmed
             (
                 runtimeSkill: runtimeSkill,
@@ -450,9 +501,25 @@ namespace FlameOfTheLost
             this.CombatResourcesHandler?.ClearCombatReservationsAfterCharacterRefreshment();
         }
 
+        //  8. ICharacterIncapacitationHandler implementation
+        public int IncapacitationPriority => 30;
+        public void SuspendForIncapacitation(CharacterIncapacitationContext context)
+        {
+            this.CancelCombatForIncapacitation();
+        }
+        public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            // Combat becomes available automatically through the authoritative Character Life State.
+            //
+            // No previous attack should be resumed.
+        }
+
         // --- Helpers ---
         private bool DoAttack(SkillProfile skill, AttackSide attackSideType)
         {
+            if (this.IsCombatIncapacitated) return false;
+            if (_isInterruptingAttack) return false;
+
             this.ClearActiveAttackRuntimeState();
 
             WeaponProfile weapon = this.CombatLoadoutController.ActiveEquippedRuntimeWeapon?.Profile;
@@ -516,6 +583,17 @@ namespace FlameOfTheLost
                 }
             }
 
+            // Resource payment may have caused a life-state transition.
+            if (this.IsCombatIncapacitated)
+            {
+                if (projectileCostRecord != null)
+                {
+                    this.CombatLoadoutController?.RefundProjectileCost(projectileCostRecord);
+                }
+
+                return false;
+            }
+
             // Cache (e.g., for animation events)
             this.ActiveRuntimeSkill = runtimeSkill;
             this.ActiveRuntimeProjectile = resolvedProjectile;
@@ -524,11 +602,26 @@ namespace FlameOfTheLost
             // Aim + face BEFORE animation starts
             this.CombatAimingHandler?.PrepareAimingForAttack();
 
+            if (this.IsCombatIncapacitated || this.ActiveRuntimeSkill != runtimeSkill)
+            {
+                this.CancelCombatForIncapacitation();
+                return false;
+            }
+
             // Cache last attack side for animation & hitbox use
             this.LastAttackSide = attackSideType;
 
             // Trigger attack animation
-            if (this.VisualController != null) this.VisualController.TriggerAttack(runtimeSkill, weapon, this.LastAttackSide);
+            if (this.VisualController != null)
+            {
+                this.VisualController.TriggerAttack(runtimeSkill, weapon, this.LastAttackSide);
+            }
+
+            if (this.IsCombatIncapacitated || this.ActiveRuntimeSkill != runtimeSkill)
+            {
+                this.CancelCombatForIncapacitation();
+                return false;
+            }
 
             if (this.AttackRoutine != null)
             {
@@ -536,14 +629,27 @@ namespace FlameOfTheLost
                 this.AttackRoutine = null;
             }
 
-            this.AttackRoutine = this.StartCoroutine(this.CoHandleAttack(runtimeSkill));
+            Coroutine startedRoutine = this.StartCoroutine(this.CoHandleAttack(runtimeSkill));
+
+            // An attack-start callback may already have cancelled the attack.
+            if (this.IsCombatIncapacitated || this.ActiveRuntimeSkill != runtimeSkill)
+            {
+                if (startedRoutine != null)
+                {
+                    this.StopCoroutine(startedRoutine);
+                }
+
+                return false;
+            }
+
+            this.AttackRoutine = startedRoutine;
 
             return true;
         }
 
         private IEnumerator CoHandleAttack(RuntimeSkill runtimeSkill)
         {
-            if (runtimeSkill == null || runtimeSkill.AttackAnimationClipHitboxSetProfile == null)
+            if (this.IsCombatIncapacitated || runtimeSkill == null || runtimeSkill.AttackAnimationClipHitboxSetProfile == null)
             {
                 this.AttackRoutine = null;
                 yield break;
@@ -551,47 +657,58 @@ namespace FlameOfTheLost
 
             this.OnAttackWindowStart();
 
-            float attackLength = runtimeSkill.AttackAnimationClipHitboxSetProfile.AttackWindowDuration;
-            float hitboxDelay = runtimeSkill.AttackAnimationClipHitboxSetProfile.HitboxActivationDelay;
-            
-            attackLength = Mathf.Max(0f, attackLength);
-            hitboxDelay = Mathf.Max(0f, hitboxDelay);
-
-            // If the delay is longer than the attack window, the melee hitbox should not activate.
-            float clampedHitboxDelay = Mathf.Min(hitboxDelay, attackLength);
-            if (clampedHitboxDelay > 0f)
+            // Starting an attack can apply self Status Effects. Those effects may change the character's life state.
+            if (this.IsCombatIncapacitated || this.ActiveRuntimeSkill != runtimeSkill || !this.IsInAttackWindow)
             {
-                yield return new WaitForSeconds(clampedHitboxDelay);
-            }
-
-            if (this.ActiveRuntimeSkill != runtimeSkill)
-            {
-                this.CancelAttackWindowRuntimeState();
                 this.AttackRoutine = null;
                 yield break;
             }
 
-            bool shouldEnableMeleeHitbox = (runtimeSkill.Style == SkillStyle.Melee) && (hitboxDelay < attackLength);
+            float attackLength = runtimeSkill.AttackAnimationClipHitboxSetProfile.AttackWindowDuration;
+
+            float hitboxDelay = runtimeSkill.AttackAnimationClipHitboxSetProfile.HitboxActivationDelay;
+
+            attackLength = Mathf.Max(0f, attackLength);
+            hitboxDelay = Mathf.Max(0f, hitboxDelay);
+
+            float clampedHitboxDelay = Mathf.Min(hitboxDelay, attackLength);
+            if (clampedHitboxDelay > 0f) yield return new WaitForSeconds(clampedHitboxDelay);
+
+            // Do not clear another attack's runtime state.
+            if (this.ActiveRuntimeSkill != runtimeSkill) yield break;
+ 
+            if (this.IsCombatIncapacitated)
+            {
+                this.AttackRoutine = null;
+
+                this.CancelCombatForIncapacitation();
+
+                yield break;
+            }
+
+            bool shouldEnableMeleeHitbox = runtimeSkill.Style == SkillStyle.Melee && hitboxDelay < attackLength;
             if (shouldEnableMeleeHitbox)
             {
                 this.EnableMeleeHitboxForActiveSkill();
             }
 
             float remainingAttackLength = attackLength - clampedHitboxDelay;
-            if (remainingAttackLength > 0f)
-            {
-                yield return new WaitForSeconds(remainingAttackLength);
-            }
+            if (remainingAttackLength > 0f) yield return new WaitForSeconds(remainingAttackLength);
 
-            if (this.ActiveRuntimeSkill != runtimeSkill)
+            if (this.ActiveRuntimeSkill != runtimeSkill) yield break;
+
+            if (this.IsCombatIncapacitated)
             {
-                this.CancelAttackWindowRuntimeState();
                 this.AttackRoutine = null;
+
+                this.CancelCombatForIncapacitation();
+
                 yield break;
             }
 
-            this.OnAttackWindowEnd();
             this.AttackRoutine = null;
+
+            this.OnAttackWindowEnd();
         }
 
         private void ClearActiveAttackRuntimeState()
@@ -617,6 +734,7 @@ namespace FlameOfTheLost
 
         private void EnableMeleeHitboxForActiveSkill()
         {
+            if (this.IsCombatIncapacitated) return;
             if (this.ActiveRuntimeSkill == null) return;
             if (this.ActiveRuntimeSkill.Style != SkillStyle.Melee) return;
 
@@ -649,6 +767,7 @@ namespace FlameOfTheLost
 
         private void FireRangedProjectile(RuntimeSkill runtimeSkill)
         {
+            if (this.IsCombatIncapacitated) return;
             if (runtimeSkill == null) return;
             if (runtimeSkill.Profile is not RangedSkillProfile rangedSkill) return;
 

@@ -6,8 +6,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(KnockbackReceivingHandler))]
     public class DamageReceivingHandler : CharacterBehaviourControllerBase, IStatusEffectFlagConsumer
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
         private HPController HPController => this.CharacterRootController.HPController;
         private CharacterCombatController CombatController => this.CharacterRootController.CombatController;
 
@@ -22,7 +21,8 @@ namespace FlameOfTheLost
         private MonoBehaviour HitInvulnerabilityProviderSource => _hitInvulnerabilityProviderSource;
         private ICharacterHitInvulnerabilityProvider HitInvulnerabilityProvider => _hitInvulnerabilityProvider;
 
-        //  2. Status Effects Flags (Runtime)
+        // --- Runtime ---
+        //  1. Status Effects Flags (Runtime)
         [Header("Status Effects Flags (Runtime)")]
         [SerializeField] private bool _ignoreDamageReceived;
         [SerializeField] private bool _ignoreKnockbackReceived;
@@ -37,7 +37,7 @@ namespace FlameOfTheLost
             private set => _ignoreKnockbackReceived = value;
         }
 
-        //  3. Internal States: Last Hit Event's attributes
+        //  2. Last Hit Event's attributes
         private int _lastHitFrame = -1;
         private IDamager _lastDamager = null;
         private int LastHitFrame
@@ -57,53 +57,48 @@ namespace FlameOfTheLost
         // --- Unity Callbacks ---
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (this.HPController == null || this.HPController.IsDead) return;
+            if (this.HPController == null || this.HPController.IsDead || this.HPController.IsDeathDisabled) return;
             if (!(this.HPController is IDamageable targetDamageable)) return;
             if (!other.TryGetComponent<IDamager>(out var damagerObj)) return;
 
-            // Root GameObject representing the target (usually the character root)
             CharacterRootController target = this.CharacterRootController;
 
-            // Character Faction filter
+            // a. Faction validation
             var damager = damagerObj;
+
             DamageDealingHandler damageDealingHandler = damager as DamageDealingHandler;
             if (damageDealingHandler != null && !damageDealingHandler.CanHit(targetDamageable)) return;
 
-            // Hit invulnerability check (e.g., dodging)
-            // IMPORTANT:
-            // This must happen before TryRegisterHitTarget and NotifyHitConfirmed.
-            // Otherwise dodge would still consume the hitbox and trigger on-hit status effects.
-            if (this.ShouldAvoidIncomingHit())
-            {
-                return;
-            }
+            // b. Hit invulnerability
+            if (this.ShouldAvoidIncomingHit()) return;
 
-            // Check if already processed this attacker (This is not the main protection, which is done by HitboxController)
+            // c. Duplicate-frame protection
             if (Time.frameCount == this.LastHitFrame && System.Object.ReferenceEquals(this.LastDamager, damager)) return;
 
-            // If this collider is a hitbox, enforce "once per target per enable window"
+            // d. Once-per-target hitbox registration
             if (other.TryGetComponent<HitboxController>(out var hitboxController))
             {
-                if (!hitboxController.TryRegisterHitTarget(target))
-                {
-                    return; // already hit this target (or hitbox is single-target and already consumed)
-                }
+                if (!hitboxController.TryRegisterHitTarget(target)) return;
             }
 
             this.LastHitFrame = Time.frameCount;
             this.LastDamager = damager;
 
-            // Interrupt victim's active attack window.
-            // This happens only after the incoming hit has passed validation,
-            // invulnerability, duplicate-frame protection, and hitbox registration.
-            this.CombatController?.OnAttackWindowInterrupt();
+            // Capture the state before the incoming hit.
+            bool wasRebirthing = this.HPController.IsRebirthing;
 
-            // Direction = from damager origin to this
+            // e. Interrupt existing outgoing attacks.
+            if (this.HPController.IsAlive)
+            {
+                this.CombatController?.OnAttackWindowInterrupt();
+            }
+
+            // f. Calculate knockback direction.
             Vector2 direction = damager.OriginTransform != null
                 ? (this.transform.position - damager.OriginTransform.position).normalized
                 : Vector2.zero;
 
-            // Apply damage 
+            // g. Apply incoming damage.
             if (!this.IgnoreDamageReceived)
             {
                 CharacterDeathCauseEntry deathCause = CharacterDeathCauseGenerationUtility.FromDamageSource
@@ -115,39 +110,36 @@ namespace FlameOfTheLost
                 );
 
                 int damageAmount = damager.EffectiveDamageAmount;
+
                 targetDamageable.TakeDamage(damageAmount, deathCause);
 
-                this.OnDamageApplied?.Invoke
+                var damageAppliedContext = new DamageAppliedContext
                 (
-                    new DamageAppliedContext
-                    (
-                        attacker: damager.SourceCharacter,
-                        victim: this.CharacterRootController,
-                        damageAmount: damageAmount
-                    )
+                    attacker: damager.SourceCharacter,
+                    victim: this.CharacterRootController,
+                    damageAmount: damageAmount
                 );
+                this.OnDamageApplied?.Invoke(damageAppliedContext);
             }
 
-            // Apply knockback
-            if (!this.IgnoreKnockbackReceived)
+            // h. Apply knockback.
+            // Suppress knockback if this hit initiated or interrupted Rebirth.
+            if (!this.IgnoreKnockbackReceived && !wasRebirthing && !this.HPController.IsRebirthing)
             {
                 this.KnockbackHandler?.ApplyKnockback(direction, damager.EffectiveKnockbackForce);
             }
 
-            //Debug.Log($"[DRH] ENTER: other={other.name} (path={other.transform.GetHierarchyPath()}) " +
-            //          $"this={this.name} (path={this.transform.GetHierarchyPath()})");
-
-            // Notify resource-resolution & skill status effect application handlers on the ATTACK collider (melee/projectile hitbox)
+            // i. Notify hit confirmation.
             if (hitboxController != null)
             {
                 hitboxController.NotifyHitConfirmed
                 (
-                    target: target, 
+                    target: target,
                     characterTarget: target
                 );
             }
 
-            // Notify damager
+            // j. Notify the damager.
             damageDealingHandler?.OnSuccessfulHit();
         }
 
@@ -173,10 +165,13 @@ namespace FlameOfTheLost
         // --- Helpers ---
         private bool ShouldAvoidIncomingHit()
         {
-            return this.HitInvulnerabilityProvider != null &&
-                   this.HitInvulnerabilityProvider.IsHitInvulnerable;
+            // Rebirthing characters cannot evade incoming attacks.
+            if (this.HPController != null && this.HPController.IsRebirthing) return false;
+
+            return this.HitInvulnerabilityProvider != null && this.HitInvulnerabilityProvider.IsHitInvulnerable;
         }
 
+        // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
             base.CacheInternalReferences();

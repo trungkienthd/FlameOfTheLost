@@ -187,29 +187,34 @@ namespace FlameOfTheLost
         protected virtual void TickStatPeriodic(float dt)
         {
             if (dt <= 0f) return;
+            if (this.IsDeathDisabled) return;
+
             if (_runtimeStatPeriodicStreams == null || this.RuntimeStatPeriodicStreams.Count == 0) return;
 
             for (int i = 0; i < this.RuntimeStatPeriodicStreams.Count; i++)
             {
                 var stream = this.RuntimeStatPeriodicStreams[i];
-                if (stream == null) continue;
 
-                // Accumulate
+                if (stream == null) continue;
+                if (stream.TickInterval <= 0f) continue;
+
+                // Accumulate.
                 stream.Accumulator += dt;
 
-                // Tick as needed
+                // Tick as needed.
                 while (stream.Accumulator >= stream.TickInterval)
                 {
                     stream.Accumulator -= stream.TickInterval;
 
                     float rawTick = stream.TickAmountPerSecond * stream.TickInterval;
+
                     int tickAmount = Mathf.CeilToInt(rawTick);
                     if (tickAmount <= 0) continue;
 
-                    // Route to subclass-specific application (existing logic)
                     this.ApplyStatPeriodicTick(stream.StatPeriodicContribution, tickAmount, stream.Source);
 
-
+                    // A periodic tick may confirm permanent death.
+                    if (this.IsDeathDisabled) return;
                 }
             }
         }

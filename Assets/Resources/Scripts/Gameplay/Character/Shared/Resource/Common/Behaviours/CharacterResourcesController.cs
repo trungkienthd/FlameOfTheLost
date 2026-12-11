@@ -88,8 +88,20 @@ namespace FlameOfTheLost
                     break;
             }
 
+            // Paying a lethal HP cost may have changed the life state.
+            if (this.IsDeathDisabled || this.HP.IsDead)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsDead, runtimeCost);
+            }
+
+            if (this.HP.IsIncapacitated)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsIncapacitated, runtimeCost);
+            }
+
             return gate;
         }
+
         //      1a. Overload without reservation handle output
         public ResourceGateResponseRecord TryPayCost(ResourceCostEntry baseCost) => this.TryPayCost(baseCost, out _);
 
@@ -107,8 +119,11 @@ namespace FlameOfTheLost
             if (reservationID < 0) return false;
             if (!this.ReservationRecords.TryGetValue(reservationID, out var record)) return false;
 
-            this.RefundReservedCost(record, refundRatio);
+            // Remove before publishing resource restoration callbacks.
             this.ReservationRecords.Remove(reservationID);
+
+            this.RefundReservedCost(record, refundRatio);
+
             return true;
         }
 

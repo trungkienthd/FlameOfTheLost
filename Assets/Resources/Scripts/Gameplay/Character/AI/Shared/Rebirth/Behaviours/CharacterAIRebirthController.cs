@@ -86,10 +86,11 @@ namespace FlameOfTheLost
             _rebirthStartTime = Time.time;
             _rebirthEndTime = Time.time + this.Config.RebirthDuration;
 
-            // Cancel outgoing combat activities.
-            this.CharacterRootController.CombatController?.OnAttackWindowInterrupt();
+            CharacterIncapacitationUtility.SuspendCharacterSystems(this.CharacterRootController);
 
-            // Immediately remove existing movement velocity.
+            if (!this.IsRebirthing) return;
+
+            // Defensive Rigidbody cleanup.
             Rigidbody2D body = this.CharacterRootController.Rigidbody2D;
             if (body != null)
             {
@@ -127,16 +128,20 @@ namespace FlameOfTheLost
         {
             if (!this.IsRebirthing) return;
 
-            if (this.Config == null)
+            CharacterAIRebirthConfig config = this.Config;
+
+            if (config == null)
             {
                 this.HPController.Kill(this.InitialDeathCause);
                 return;
             }
 
-            int restoredHP = this.Config.GetRestoredHP(this.HPController.MaxValue);
+            int completingAttempt = this.RebirthCount;
 
-            // Restore secondary resources before resuming AI activities.
-            if (this.Config.RestoreStamina)
+            int restoredHP = config.GetRestoredHP(this.HPController.MaxValue);
+
+            // a. Restore Stamina.
+            if (config.RestoreStamina)
             {
                 StaminaController stamina = this.CharacterRootController.StaminaController;
                 if (stamina != null)
@@ -145,7 +150,10 @@ namespace FlameOfTheLost
                 }
             }
 
-            if (this.Config.RestoreFP)
+            if (!this.IsRebirthing || this.RebirthCount != completingAttempt) return;
+
+            // b. Restore FP.
+            if (config.RestoreFP)
             {
                 FPController fp = this.CharacterRootController.FPController;
                 if (fp != null)
@@ -154,10 +162,35 @@ namespace FlameOfTheLost
                 }
             }
 
-            if (!this.HPController.TryCompleteRebirth(restoredHP)) return;
+            if (!this.IsRebirthing || this.RebirthCount != completingAttempt) return;
 
+            // c. Restore HP and establish the Alive state.
+            bool completed = this.HPController.TryCompleteRebirth(restoredHP);
+
+            // A callback may have initiated another Rebirth attempt.
+            if (this.RebirthCount != completingAttempt) return;
+
+            if (!completed)
+            {
+                if (this.IsRebirthing)
+                {
+                    Debug.LogError($"[{this.CharacterName}.{nameof(CharacterAIRebirthController)}] Failed to complete an active Rebirth.", this);
+
+                    this.HPController.Kill(this.InitialDeathCause);
+                }
+
+                return;
+            }
+
+            // d. Clear the completed attempt's runtime information.
             this.ResetRebirthRuntime(resetCount: false);
 
+            // e. Resume suspended character systems.
+            CharacterIncapacitationUtility.ResumeCharacterSystems(this.CharacterRootController);
+
+            if (!this.HPController.IsAlive || this.RebirthCount != completingAttempt) return;
+
+            // f. Publish successful Rebirth.
             this.OnRebirthCompleted?.Invoke();
         }
 
