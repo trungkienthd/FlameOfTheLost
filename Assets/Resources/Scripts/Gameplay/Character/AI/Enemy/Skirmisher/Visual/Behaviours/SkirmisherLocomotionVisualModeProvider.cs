@@ -3,7 +3,9 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterBehaviourControllerBase, ICharacterLocomotionVisualModeProvider, ICharacterRefreshable
+    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterBehaviourControllerBase,
+        ICharacterLocomotionVisualModeProvider,
+        ICharacterRefreshable
     {
         // --- References ---
         private SkirmisherEnemyBrainController SkirmisherEnemyBrainController
@@ -29,6 +31,7 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterLocomotionMode _alertMode             = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _chasingMode           = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _strafingMode          = CharacterLocomotionMode.Alert;
+        [SerializeField] private CharacterLocomotionMode _preAttackMode         = CharacterLocomotionMode.PreAttack;
         [SerializeField] private CharacterLocomotionMode _normalAttackingMode   = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _specialAttackingMode  = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _recoveringMode        = CharacterLocomotionMode.Alert;
@@ -40,6 +43,7 @@ namespace FlameOfTheLost
         private CharacterLocomotionMode AlertMode               => _alertMode;
         private CharacterLocomotionMode ChasingMode             => _chasingMode;
         private CharacterLocomotionMode StrafingMode            => _strafingMode;
+        private CharacterLocomotionMode PreAttackMode           => _preAttackMode;
         private CharacterLocomotionMode NormalAttackingMode     => _normalAttackingMode;
         private CharacterLocomotionMode SpecialAttackingMode    => _specialAttackingMode;
         private CharacterLocomotionMode RecoveringMode          => _recoveringMode;
@@ -75,10 +79,12 @@ namespace FlameOfTheLost
         {
             return this.CurrentResolvedMode;
         }
+
         public CharacterCarryItemType GetCarryItemType()
         {
             return CharacterCarryItemType.None;
         }
+
         public LightSourceType GetLightSourceType()
         {
             return LightSourceType.None;
@@ -86,6 +92,7 @@ namespace FlameOfTheLost
 
         //  2. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 92;
+
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.CurrentResolvedMode = this.IdleMode;
@@ -114,12 +121,14 @@ namespace FlameOfTheLost
                 SkirmisherEnemyState.Alert              => this.AlertMode,
                 SkirmisherEnemyState.Chasing            => this.ChasingMode,
                 SkirmisherEnemyState.Strafing           => this.StrafingMode,
+                SkirmisherEnemyState.PreAttack          => this.PreAttackMode,
                 SkirmisherEnemyState.NormalAttacking    => this.NormalAttackingMode,
                 SkirmisherEnemyState.SpecialAttacking   => this.SpecialAttackingMode,
                 SkirmisherEnemyState.Recovering         => this.RecoveringMode,
                 SkirmisherEnemyState.Retreating         => this.RetreatingMode,
                 SkirmisherEnemyState.Returning          => this.ReturningMode,
                 SkirmisherEnemyState.Dead               => this.DeadMode,
+
                 _ => this.IdleMode,
             };
         }

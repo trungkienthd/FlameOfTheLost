@@ -22,9 +22,11 @@ namespace FlameOfTheLost
         //  3. Normal Attack
         [Header("Normal Attack")]
         [SerializeField] private AttackSide _normalAttackSide = AttackSide.Left;
+        [SerializeField, Min(0f)] private float _normalPreAttackDuration = 0.4f;
         [SerializeField, Min(0f)] private float _normalAttackStateDuration = 0.7f;
         [SerializeField, Min(0f)] private float _normalAttackRecoveryDuration = 0.5f;
         public AttackSide NormalAttackSide => _normalAttackSide;
+        public float NormalPreAttackDuration => _normalPreAttackDuration;
         public float NormalAttackStateDuration => _normalAttackStateDuration;
         public float NormalAttackRecoveryDuration => _normalAttackRecoveryDuration;
 
@@ -37,8 +39,10 @@ namespace FlameOfTheLost
 
         //  4. Special Attack
         [Header("Special Attack")]
+        [SerializeField, Min(0f)] private float _specialPreAttackDuration = 0.75f;
         [SerializeField, Min(0f)] private float _specialAttackStateDuration = 1f;
         [SerializeField, Min(0f)] private float _specialAttackRecoveryDuration = 0.9f;
+        public float SpecialPreAttackDuration => _specialPreAttackDuration;
         public float SpecialAttackStateDuration => _specialAttackStateDuration;
         public float SpecialAttackRecoveryDuration => _specialAttackRecoveryDuration;
 
@@ -53,6 +57,8 @@ namespace FlameOfTheLost
 #if UNITY_EDITOR
         private void OnValidate()
         {
+            _maxAttackDecisionInterval = Mathf.Max(this.MinAttackDecisionInterval, this.MaxAttackDecisionInterval);
+
             _normalAttackMaximumDistance    = Mathf.Max(this.NormalAttackMinimumDistance,   this.NormalAttackMaximumDistance);
             _specialAttackMaximumDistance   = Mathf.Max(this.SpecialAttackMinimumDistance,  this.SpecialAttackMaximumDistance);
         }
@@ -73,6 +79,12 @@ namespace FlameOfTheLost
         public float GetRandomAttackDecisionInterval()
         {
             return Random.Range(this.MinAttackDecisionInterval, Mathf.Max(this.MinAttackDecisionInterval, this.MaxAttackDecisionInterval));
+        }
+
+        //  3. PreAttack Duration
+        public float GetPreAttackDuration(bool useSpecial)
+        {
+            return Mathf.Max(0f, useSpecial ? this.SpecialPreAttackDuration : this.NormalPreAttackDuration);
         }
     }
 }

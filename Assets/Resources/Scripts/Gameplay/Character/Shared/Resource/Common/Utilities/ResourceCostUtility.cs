@@ -8,6 +8,16 @@ namespace FlameOfTheLost
         // cooldownCheck: () => true if the skill is currently on cooldown
         public static ResourceGateResponseRecord Check(ICharacterResourcesGateContext context, ResourceCostEntry resourceCost)
         {
+            if (context.HP.IsDead || context.HP.IsDeathDisabled)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsDead);
+            }
+
+            if (context.HP.IsIncapacitated)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsIncapacitated);
+            }
+
             // Compute cost (percent-of-max -> flat)
             var runtimeCost = ResourceCostUtility.GetRuntimeResourceCost(resourceCost, context.HP.MaxValue, context.FP.MaxValue, context.Stamina.MaxValue);
 
@@ -17,12 +27,10 @@ namespace FlameOfTheLost
             // Stamina check: strict reserve + affordability
             if (runtimeCost.StaminaCost > 0)
             {
-                if (context.Stamina.CurrentValue < runtimeCost.StaminaCost)
-                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughStamina, runtimeCost);
+                if (context.Stamina.CurrentValue < runtimeCost.StaminaCost) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughStamina, runtimeCost);
 
                 // Authoritative check (includes SE scaling + reserve enforcement inside StaminaController)
-                if (!context.Stamina.CanSpendCost(runtimeCost.StaminaCost))
-                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.ReserveWouldBreakMinStamina, runtimeCost);
+                if (!context.Stamina.CanSpendCost(runtimeCost.StaminaCost)) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.ReserveWouldBreakMinStamina, runtimeCost);
             }
 
             // FP check: affordability
@@ -34,12 +42,10 @@ namespace FlameOfTheLost
             // HP check: affordability + self-kill rule
             if (runtimeCost.HPCost > 0)
             {
-                if (context.HP.CurrentValue < runtimeCost.HPCost)
-                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughHP, runtimeCost);
+                if (context.HP.CurrentValue < runtimeCost.HPCost) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.NotEnoughHP, runtimeCost);
 
                 int hpAfterCost = context.HP.CurrentValue - runtimeCost.HPCost;
-                if (hpAfterCost <= 0 && !runtimeCost.AllowSelfKillWithHPCost)
-                    return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.WouldSelfKill, runtimeCost);
+                if (hpAfterCost <= 0 && !runtimeCost.AllowSelfKillWithHPCost) return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.WouldSelfKill, runtimeCost);
             }
 
             return ResourceCostUtility.GetAcceptedGateResponse(runtimeCost);

@@ -85,7 +85,7 @@ namespace FlameOfTheLost
         //  6. Status Effect Stat Periodic
         public override StatusEffectStatPeriodicTarget Target => StatusEffectStatPeriodicTarget.Stamina;
 
-        //  7. Events
+        // --- Events ---
         public event Action<bool> OnFatigueStateChanged; // (isFatigued)
 
         // --- Unity Callbacks ---
@@ -101,12 +101,18 @@ namespace FlameOfTheLost
         }
         protected override void Update()
         {
+            if (this.IsDeathDisabled) return;
+
+            if (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated) return;
+
             base.Update();
+
+            if (this.IsDeathDisabled) return;
 
             this.TickRegen(Time.deltaTime);
         }
 
-        // --- Public APIs
+        // --- Public APIs ---
         //  1.1 Computes the "effective" regen parameters given base values + status effect modifiers
         public float EffectiveStaminaRegenRate => Mathf.Max(0f, this.StaminaRegenRate + this.StaminaRegenRateAdditiveFlat);
         //  1.2. Computes the "effective" regen delay given base value + status effect modifiers
@@ -115,6 +121,9 @@ namespace FlameOfTheLost
         //  2. Computes the "effective" stamina cost given the base cost: Cost = ceil( baseCost * multiplier + additiveFlat ), clamped to >= 0. True if spending cost would not violate reserve.
         public override bool CanSpendCost(int baseCostValue)
         {
+            if (this.IsDeathDisabled) return false;
+            if (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated) return false;
+
             int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
 
             // Reserve can be fractional, stamina is int

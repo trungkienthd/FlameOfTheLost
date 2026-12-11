@@ -9,6 +9,7 @@ namespace FlameOfTheLost
         Chasing           = 3,
         Strafing          = 4,
 
+        PreAttack         = 11,
         NormalAttacking   = 5,
         SpecialAttacking  = 6,
         Recovering        = 7,

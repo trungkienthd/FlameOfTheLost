@@ -7,11 +7,11 @@ namespace FlameOfTheLost
         // --- Data / Configs ---
         //  1. Skirmisher AI
         [Header("Skirmisher Config (Data)")]
-        [SerializeField] private SkirmisherEnemyRoamingConfig _roamingConfig;
-        [SerializeField] private SkirmisherEnemyEngagementConfig _engagementConfig;
-        [SerializeField] private SkirmisherEnemyPositioningConfig _positioningConfig;
-        [SerializeField] private SkirmisherEnemyCombatConfig _combatConfig;
-        [SerializeField] private SkirmisherEnemyRetreatConfig _retreatConfig;
+        [SerializeField] private SkirmisherEnemyRoamingConfig       _roamingConfig;
+        [SerializeField] private SkirmisherEnemyEngagementConfig    _engagementConfig;
+        [SerializeField] private SkirmisherEnemyPositioningConfig   _positioningConfig;
+        [SerializeField] private SkirmisherEnemyCombatConfig        _combatConfig;
+        [SerializeField] private SkirmisherEnemyRetreatConfig       _retreatConfig;
         public SkirmisherEnemyRoamingConfig RoamingConfig
         {
             get => _roamingConfig;
@@ -40,7 +40,7 @@ namespace FlameOfTheLost
 
         // --- Runtime ---
         //  1. Runtime AI State
-        [Header("AI State (Runtime)")]
+        [Header("Runtime - AI State")]
         [SerializeField] private SkirmisherEnemyState _currentAIState = SkirmisherEnemyState.Idle;
         [SerializeField] private float _stateEnterTime;
         public SkirmisherEnemyState CurrentAIState
@@ -57,7 +57,7 @@ namespace FlameOfTheLost
         public float StateElapsedTime => Time.time - this.StateEnterTime;
 
         //  2. Home Area
-        [Header("Home Area (Runtime)")]
+        [Header("Runtime - Home Area")]
         [SerializeField] private TerritorialEnemyHomeAreaEntry _homeAreaEntry;
         public TerritorialEnemyHomeAreaEntry HomeAreaEntry
         {
@@ -66,7 +66,7 @@ namespace FlameOfTheLost
         }
 
         //  3. Engagement Runtime
-        [Header("Engagement (Runtime)")]
+        [Header("Runtime - Engagement")]
         [SerializeField] private CharacterRootController _engagedTarget;
         [SerializeField] private float _engagementStartTime;
         [SerializeField] private float _lastTargetDetectedTime;
@@ -88,27 +88,35 @@ namespace FlameOfTheLost
         }
 
         // 4. Roaming
-        [Header("Roaming (Runtime)")]
+        [Header("Runtime - Roaming")]
         [SerializeField] private float _nextRoamPhaseTime;
         [SerializeField] private Vector2 _roamMoveDirection;
 
         // 5. Positioning
-        [Header("Positioning (Runtime)")]
+        [Header("RUntime - Positioning")]
         [SerializeField] private int _strafeDirection = 1;
         [SerializeField] private float _nextStrafePhaseTime;
 
         // 6. Combat
-        [Header("Combat (Runtime)")]
+        [Header("Runtime - Combat")]
         [SerializeField] private float _nextAttackDecisionTime;
         [SerializeField] private float _attackStateEndTime;
         [SerializeField] private float _recoveryStateEndTime;
 
+        //      6.1. PreAttack
+        [Header("Runtime - PreAttack")]
+        [SerializeField] private bool _pendingSpecialAttack;
+        [SerializeField] private float _preAttackStateEndTime;
+        private RuntimeWeapon _pendingAttackWeapon;
+        public bool IsPreparingAttack => this.CurrentAIState == SkirmisherEnemyState.PreAttack;
+        public bool IsPreparingSpecialAttack => this.IsPreparingAttack && _pendingSpecialAttack;
+
         // 7. Retreat
-        [Header("Retreat (Runtime)")]
+        [Header("Runtime - Retreat")]
         [SerializeField] private float _retreatEndTime;
 
         // 8. Returning
-        [Header("Returning (Runtime)")]
+        [Header("Runtime - Returning")]
         [SerializeField] private bool _hasHomeReturnPoint;
         [SerializeField] private Vector2 _homeReturnPoint;
 
@@ -189,6 +197,12 @@ namespace FlameOfTheLost
         {
             if (this.CurrentAIState == nextState) return;
 
+            // Clear the pending attack whenever PreAttack is exited.
+            if (this.CurrentAIState == SkirmisherEnemyState.PreAttack)
+            {
+                this.ResetPreAttackRuntime();
+            }
+
             this.CurrentAIState = nextState;
             this.StateEnterTime = Time.time;
 
@@ -206,6 +220,10 @@ namespace FlameOfTheLost
 
                 case SkirmisherEnemyState.Strafing:
                     this.BeginStrafingPhase();
+                    break;
+
+                case SkirmisherEnemyState.PreAttack:
+                    this.FaceEngagedTarget();
                     break;
 
                 case SkirmisherEnemyState.Retreating:
@@ -245,6 +263,14 @@ namespace FlameOfTheLost
                 return;
             }
 
+            // PreAttack must retain its original engagement.
+            // Do not acquire another target during preparation.
+            if (this.CurrentAIState == SkirmisherEnemyState.PreAttack && this.EngagedTarget == null)
+            {
+                this.SetAIState(SkirmisherEnemyState.Returning);
+                return;
+            }
+
             // Resolve the existing engagement or acquire a new target.
             if (this.EngagedTarget != null)
             {
@@ -272,7 +298,7 @@ namespace FlameOfTheLost
                 }
             }
 
-            // Retreat takes priority over normal positioning/combat.
+            // Retreat takes priority over positioning and PreAttack.
             if (this.EngagedTarget != null && this.CurrentAIState != SkirmisherEnemyState.Retreating && this.ShouldRetreat())
             {
                 this.SetAIState(SkirmisherEnemyState.Retreating);
@@ -298,6 +324,10 @@ namespace FlameOfTheLost
 
                 case SkirmisherEnemyState.Strafing:
                     this.HandleStrafingState();
+                    break;
+
+                case SkirmisherEnemyState.PreAttack:
+                    this.HandlePreAttackState();
                     break;
 
                 case SkirmisherEnemyState.Retreating:
@@ -542,66 +572,188 @@ namespace FlameOfTheLost
         }
 
         // 8. Combat
+        //      8.1. Attack Selection
         private void TryBeginAttack()
         {
-            if (this.EngagedTarget == null) return;
-
-            if (this.CombatController == null || this.CombatLoadoutController == null) return;
-
-            if (this.EnemyInputHandler == null) return;
-            if (this.EnemyInputHandler.IsDeathDisabled || this.EnemyInputHandler.IsHitSequenceInputBlocked) return;
-
-            if (this.CharacterRootController.DodgeController != null && this.CharacterRootController.DodgeController.ShouldBlockOtherInputs) return;
-
-            if (this.CombatController.IsInAttackWindow) return;
+            if (!this.CanPrepareAttack()) return;
 
             RuntimeWeapon weapon = this.CombatLoadoutController.ActiveEquippedRuntimeWeapon;
             if (weapon == null || weapon.Profile == null) return;
 
             float distance = this.GetDirectionToEngagedTarget().magnitude;
 
-            bool canNormalAttack    = weapon.NormalSkill        != null && !this.CombatController.IsAttackLocked        && this.CombatConfig.IsNormalAttackInRange(distance);
-            bool canSpecialAttack   = weapon.ActiveSpecialSkill != null && !this.CombatController.IsSpecialAttackLocked && this.CombatConfig.IsSpecialAttackInRange(distance);
+            bool canNormalAttack = this.CanUseSelectedAttack( weapon, false, distance);
+            bool canSpecialAttack = this.CanUseSelectedAttack(weapon, true, distance);
 
-            int normalWeight    = canNormalAttack   ? this.CombatConfig.NormalAttackWeight  : 0;
-            int specialWeight   = canSpecialAttack  ? this.CombatConfig.SpecialAttackWeight : 0;
+            int normalWeight = canNormalAttack
+                ? this.CombatConfig.NormalAttackWeight
+                : 0;
+
+            int specialWeight = canSpecialAttack
+                ? this.CombatConfig.SpecialAttackWeight
+                : 0;
 
             int totalWeight = normalWeight + specialWeight;
             if (totalWeight <= 0) return;
 
             bool chooseSpecial = Random.Range(0, totalWeight) >= normalWeight;
 
+            this.BeginPreAttackPhase(weapon, chooseSpecial);
+        }
+        private bool CanPrepareAttack()
+        {
+            if (!this.IsValidEngagementTarget(this.EngagedTarget)) return false;
+
+            if (this.CombatController == null || this.CombatLoadoutController == null) return false;
+            if (this.EnemyInputHandler == null) return false;
+            if (this.EnemyInputHandler.IsDeathDisabled || this.EnemyInputHandler.IsHitSequenceInputBlocked) return false;
+            if (this.CharacterRootController.DodgeController != null && this.CharacterRootController.DodgeController.ShouldBlockOtherInputs) return false;
+            if (this.CombatController.IsInAttackWindow) return false;
+
+            return true;
+        }
+        private bool CanUseSelectedAttack(RuntimeWeapon weapon, bool useSpecial, float distance)
+        {
+            if (weapon == null || weapon.Profile == null) return false;
+            if (this.CombatController == null) return false;
+
+            if (useSpecial)
+            {
+                return weapon.ActiveSpecialSkill != null
+                    && !this.CombatController.IsSpecialAttackLocked
+                    && this.CombatConfig.IsSpecialAttackInRange(distance);
+            }
+
+            return weapon.NormalSkill != null
+                && !this.CombatController.IsAttackLocked
+                && this.CombatConfig.IsNormalAttackInRange(distance);
+        }
+
+        //      8.2. PreAttack
+        private void BeginPreAttackPhase(RuntimeWeapon weapon, bool useSpecial)
+        {
             this.StopMoving();
             this.FaceEngagedTarget();
 
-            // CombatController remains authoritative over resource, projectile, animation, and status-effect requirements.
-            if (this.TryStartSelectedAttack(chooseSpecial)) return;
-
-            // Try the other eligible attack once if the chosen one fails.
-            if (chooseSpecial && normalWeight > 0)
+            float duration = this.CombatConfig.GetPreAttackDuration(useSpecial);
+            // A zero-duration PreAttack preserves immediate execution.
+            if (duration <= 0f)
             {
-                this.TryStartSelectedAttack(false);
+                this.TryStartSelectedAttack(useSpecial);
+                return;
             }
-            else if (!chooseSpecial && specialWeight > 0)
+
+            _pendingAttackWeapon = weapon;
+            _pendingSpecialAttack = useSpecial;
+            _preAttackStateEndTime = Time.time + duration;
+
+            this.SetAIState(SkirmisherEnemyState.PreAttack);
+        }
+        private void HandlePreAttackState()
+        {
+            this.StopMoving();
+
+            if (!this.IsValidEngagementTarget(this.EngagedTarget))
             {
-                this.TryStartSelectedAttack(true);
+                this.SetAIState(SkirmisherEnemyState.Returning);
+                return;
+            }
+
+            this.FaceEngagedTarget();
+
+            // Interrupt preparation if combat inputs become blocked.
+            if (!this.CanPrepareAttack())
+            {
+                this.CancelPreAttack();
+                return;
+            }
+
+            RuntimeWeapon currentWeapon = this.CombatLoadoutController.ActiveEquippedRuntimeWeapon;
+            if (currentWeapon == null || currentWeapon != _pendingAttackWeapon)
+            {
+                this.CancelPreAttack();
+                return;
+            }
+
+            float distance = this.GetDirectionToEngagedTarget().magnitude;
+
+            // Revalidate the selected attack throughout preparation.
+            if (!this.CanUseSelectedAttack(currentWeapon, _pendingSpecialAttack, distance))
+            {
+                this.CancelPreAttack();
+                return;
+            }
+
+            if (Time.time < _preAttackStateEndTime) return;
+
+            // Cache the selection before changing state.
+            bool useSpecial = _pendingSpecialAttack;
+
+            if (!this.TryStartSelectedAttack(useSpecial))
+            {
+                this.CancelPreAttack();
             }
         }
+        private void CancelPreAttack()
+        {
+            if (!this.IsValidEngagementTarget(this.EngagedTarget))
+            {
+                this.SetAIState(SkirmisherEnemyState.Returning);
+                return;
+            }
+
+            float distance = this.GetDirectionToEngagedTarget().magnitude;
+
+            SkirmisherEnemyState nextState = distance > this.PositioningConfig.MaximumCombatDistance
+                ? SkirmisherEnemyState.Chasing
+                : SkirmisherEnemyState.Strafing;
+
+            this.SetAIState(nextState);
+        }
+        private void ResetPreAttackRuntime()
+        {
+            _pendingAttackWeapon = null;
+            _pendingSpecialAttack = false;
+            _preAttackStateEndTime = 0f;
+        }
+
+        //      8.3. Attack Execution
         private bool TryStartSelectedAttack(bool useSpecial)
         {
-            bool started = useSpecial
+            if (!this.CanPrepareAttack()) return false;
+
+            RuntimeWeapon weapon = this.CombatLoadoutController.ActiveEquippedRuntimeWeapon;
+
+            float distance = this.GetDirectionToEngagedTarget().magnitude;
+
+            if (!this.CanUseSelectedAttack(weapon, useSpecial, distance)) return false;
+
+            this.StopMoving();
+            this.FaceEngagedTarget();
+
+            // CombatController remains authoritative over resource, projectile, animation and status-effect requirements.
+            bool started = useSpecial 
                 ? this.CombatController.TryDoSpecialAttack(this.CombatConfig.NormalAttackSide)
                 : this.CombatController.TryDoNormalAttack(this.CombatConfig.NormalAttackSide);
 
             if (!started) return false;
 
-            _attackStateEndTime = Time.time + (useSpecial ? this.CombatConfig.SpecialAttackStateDuration : this.CombatConfig.NormalAttackStateDuration);
+            float attackDuration = useSpecial
+                ? this.CombatConfig.SpecialAttackStateDuration
+                : this.CombatConfig.NormalAttackStateDuration;
 
-            SkirmisherEnemyState state = useSpecial ? SkirmisherEnemyState.SpecialAttacking : SkirmisherEnemyState.NormalAttacking;
-            this.SetAIState(state);
+            _attackStateEndTime = Time.time + attackDuration;
+
+            SkirmisherEnemyState nextState = useSpecial
+                ? SkirmisherEnemyState.SpecialAttacking
+                : SkirmisherEnemyState.NormalAttacking;
+
+            this.SetAIState(nextState);
 
             return true;
         }
+
+        //      8.4. Attacking
         private void HandleAttackingState()
         {
             this.StopMoving();
@@ -810,6 +962,8 @@ namespace FlameOfTheLost
             _attackStateEndTime = 0f;
             _recoveryStateEndTime = 0f;
 
+            this.ResetPreAttackRuntime();
+
             _retreatEndTime = 0f;
 
             _homeReturnPoint = Vector2.zero;
@@ -830,6 +984,7 @@ namespace FlameOfTheLost
             base.OnBrainDeathDisabled(context);
 
             this.EndEngagement();
+            this.ResetPreAttackRuntime();
 
             this.CurrentAIState = SkirmisherEnemyState.Dead;
             this.StateEnterTime = Time.time;

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b02f93990775ed4469b952e04ce61940, type: 3}
   m_Name: UnqCbt_Chr_NPC_SirAldric
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SirAldricCombatConfig
-  _oathboundStrike: {fileID: 0}
-  _guardiansResolve: {fileID: 0}
+  _oathboundStrike: {fileID: 11400000, guid: 779ea573f1e883e46a144671514121a2, type: 2}
+  _guardiansResolve: {fileID: 11400000, guid: 64f081fa630712b40b1c2cbee12f0c28, type: 2}
   _attackSide: 0
   _detectionRadius: 5
   _maximumDistanceFromPlayer: 7
@@ -41,4 +41,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   _dodgeSafetyRadius: 0.3
-  _attackDodgeConfig: {fileID: 0}
+  _attackDodgeConfig: {fileID: 11400000, guid: a7a83b78ea39de843a37434b48e1c6ab, type: 2}

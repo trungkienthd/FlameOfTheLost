@@ -147,6 +147,10 @@ namespace FlameOfTheLost
         //      2.2. Stage 2: Handle Death Animation Finished
         private void HandleDeathAnimationFinished()
         {
+            if (!this.HasHandledTechnicalDeath) return;
+            if (this.HPController == null) return;
+            if (!this.HPController.IsDead) return;
+
             if (this.HasHandledDeathAnimationFinished) return;
             this.HasHandledDeathAnimationFinished = true;
 

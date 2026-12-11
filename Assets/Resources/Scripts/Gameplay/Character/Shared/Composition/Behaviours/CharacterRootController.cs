@@ -115,6 +115,11 @@ namespace FlameOfTheLost
         [SerializeField] private Collider2D _detectionIdentityCollider;
         public Collider2D DetectionIdentityCollider => _detectionIdentityCollider;
 
+        // --- Runtime ---
+        //  1. Character Life State
+        public bool IsAlive => this.HPController != null && this.HPController.IsAlive;
+        public bool IsIncapacitated => this.HPController != null && this.HPController.IsIncapacitated;
+
         // --- Helpers ---
         protected virtual void CacheCharacterConfigs()
         {

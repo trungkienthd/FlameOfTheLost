@@ -17,10 +17,12 @@ MonoBehaviour:
   _normalAttackWeight: 75
   _specialAttackWeight: 25
   _normalAttackSide: 0
+  _normalPreAttackDuration: 0.55
   _normalAttackStateDuration: 0.8
   _normalAttackRecoveryDuration: 0.75
   _normalAttackMinimumDistance: 1.5
   _normalAttackMaximumDistance: 6
+  _specialPreAttackDuration: 0.9
   _specialAttackStateDuration: 1.15
   _specialAttackRecoveryDuration: 1.25
   _specialAttackMinimumDistance: 2

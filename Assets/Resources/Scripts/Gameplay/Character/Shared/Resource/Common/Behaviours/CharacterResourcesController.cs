@@ -52,6 +52,11 @@ namespace FlameOfTheLost
                 };
             }
 
+            if (this.HP == null || this.HP.IsIncapacitated)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsIncapacitated);
+            }
+
             var gate = ResourceCostUtility.Check(this, baseCost);
             if (!gate.IsAccepted) return gate;
 
@@ -165,8 +170,11 @@ namespace FlameOfTheLost
         private bool TryReserveCost(RuntimeResourceCost runtimeCost, out int reservationID)
         {
             reservationID = -1;
+
+            if (this.IsDeathDisabled || this.HP == null || this.HP.IsIncapacitated) return false;
             if (!runtimeCost.HasAnyCost) return true;
             if (!this.TrySpendCost(runtimeCost)) return false;
+            if (this.IsDeathDisabled || this.HP.IsIncapacitated) return false; // Second check, preventing a new resource reservation from being created after a lethal HP cost has already triggered death.
 
             reservationID = this.NextReservationID++;
             this.ReservationRecords[reservationID] = new ResourceReservationRecord

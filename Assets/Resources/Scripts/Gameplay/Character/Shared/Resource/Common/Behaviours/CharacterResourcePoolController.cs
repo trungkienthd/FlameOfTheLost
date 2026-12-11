@@ -9,9 +9,9 @@ namespace FlameOfTheLost
         IStatusEffectStatModifierAdditiveConsumer, 
         IStatusEffectStatPeriodicConsumer
     {
-        // --- States ---
+        // --- Runtime ---
         //  1. Resource Pool
-        [Header("Resource Pool Settings")]
+        [Header("Runtime - Resource Pool Settings")]
         [SerializeField, Min(0)] private int _currentValue;
         [SerializeField, Min(1)] private int _maxValue = 100;
         public int CurrentValue
@@ -33,7 +33,7 @@ namespace FlameOfTheLost
         }
 
         //  2. Status Effect Stat Modifiers
-        [Header("Status Effects Stat Modifiers (General Cost)")]
+        [Header("Runtime - Status Effects Stat Modifiers (General Cost)")]
         [SerializeField] private float _costMultiplier = 1.0f;
         [SerializeField] private float _costAdditiveFlat = 0f;
         public float CostMultiplier
@@ -59,7 +59,7 @@ namespace FlameOfTheLost
         protected IReadOnlyList<RuntimeStatusEffectStatPeriodicStream> RuntimeStatPeriodicStreams => _runtimeStatPeriodicStreams;
 
         //  4. Death Disable State (Runtime)
-        [Header("Death Disable (Runtime)")]
+        [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
         public bool IsDeathDisabled
         {
@@ -89,7 +89,7 @@ namespace FlameOfTheLost
         }
 
         //  2. Adds immediately (e.g., item, script action). Does not change regen timers.
-        public void Restore(int amount)
+        public virtual void Restore(int amount)
         {
             if (this.IsDeathDisabled) return;
             if (amount <= 0) return;
@@ -208,6 +208,8 @@ namespace FlameOfTheLost
 
                     // Route to subclass-specific application (existing logic)
                     this.ApplyStatPeriodicTick(stream.StatPeriodicContribution, tickAmount, stream.Source);
+
+
                 }
             }
         }

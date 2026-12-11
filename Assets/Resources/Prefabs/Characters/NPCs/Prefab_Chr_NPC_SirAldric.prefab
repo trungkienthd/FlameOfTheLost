@@ -924,6 +924,7 @@ GameObject:
   - component: {fileID: 107233603754461093}
   - component: {fileID: 8630043071671990118}
   - component: {fileID: 4975655909832711067}
+  - component: {fileID: 552803256312642086}
   - component: {fileID: 4730473570714105011}
   - component: {fileID: 7839782539581875375}
   - component: {fileID: 4423883656494615948}
@@ -1102,6 +1103,38 @@ MonoBehaviour:
   _placeholderProfile: {fileID: 11400000, guid: 9bccfb3ed1c911b4884fa840bbc63355, type: 2}
   _locomotionModeProviderBehaviour: {fileID: 0}
   _manualLocomotionMode: 0
+--- !u!114 &552803256312642086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2375685937349814578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fff025781d43ee44a9d873deae0af63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SirAldricLocomotionVisualModeProvider
+  _enableDebugLogs: 0
+  _characterRootController: {fileID: 6865655374679774475}
+  _defaultMode: 0
+  _imprisonedMode: 0
+  _waitingForPlayerMode: 0
+  _followingMode: 0
+  _regroupingMode: 0
+  _conversingMode: 9
+  _assistingPuzzleMode: 0
+  _restingMode: 0
+  _alertMode: 2
+  _chasingMode: 2
+  _positioningMode: 2
+  _normalAttackingMode: 2
+  _specialAttackingMode: 2
+  _recoveringMode: 2
+  _retreatingMode: 2
+  _hostileAlertMode: 2
+  _deadMode: 0
+  _currentResolvedMode: 0
 --- !u!114 &4730473570714105011
 MonoBehaviour:
   m_ObjectHideFlags: 0
