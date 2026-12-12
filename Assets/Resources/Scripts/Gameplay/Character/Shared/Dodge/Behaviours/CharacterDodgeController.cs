@@ -7,7 +7,8 @@ namespace FlameOfTheLost
         ICharacterHitInvulnerabilityProvider,
         IStatusEffectFlagConsumer,
         ICharacterRefreshable,
-        ICharacterDeathDisableable
+        ICharacterDeathDisableable,
+        ICharacterIncapacitationHandler
     {
         // --- References ---
         private Rigidbody2D Rigidbody2D => this.CharacterRootController.Rigidbody2D;
@@ -51,7 +52,7 @@ namespace FlameOfTheLost
             get => _mainColliderWasEnabledBeforeDodge;
             set => _mainColliderWasEnabledBeforeDodge = value;
         }
-        public bool ShouldBlockOtherInputs => this.IsDodging;
+        public bool ShouldBlockOtherInputs => !this.IsDodgeIncapacitated && this.IsDodging;
 
         //  3. Last Resource Gate Result
         public ResourceGateResponseRecord LastDodgeCostGateResponse
@@ -74,24 +75,19 @@ namespace FlameOfTheLost
             get => _ignoreDodgeLock;
             set => _ignoreDodgeLock = value;
         }
-        public bool DodgeBlocked => this.CannotDodge && !this.IgnoreDodgeLock;
+        public bool DodgeBlocked => this.IsDodgeIncapacitated || (this.CannotDodge && !this.IgnoreDodgeLock);
 
-        //  5. ICharacterHitInvulnerabilityProvider implementation
+        // 5. ICharacterHitInvulnerabilityProvider implementation
         public bool IsHitInvulnerable
         {
             get
             {
+                if (this.IsDodgeIncapacitated) return false;
                 if (this.DodgeConfig == null) return false;
 
-                if (this.IsDodging)
-                {
-                    return this.DodgeConfig.IsHitInvulnerableDuringDodge;
-                }
+                if (this.IsDodging) return this.DodgeConfig.IsHitInvulnerableDuringDodge;
 
-                if (this.IsInRecovery)
-                {
-                    return this.DodgeConfig.IsHitInvulnerableDuringRecovery;
-                }
+                if (this.IsInRecovery) return this.DodgeConfig.IsHitInvulnerableDuringRecovery;
 
                 return false;
             }
@@ -105,6 +101,9 @@ namespace FlameOfTheLost
             set => _dodgeRoutine = value;
         }
 
+        // 6.1. Dodge start runtime
+        private bool _isStartingDodge;
+
         //  7. Death Disable
         [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
@@ -114,27 +113,40 @@ namespace FlameOfTheLost
             private set => _isDeathDisabled = value;
         }
 
+        // 8. Life State Restriction
+        public bool IsDodgeIncapacitated => this.IsDeathDisabled || (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated);
+
         // --- Public APIs ---
-        //  1. Dodge
+        //  1. Dodge Action
         public bool TryDodge(Vector2 requestedDirection)
         {
-            if (this.IsDeathDisabled) return false;
+            if (_isStartingDodge) return false;
+            if (this.IsDodgeIncapacitated) return false;
             if (this.DodgeBlocked) return false;
             if (this.DodgeConfig == null) return false;
+
             if (this.DodgeState != CharacterDodgeState.None) return false;
 
             Vector2 dodgeDirection = this.ResolveDodgeDirection(requestedDirection);
             if (dodgeDirection.sqrMagnitude < 0.0001f) return false;
 
-            // Pay immediately before the dodge starts.
-            // If this fails, the dodge does not begin.
-            if (!this.TryPayDodgeCost())
-            {
-                return false;
-            }
+            _isStartingDodge = true;
 
-            this.StartDodge(dodgeDirection);
-            return true;
+            try
+            {
+                if (!this.TryPayDodgeCost()) return false;
+
+                // Resource payment can publish synchronous callbacks.
+                if (this.IsDodgeIncapacitated) return false;
+
+                if (this.DodgeState != CharacterDodgeState.None) return false;
+
+                return this.StartDodge(dodgeDirection);
+            }
+            finally
+            {
+                _isStartingDodge = false;
+            }
         }
         public bool TryDodge()
         {
@@ -166,7 +178,7 @@ namespace FlameOfTheLost
         {
             this.IsDeathDisabled = false;
             this.LastDodgeCostGateResponse = default;
-            this.ClearDodgeState();
+            this.ClearDodgeState(stopRigidbody: true);
         }
 
         //  4. ICharacterDeathDisableable implementation
@@ -175,7 +187,33 @@ namespace FlameOfTheLost
         {
             this.IsDeathDisabled = true;
             this.LastDodgeCostGateResponse = default;
-            this.ClearDodgeState();
+            this.ClearDodgeState(stopRigidbody: true);
+        }
+
+        // 5. ICharacterIncapacitationHandler implementation
+        public int IncapacitationPriority => 40;
+        public void SuspendForIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (this.IsDeathDisabled) return;
+            if (!this.IsDodgeIncapacitated) return;
+
+            this.LastDodgeCostGateResponse = default;
+
+            // Cancel Dodge and Recovery completely.
+            this.ClearDodgeState(stopRigidbody: true);
+        }
+        public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (this.IsDodgeIncapacitated) return;
+
+            this.LastDodgeCostGateResponse = default;
+
+            // Ensure no obsolete Dodge activity survives recovery. Movement Handler already performs its own physical cleanup.
+            this.ClearDodgeState(stopRigidbody: false);
         }
 
         // --- Helpers ---
@@ -232,43 +270,96 @@ namespace FlameOfTheLost
             this.MainColliderWasEnabledBeforeDodge = false;
         }
 
-        private void StartDodge(Vector2 dodgeDirection)
+        private bool StartDodge(Vector2 dodgeDirection)
         {
+            if (this.IsDodgeIncapacitated) return false;
+
             this.ClearDodgeRoutineOnly();
 
             this.CurrentDodgeDirection = dodgeDirection.normalized;
 
-            // Gameplay state should begin immediately when dodge is accepted.
+            // Establish gameplay state before visual presentation.
             this.DodgeState = CharacterDodgeState.Dodging;
 
             this.DisableMainColliderForDodge();
 
-            // Visual should react only after the real dodge has started.
-            if (this.VisualController != null)
+            if (this.IsDodgeIncapacitated || !this.IsDodging)
             {
-                this.VisualController.TriggerDodge(this.CurrentDodgeDirection);
+                this.ClearDodgeState();
+                return false;
             }
 
-            this.DodgeRoutine = this.StartCoroutine(this.CoHandleDodge());
+            // Visual presentation.
+            this.VisualController?.TriggerDodge(this.CurrentDodgeDirection);
+
+            // Visual callbacks may have cancelled the Dodge.
+            if (this.IsDodgeIncapacitated || !this.IsDodging)
+            {
+                this.ClearDodgeState();
+                return false;
+            }
+
+            Coroutine startedRoutine = this.StartCoroutine(this.CoHandleDodge());
+
+            // StartCoroutine executes until its first yield. The Dodge may already have been cancelled.
+            if (this.IsDodgeIncapacitated)
+            {
+                if (startedRoutine != null)
+                {
+                    this.StopCoroutine(startedRoutine);
+                }
+
+                return false;
+            }
+
+            // A zero-duration Dodge and recovery may complete synchronously without yielding.
+            if (this.DodgeState == CharacterDodgeState.None)
+            {
+                this.DodgeRoutine = null;
+                return true;
+            }
+
+            this.DodgeRoutine = startedRoutine;
+
+            return true;
         }
 
         private IEnumerator CoHandleDodge()
         {
-            //this.DodgeState = CharacterDodgeState.Dodging;
+            if (this.IsDodgeIncapacitated || !this.IsDodging) yield break;
 
-            float dodgeDuration = this.DodgeConfig != null ? this.DodgeConfig.DodgeDuration : 0f;
-            float dodgeSpeed = this.DodgeConfig != null ? this.DodgeConfig.DodgeSpeed : 0f;
+            float dodgeDuration = this.DodgeConfig != null
+                ? Mathf.Max(0f, this.DodgeConfig.DodgeDuration)
+                : 0f;
 
+            float dodgeSpeed = this.DodgeConfig != null
+                ? Mathf.Max(0f, this.DodgeConfig.DodgeSpeed)
+                : 0f;
+
+            // a. Apply Dodge movement.
             if (this.Rigidbody2D != null)
             {
                 this.Rigidbody2D.linearVelocity = this.CurrentDodgeDirection * dodgeSpeed;
             }
 
-            if (dodgeDuration > 0f)
+            // b. Active Dodge phase.
+            if (dodgeDuration > 0f) yield return new WaitForSeconds(dodgeDuration);
+
+            // The activity may have been cancelled during the wait.
+            if (this.IsDodgeIncapacitated)
             {
-                yield return new WaitForSeconds(dodgeDuration);
+                this.DodgeRoutine = null;
+                this.ClearDodgeState();
+
+                yield break;
             }
 
+            if (!this.IsDodging)
+            {
+                yield break;
+            }
+
+            // c. Finish active Dodge movement.
             if (this.Rigidbody2D != null)
             {
                 this.Rigidbody2D.linearVelocity = Vector2.zero;
@@ -276,14 +367,28 @@ namespace FlameOfTheLost
 
             this.RestoreMainColliderAfterDodge();
 
-            float recoveryDuration = this.DodgeConfig != null ? this.DodgeConfig.RecoveryDuration : 0f;
+            // d. Recovery phase.
+            float recoveryDuration = this.DodgeConfig != null
+                ? Mathf.Max(0f, this.DodgeConfig.RecoveryDuration)
+                : 0f;
 
             if (recoveryDuration > 0f)
             {
                 this.DodgeState = CharacterDodgeState.Recovery;
+
                 yield return new WaitForSeconds(recoveryDuration);
             }
 
+            // Recovery may also be interrupted by incapacitation.
+            if (this.IsDodgeIncapacitated)
+            {
+                this.DodgeRoutine = null;
+                this.ClearDodgeState();
+
+                yield break;
+            }
+
+            // e. Finish the complete Dodge activity.
             this.DodgeState = CharacterDodgeState.None;
             this.CurrentDodgeDirection = Vector2.zero;
             this.DodgeRoutine = null;
@@ -329,18 +434,19 @@ namespace FlameOfTheLost
             }
         }
 
-        private void ClearDodgeState()
+        private void ClearDodgeState(bool stopRigidbody = true)
         {
             this.ClearDodgeRoutineOnly();
 
             this.DodgeState = CharacterDodgeState.None;
             this.CurrentDodgeDirection = Vector2.zero;
 
-            if (this.Rigidbody2D != null)
+            if (stopRigidbody && this.Rigidbody2D != null)
             {
                 this.Rigidbody2D.linearVelocity = Vector2.zero;
             }
 
+            // Restore only the collider state previously owned by Dodge.
             this.RestoreMainColliderAfterDodge();
         }
 

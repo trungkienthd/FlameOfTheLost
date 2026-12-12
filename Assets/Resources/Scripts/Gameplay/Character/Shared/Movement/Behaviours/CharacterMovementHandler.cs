@@ -7,11 +7,17 @@ namespace FlameOfTheLost
         IStatusEffectFlagConsumer, 
         IStatusEffectStatModifierMultiplierConsumer,
         ICharacterRefreshable,
-        ICharacterDeathDisableable
+        ICharacterDeathDisableable,
+        ICharacterIncapacitationHandler
     {
         // --- References ---
         public Rigidbody2D Rigidbody2D => this.CharacterRootController.Rigidbody2D;
-        public CharacterVisualController VisualController => this.CharacterRootController.VisualController;
+        public CharacterVisualController VisualController => this.CharacterRootController != null
+            ? this.CharacterRootController.VisualController
+            : null; 
+        private CharacterDodgeController DodgeController => this.CharacterRootController != null
+            ? this.CharacterRootController.DodgeController
+            : null;
 
         // --- Data / Config ---
         public CharacterMovementConfig MovementConfig => this.Config;
@@ -29,7 +35,11 @@ namespace FlameOfTheLost
             private set => _isDeathDisabled = value;
         }
 
-        //  1. Status Effects states
+        //  1. Life State Restriction
+        public bool IsMovementIncapacitated => this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated;
+
+        //  2. Status Effects states
+        //      2.1. Status Effects Flags
         [Header("Runtime - Status Effects Flags")]
         [SerializeField] private bool _cannotMove = false;
         [SerializeField] private bool _ignoreMovementLock = false;
@@ -43,8 +53,9 @@ namespace FlameOfTheLost
             get => _ignoreMovementLock;
             set => _ignoreMovementLock = value;
         }
-        public bool MovementBlocked => this.CannotMove && !this.IgnoreMovementLock;
+        public bool MovementBlocked => this.IsDeathDisabled || this.IsMovementIncapacitated || (this.CannotMove && !this.IgnoreMovementLock);
 
+        //      2.2. Status Effects Stat Modifiers
         [Header("Runtime - Status Effects Stat Modifier")]
         [SerializeField] private float _movementSpeedScale = 1f; // 1 = no change
         public float MovementSpeedScale
@@ -53,7 +64,7 @@ namespace FlameOfTheLost
             private set => _movementSpeedScale = Mathf.Max(0f, value);
         }
 
-        //  2. Internal State
+        //  3. Internal Movement State
         private Vector2 _raw;
         private Vector2 _desired;
         private Vector2 _vel;
@@ -73,7 +84,7 @@ namespace FlameOfTheLost
             set => _vel = value;
         }
 
-        //  3. Optional AI Movement Speed Scale
+        //  4. Optional AI Movement Speed Scale
         [Header("Runtime - AI Movement")]
         [SerializeField, Min(0f)] private float _aiMovementSpeedMultiplier = 1f;
         public float AIMovementSpeedMultiplier => _aiMovementSpeedMultiplier;
@@ -81,50 +92,80 @@ namespace FlameOfTheLost
         // --- Unity Callbacks --- 
         private void FixedUpdate()
         {
+            // a. Permanent Death.
+            // Preserve the existing death physics behaviour.
             if (this.IsDeathDisabled)
             {
-                if (this.Rigidbody2D != null)
-                {
-                    //this.Rigidbody2D.linearVelocity = Vector2.zero;
-                    //this.Rigidbody2D.angularVelocity = 0f;
-                }
-
                 this.VisualController?.FeedMovement(Vector2.zero);
                 return;
             }
 
-            // IMPORTANT: Status Effects apply here via MovementSpeedScale (0 if blocked)
+            // b. Temporary incapacitation.
+            // Unlike ordinary movement restrictions, this requires an immediate and continuous physical stop.
+            if (this.IsMovementIncapacitated)
+            {
+                this.ClearMovementRuntime(resetAIMovementMultiplier: false, stopRigidbody: true);
+
+                this.VisualController?.FeedMovement(Vector2.zero);
+
+                return;
+            }
+
+            // c. Movement–Dodge interaction safe-guard. Active Dodge temporarily owns physical movement.
+            if (this.DodgeController != null && this.DodgeController.IsDodging)
+            {
+                this.VisualController?.FeedMovement(Vector2.zero);
+
+                return;
+            }
+
+            // d. Required references.
+            if (this.Rigidbody2D == null) return;
+            if (this.MovementConfig == null) return;
+
+            // e. Calculate movement speed.
             float finalMovementSpeed = this.MovementBlocked
                 ? 0f
                 : this.MovementSpeed * this.MovementSpeedScale * this.AIMovementSpeedMultiplier;
 
             this.DesiredMovement = Vector2.ClampMagnitude(this.RawMovementInput, 1f) * finalMovementSpeed;
 
-            // Current velocity
+            // f. Read current physical velocity.
             this.Velocity = this.Rigidbody2D.linearVelocity;
-            var vel = this.Velocity;
 
-            // --- Acceleration / Deceleration
+            Vector2 vel = this.Velocity;
+
+            // g. Acceleration / Deceleration.
             if (this.MovementBlocked)
             {
-                // Hard stop when stunned
                 vel.x = Mathf.MoveTowards(vel.x, 0f, this.Decel * Time.fixedDeltaTime);
                 vel.y = Mathf.MoveTowards(vel.y, 0f, this.Decel * Time.fixedDeltaTime);
             }
             else
             {
-                vel.x = Mathf.MoveTowards(this.Velocity.x, this.DesiredMovement.x, (Mathf.Abs(this.DesiredMovement.x) > 0.01f ? this.Accel : this.Decel) * Time.fixedDeltaTime);
-                vel.y = Mathf.MoveTowards(this.Velocity.y, this.DesiredMovement.y, (Mathf.Abs(this.DesiredMovement.y) > 0.01f ? this.Accel : this.Decel) * Time.fixedDeltaTime);
+                float xRate = Mathf.Abs(this.DesiredMovement.x) > 0.01f
+                    ? this.Accel
+                    : this.Decel;
+
+                float yRate = Mathf.Abs(this.DesiredMovement.y) > 0.01f
+                    ? this.Accel
+                    : this.Decel;
+
+                vel.x = Mathf.MoveTowards(this.Velocity.x, this.DesiredMovement.x, xRate * Time.fixedDeltaTime);
+                vel.y = Mathf.MoveTowards(this.Velocity.y, this.DesiredMovement.y, yRate * Time.fixedDeltaTime);
             }
 
+            // h. Apply movement.
             this.Velocity = vel;
+
             this.Rigidbody2D.linearVelocity = this.Velocity;
 
-            // Feed animator (Speed uses world velocity magnitude)
+            // i. Feed visual movement.
             this.VisualController?.FeedMovement(this.RawMovementInput);
         }
 
         // --- Public APIs ---
+        //  0. Interface Implementation
         //      0.1. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 30;
         public void RefreshCharacter(CharacterRefreshContext context)
@@ -167,7 +208,33 @@ namespace FlameOfTheLost
             this.VisualController?.FeedMovement(Vector2.zero);
         }
 
-        //  1. Status Effect Flag consumption
+        //      0.3. ICharacterIncapacitationHandler implementation
+        public int IncapacitationPriority => 60;
+        public void SuspendForIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (this.IsDeathDisabled) return;
+            if (!this.IsMovementIncapacitated) return;
+
+            this.ClearMovementRuntime(resetAIMovementMultiplier: true, stopRigidbody: true);
+
+            this.VisualController?.FeedMovement(Vector2.zero);
+        }
+        public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (this.IsDeathDisabled || this.IsMovementIncapacitated) return;
+
+            // Never resume an obsolete movement request.
+            this.ClearMovementRuntime(resetAIMovementMultiplier: true, stopRigidbody: true);
+
+            this.VisualController?.FeedMovement(Vector2.zero);
+        }
+
+        //      0.4. Status Effect-related interface implementation
+        //          0.4.1. Status Effect Flag consumption
         public void SetStatusEffectFlag(StatusEffectFlagTarget flagType, bool value)
         {
             switch (flagType)
@@ -184,7 +251,7 @@ namespace FlameOfTheLost
             }
         }
 
-        //  2. Status Effect Stat Modifier consumption
+        //          0.4.2. Status Effect Stat Modifier consumption
         public void SetStatusEffectStatModifierMultiplier(StatusEffectStatModifierTarget target, float multiplier)
         {
             if (target != StatusEffectStatModifierTarget.MovementSpeedScale) return;
@@ -193,10 +260,30 @@ namespace FlameOfTheLost
             this.MovementSpeedScale = multiplier;
         }
 
-        //  3. AI Movement Speed Scale Setter
+        //  1. AI Movement Speed Scale Setter
         public void SetAIMovementSpeedMultiplier(float multiplier)
         {
             _aiMovementSpeedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // --- Helpers ---
+        // 1. Clear transient movement runtime
+        private void ClearMovementRuntime(bool resetAIMovementMultiplier, bool stopRigidbody)
+        {
+            this.RawMovementInput = Vector2.zero;
+            this.DesiredMovement = Vector2.zero;
+            this.Velocity = Vector2.zero;
+
+            if (resetAIMovementMultiplier)
+            {
+                _aiMovementSpeedMultiplier = 1f;
+            }
+
+            if (stopRigidbody && this.Rigidbody2D != null)
+            {
+                this.Rigidbody2D.linearVelocity = Vector2.zero;
+                this.Rigidbody2D.angularVelocity = 0f;
+            }
         }
     }
 }
