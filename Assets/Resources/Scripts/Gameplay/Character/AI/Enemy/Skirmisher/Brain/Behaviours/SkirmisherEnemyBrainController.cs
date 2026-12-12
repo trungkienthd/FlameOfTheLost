@@ -108,7 +108,8 @@ namespace FlameOfTheLost
         [SerializeField] private bool _pendingSpecialAttack;
         [SerializeField] private float _preAttackStateEndTime;
         private RuntimeWeapon _pendingAttackWeapon;
-        public bool IsPreparingAttack => this.CurrentAIState == SkirmisherEnemyState.PreAttack;
+
+        public bool IsPreparingAttack => !this.IsBrainActivityBlocked && this.CurrentAIState == SkirmisherEnemyState.PreAttack;
         public bool IsPreparingSpecialAttack => this.IsPreparingAttack && _pendingSpecialAttack;
 
         // 7. Retreat
@@ -134,24 +135,12 @@ namespace FlameOfTheLost
         private CharacterMovementHandler MovementHandler => this.CharacterRootController != null
             ? this.CharacterRootController.MovementHandler
             : null;
-        private CharacterAITargetDetectionHandler TargetHandler => this.EnemyRoot != null
-            ? this.EnemyRoot.TargetDetectionHandler
-            : null;
 
         private Vector2 CurrentPosition => this.CharacterRootController != null
             ? (Vector2)this.CharacterRootController.transform.position
             : (Vector2)this.transform.position;
 
         private bool HasValidAIConfig => this.RoamingConfig != null && this.EngagementConfig != null && this.PositioningConfig != null && this.CombatConfig != null && this.RetreatConfig != null && this.HomeAreaEntry.HasValidArea();
-
-        // --- Unity Callbacks ---
-        protected virtual void Update()
-        {
-            if (this.IsDeathDisabled) return;
-            if (!this.HasValidAIConfig) return;
-
-            this.TickAI();
-        }
 
         // --- Public APIs ---
         //  1. AI Configuration
@@ -192,6 +181,47 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
+        //  0. CharacterAIBrainController Overrides
+        //      0.1. Tick Brain
+        protected override void TickBrain()
+        {
+            if (!this.HasValidAIConfig) return;
+
+            this.TickAI();
+        }
+
+        //      0.2. Brain Lifecycle Overrides
+        protected override void OnBrainRefreshed(CharacterRefreshContext context)
+        {
+            base.OnBrainRefreshed(context);
+
+            this.ResetAIRuntime();
+        }
+        protected override void OnBrainDeathDisabled(CharacterDeathContext context)
+        {
+            base.OnBrainDeathDisabled(context);
+
+            this.EndEngagement();
+            this.ResetPreAttackRuntime();
+
+            this.CurrentAIState = SkirmisherEnemyState.Dead;
+            this.StateEnterTime = Time.time;
+
+            this.StopMoving();
+        }
+        protected override void OnBrainIncapacitated(CharacterIncapacitationContext context)
+        {
+            base.OnBrainIncapacitated(context);
+
+            this.ResetAIRuntime();
+        }
+        protected override void OnBrainRecoveredFromIncapacitation(CharacterIncapacitationContext context)
+        {
+            base.OnBrainRecoveredFromIncapacitation(context);
+
+            this.ResetAIRuntime();
+        }
+
         //  1. AI State Management
         private void SetAIState(SkirmisherEnemyState nextState)
         {
@@ -399,7 +429,7 @@ namespace FlameOfTheLost
             }
 
             // This method queries membership of the engaged target, rather than comparing against the nearest detected target.
-            bool targetDetected = this.TargetHandler != null && this.TargetHandler.IsTargetDetected(this.EngagedTarget);
+            bool targetDetected = this.TargetDetectionHandler != null && this.TargetDetectionHandler.IsTargetDetected(this.EngagedTarget);
 
             if (targetDetected)
             {
@@ -602,11 +632,15 @@ namespace FlameOfTheLost
         }
         private bool CanPrepareAttack()
         {
+            if (this.IsBrainActivityBlocked) return false;
+
             if (!this.IsValidEngagementTarget(this.EngagedTarget)) return false;
 
             if (this.CombatController == null || this.CombatLoadoutController == null) return false;
+
             if (this.EnemyInputHandler == null) return false;
-            if (this.EnemyInputHandler.IsDeathDisabled || this.EnemyInputHandler.IsHitSequenceInputBlocked) return false;
+            if (this.EnemyInputHandler.IsDeathDisabled || this.EnemyInputHandler.IsLifeStateInputBlocked || this.EnemyInputHandler.IsHitSequenceInputBlocked) return false;
+
             if (this.CharacterRootController.DodgeController != null && this.CharacterRootController.DodgeController.ShouldBlockOtherInputs) return false;
             if (this.CombatController.IsInAttackWindow) return false;
 
@@ -696,6 +730,8 @@ namespace FlameOfTheLost
         }
         private void CancelPreAttack()
         {
+            if (this.IsBrainActivityBlocked) return;
+
             if (!this.IsValidEngagementTarget(this.EngagedTarget))
             {
                 this.SetAIState(SkirmisherEnemyState.Returning);
@@ -731,12 +767,13 @@ namespace FlameOfTheLost
             this.StopMoving();
             this.FaceEngagedTarget();
 
-            // CombatController remains authoritative over resource, projectile, animation and status-effect requirements.
+            // CombatController remains authoritative over resources, projectiles, animations and Status Effects.
             bool started = useSpecial 
                 ? this.CombatController.TryDoSpecialAttack(this.CombatConfig.NormalAttackSide)
                 : this.CombatController.TryDoNormalAttack(this.CombatConfig.NormalAttackSide);
 
-            if (!started) return false;
+            // Attack-start callbacks may change the character's life state.
+            if (!started || this.IsBrainActivityBlocked) return false;
 
             float attackDuration = useSpecial
                 ? this.CombatConfig.SpecialAttackStateDuration
@@ -898,6 +935,12 @@ namespace FlameOfTheLost
         // 12. Movement / Facing
         private void Move(Vector2 direction, float speedMultiplier = 1f)
         {
+            if (this.IsBrainActivityBlocked)
+            {
+                this.StopMoving();
+                return;
+            }
+
             if (direction.sqrMagnitude <= 0.0001f)
             {
                 this.StopMoving();
@@ -920,6 +963,7 @@ namespace FlameOfTheLost
         }
         private void FaceDirection(Vector2 direction)
         {
+            if (this.IsBrainActivityBlocked) return;
             if (direction.sqrMagnitude <= 0.0001f) return;
 
             this.VisualController?.ForceFacing(direction);
@@ -933,7 +977,7 @@ namespace FlameOfTheLost
             HPController hpController = this.HPController;
 
             if (hpController == null) return false;
-            if (hpController.IsDead || hpController.IsDeathDisabled) return false;
+            if (!hpController.IsAlive || hpController.IsDeathDisabled) return false;
             if (hpController.MaxValue <= 0) return false;
 
             ratio = Mathf.Clamp01((float)hpController.CurrentValue / hpController.MaxValue);
@@ -968,26 +1012,6 @@ namespace FlameOfTheLost
 
             _homeReturnPoint = Vector2.zero;
             _hasHomeReturnPoint = false;
-
-            this.StopMoving();
-        }
-
-        //  15. EnemyBrainController Overrides
-        protected override void OnBrainRefreshed(CharacterRefreshContext context)
-        {
-            base.OnBrainRefreshed(context);
-
-            this.ResetAIRuntime();
-        }
-        protected override void OnBrainDeathDisabled(CharacterDeathContext context)
-        {
-            base.OnBrainDeathDisabled(context);
-
-            this.EndEngagement();
-            this.ResetPreAttackRuntime();
-
-            this.CurrentAIState = SkirmisherEnemyState.Dead;
-            this.StateEnterTime = Time.time;
 
             this.StopMoving();
         }

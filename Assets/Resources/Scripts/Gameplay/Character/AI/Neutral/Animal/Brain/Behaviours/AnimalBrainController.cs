@@ -7,6 +7,17 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(AnimalFleeHandler))]
     public class AnimalBrainController : NeutralCharacterBrainController
     {
+        // --- References ---
+        [Header("References - Animal Brain Sub-Behaviours")]
+        [SerializeField] private AnimalRoamingHandler _roamingHandler;
+        [SerializeField] private AnimalDamageReactionHandler _damageReactionHandler;
+        [SerializeField] private AnimalFleeHandler _fleeHandler;
+        public AnimalRoamingHandler RoamingHandler => _roamingHandler;
+        public AnimalDamageReactionHandler DamageReactionHandler => _damageReactionHandler;
+        public AnimalFleeHandler FleeHandler => _fleeHandler;
+
+        public AnimalRootController AnimalRootController => this.CharacterRootController as AnimalRootController;
+
         // --- Data / Configs ---
         [Header("Configs - Animal AI")]
         [SerializeField] private AnimalRoamingConfig _roamingConfig;
@@ -22,22 +33,9 @@ namespace FlameOfTheLost
             private set => _fleeConfig = value;
         }
 
-        // --- References ---
-        [Header("References - Animal Brain Sub-Behaviours")]
-        [SerializeField] private AnimalRoamingHandler _roamingHandler;
-        [SerializeField] private AnimalDamageReactionHandler _damageReactionHandler;
-        [SerializeField] private AnimalFleeHandler _fleeHandler;
-        public AnimalRoamingHandler RoamingHandler => _roamingHandler;
-        public AnimalDamageReactionHandler DamageReactionHandler => _damageReactionHandler;
-        public AnimalFleeHandler FleeHandler => _fleeHandler;
-
-        public AnimalRootController AnimalRootController => this.CharacterRootController as AnimalRootController;
-        public new NeutralCharacterInputHandler NeutralCharacterInputHandler => this.AnimalRootController != null ? this.AnimalRootController.NeutralCharacterInputHandler : null;
-        private CharacterAITargetDetectionHandler TargetDetectionHandler => this.AnimalRootController != null ? this.AnimalRootController.TargetDetectionHandler : null;
-
         // --- Runtime ---
         //  1. AI Animal State
-        [Header("Animal State (Runtime)")]
+        [Header("Runtime - Animal State")]
         [SerializeField] private AnimalState _currentState = AnimalState.Idle;
         public AnimalState CurrentState
         {
@@ -52,7 +50,7 @@ namespace FlameOfTheLost
         }
 
         //  2. Passive State Timing
-        [Header("Passive State (Runtime)")]
+        [Header("Runtime - Passive State")]
         [SerializeField] private float _stateEndTime;
         private float StateEndTime
         {
@@ -69,7 +67,7 @@ namespace FlameOfTheLost
         }
 
         //  4. Home Area
-        [Header("Home Area (Runtime)")]
+        [Header("Runtime - Home Area")]
         [SerializeField] private AnimalHomeAreaEntry _homeAreaEntry;
         public AnimalHomeAreaEntry HomeAreaEntry
         {
@@ -77,8 +75,8 @@ namespace FlameOfTheLost
             private set => _homeAreaEntry = value;
         }
 
-        //  6. Convenience State
-        public bool IsSurrendering => this.CurrentState == AnimalState.LieDown && this.LieDownReason == AnimalLieDownReason.Surrender;
+        //  5. Convenience State
+        public bool IsSurrendering => !this.IsBrainActivityBlocked && this.CurrentState == AnimalState.LieDown && this.LieDownReason == AnimalLieDownReason.Surrender;
         private bool IsInsideHomeAreaHorizontally
         {
             get
@@ -92,16 +90,8 @@ namespace FlameOfTheLost
             }
         }
 
-        // --- Unity Callbacks ---
-        protected virtual void Update()
-        {
-            if (this.IsDeathDisabled) return;
-
-            this.TickAI();
-        }
-
         // --- Public APIs ---
-        //  1. COnfiguration
+        //  1. Configuration
         public void ConfigureAnimalAI(AnimalRoamingConfig roamingConfig, AnimalFleeConfig fleeConfig, AnimalHomeAreaEntry homeAreaEntry)
         {
             if (roamingConfig == null)
@@ -140,13 +130,53 @@ namespace FlameOfTheLost
         //  2. Damage
         public void NotifyDamageReceived()
         {
-            if (this.IsDeathDisabled) return;
+            if (this.IsBrainActivityBlocked) return;
             if (this.CurrentState == AnimalState.Dead) return;
 
             this.BeginSurrender();
         }
 
         // --- Helpers ----
+        //  0. CharacterAIBrainController Overrides
+        //      0.1. Tick Brain
+        protected override void TickBrain()
+        {
+            this.TickAI();
+        }
+
+        //      0.2. Brain Lifecycle Overrides
+        protected override void OnBrainRefreshed(CharacterRefreshContext context)
+        {
+            base.OnBrainRefreshed(context);
+
+            this.ResetAnimalRuntime();
+        }
+        protected override void OnBrainDeathDisabled(CharacterDeathContext context)
+        {
+            base.OnBrainDeathDisabled(context);
+
+            this.FleeHandler?.ResetRuntime();
+            this.RoamingHandler?.ResetRuntime();
+
+            this.LieDownReason = AnimalLieDownReason.None;
+
+            this.SetState(AnimalState.Dead);
+
+            this.StopAllMovement();
+        }
+        protected override void OnBrainIncapacitated(CharacterIncapacitationContext context)
+        {
+            base.OnBrainIncapacitated(context);
+
+            this.ResetAnimalRuntime();
+        }
+        protected override void OnBrainRecoveredFromIncapacitation(CharacterIncapacitationContext context)
+        {
+            base.OnBrainRecoveredFromIncapacitation(context);
+
+            this.ResetAnimalRuntime();
+        }
+
         //  1. AI Tick
         private void TickAI()
         {
@@ -156,12 +186,8 @@ namespace FlameOfTheLost
                 return;
             }
 
-            CharacterRootController alertTarget = this.TargetDetectionHandler != null
-                ? this.TargetDetectionHandler.CurrentAlertTarget
-                : null;
-            CharacterRootController fleeTarget  = this.TargetDetectionHandler != null 
-                ? this.TargetDetectionHandler.CurrentFleeRangeTarget
-                : null;
+            CharacterRootController alertTarget = this.CurrentAlertTarget;
+            CharacterRootController fleeTarget  = this.CurrentFleeRangeTarget;
 
             // a. Priority 1 - Surrender
             if (this.IsSurrendering)
@@ -559,10 +585,12 @@ namespace FlameOfTheLost
 
         private void FaceTargetHorizontally(CharacterRootController target)
         {
+            if (this.IsBrainActivityBlocked) return;
             if (target == null) return;
             if (this.VisualController == null) return;
 
             float deltaX = target.transform.position.x - this.transform.position.x;
+
             if (Mathf.Abs(deltaX) <= 0.001f) return;
 
             Vector2 horizontalDirection = deltaX < 0f
@@ -596,27 +624,6 @@ namespace FlameOfTheLost
             this.RoamingHandler?.ResetRuntime();
 
             this.BeginIdle();
-        }
-
-        //  6. Hooks
-        protected override void OnBrainRefreshed(CharacterRefreshContext context)
-        {
-            base.OnBrainRefreshed(context);
-
-            this.ResetAnimalRuntime();
-        }
-        protected override void OnBrainDeathDisabled(CharacterDeathContext context)
-        {
-            base.OnBrainDeathDisabled(context);
-
-            this.FleeHandler?.ResetRuntime();
-            this.RoamingHandler?.ResetRuntime();
-
-            this.LieDownReason = AnimalLieDownReason.None;
-
-            this.SetState(AnimalState.Dead);
-
-            this.StopAllMovement();
         }
 
         // --- FOTLMonoBehaviour Overrides ---

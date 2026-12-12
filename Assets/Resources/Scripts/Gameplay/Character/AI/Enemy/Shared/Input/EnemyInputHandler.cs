@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class EnemyInputHandler : CharacterInputHandler
+    public class EnemyInputHandler : CharacterAIInputHandler
     {
     }
 }

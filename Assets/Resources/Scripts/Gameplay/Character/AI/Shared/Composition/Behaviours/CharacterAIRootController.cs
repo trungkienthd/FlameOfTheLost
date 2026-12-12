@@ -4,16 +4,25 @@ namespace FlameOfTheLost
 {
     public abstract class CharacterAIRootController : CharacterRootController
     {
+        // --- References ---
+        // 1. Input
+        public CharacterAIInputHandler AIInputHandler => this.InputHandler as CharacterAIInputHandler;
+
+        // 2. Brain
+        [Header("References (Character AI) - Brain")]
+        [SerializeField] private CharacterAIBrainController _brainController;
+        public CharacterAIBrainController BrainController => _brainController;
+
+        // 3. Rebirth (Optional)
+        [Header("References (Character AI) - Rebirth (Optional)")]
+        [SerializeField] private CharacterAIRebirthController _rebirthController;
+        public CharacterAIRebirthController RebirthController => _rebirthController;
+
         // --- Data / Configs ---
         public abstract CharacterAIProfile CharacterAIProfile
         {
             get;
         }
-
-        // --- References ---
-        [Header("References - Rebirth (Optional)")]
-        [SerializeField] private CharacterAIRebirthController _rebirthController;
-        public CharacterAIRebirthController RebirthController => _rebirthController;
 
         // --- Helpers ---
         protected override void CacheCharacterConfigs()
@@ -28,7 +37,10 @@ namespace FlameOfTheLost
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
-            // Must be cached before the base class invokes the virtual CacheCharacterConfigs() method.
+            // Cache AI-specific references before the base class invokes the virtual CacheCharacterConfigs() method.
+
+            if (this.BrainController == null) _brainController = this.GetComponentInChildren<CharacterAIBrainController>(true);
+
             if (this.RebirthController == null) _rebirthController = this.GetComponentInChildren<CharacterAIRebirthController>(true);
 
             base.CacheInternalReferences();
@@ -38,6 +50,19 @@ namespace FlameOfTheLost
         {
             base.ValidateInternalReferences();
 
+            // AI Brain
+            if (this.BrainController == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(CharacterAIBrainController)} assigned.", this);
+            }
+
+            // AI Input
+            if (this.AIInputHandler == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No compatible {nameof(CharacterAIInputHandler)} assigned.", this);
+            }
+
+            // Optional Rebirth
             if (this.CharacterAIProfile == null) return;
 
             if (this.CharacterAIProfile.RebirthConfig != null && this.RebirthController == null)

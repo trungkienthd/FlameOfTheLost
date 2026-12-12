@@ -8,20 +8,19 @@ namespace FlameOfTheLost
         public EnemyProfile EnemyProfile => this.TypedProfile;
 
         // --- References ---
-        [Header("References (Enemy-only)")]
-        [SerializeField] private EnemyBrainController _enemyBrainController;
+        [Header("References (Enemy) - Reward Drop")]
         [SerializeField] private CharacterRewardDropProvider _rewardDropProvider;
-        public EnemyBrainController EnemyBrainController => _enemyBrainController;
         public CharacterRewardDropProvider RewardDropProvider => _rewardDropProvider;
 
-        public EnemyInputHandler EnemyInputHandler => this.InputHandler as EnemyInputHandler;
+        public EnemyInputHandler EnemyInputHandler => this.AIInputHandler as EnemyInputHandler;
+        public EnemyBrainController EnemyBrainController => this.BrainController as EnemyBrainController;
 
         // --- Helpers ---
         private void CacheEnemyConfigs()
         {
             if (this.EnemyProfile == null) return;
 
-            this.RewardDropProvider?.CacheConfigIfNull( this.EnemyProfile.RewardDropProfile);
+            this.RewardDropProvider?.CacheConfigIfNull(this.EnemyProfile.RewardDropProfile);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -29,8 +28,7 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            if (this.EnemyBrainController   == null) _enemyBrainController  = this.GetComponentInChildren<EnemyBrainController>(true);
-            if (this.RewardDropProvider     == null) _rewardDropProvider    = this.GetComponentInChildren<CharacterRewardDropProvider>(true);
+            if (this.RewardDropProvider == null) _rewardDropProvider = this.GetComponentInChildren<CharacterRewardDropProvider>(true);
 
             this.CacheEnemyConfigs();
         }
@@ -41,11 +39,6 @@ namespace FlameOfTheLost
             if (this.EnemyInputHandler == null)
             {
                 Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] {nameof(InputHandler)} must be an {nameof(EnemyInputHandler)}.", this);
-            }
-
-            if (this.EnemyBrainController == null)
-            {
-                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(EnemyBrainController)} assigned.", this);
             }
 
             if (this.RewardDropProvider == null)
