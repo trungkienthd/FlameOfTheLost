@@ -12,7 +12,8 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(CharacterVisualDodgeAnimationHandler))]
     public class CharacterVisualController : CharacterConfiguredBehaviourBase<CharacterVisualConfig>,
         IFacingProvider,
-        ICharacterRefreshable
+        ICharacterRefreshable,
+        ICharacterIncapacitationHandler
     {
         // --- References ---
         //  1. Core
@@ -26,16 +27,18 @@ namespace FlameOfTheLost
 
         //  2. Sub-behaviours
         [Header("References (Sub-Behaviours)")]
-        [SerializeField] private CharacterVisualFacingHandler _facingHandler;
-        [SerializeField] private CharacterVisualLocomotionAnimationHandler _locomotionAnimationHandler;
-        [SerializeField] private CharacterVisualAttackAnimationHandler _attackAnimationHandler;
-        [SerializeField] private CharacterVisualHitDeathAnimationHandler _hitDeathAnimationHandler;
-        [SerializeField] private CharacterVisualDodgeAnimationHandler _dodgeAnimationHandler;
-        private CharacterVisualFacingHandler FacingHandler => _facingHandler;
-        private CharacterVisualLocomotionAnimationHandler LocomotionAnimationHandler => _locomotionAnimationHandler;
-        private CharacterVisualAttackAnimationHandler AttackAnimationHandler => _attackAnimationHandler;
-        private CharacterVisualHitDeathAnimationHandler HitDeathAnimationHandler => _hitDeathAnimationHandler;
-        private CharacterVisualDodgeAnimationHandler DodgeAnimationHandler => _dodgeAnimationHandler;
+        [SerializeField] private CharacterVisualFacingHandler               _facingHandler;
+        [SerializeField] private CharacterVisualLocomotionAnimationHandler  _locomotionAnimationHandler;
+        [SerializeField] private CharacterVisualAttackAnimationHandler      _attackAnimationHandler;
+        [SerializeField] private CharacterVisualHitDeathAnimationHandler    _hitDeathAnimationHandler;
+        [SerializeField] private CharacterVisualDodgeAnimationHandler       _dodgeAnimationHandler;
+        [SerializeField] private CharacterVisualRebirthAnimationHandler     _rebirthAnimationHandler;
+        private CharacterVisualFacingHandler FacingHandler                              => _facingHandler;
+        private CharacterVisualLocomotionAnimationHandler LocomotionAnimationHandler    => _locomotionAnimationHandler;
+        private CharacterVisualAttackAnimationHandler AttackAnimationHandler            => _attackAnimationHandler;
+        private CharacterVisualHitDeathAnimationHandler HitDeathAnimationHandler        => _hitDeathAnimationHandler;
+        private CharacterVisualDodgeAnimationHandler DodgeAnimationHandler              => _dodgeAnimationHandler;
+        private CharacterVisualRebirthAnimationHandler RebirthAnimationHandler          => _rebirthAnimationHandler;
 
         // --- Data & Configs ---
         public CharacterVisualConfig VisualConfig => this.Config;
@@ -58,17 +61,26 @@ namespace FlameOfTheLost
             private set => _runtimeOverrideController = value;
         }
 
+        // 2. Character Life State
+        public bool IsRebirthing => this.CharacterRootController != null && this.CharacterRootController.HPController != null && this.CharacterRootController.HPController.IsRebirthing;
+
+        public bool IsPermanentlyDead => this.CharacterRootController != null && this.CharacterRootController.HPController != null && this.CharacterRootController.HPController.IsDead;
+
+        public bool IsOrdinaryAnimationBlocked => this.IsRebirthing || this.IsPermanentlyDead;
+
         // --- Statics ---
         //  1. Animator Parameter IDs
-        public static readonly int SpeedID = Animator.StringToHash("Speed");
-        public static readonly int DirXID = Animator.StringToHash("DirX");
-        public static readonly int DirYID = Animator.StringToHash("DirY");
-        public static readonly int FacingID = Animator.StringToHash("Facing");
-        public static readonly int DeadID = Animator.StringToHash("Dead");
-        public static readonly int DieID = Animator.StringToHash("Die");
-        public static readonly int AttackID = Animator.StringToHash("Attack");
-        public static readonly int HitID = Animator.StringToHash("Hit");
-        public static readonly int DodgeID = Animator.StringToHash("Dodge");
+        public static readonly int SpeedID              = Animator.StringToHash("Speed");
+        public static readonly int DirXID               = Animator.StringToHash("DirX");
+        public static readonly int DirYID               = Animator.StringToHash("DirY");
+        public static readonly int FacingID             = Animator.StringToHash("Facing");
+        public static readonly int DeadID               = Animator.StringToHash("Dead");
+        public static readonly int DieID                = Animator.StringToHash("Die");
+        public static readonly int AttackID             = Animator.StringToHash("Attack");
+        public static readonly int HitID                = Animator.StringToHash("Hit");
+        public static readonly int DodgeID              = Animator.StringToHash("Dodge");
+        public static readonly int RebirthingID         = Animator.StringToHash("Rebirthing");
+        public static readonly int RebirthProgressID    = Animator.StringToHash("RebirthProgress");
 
         // --- Events ---
         public event Action OnDeathAnimationFinished
@@ -85,6 +97,12 @@ namespace FlameOfTheLost
             }
         }
 
+        // --- Unity Callbacks ---
+        private void LateUpdate()
+        {
+            this.RebirthAnimationHandler?.UpdateRebirthPresentation();
+        }
+
         // --- Public APIs ---
         //  1. IFacingProvider implementation
         public CharacterFacingStatus FacingStatus => this.FacingHandler != null
@@ -93,33 +111,94 @@ namespace FlameOfTheLost
 
         public bool IsFacingRight => this.FacingHandler == null || this.FacingHandler.IsFacingRight;
 
-        //  2. ICharacterPlacementRefreshable implementation
+        //  2. Other Interface implementation
+        //      2.1. ICharacterPlacementRefreshable implementation
         public int RefreshmentConfigurePriority => 50;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
-            if (this.Animator == null) return;
-
+            // Clear presentation runtime even when the Animator is temporarily unavailable.
             this.HitDeathAnimationHandler?.ResetSequenceState();
 
-            this.Animator.ResetTrigger(CharacterVisualController.AttackID);
-            this.Animator.ResetTrigger(CharacterVisualController.HitID);
-            this.Animator.ResetTrigger(CharacterVisualController.DieID);
-            this.Animator.ResetTrigger(CharacterVisualController.DodgeID);
+            this.RebirthAnimationHandler?.ResetPresentationState();
 
-            this.SetDead(false);
+            this.FacingHandler?.UnlockFacing();
 
             this.ResetVisualColor();
+
+            if (this.Animator == null) return;
+
+            this.ResetAllActionAnimationTriggers();
+
+            this.SetDead(false);
 
             if (this.FacingHandler != null)
             {
                 this.FacingHandler.SetFacingDuringRefresh(context.RefreshTarget.Facing);
+
                 this.FacingHandler.SetSpeedImmediate(0f);
             }
 
             this.RebuildBaseAnimationOverride();
 
-            // Double-check
             this.ForceAnimatorRefreshAfterCharacterRefreshment();
+        }
+
+        //      2.2. ICharacterIncapacitationHandler implementation
+        public int IncapacitationPriority => 90;
+        public void SuspendForIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (!this.IsRebirthing) return;
+
+            // Cancel any obsolete Hit/Death sequence and release its associated input restriction.
+            this.HitDeathAnimationHandler?.ResetSequenceState();
+
+            // Remove pending action triggers.
+            this.ResetAllActionAnimationTriggers();
+
+            // Release obsolete combat-facing ownership.
+            this.FacingHandler?.UnlockFacing();
+
+            // Rebirth must start with zero locomotion speed.
+            this.FacingHandler?.SetSpeedImmediate(0f);
+
+            // Restore ordinary visual color.
+            this.ResetVisualColor();
+
+            if (!this.IsRebirthing) return;
+
+            // Rebirth is not permanent Death.
+            this.SetDead(false);
+
+            // Ensure the latest Visual Config is represented.
+            this.RebuildBaseAnimationOverride();
+
+            if (!this.IsRebirthing) return;
+
+            // Begin the optional Rebirth animation.
+            this.RebirthAnimationHandler?.BeginRebirthPresentation();
+        }
+        public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            if (this.IsOrdinaryAnimationBlocked) return;
+
+            // Exit Rebirth presentation.
+            this.RebirthAnimationHandler?.EndRebirthPresentation();
+
+            this.ResetAllActionAnimationTriggers();
+
+            this.FacingHandler?.UnlockFacing();
+            this.FacingHandler?.SetSpeedImmediate(0f);
+
+            this.SetDead(false);
+
+            this.ResetVisualColor();
+
+            // Resolve the current locomotion presentation using the existing mode provider and Visual Config.
+            this.RebuildBaseAnimationOverride();
         }
 
         //  3. Facing-related
@@ -127,25 +206,38 @@ namespace FlameOfTheLost
         {
             if (this.FacingHandler == null) return;
 
+            if (this.IsRebirthing)
+            {
+                this.FacingHandler.SetSpeedImmediate(0f);
+                return;
+            }
+
+            if (this.IsPermanentlyDead)
+            {
+                this.FacingHandler.SetSpeedImmediate(0f);
+                return;
+            }
+
             this.FacingHandler.FeedMovement(worldVelocity);
         }
 
         public void SetFacingParameter(int facing)
         {
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             if (this.FacingHandler == null) return;
 
             this.FacingHandler.SetFacingParameter(facing);
         }
-
         public void SetFacingParameter(CharacterFacingStatus facingStatus)
         {
-            if (this.FacingHandler == null) return;
-
-            this.FacingHandler.SetFacingParameter(facingStatus);
+            this.SetFacingParameter((int)facingStatus);
         }
 
         public void ForceFacing(Vector2 direction)
         {
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             if (this.FacingHandler == null) return;
 
             this.FacingHandler.ForceFacing(direction);
@@ -153,14 +245,12 @@ namespace FlameOfTheLost
 
         public void LockFacing()
         {
-            if (this.FacingHandler == null) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
 
             this.FacingHandler.LockFacing();
         }
         public void UnlockFacing()
         {
-            if (this.FacingHandler == null) return;
-
             this.FacingHandler.UnlockFacing();
         }
 
@@ -182,10 +272,16 @@ namespace FlameOfTheLost
         //  5. Attack-related
         public void TriggerAttack(RuntimeSkill runtimeSkill, WeaponProfile weapon, AttackSide attackSideType)
         {
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             if (runtimeSkill == null) return;
             if (this.Animator == null) return;
 
             this.ApplyAttackAnimationOverride(runtimeSkill, weapon, attackSideType);
+
+            // Defensive validation after override application.
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             this.Animator.SetTrigger(CharacterVisualController.AttackID);
         }
 
@@ -194,30 +290,56 @@ namespace FlameOfTheLost
         {
             if (this.HitDeathAnimationHandler == null) return;
 
+            if (shouldPlayDieAfterHit)
+            {
+                if (!this.IsPermanentlyDead) return;
+
+                this.PreparePermanentDeathPresentation();
+            }
+            else
+            {
+                if (this.IsOrdinaryAnimationBlocked) return;
+            }
+
             this.HitDeathAnimationHandler.PlayHitSequence(shouldPlayDieAfterHit);
         }
         public void PlaySelfCostSequence(bool shouldPlayDieAfterSelfCost)
         {
             if (this.HitDeathAnimationHandler == null) return;
 
+            if (shouldPlayDieAfterSelfCost)
+            {
+                if (!this.IsPermanentlyDead) return;
+
+                this.PreparePermanentDeathPresentation();
+            }
+            else
+            {
+                if (this.IsOrdinaryAnimationBlocked) return;
+            }
+
             this.HitDeathAnimationHandler.PlaySelfCostSequence(shouldPlayDieAfterSelfCost);
         }
 
         public void TriggerHit()
         {
-            if (this.HitDeathAnimationHandler == null) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
 
-            this.HitDeathAnimationHandler.TriggerHit();
+            this.HitDeathAnimationHandler?.TriggerHit();
         }
         public void TriggerDie()
         {
-            if (this.HitDeathAnimationHandler == null) return;
+            if (!this.IsPermanentlyDead) return;
 
-            this.HitDeathAnimationHandler.TriggerDeath();
+            this.PreparePermanentDeathPresentation();
+
+            this.HitDeathAnimationHandler?.TriggerDeath();
         }
         public void SetDead(bool isDead)
         {
             if (this.Animator == null) return;
+
+            if (isDead && !this.IsPermanentlyDead) return;
 
             this.Animator.SetBool(CharacterVisualController.DeadID, isDead);
         }
@@ -225,15 +347,15 @@ namespace FlameOfTheLost
         //  7. Dodge-related
         public void TriggerDodge()
         {
-            if (this.DodgeAnimationHandler == null) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
 
-            this.DodgeAnimationHandler.TriggerDodge();
+            this.DodgeAnimationHandler?.TriggerDodge();
         }
         public void TriggerDodge(Vector2 dodgeDirection)
         {
-            if (this.DodgeAnimationHandler == null) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
 
-            this.DodgeAnimationHandler.TriggerDodge(dodgeDirection);
+            this.DodgeAnimationHandler?.TriggerDodge(dodgeDirection);
         }
 
         //  8. Animation Controller-related
@@ -243,24 +365,29 @@ namespace FlameOfTheLost
 
             this.EnsureRuntimeOverrideController();
 
-            if (this.LocomotionAnimationHandler != null) this.LocomotionAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
-            if (this.HitDeathAnimationHandler   != null) this.HitDeathAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
-            if (this.DodgeAnimationHandler      != null) this.DodgeAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
+            this.ApplyBaseAnimationOverrides();
 
-            this.Animator.runtimeAnimatorController = this.RuntimeOverrideController;
+            if (this.Animator.runtimeAnimatorController != this.RuntimeOverrideController)
+            {
+                this.Animator.runtimeAnimatorController = this.RuntimeOverrideController;
+            }
         }
         public void ApplyAttackAnimationOverride(RuntimeSkill runtimeSkill, WeaponProfile weapon, AttackSide attackSideType)
         {
             if (this.Animator == null || this.BaseAnimationController == null) return;
 
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             this.EnsureRuntimeOverrideController();
 
-            if (this.LocomotionAnimationHandler != null) this.LocomotionAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
-            if (this.HitDeathAnimationHandler   != null) this.HitDeathAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
-            if (this.DodgeAnimationHandler      != null) this.DodgeAnimationHandler.ApplyOverridesTo(this.RuntimeOverrideController);
-            if (this.AttackAnimationHandler     != null) this.AttackAnimationHandler.ApplyAttackOverridesTo(this.RuntimeOverrideController, runtimeSkill, weapon, attackSideType);
+            this.ApplyBaseAnimationOverrides();
 
-            this.Animator.runtimeAnimatorController = this.RuntimeOverrideController;
+            this.AttackAnimationHandler?.ApplyAttackOverridesTo(this.RuntimeOverrideController, runtimeSkill, weapon, attackSideType);
+
+            if (this.Animator.runtimeAnimatorController != this.RuntimeOverrideController)
+            {
+                this.Animator.runtimeAnimatorController = this.RuntimeOverrideController;
+            }
         }
 
         //  9. Manage color
@@ -280,12 +407,12 @@ namespace FlameOfTheLost
         {
             if (this.Animator == null) return;
 
-            this.Animator.ResetTrigger(CharacterVisualController.AttackID);
-            this.Animator.ResetTrigger(CharacterVisualController.HitID);
-            this.Animator.ResetTrigger(CharacterVisualController.DieID);
-            this.Animator.ResetTrigger(CharacterVisualController.DodgeID);
+            this.ResetAllActionAnimationTriggers();
+
+            this.RebirthAnimationHandler?.ResetPresentationState();
 
             this.Animator.SetBool(CharacterVisualController.DeadID, false);
+
             this.Animator.SetFloat(CharacterVisualController.SpeedID, 0f);
 
             this.Animator.Update(0f);
@@ -299,6 +426,47 @@ namespace FlameOfTheLost
 
             this.RuntimeOverrideController = new AnimatorOverrideController(this.BaseAnimationController);
             this.Animator.runtimeAnimatorController = this.RuntimeOverrideController;
+        }
+
+        private void ResetAllActionAnimationTriggers()
+        {
+            if (this.Animator == null) return;
+
+            this.ResetOrdinaryAnimationTriggers();
+
+            this.Animator.ResetTrigger(CharacterVisualController.DieID);
+        }
+        private void ResetOrdinaryAnimationTriggers()
+        {
+            if (this.Animator == null) return;
+
+            this.Animator.ResetTrigger(CharacterVisualController.AttackID);
+            this.Animator.ResetTrigger(CharacterVisualController.HitID);
+            this.Animator.ResetTrigger(CharacterVisualController.DodgeID);
+        }
+
+        public void PreparePermanentDeathPresentation()
+        {
+            if (!this.IsPermanentlyDead) return;
+
+            // Permanent Death takes precedence over Rebirth.
+            this.RebirthAnimationHandler?.EndRebirthPresentation();
+
+            this.ResetOrdinaryAnimationTriggers();
+
+            this.FacingHandler?.UnlockFacing();
+
+            this.FacingHandler?.SetSpeedImmediate(0f);
+        }
+
+        private void ApplyBaseAnimationOverrides()
+        {
+            if (this.RuntimeOverrideController == null) return;
+
+            this.LocomotionAnimationHandler?.ApplyOverridesTo(this.RuntimeOverrideController);
+            this.HitDeathAnimationHandler?.ApplyOverridesTo(this.RuntimeOverrideController);
+            this.DodgeAnimationHandler?.ApplyOverridesTo(this.RuntimeOverrideController);
+            this.RebirthAnimationHandler?.ApplyOverridesTo(this.RuntimeOverrideController);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -316,6 +484,7 @@ namespace FlameOfTheLost
             if (this.AttackAnimationHandler     == null) _attackAnimationHandler        = this.GetComponent<CharacterVisualAttackAnimationHandler>();
             if (this.HitDeathAnimationHandler   == null) _hitDeathAnimationHandler      = this.GetComponent<CharacterVisualHitDeathAnimationHandler>();
             if (this.DodgeAnimationHandler      == null) _dodgeAnimationHandler         = this.GetComponent<CharacterVisualDodgeAnimationHandler>();
+            if (this.RebirthAnimationHandler    == null) _rebirthAnimationHandler       = this.GetComponent<CharacterVisualRebirthAnimationHandler>();
 
             if (this.BaseAnimationController == null && this.Animator != null)
             {
@@ -336,6 +505,13 @@ namespace FlameOfTheLost
             if (this.AttackAnimationHandler     == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualController)}] {nameof(CharacterVisualAttackAnimationHandler)} is missing.", this);
             if (this.HitDeathAnimationHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualController)}] {nameof(CharacterVisualHitDeathAnimationHandler)} is missing.", this);
             if (this.DodgeAnimationHandler      == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualController)}] {nameof(CharacterVisualDodgeAnimationHandler)} is missing.", this);
+
+            CharacterAIRootController aiRoot = this.CharacterRootController as CharacterAIRootController;
+
+            bool hasRebirthConfig = aiRoot != null && aiRoot.CharacterAIProfile != null && aiRoot.CharacterAIProfile.RebirthConfig != null;
+
+            if (hasRebirthConfig && this.RebirthAnimationHandler == null) Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] Rebirth is configured, but no {nameof(CharacterVisualRebirthAnimationHandler)} was assigned.", this);
+            if (hasRebirthConfig && this.VisualConfig != null && !this.VisualConfig.HasRebirthAnimation) Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] Rebirth is configured, but the active Visual Config has no valid Rebirth Animation Profile.", this);
         }
         protected override void BindInternalReferences()
         {
@@ -346,14 +522,16 @@ namespace FlameOfTheLost
             this.AttackAnimationHandler?.Bind(this);
             this.HitDeathAnimationHandler?.Bind(this);
             this.DodgeAnimationHandler?.Bind(this);
+            this.RebirthAnimationHandler?.Bind(this);
         }
         protected override void UnbindInternalReferences()
         {
-            this.FacingHandler?.Unbind(this);
-            this.LocomotionAnimationHandler?.Unbind(this);
-            this.AttackAnimationHandler?.Unbind(this);
-            this.HitDeathAnimationHandler?.Unbind(this);
+            this.RebirthAnimationHandler?.Unbind(this);
             this.DodgeAnimationHandler?.Unbind(this);
+            this.HitDeathAnimationHandler?.Unbind(this);
+            this.AttackAnimationHandler?.Unbind(this);
+            this.LocomotionAnimationHandler?.Unbind(this);
+            this.FacingHandler?.Unbind(this);
 
             base.UnbindInternalReferences();
         }
@@ -362,6 +540,15 @@ namespace FlameOfTheLost
             base.InitializeGameplay();
 
             this.RebuildBaseAnimationOverride();
+
+            if (this.IsRebirthing)
+            {
+                this.RebirthAnimationHandler?.BeginRebirthPresentation();
+            }
+            else
+            {
+                this.RebirthAnimationHandler?.ResetPresentationState();
+            }
         }
     }
 }

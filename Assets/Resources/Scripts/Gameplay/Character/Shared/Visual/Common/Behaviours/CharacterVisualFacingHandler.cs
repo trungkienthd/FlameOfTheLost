@@ -52,7 +52,14 @@ namespace FlameOfTheLost
         public void FeedMovement(Vector2 worldVelocity)
         {
             if (!this.EnsureBound()) return;
+
             if (this.VisualController.Animator == null) return;
+
+            if (this.IsOrdinaryAnimationBlocked)
+            {
+                this.SetSpeedImmediate(0f);
+                return;
+            }
 
             float speed01 = this.SpeedForOne > 0f
                 ? Mathf.Clamp01(worldVelocity.magnitude / this.SpeedForOne)
@@ -60,8 +67,6 @@ namespace FlameOfTheLost
 
             this.VisualController.Animator.SetFloat(CharacterVisualController.SpeedID, speed01, this.SpeedDampTime, Time.deltaTime);
 
-            // Movement may continue during an attack, but it must not replace
-            // the facing direction selected by the combat aiming system.
             if (this.IsFacingLocked) return;
 
             if (worldVelocity.sqrMagnitude > 0.0001f)
@@ -99,15 +104,21 @@ namespace FlameOfTheLost
         public void ForceFacing(Vector2 direction)
         {
             if (!this.EnsureBound()) return;
+
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             if (direction.sqrMagnitude <= 0.0001f) return;
 
             this.LastDirection = direction.normalized;
+
             this.ApplyDirectionToAnimatorAndFlip(this.LastDirection);
         }
 
         //      3.3. Facing Lock
         public void LockFacing()
         {
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             this.IsFacingLocked = true;
         }
         public void UnlockFacing()

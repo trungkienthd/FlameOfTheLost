@@ -4,6 +4,6 @@ namespace FlameOfTheLost
     {
         // --- References ---
         protected NeutralCharacterRootController NeutralCharacterRootController => this.CharacterRootController as NeutralCharacterRootController;
-        protected NeutralCharacterInputHandler NeutralCharacterInputHandler => this.AIInputHandler as NeutralCharacterInputHandler;
+        public NeutralCharacterInputHandler NeutralCharacterInputHandler => this.AIInputHandler as NeutralCharacterInputHandler;
     }
 }

@@ -32,6 +32,8 @@ namespace FlameOfTheLost
         public void TriggerDodge()
         {
             if (!this.EnsureBound()) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
+
             if (this.VisualController.Animator == null) return;
 
             Animator animator = this.VisualController.Animator;
@@ -39,6 +41,7 @@ namespace FlameOfTheLost
             animator.ResetTrigger(CharacterVisualController.AttackID);
             animator.ResetTrigger(CharacterVisualController.HitID);
             animator.ResetTrigger(CharacterVisualController.DieID);
+
             animator.ResetTrigger(CharacterVisualController.DodgeID);
 
             animator.SetTrigger(CharacterVisualController.DodgeID);
@@ -47,6 +50,7 @@ namespace FlameOfTheLost
         public void TriggerDodge(Vector2 dodgeDirection)
         {
             if (!this.EnsureBound()) return;
+            if (this.IsOrdinaryAnimationBlocked) return;
 
             if (dodgeDirection.sqrMagnitude > 0.0001f)
             {

@@ -21,14 +21,16 @@ namespace FlameOfTheLost
         //  2. Animation
         //      2.1. Profiles
         [Header("Animation Profiles")]
-        [SerializeField] private CharacterLocomotionAnimationProfile _locomotionAnimationProfile;
-        [SerializeField] private CharacterAttackAnimationProfile _attackAnimationProfile;
-        [SerializeField] private CharacterHitDeathAnimationProfile _hitDeathAnimationProfile;
-        [SerializeField] private CharacterDodgeAnimationProfile _dodgeAnimationProfile;
-        public CharacterLocomotionAnimationProfile LocomotionAnimationProfile => _locomotionAnimationProfile;
-        public CharacterAttackAnimationProfile AttackAnimationProfile => _attackAnimationProfile;
-        public CharacterHitDeathAnimationProfile HitDeathAnimationProfile => _hitDeathAnimationProfile;
-        public CharacterDodgeAnimationProfile DodgeAnimationProfile => _dodgeAnimationProfile;
+        [SerializeField] private CharacterLocomotionAnimationProfile    _locomotionAnimationProfile;
+        [SerializeField] private CharacterAttackAnimationProfile        _attackAnimationProfile;
+        [SerializeField] private CharacterHitDeathAnimationProfile      _hitDeathAnimationProfile;
+        [SerializeField] private CharacterDodgeAnimationProfile         _dodgeAnimationProfile;
+        [SerializeField] private CharacterRebirthAnimationProfile       _rebirthAnimationProfile;
+        public CharacterLocomotionAnimationProfile LocomotionAnimationProfile   => _locomotionAnimationProfile;
+        public CharacterAttackAnimationProfile AttackAnimationProfile           => _attackAnimationProfile;
+        public CharacterHitDeathAnimationProfile HitDeathAnimationProfile       => _hitDeathAnimationProfile;
+        public CharacterDodgeAnimationProfile DodgeAnimationProfile             => _dodgeAnimationProfile;
+        public CharacterRebirthAnimationProfile RebirthAnimationProfile         => _rebirthAnimationProfile;
 
         //  2. Hit / Death timing
         [Header("Hit / Death Animation Timing")]
@@ -42,5 +44,8 @@ namespace FlameOfTheLost
         public float HitToDeathAnimationDelay => _hitToDeathDelay;
         public float DeathCompletionFallbackDelay => _deathCompletionFallbackDelay;
         public float DeathCompletionPadding => _deathCompletionPadding;
+
+        //  3. Rebirth Availability Check
+        public bool HasRebirthAnimation => this.RebirthAnimationProfile != null && this.RebirthAnimationProfile.IsValid;
     }
 }

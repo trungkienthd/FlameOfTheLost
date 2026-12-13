@@ -6,6 +6,11 @@ namespace FlameOfTheLost
 {
     public class CharacterVisualHitDeathAnimationHandler : CharacterVisualSubBehaviourBase
     {
+        // --- References ---
+        private CharacterInputHandler InputHandler => this.VisualController != null
+            ? this.VisualController.GetCharacter().InputHandler
+            : null;
+
         // --- Data / Configs ---
         [Header("Placeholder Animation Data")] [SerializeField] private CharacterHitDeathAnimationProfile _placeholderProfile;
         private CharacterHitDeathAnimationProfile PlaceholderProfile => _placeholderProfile;
@@ -34,14 +39,15 @@ namespace FlameOfTheLost
             ? this.VisualConfig.DeathCompletionPadding
             : 0.03f;
 
-        // --- References ---
-        private CharacterInputHandler InputHandler => this.VisualController != null
-            ? this.VisualController.GetCharacter().InputHandler
-            : null;
-
         // --- Runtime ---
         //  1. Coroutine
         private Coroutine _hitDeathSequenceCoroutine;
+
+        // 1.1. Sequence runtime
+        private int _sequenceVersion;
+
+        private bool _isDeathSequenceActive;
+        public bool IsDeathSequenceActive => _isDeathSequenceActive;
 
         //  2. Input Block state
         private bool _isBlockingInputForCurrentSequence;
@@ -89,37 +95,50 @@ namespace FlameOfTheLost
         {
             if (!this.EnsureBound()) return;
 
-            this.RestartSequence(this.PlayHitSequenceCoroutine(shouldPlayDeathAfterHit));
+            if (!this.CanPlaySequence(shouldPlayDeathAfterHit)) return;
+
+            // Do not restart an already active permanent Death sequence.
+            if (this.IsDeathSequenceActive) return;
+
+            if (shouldPlayDeathAfterHit && this.HasNotifiedDeathAnimationFinished) return;
+
+            if (shouldPlayDeathAfterHit)
+            {
+                this.VisualController.PreparePermanentDeathPresentation();
+            }
+
+            this.RestartSequence(shouldPlayDeathAfterHit);
         }
 
         public void PlaySelfCostSequence(bool shouldPlayDeathAfterSelfCost)
         {
-            if (!this.EnsureBound()) return;
-
-            // For now, self-cost reuses Hit visual.
-            // Later this can be changed to a different flash/VFX without touching HPController.
-            this.RestartSequence(this.PlayHitSequenceCoroutine(shouldPlayDeathAfterSelfCost));
+            // Self-cost currently reuses Hit presentation.
+            this.PlayHitSequence(shouldPlayDeathAfterSelfCost);
         }
 
         public void TriggerHit()
         {
-            if (!this.EnsureBound()) return;
-            if (this.VisualController.Animator == null) return;
-
-            this.VisualController.Animator.SetTrigger(CharacterVisualController.HitID);
+            this.TryTriggerHit(allowPermanentDeath: false);
         }
 
         public void TriggerDeath()
         {
             if (!this.EnsureBound()) return;
+
+            if (!this.IsPermanentlyDead) return;
+
+            if (this.HasNotifiedDeathAnimationFinished) return;
+
             if (this.VisualController.Animator == null) return;
 
-            this.ResetDeathAnimationFinishedNotification();
+            this.VisualController.PreparePermanentDeathPresentation();
 
             Animator animator = this.VisualController.Animator;
 
             animator.ResetTrigger(CharacterVisualController.AttackID);
             animator.ResetTrigger(CharacterVisualController.HitID);
+            animator.ResetTrigger(CharacterVisualController.DodgeID);
+
             animator.ResetTrigger(CharacterVisualController.DieID);
 
             animator.SetFloat(CharacterVisualController.SpeedID, 0f);
@@ -129,85 +148,208 @@ namespace FlameOfTheLost
 
         public void NotifyDeathAnimationFinished()
         {
+            if (!this.EnsureBound()) return;
+
+            // A Rebirth animation must never complete the permanent Death pipeline.
+            if (!this.IsPermanentlyDead) return;
+
             if (this.HasNotifiedDeathAnimationFinished) return;
 
             this.HasNotifiedDeathAnimationFinished = true;
+
             this.OnDeathAnimationFinished?.Invoke();
         }
 
         public void ResetSequenceState()
         {
             this.StopSequence();
+
             this.ResetDeathAnimationFinishedNotification();
-            this.EndHitSequenceInputBlock();
         }
 
         // --- Helpers ---
-        private void RestartSequence(IEnumerator sequence)
+        private bool CanPlaySequence(bool shouldPlayDeathAfterHit)
         {
-            if (this.VisualController == null) return;
-            if (this.VisualController.Animator == null) return;
+            if (this.VisualController == null) return false;
+            if (this.VisualController.Animator == null) return false;
+
+            if (shouldPlayDeathAfterHit) return this.IsPermanentlyDead;
+
+            return !this.IsOrdinaryAnimationBlocked;
+        }
+
+        private void RestartSequence(bool shouldPlayDeathAfterHit)
+        {
+            if (!this.CanPlaySequence(shouldPlayDeathAfterHit)) return;
 
             this.StopSequence();
-            _hitDeathSequenceCoroutine = this.StartCoroutine(sequence);
+
+            int sequenceVersion = _sequenceVersion;
+
+            _isDeathSequenceActive = shouldPlayDeathAfterHit;
+
+            Coroutine startedCoroutine = this.StartCoroutine(this.PlayHitSequenceCoroutine(shouldPlayDeathAfterHit, sequenceVersion));
+
+            // StartCoroutine executes synchronously until its first yield. The sequence could already have been invalidated by a callback.
+            if (_sequenceVersion != sequenceVersion)
+            {
+                if (startedCoroutine != null)
+                {
+                    this.StopCoroutine(startedCoroutine);
+                }
+
+                return;
+            }
+
+            _hitDeathSequenceCoroutine = startedCoroutine;
+        }
+        private bool IsSequenceValid(bool shouldPlayDeathAfterHit, int sequenceVersion)
+        {
+            if (sequenceVersion != _sequenceVersion) return false;
+
+            return this.CanPlaySequence(shouldPlayDeathAfterHit);
+        }
+        private void FinishSequence(int sequenceVersion)
+        {
+            if (sequenceVersion != _sequenceVersion) return;
+
+            _hitDeathSequenceCoroutine = null;
+
+            _isDeathSequenceActive = false;
+
+            this.EndHitSequenceInputBlock();
+
+            unchecked
+            {
+                _sequenceVersion++;
+            }
         }
         private void StopSequence()
         {
-            if (_hitDeathSequenceCoroutine != null)
+            unchecked
             {
-                this.StopCoroutine(_hitDeathSequenceCoroutine);
-                _hitDeathSequenceCoroutine = null;
+                _sequenceVersion++;
+            }
+
+            Coroutine previousCoroutine = _hitDeathSequenceCoroutine;
+
+            _hitDeathSequenceCoroutine = null;
+
+            _isDeathSequenceActive = false;
+
+            if (previousCoroutine != null)
+            {
+                this.StopCoroutine(previousCoroutine);
             }
 
             this.EndHitSequenceInputBlock();
         }
 
-        private IEnumerator PlayHitSequenceCoroutine(bool shouldPlayDeathAfterHit)
+        private bool TryTriggerHit(bool allowPermanentDeath)
         {
-            this.BeginHitSequenceInputBlock();
+            if (!this.EnsureBound()) return false;
 
-            this.TriggerHit();
+            if (this.VisualController.Animator == null) return false;
 
-            if (!shouldPlayDeathAfterHit)
+            if (this.IsRebirthing) return false;
+
+            if (this.IsPermanentlyDead && !allowPermanentDeath) return false;
+
+            this.VisualController.Animator.SetTrigger(CharacterVisualController.HitID);
+
+            return true;
+        }
+        private IEnumerator PlayHitSequenceCoroutine(bool shouldPlayDeathAfterHit, int sequenceVersion)
+        {
+            if (!this.IsSequenceValid(shouldPlayDeathAfterHit, sequenceVersion))
             {
-                float hitCompletionDelay = this.GetHitCompletionDelay();
-                yield return new WaitForSeconds(hitCompletionDelay);
-
-                this.EndHitSequenceInputBlock();
-
-                _hitDeathSequenceCoroutine = null;
+                this.FinishSequence(sequenceVersion);
                 yield break;
             }
 
-            yield return new WaitForSeconds(this.HitToDeathAnimationDelay);
+            // a. Block input for the current sequence.
+            this.BeginHitSequenceInputBlock();
 
+            if (!this.IsSequenceValid(shouldPlayDeathAfterHit, sequenceVersion))
+            {
+                this.FinishSequence(sequenceVersion);
+                yield break;
+            }
+
+            // b. Trigger Hit presentation.
+            if (!this.TryTriggerHit(allowPermanentDeath: shouldPlayDeathAfterHit))
+            {
+                this.FinishSequence(sequenceVersion);
+                yield break;
+            }
+
+            // c. Ordinary non-lethal Hit.
+            if (!shouldPlayDeathAfterHit)
+            {
+                float hitCompletionDelay = this.GetHitCompletionDelay();
+
+                yield return new WaitForSeconds(hitCompletionDelay);
+
+                this.FinishSequence(sequenceVersion);
+
+                yield break;
+            }
+
+            // d. Permanent Death sequence.
+            yield return new WaitForSeconds(Mathf.Max(0f, this.HitToDeathAnimationDelay));
+
+            if (!this.IsSequenceValid(true, sequenceVersion))
+            {
+                this.FinishSequence(sequenceVersion);
+                yield break;
+            }
+
+            // e. Trigger Death presentation.
             this.TriggerDeath();
 
+            if (!this.IsSequenceValid(true, sequenceVersion))
+            {
+                this.FinishSequence(sequenceVersion);
+                yield break;
+            }
+
+            // f. Wait for Death animation completion.
             float deathCompletionDelay = this.GetDeathCompletionDelay();
+
             yield return new WaitForSeconds(deathCompletionDelay);
 
+            if (!this.IsSequenceValid(true, sequenceVersion))
+            {
+                this.FinishSequence(sequenceVersion);
+                yield break;
+            }
+
+            // g. Complete sequence runtime before notifying external subscribers, which may destroy or refresh the character.
+            this.FinishSequence(sequenceVersion);
+
+            // h. Publish permanent Death completion.
             this.NotifyDeathAnimationFinished();
-
-            // Safe to call even after death.
-            // CharacterInputHandler.IsDeathDisabled will keep input blocked permanently after death.
-            this.EndHitSequenceInputBlock();
-
-            _hitDeathSequenceCoroutine = null;
         }
 
         private void BeginHitSequenceInputBlock()
         {
             if (this.InputHandler == null) return;
 
-            this.InputHandler.BlockInputForHitSequence();
+            if (this.IsBlockingInputForCurrentSequence) return;
+
+            // Establish ownership before invoking another Character system.
             this.IsBlockingInputForCurrentSequence = true;
+
+            this.InputHandler.BlockInputForHitSequence();
         }
         private void EndHitSequenceInputBlock()
         {
             if (!this.IsBlockingInputForCurrentSequence) return;
 
-            this.InputHandler?.ClearHitSequenceInputBlock();
+            // Release ownership before invoking callbacks.
             this.IsBlockingInputForCurrentSequence = false;
+
+            this.InputHandler?.ClearHitSequenceInputBlock();
         }
 
         private void ResetDeathAnimationFinishedNotification()

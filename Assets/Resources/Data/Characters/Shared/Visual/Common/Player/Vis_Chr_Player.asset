@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: Vis_Chr_Player
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterVisualConfig
   _normalColor: {r: 1, g: 1, b: 1, a: 1}
+  _speedForOne: 10
+  _speedDampTime: 0.05
   _locomotionAnimationProfile: {fileID: 11400000, guid: 988e6a766d65c0d4ba2b4bbe815331de, type: 2}
   _attackAnimationProfile: {fileID: 11400000, guid: 07e60823c1da7824fb59ea9c8d8627c6, type: 2}
   _hitDeathAnimationProfile: {fileID: 11400000, guid: e71a8942c889d4c418673e1d862790e5, type: 2}
   _dodgeAnimationProfile: {fileID: 11400000, guid: 858e6abb6f0c8324bb20878a3a0ae59c, type: 2}
+  _rebirthAnimationProfile: {fileID: 0}
+  _hitCompletionFallbackDelay: 0.3
+  _hitCompletionPadding: 0.03
+  _hitToDeathDelay: 0.15
+  _deathCompletionFallbackDelay: 1
+  _deathCompletionPadding: 0.03
