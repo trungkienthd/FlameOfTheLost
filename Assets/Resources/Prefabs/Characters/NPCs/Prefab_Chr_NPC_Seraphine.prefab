@@ -473,6 +473,7 @@ GameObject:
   - component: {fileID: 492875088270745722}
   - component: {fileID: 1774918032544402897}
   - component: {fileID: 5552188153191918558}
+  - component: {fileID: 4989681488914229717}
   m_Layer: 11
   m_Name: Visual
   m_TagString: Untagged
@@ -616,6 +617,7 @@ MonoBehaviour:
   _attackAnimationHandler: {fileID: 492875088270745722}
   _hitDeathAnimationHandler: {fileID: 1774918032544402897}
   _dodgeAnimationHandler: {fileID: 5552188153191918558}
+  _rebirthAnimationHandler: {fileID: 4989681488914229717}
 --- !u!114 &1484951064759524616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -705,6 +707,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterVisualDodgeAnimationHandler
   _enableDebugLogs: 0
   _placeholderProfile: {fileID: 11400000, guid: d3c9def74de29114caf6a136191d92ca, type: 2}
+--- !u!114 &4989681488914229717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514465374213432610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce004f95d2c921c45984537fc664d82c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterVisualRebirthAnimationHandler
+  _enableDebugLogs: 0
+  _placeholderProfile: {fileID: 11400000, guid: 2a5dc11520bcb3849826cdd72612d80f, type: 2}
+  _isRebirthPresentationActive: 0
 --- !u!1 &1600516367790966887
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,10 +872,11 @@ MonoBehaviour:
   _damageDealtAddFlat: 0
   _knockbackDealtMultiplier: 1
   _knockbackDealtAddFlat: 0
-  _sourceCharacterFaction: 0
   _originTransform: {fileID: 1958295898750495628}
+  _sourceCharacterFaction: 0
   _sourceCharacterRootController: {fileID: 3675139727175367782}
-  _ignoresSameFaction: 1
+  _hasExplicitSourceFaction: 0
+  _respectFactionTargetMatrix: 1
 --- !u!1 &2068338871658385497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1066,6 +1084,10 @@ MonoBehaviour:
   _cannotCastSpecialSkill: 0
   _ignoreAttackLock: 0
   _isDeathDisabled: 0
+  _attackSequence: 0
+  _attackStartedTime: 0
+  _attackHitboxActivationTime: 0
+  _attackExpectedEndTime: 0
 --- !u!114 &1148546903876993651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1140,7 +1162,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAITargetDetectionHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 0}
+  _synchronizationInterval: 0.25
   _isDeathDisabled: 0
+  _nextSynchronizationTime: 0
 --- !u!1 &3466107018582189977
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,6 +1346,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
   _rigidbody2D: {fileID: 237219938851892934}
+  _characterRootController: {fileID: 0}
   _massScale: 1
   _knockbackTakenMultiplier: 1
   _knockbackTakenAdditiveFlat: 0
@@ -1608,6 +1633,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7885808065752713411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5035711366169130589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7487447295326836245}
+  - component: {fileID: 8901224508458691860}
+  m_Layer: 11
+  m_Name: Rebirth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7487447295326836245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5035711366169130589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1958295898750495628}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8901224508458691860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5035711366169130589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a693437b2e6197479bc4ff5b6cd4c9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRebirthController
+  _enableDebugLogs: 0
+  _characterRootController: {fileID: 3675139727175367782}
+  _config: {fileID: 11400000, guid: 5c4b8037f42b14f4f82a20fd1a6c08f2, type: 2}
+  _isRebirthEnabled: 0
+  _rebirthCount: 0
+  _rebirthStartTime: 0
+  _rebirthEndTime: 0
 --- !u!1 &5700391693417721261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1650,6 +1726,7 @@ Transform:
   - {fileID: 3529512586803375535}
   - {fileID: 543839025425935284}
   - {fileID: 5086129840878178827}
+  - {fileID: 7487447295326836245}
   - {fileID: 6982967656615038945}
   - {fileID: 5124242344316616345}
   - {fileID: 5576577992161214983}
@@ -1769,16 +1846,20 @@ MonoBehaviour:
   _progressionUpgradeHandler: {fileID: 7091807801555296595}
   _rewardWalletController: {fileID: 5231853439043601407}
   _inventoryController: {fileID: 2664597396171426779}
-  _profile: {fileID: 0}
-  _runtimeFaction: 0
+  _targetDetectionHandler: {fileID: 0}
+  _detectionIdentityCollider: {fileID: 9018929215944393908}
+  _rebirthController: {fileID: 8901224508458691860}
+  _profile: {fileID: 11400000, guid: 377bad3d77adc76408ae160d4a0f7111, type: 2}
   _npcBrainController: {fileID: 9196719249896336109}
   _attackReactionHandler: {fileID: 9017283605160411845}
   _npcInteractionHandler: {fileID: 5019923913596742356}
   _dialogueHandler: {fileID: 8491447401025342060}
   _questHandler: {fileID: 8379015950375328281}
-  _questRewardHandler: {fileID: 0}
+  _questRewardHandler: {fileID: 4549689769538956574}
+  _rewardDropProvider: {fileID: 0}
   _shopHandler: {fileID: 2537175734199850547}
   _skillTrainingHandler: {fileID: 1658670210683102712}
+  _runtimeFaction: 0
 --- !u!114 &8749400956016105324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1793,8 +1874,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.NPCInputHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 3675139727175367782}
-  _isHitSequenceInputBlocked: 0
   _isDeathDisabled: 0
+  _isHitSequenceInputBlocked: 0
   _allowAIInput: 0
 --- !u!114 &8902683306124986309
 MonoBehaviour:
@@ -1869,9 +1950,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.NPCInteractionHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 3675139727175367782}
+  _dialoguePanelController: {fileID: 0}
   _interactionPromptPriority: 100
   _interactionVerb: Talk to
-  _dialoguePanelController: {fileID: 0}
   _isInteractionEnabled: 1
 --- !u!1 &5730875211550485950
 GameObject:
@@ -2151,7 +2232,7 @@ MonoBehaviour:
   _damageReceivedAdditiveFlat: 0
   _currentVirtualHP: 0
   _maxVirtualHP: 0
-  _isDead: 0
+  _lifeState: 0
   _lastDeathCause:
     _causeType: 0
     _sourceCharacter: {fileID: 0}
