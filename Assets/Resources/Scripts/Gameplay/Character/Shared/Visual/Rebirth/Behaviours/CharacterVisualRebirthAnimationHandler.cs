@@ -20,10 +20,8 @@ namespace FlameOfTheLost
             ? this.VisualController.Animator
             : null;
 
-        private CharacterAIRootController CharacterAIRootController => this.CharacterRootController as CharacterAIRootController;
-
-        private CharacterAIRebirthController RebirthController => this.CharacterAIRootController != null
-            ? this.CharacterAIRootController.RebirthController
+        private CharacterRebirthController RebirthController => this.CharacterRootController != null
+            ? this.CharacterRootController.RebirthController
             : null;
 
         // --- Runtime ---

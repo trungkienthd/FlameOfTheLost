@@ -12,6 +12,9 @@ namespace FlameOfTheLost
         CannotCastSpecialSkill  = 13,           // Including special attacks only
         CannotSwapLoadout       = 14,
 
+        // --- Granted Capabilities ---
+        EnableRebirth           = 20,
+
         // --- Immunities
         IgnoreDamageReceived    = 30,           // "damage receiving immune"
         IgnoreKnockbackReceived = 31,

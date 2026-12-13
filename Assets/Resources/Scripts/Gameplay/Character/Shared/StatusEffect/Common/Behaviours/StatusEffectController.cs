@@ -23,7 +23,7 @@ namespace FlameOfTheLost
         private StatusEffectStatPeriodicHandler StatPeriodicHandler => this.CharacterRootController.StatusEffectStatPeriodicHandler;
 
         //  2. VFX References
-        [Header("References (VFX)")]
+        [Header("References - VFX")]
         [SerializeField] private GameObject _statusEffectVFXInstancePrefab;
         private GameObject StatusEffectVFXInstancePrefab => _statusEffectVFXInstancePrefab;
         private Transform StatusEffectVFXHolder => this.CharacterRootController?.StatusEffectVFXHolder;
@@ -63,23 +63,27 @@ namespace FlameOfTheLost
             if (this.IsDeathDisabled) return;
 
             float dt = Time.deltaTime;
+
             bool listIsChanged = false;
 
-            // Tick duration & remove expired status effects
+            // Tick timed effects and remove expired effects.
             for (int i = this.RuntimeStatusEffects.Count - 1; i >= 0; i--)
             {
-                var runtimeStatusEffect = this.RuntimeStatusEffects[i];
-                if (runtimeStatusEffect == null)
+                RuntimeStatusEffect runtimeStatusEffect = this.RuntimeStatusEffects[i];
+
+                if (runtimeStatusEffect == null || runtimeStatusEffect.Profile == null)
                 {
                     if (this.RemoveRuntimeStatusEffectAt(i))
                     {
                         listIsChanged = true;
                     }
+
                     continue;
                 }
 
-                runtimeStatusEffect.RemainingDuration = Mathf.Max(0f, runtimeStatusEffect.RemainingDuration - dt);
-                if (runtimeStatusEffect.RemainingDuration <= 0f)
+                runtimeStatusEffect.TickDuration(dt);
+
+                if (runtimeStatusEffect.IsExpired)
                 {
                     if (this.RemoveRuntimeStatusEffectAt(i))
                     {
@@ -88,7 +92,7 @@ namespace FlameOfTheLost
                 }
             }
 
-            // If immunity is active, purge anything that should not exist under it
+            // Enforce existing immunity rules.
             if (this.EnforceImmunityRulesAndPurge())
             {
                 listIsChanged = true;
@@ -97,6 +101,7 @@ namespace FlameOfTheLost
             if (listIsChanged)
             {
                 this.OnRuntimeListChanged?.Invoke();
+
                 this.ForceRecomputeAll();
             }
         }
@@ -113,127 +118,73 @@ namespace FlameOfTheLost
                 return 0;
             }
 
-            // Block if cannot apply (immunity flags etc.)
-            if (!this.CanApply(profile))
+            if (!this.CanApply(profile)) return 0;
+
+            // Find an active effect from the same source.
+            int index = _runtimeStatusEffects.FindIndex
+            (
+                se => 
+                    se != null && 
+                    se.IsActive && 
+                    se.Profile.Id == profile.Id && 
+                    se.Source == source
+            );
+
+            // a. Existing effect
+            if (index >= 0)
             {
-                Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] BLOCKED - Cannot apply '{profile.name}' due to immunity or rules.");
-                return 0;
-            }
+                RuntimeStatusEffect existingEffect = this.RuntimeStatusEffects[index];
 
-            // Find similar existing status effect(s)
-            int idx = _runtimeStatusEffects.FindIndex(se => se != null && se.Profile != null && se.Profile.Id == profile.Id && se.Source == source);
-            if (idx >= 0)
-            {
-                var runtimeStatusEffect = this.RuntimeStatusEffects[idx];
-                if (runtimeStatusEffect == null)
-                {
-                    Debug.LogWarning($"[{this.CharacterName}.{nameof(StatusEffectController)}] Found index but runtimeStatusEffect is NULL.");
-                    return 0;
-                }
+                uint runtimeID = existingEffect.RuntimeID;
 
-                switch (profile.DurationRefreshType)
-                {
-                    case StatusEffectDurationRefreshType.Extend:
-                        // Extend duration and add a stack (clamped)
-                        runtimeStatusEffect.CurrentStacks = Mathf.Clamp(runtimeStatusEffect.CurrentStacks + 1, 1, Mathf.Max(1, profile.MaxStacks));
-
-                        // Extend remaining time, but cap it (simple predictable bound)
-                        float maxDuration = profile.Duration * Mathf.Max(1, profile.MaxStacks);
-                        runtimeStatusEffect.RemainingDuration = Mathf.Clamp(runtimeStatusEffect.RemainingDuration + profile.Duration, 0f, maxDuration);
-
-                        //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] -> EXTEND applied | NewStacks={runtimeStatusEffect.CurrentStacks}, NewDuration={runtimeStatusEffect.RemainingDuration:F2}");
-                        break;
-
-                    case StatusEffectDurationRefreshType.Refresh:
-                        runtimeStatusEffect.RemainingDuration = profile.Duration;
-
-                        //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] -> REFRESH applied | Duration reset to {profile.Duration:F2}");
-                        break;
-                    case StatusEffectDurationRefreshType.Remain:
-                        if (potency > runtimeStatusEffect.Potency)
-                        {
-                            runtimeStatusEffect.Potency = potency;
-                            runtimeStatusEffect.RemainingDuration = profile.Duration;
-
-                            //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] -> REMAIN (override) | NewPotency={potency:F2}, Duration reset");
-                        }
-                        else
-                        {
-                            //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] -> REMAIN (ignored) | Incoming potency {potency:F2} <= Current {runtimeStatusEffect.Potency:F2}");
-                        }
-                        break;
-                }
+                this.RefreshExistingStatusEffect(existingEffect, potency);
 
                 this.OnRuntimeValuesChanged?.Invoke();
 
-                // If the refreshed effect grants immunity, it may need to purge others.
+                if (this.IsDeathDisabled) return 0;
+
                 bool purged = this.EnforceImmunityRulesAndPurge();
                 if (purged)
                 {
-                    //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] Immunity purge triggered after update.");
                     this.OnRuntimeListChanged?.Invoke();
                 }
 
                 this.ForceRecomputeAll();
 
-                bool stillExists = this.RuntimeStatusEffects.Any(se => se != null && se.RuntimeID == runtimeStatusEffect.RuntimeID);
-                if (!stillExists)
-                {
-                    //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] REMOVED after recompute (RuntimeID={runtimeStatusEffect.RuntimeID})");
-                    return 0;
-                }
+                if (this.IsDeathDisabled) return 0;
 
-                this.EnsureStatusEffectVFX(runtimeStatusEffect);
+                if (!this.ContainsRuntimeStatusEffect(runtimeID, existingEffect)) return 0;
 
-                //Debug.Log
-                //(
-                //    $"[{this.CharacterName}.{nameof(StatusEffectController)}] FINAL (Updated EXISTING) '{profile.name}' | " +
-                //    $"Stacks={runtimeStatusEffect.CurrentStacks} | " +
-                //    $"Duration={runtimeStatusEffect.RemainingDuration:F2} | " +
-                //    $"Potency={runtimeStatusEffect.Potency:F2}"
-                //);
+                this.EnsureStatusEffectVFX(existingEffect);
 
-                return runtimeStatusEffect.RuntimeID;
+                return runtimeID;
             }
 
-            // No existing status effect found; create new one
-            RuntimeStatusEffect newStatusEffect = new RuntimeStatusEffect()
+            // b. New effect
+            RuntimeStatusEffect newStatusEffect = new()
             {
                 RuntimeID = this.NextRuntimeID++,
                 Profile = profile,
                 Source = source,
                 Potency = Mathf.Max(0f, potency),
-                CurrentStacks = 1,
-                RemainingDuration = profile.Duration
+                CurrentStacks = 1
             };
+
+            newStatusEffect.ResetDuration();
+
             _runtimeStatusEffects.Add(newStatusEffect);
 
-            // New effect may be immunity => purge
-            bool purgedNew = this.EnforceImmunityRulesAndPurge();
-            if (purgedNew)
-            {
-                //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] Immunity purge triggered after NEW apply.");
-            }
+            this.EnforceImmunityRulesAndPurge();
 
             this.OnRuntimeListChanged?.Invoke();
+
             this.ForceRecomputeAll();
 
-            bool newStatusEffectStillExists = this.RuntimeStatusEffects.Any(se => se != null && se.RuntimeID == newStatusEffect.RuntimeID);
-            if (!newStatusEffectStillExists)
-            {
-                //Debug.Log($"[{this.CharacterName}.{nameof(StatusEffectController)}] NEW effect immediately removed (RuntimeID={newStatusEffect.RuntimeID})");
-                this.RemoveStatusEffectVFX(newStatusEffect.RuntimeID);
-                return 0;
-            }
+            if (this.IsDeathDisabled) return 0;
+
+            if (!this.ContainsRuntimeStatusEffect(newStatusEffect.RuntimeID, newStatusEffect)) return 0;
 
             this.EnsureStatusEffectVFX(newStatusEffect);
-
-            //Debug.Log
-            //(
-            //    $"[{this.CharacterName}.{nameof(StatusEffectController)}] FINAL (NEW applied) '{profile.name}' | " +
-            //    $"(RuntimeID={newStatusEffect.RuntimeID}) | " +
-            //    $"Stacks=1 | Duration={profile.Duration:F2} | Potency={newStatusEffect.Potency:F2}"
-            //);
 
             return newStatusEffect.RuntimeID;
         }
@@ -241,7 +192,13 @@ namespace FlameOfTheLost
         //  2. Check for status effect by ID
         public bool HasStatusEffect(int statusEffectID)
         {
-            return _runtimeStatusEffects.Exists(se => se != null && se.Profile != null && se.Profile.Id == statusEffectID);
+            return _runtimeStatusEffects.Exists
+            (
+                se =>
+                    se != null &&
+                    se.IsActive &&
+                    se.Profile.Id == statusEffectID
+            );
         }
 
         //  3. Check if a status effect can be applied (immunity rules)
@@ -289,7 +246,56 @@ namespace FlameOfTheLost
             return searchRoot.GetComponentsInChildren<MonoBehaviour>(true);
         }
 
-        //  6. ICharacterRefreshable implementation
+        //  6. Status Effect removal
+        public bool RemoveStatusEffect(uint runtimeID)
+        {
+            if (runtimeID == 0) return false;
+
+            int index = _runtimeStatusEffects.FindIndex
+            (
+                se =>
+                    se != null &&
+                    se.RuntimeID == runtimeID
+            );
+
+            if (index < 0) return false;
+
+            if (!this.RemoveRuntimeStatusEffectAt(index)) return false;
+
+            this.OnRuntimeListChanged?.Invoke();
+
+            this.ForceRecomputeAll();
+
+            return true;
+        }
+        public bool RemoveStatusEffectsByProfileID(int statusEffectID)
+        {
+            bool removedAny = false;
+
+            for (int i = this.RuntimeStatusEffects.Count - 1; i >= 0; i--)
+            {
+                RuntimeStatusEffect runtimeStatusEffect = this.RuntimeStatusEffects[i];
+
+                if (runtimeStatusEffect == null || runtimeStatusEffect.Profile == null) continue;
+                if (runtimeStatusEffect.Profile.Id != statusEffectID) continue;
+
+                if (this.RemoveRuntimeStatusEffectAt(i))
+                {
+                    removedAny = true;
+                }
+            }
+
+            if (!removedAny) return false;
+
+            this.OnRuntimeListChanged?.Invoke();
+
+            this.ForceRecomputeAll();
+
+            return true;
+        }
+
+        //  7. Interface implementation
+        //      7.1. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 20;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
@@ -298,6 +304,7 @@ namespace FlameOfTheLost
             this.RemoveAllStatusEffectVFXInstances();
 
             _runtimeStatusEffects.Clear();
+
             this.NextRuntimeID = 1;
 
             this.FlagHandler?.ClearAndApply();
@@ -307,9 +314,12 @@ namespace FlameOfTheLost
             this.OnRuntimeListChanged?.Invoke();
 
             this.ForceRecomputeAll();
+
+            // Reapply inherent Character effects.
+            this.ApplyInitialStatusEffects();
         }
 
-        //  7. ICharacterDeathDisablable implementation
+        //      7.2. ICharacterDeathDisablable implementation
         public int DeathDisablePriority => 50;
         public void DisableAfterCharacterDeath(CharacterDeathContext context)
         {
@@ -489,14 +499,18 @@ namespace FlameOfTheLost
 
         private bool HasActiveFlag(StatusEffectFlagTarget flagType)
         {
-            // Scan runtime list directly (no reliance on FlagHandler aggregation order).
+            if (flagType == StatusEffectFlagTarget.None) return false;
+
             for (int i = 0; i < this.RuntimeStatusEffects.Count; i++)
             {
-                var p = this.RuntimeStatusEffects[i]?.Profile;
-                if (p == null) continue;
+                RuntimeStatusEffect runtimeStatusEffect = this.RuntimeStatusEffects[i];
 
-                if (this.ProfileHasFlag(p, flagType)) return true;
+                if (runtimeStatusEffect == null) continue;
+                if (!runtimeStatusEffect.IsActive) continue;
+
+                if (this.ProfileHasFlag(runtimeStatusEffect.Profile, flagType)) return true;
             }
+
             return false;
         }
 
@@ -504,22 +518,122 @@ namespace FlameOfTheLost
         {
             if (profile == null) return false;
 
+            if (flagType == StatusEffectFlagTarget.None) return false;
+
             var flags = profile.Flags;
             if (flags == null) return false;
 
             for (int i = 0; i < flags.Count; i++)
             {
-                var f = flags[i];
-                if (f == null) continue;
+                StatusEffectFlagContributionEntry flag = flags[i];
 
-                // If your contribution field name differs, rename here.
-                if (f.Flag == flagType) return true;
+                if (flag == null) continue;
+                if (!flag.IsEnabled) continue;
+                if (flag.Flag == flagType) return true;
             }
 
             return false;
         }
 
-        //  4. SE VFX
+        //  4. Refresh
+        private void RefreshExistingStatusEffect(RuntimeStatusEffect runtimeStatusEffect, float potency)
+        {
+            if (runtimeStatusEffect == null || runtimeStatusEffect.Profile == null) return;
+
+            StatusEffectProfile profile = runtimeStatusEffect.Profile;
+
+            potency = Mathf.Max(0f, potency);
+
+            switch (profile.DurationRefreshType)
+            {
+                case StatusEffectDurationRefreshType.Extend:
+                    {
+                        runtimeStatusEffect.CurrentStacks = Mathf.Clamp(runtimeStatusEffect.CurrentStacks + 1, 1, profile.MaxStacks);
+
+                        if (runtimeStatusEffect.IsTimed)
+                        {
+                            float maxDuration = profile.Duration * profile.MaxStacks;
+
+                            runtimeStatusEffect.RemainingDuration = Mathf.Clamp(runtimeStatusEffect.RemainingDuration + profile.Duration, 0f, maxDuration);
+                        }
+
+                        break;
+                    }
+
+                case StatusEffectDurationRefreshType.Refresh:
+                    {
+                        runtimeStatusEffect.ResetDuration();
+
+                        break;
+                    }
+
+                case StatusEffectDurationRefreshType.Remain:
+                    {
+                        if (potency > runtimeStatusEffect.Potency)
+                        {
+                            runtimeStatusEffect.Potency = potency;
+
+                            runtimeStatusEffect.ResetDuration();
+                        }
+
+                        break;
+                    }
+            }
+        }
+
+        //  5. Runtime Validation
+        private bool ContainsRuntimeStatusEffect(uint runtimeID, RuntimeStatusEffect expectedInstance)
+        {
+            return _runtimeStatusEffects.Exists
+            (
+                se =>
+                    se != null &&
+                    se.IsActive &&
+                    se.RuntimeID == runtimeID &&
+                    UnityEngine.Object.ReferenceEquals(se, expectedInstance)
+             );
+        }
+
+        //  6. Initial Status Effect
+        private void ApplyInitialStatusEffects()
+        {
+            if (this.IsDeathDisabled) return;
+
+            if (this.CharacterRootController == null) return;
+
+            CharacterProfile profile = this.CharacterRootController.Profile;
+            if (profile == null) return;
+
+            var initialStatusEffects = profile.InitialStatusEffects;
+            if (initialStatusEffects == null) return;
+
+            GameObject source = this.CharacterRootController.CharacterRoot;
+
+            foreach (var entry in initialStatusEffects)
+            {
+                if (this.IsDeathDisabled) return;
+
+                if (entry == null) continue;
+                if (!entry.IsValid) continue;
+                if (entry.Chance < 1f && UnityEngine.Random.value >= entry.Chance) continue;
+
+                // Avoid applying the same initial effect twice from the same Character source.
+                bool alreadyApplied = _runtimeStatusEffects.Exists
+                (
+                    se =>
+                        se != null &&
+                        se.IsActive &&
+                        se.Profile.Id == entry.StatusEffect.Id &&
+                        se.Source == source
+                );
+
+                if (alreadyApplied) continue;
+
+                this.ApplyStatusEffect(entry.StatusEffect, source, entry.Potency);
+            }
+        }
+
+        //  7. SE VFX
         private void EnsureStatusEffectVFX(RuntimeStatusEffect runtimeStatusEffect)
         {
             if (runtimeStatusEffect == null || runtimeStatusEffect.Profile == null) return;
@@ -586,7 +700,7 @@ namespace FlameOfTheLost
             _runtimeVFXMap.Clear();
         }
 
-        //  1. FOTL Base Behaviour Overrides
+        // --- FOTLMonoBehaviour Overrides ---
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();
@@ -633,7 +747,8 @@ namespace FlameOfTheLost
         {
             base.InitializePregameplayState();
 
-            // Ensure VFX exists for any surviving pre-seeded runtime status effects
+            this.ApplyInitialStatusEffects();
+
             this.EnsureStatusEffectVFXForAllRuntimeStatusEffects();
         }
     }

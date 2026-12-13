@@ -4,9 +4,11 @@ using UnityEngine;
 namespace FlameOfTheLost
 {
     [CreateAssetMenu(fileName = "SE_New", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffects/StatusEffectProfile")]
-    public class StatusEffectProfile : ScriptableObject, IIdentityProvider, IIconProvider
+    public class StatusEffectProfile : ScriptableObject,
+        IIdentityProvider,
+        IIconProvider
     {
-        // --- States ---
+        // --- Data ---
         //  1. Identity
         [Header("Identity")]
         [SerializeField] private int _id;
@@ -25,33 +27,26 @@ namespace FlameOfTheLost
         [SerializeField] private StatusEffectAffinityType _affinity = StatusEffectAffinityType.Debuff;
         public StatusEffectAffinityType Affinity => _affinity;
 
-        //  3. Configurations
+        //  3. Lifetime & Stacking
         [Header("Lifetime & Stacking")]
-        [SerializeField, Min(0.01f)] private float _duration = 5f; // seconds
-        [SerializeField, Min(1f)] private int _maxStacks = 1;
+        [SerializeField] private StatusEffectLifetimeType _lifetimeType = StatusEffectLifetimeType.Timed;
+        [SerializeField, Min(0.01f)] private float _duration = 5f;
+        [SerializeField, Min(1)] private int _maxStacks = 1;
         [SerializeField] private StatusEffectDurationRefreshType _durationRefreshType = StatusEffectDurationRefreshType.Extend;
-        public float Duration
-        {
-            get => _duration;
-            private set => _duration = Mathf.Max(0.01f, value);
-        }
-        public int MaxStacks
-        {
-            get => _maxStacks;
-            private set => _maxStacks = Mathf.Max(1, value);
-        }
-        public StatusEffectDurationRefreshType DurationRefreshType
-        {
-            get => _durationRefreshType;
-        }
+        public StatusEffectLifetimeType LifetimeType => _lifetimeType;
+        public bool IsPersistent => this.LifetimeType == StatusEffectLifetimeType.Persistent;
+        public bool IsTimed => this.LifetimeType == StatusEffectLifetimeType.Timed;
+        public float Duration => Mathf.Max(0.01f, _duration);
+        public int MaxStacks => Mathf.Max(1, _maxStacks);
+        public StatusEffectDurationRefreshType DurationRefreshType => _durationRefreshType;
 
         //  4. Contributions
-        //      4.1. Flag
+        //      4.1. Flags
         [Header("Flag")]
         [SerializeField] private List<StatusEffectFlagContributionEntry> _flags = new();
         public IReadOnlyList<StatusEffectFlagContributionEntry> Flags => _flags;
 
-        //      4.2. Stat Modifier
+        //      4.2. Stat Modifiers
         [Header("Stat Modifier")]
         [SerializeField] private List<StatusEffectStatModifierContributionEntry> _statModifiers = new();
         public IReadOnlyList<StatusEffectStatModifierContributionEntry> StatModifiers => _statModifiers;
@@ -59,7 +54,7 @@ namespace FlameOfTheLost
         [SerializeField] private StatusEffectStatModifierCombinationType _combinationType = StatusEffectStatModifierCombinationType.AddStacks;
         public StatusEffectStatModifierCombinationType StatModifierCombinationType => _combinationType;
 
-        //      4.3. Stat Periodic
+        //      4.3. Stat Periodics
         [Header("Stat Periodic")]
         [SerializeField] private List<StatusEffectStatPeriodicContributionEntry> _statPeriodics = new();
         public IReadOnlyList<StatusEffectStatPeriodicContributionEntry> StatPeriodics => _statPeriodics;

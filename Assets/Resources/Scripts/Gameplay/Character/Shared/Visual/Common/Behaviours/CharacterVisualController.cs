@@ -10,6 +10,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(CharacterVisualAttackAnimationHandler))]
     [RequireComponent(typeof(CharacterVisualHitDeathAnimationHandler))]
     [RequireComponent(typeof(CharacterVisualDodgeAnimationHandler))]
+    [RequireComponent(typeof(CharacterVisualRebirthAnimationHandler))]
     public class CharacterVisualController : CharacterConfiguredBehaviourBase<CharacterVisualConfig>,
         IFacingProvider,
         ICharacterRefreshable,
@@ -506,9 +507,7 @@ namespace FlameOfTheLost
             if (this.HitDeathAnimationHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualController)}] {nameof(CharacterVisualHitDeathAnimationHandler)} is missing.", this);
             if (this.DodgeAnimationHandler      == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualController)}] {nameof(CharacterVisualDodgeAnimationHandler)} is missing.", this);
 
-            CharacterAIRootController aiRoot = this.CharacterRootController as CharacterAIRootController;
-
-            bool hasRebirthConfig = aiRoot != null && aiRoot.CharacterAIProfile != null && aiRoot.CharacterAIProfile.RebirthConfig != null;
+            bool hasRebirthConfig = this.CharacterRootController != null && this.CharacterRootController.Profile != null && this.CharacterRootController.Profile.RebirthConfig != null;
 
             if (hasRebirthConfig && this.RebirthAnimationHandler == null) Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] Rebirth is configured, but no {nameof(CharacterVisualRebirthAnimationHandler)} was assigned.", this);
             if (hasRebirthConfig && this.VisualConfig != null && !this.VisualConfig.HasRebirthAnimation) Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] Rebirth is configured, but the active Visual Config has no valid Rebirth Animation Profile.", this);

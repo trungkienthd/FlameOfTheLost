@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe320981f246e994ab0cebc1b14323e1, type: 3}
+  m_Name: 59001_SE_UndyingEssence
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectProfile
+  _id: 59001
+  _key: SE_UNDYING_ESSENCE
+  _displayName: Undying Essence
+  _description: 
+  _icon: {fileID: 0}
+  _affinity: 0
+  _lifetimeType: 1
+  _duration: 5
+  _maxStacks: 1
+  _durationRefreshType: 2
+  _flags:
+  - _flag: 20
+    _isEnabled: 1
+  _statModifiers: []
+  _combinationType: 0
+  _statPeriodics: []
+  _vfxClip: {fileID: 0}
+  _vfxSortingOrderOffset: 5

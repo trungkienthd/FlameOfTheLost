@@ -6,8 +6,12 @@ namespace FlameOfTheLost
     public class HPController : CharacterResourcePoolController, IDamageable, IVirtualHPGrantedConsumer
     {
         // --- References ---
-        private CharacterVisualController VisualController => this.CharacterRootController.VisualController;
-        private CharacterAIRebirthController RebirthController => (this.CharacterRootController as CharacterAIRootController)?.RebirthController;
+        private CharacterVisualController VisualController => this.CharacterRootController != null
+            ? this.CharacterRootController.VisualController
+            : null;
+        private CharacterRebirthController RebirthController => this.CharacterRootController != null
+            ? this.CharacterRootController.RebirthController
+            : null;
 
         // --- Runtime ---
         //  1. Status Effect Stat Modifier
@@ -248,7 +252,7 @@ namespace FlameOfTheLost
         }
 
         // --- Internal APIs ---
-        //  1. Complete an active Rebirth. Intended to be called only by CharacterAIRebirthController.
+        // 1. Complete an active Rebirth. Intended to be called only by CharacterRebirthController.
         internal bool TryCompleteRebirth(int restoredHP)
         {
             if (!this.IsRebirthing) return false;
@@ -286,36 +290,34 @@ namespace FlameOfTheLost
         //  2. 
         private CharacterHPDepletionResult ResolveHPDepletion(CharacterDeathCauseEntry deathCause, string fallbackReason, bool allowRebirth)
         {
-            if (this.IsDead)
-            {
-                return CharacterHPDepletionResult.DeathConfirmed;
-            }
-            if (this.IsRebirthing)
-            {
-                return CharacterHPDepletionResult.RebirthStarted;
-            }
+            if (this.IsDead) return CharacterHPDepletionResult.DeathConfirmed;
 
-            if (this.CurrentValue > 0)
-            {
-                return CharacterHPDepletionResult.None;
-            }
+            if (this.IsRebirthing) return CharacterHPDepletionResult.RebirthStarted;
 
-            CharacterAIRebirthController rebirthController = this.RebirthController;
+            if (this.CurrentValue > 0) return CharacterHPDepletionResult.None;
 
+            CharacterRebirthController rebirthController = this.RebirthController;
+
+            // Rebirth eligibility is owned by the Rebirth Controller.
             if (allowRebirth && rebirthController != null && rebirthController.CanBeginRebirth())
             {
                 this.BeginRebirth(rebirthController, deathCause, fallbackReason);
 
-                return this.IsDead
-                    ? CharacterHPDepletionResult.DeathConfirmed
-                    : CharacterHPDepletionResult.RebirthStarted;
+                // Rebirth initialization can invoke lifecycle callbacks.
+                if (this.IsDead) return CharacterHPDepletionResult.DeathConfirmed;
+
+                if (this.IsRebirthing) return CharacterHPDepletionResult.RebirthStarted;
+
+                // A callback may have already restored or refreshed the character.
+                if (this.CurrentValue > 0) return CharacterHPDepletionResult.None;
             }
 
+            // Rebirth is unavailable or could not be established.
             this.ConfirmTechnicalDeath(deathCause, fallbackReason);
 
             return CharacterHPDepletionResult.DeathConfirmed;
         }
-        private void BeginRebirth(CharacterAIRebirthController rebirthController, CharacterDeathCauseEntry deathCause, string fallbackReason)
+        private void BeginRebirth(CharacterRebirthController rebirthController, CharacterDeathCauseEntry deathCause, string fallbackReason)
         {
             CharacterDeathCauseEntry resolvedCause = deathCause ?? CharacterDeathCauseGenerationUtility.Unknown(fallbackReason);
 
@@ -350,7 +352,7 @@ namespace FlameOfTheLost
 
             if (wasRebirthing)
             {
-                this.RebirthController?.NotifyRebirthInterrupted( this.LastDeathCause);
+                this.RebirthController?.NotifyRebirthInterrupted(this.LastDeathCause);
             }
 
             this.OnDeath?.Invoke(this.LastDeathCause);
@@ -374,7 +376,7 @@ namespace FlameOfTheLost
                     break;
 
                 case CharacterHPDepletionResult.RebirthStarted:
-                    // Rebirth presentation is handled through the Rebirth Controller's events.
+                    // Rebirth presentation is handled by the Visual Controller through the Incapacitation lifecycle.
                     break;
 
                 case CharacterHPDepletionResult.DeathConfirmed:

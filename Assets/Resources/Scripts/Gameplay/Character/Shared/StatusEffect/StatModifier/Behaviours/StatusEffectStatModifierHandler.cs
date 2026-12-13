@@ -6,8 +6,7 @@ namespace FlameOfTheLost
 {
     public class StatusEffectStatModifierHandler : FOTLMonoBehaviour
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
         [Header("References")]
         [SerializeField] private StatusEffectController _statusEffectController;
         private List<IStatusEffectStatModifierMultiplierConsumer> _multiplierConsumers;
@@ -34,8 +33,9 @@ namespace FlameOfTheLost
             set => _virtualHPConsumer = value;
         }
 
-        //  2. Aggregate Map
-        [Header("SE Modifier Aggregate Map (Runtime)")]
+        // --- Runtime ---
+        //  1. Aggregate Map
+        [Header("Runtime - SE Modifier Aggregate Map")]
         [SerializeField] private StatusEffectStatModifierTargetToAccumulatorDictionary _modifierAggregateMap = new StatusEffectStatModifierTargetToAccumulatorDictionary();
 
         // --- Unity Callbacks ---

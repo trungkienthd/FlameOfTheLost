@@ -115,6 +115,10 @@ namespace FlameOfTheLost
         [SerializeField] private Collider2D _detectionIdentityCollider;
         public Collider2D DetectionIdentityCollider => _detectionIdentityCollider;
 
+        [Header("References - Rebirth")]
+        [SerializeField] private CharacterRebirthController _rebirthController;
+        public CharacterRebirthController RebirthController => _rebirthController;
+
         // --- Runtime ---
         //  1. Character Life State
         public bool IsAlive => this.HPController != null && this.HPController.IsAlive;
@@ -131,6 +135,7 @@ namespace FlameOfTheLost
             this.CombatController?.CacheConfigIfNull(this.Profile.CombatConfig);
             this.StatusEffectController?.CacheConfigIfNull(this.Profile.StatusEffectGuardConfig);
             this.ProgressionController?.CacheConfigIfNull(this.Profile.ProgressionConfig);
+            this.RebirthController?.CacheConfigIfNull(this.Profile.RebirthConfig);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -189,6 +194,8 @@ namespace FlameOfTheLost
 
             if (this.TargetDetectionHandler == null) _targetDetectionHandler = this.GetComponentInChildren<CharacterAITargetDetectionHandler>(true);
 
+            if (this.RebirthController == null) _rebirthController = this.GetComponentInChildren<CharacterRebirthController>(true);
+
             this.CacheCharacterConfigs();
         }
         protected override void ValidateInternalReferences()
@@ -200,6 +207,15 @@ namespace FlameOfTheLost
             if (this.TargetDetectionHandler == null)
             {
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(CharacterAITargetDetectionHandler)} assigned.", this);
+            }
+
+            if (this.RebirthController == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing {nameof(CharacterRebirthController)}.", this);
+            }
+            else if (this.Profile != null && this.Profile.RebirthConfig == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No Rebirth Config assigned.", this);
             }
         }
     }

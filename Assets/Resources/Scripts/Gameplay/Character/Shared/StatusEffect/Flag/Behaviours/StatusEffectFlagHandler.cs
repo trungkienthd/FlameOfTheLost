@@ -84,25 +84,30 @@ namespace FlameOfTheLost
 
             if (this.StatusEffectController == null)
             {
+                this.ApplyAllKnownFlagsAsInactiveToConsumers();
+
                 this.OnFlagsRecomputed?.Invoke();
+
                 return;
             }
 
             var runtimeStatusEffects = this.StatusEffectController.RuntimeStatusEffects;
-            if (runtimeStatusEffects == null || runtimeStatusEffects.Count <= 0)
+            if (runtimeStatusEffects == null || runtimeStatusEffects.Count == 0)
             {
                 this.ApplyAllKnownFlagsAsInactiveToConsumers();
+
                 this.OnFlagsRecomputed?.Invoke();
+
                 return;
             }
 
             foreach (var runtimeStatusEffect in runtimeStatusEffects)
             {
-                if (runtimeStatusEffect.Profile == null) continue;
-                if (runtimeStatusEffect.RemainingDuration <= 0f) continue;
+                if (runtimeStatusEffect == null) continue;
+                if (!runtimeStatusEffect.IsActive) continue;
 
                 var flags = runtimeStatusEffect.RuntimeFlags;
-                if (flags == null || flags.Count <= 0) continue;
+                if (flags == null || flags.Count == 0) continue;
 
                 foreach (var flag in flags)
                 {
@@ -115,6 +120,7 @@ namespace FlameOfTheLost
             }
 
             this.ApplyFlagsToConsumers();
+
             this.OnFlagsRecomputed?.Invoke();
         }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FlameOfTheLost
@@ -47,5 +48,15 @@ namespace FlameOfTheLost
         [Header("Progression")]
         [SerializeField] private CharacterProgressionConfig _progressionConfig;
         public CharacterProgressionConfig ProgressionConfig => _progressionConfig;
+
+        // 8. Rebirth
+        [Header("Rebirth")]
+        [SerializeField] private CharacterRebirthConfig _rebirthConfig;
+        public CharacterRebirthConfig RebirthConfig => _rebirthConfig;
+
+        // 9. Initial Status Effects
+        [Header("Initial Status Effects")]
+        [SerializeField] private List<StatusEffectApplicationEntry> _initialStatusEffects = new();
+        public IReadOnlyList<StatusEffectApplicationEntry> InitialStatusEffects => _initialStatusEffects;
     }
 }
