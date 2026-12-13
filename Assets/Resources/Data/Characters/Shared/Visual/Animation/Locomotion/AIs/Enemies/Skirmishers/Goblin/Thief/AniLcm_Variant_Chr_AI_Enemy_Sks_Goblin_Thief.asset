@@ -15,3 +15,4 @@ MonoBehaviour:
   _defaultLocomotion: {fileID: 11400000, guid: 0f6ac9c6d1baa394899772186a750728, type: 2}
   _locomotionVariants:
   - {fileID: 11400000, guid: cf43aad984d3e6c4eba26978af2558a1, type: 2}
+  - {fileID: 11400000, guid: 5e13f76bc0251bc4eb8491f90d1d9cda, type: 2}

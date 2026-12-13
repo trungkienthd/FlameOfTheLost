@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65163b05174bdc4694637d6b2cc914f, type: 3}
+  m_Name: AClipLcm_Variant_Chr_AI_Enemy_Sks_Goblin_Maceman_PreAttack
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterLocomotionAnimationClipSetProfile
+  _locomotionMode: 3
+  _carryItemType: 0
+  _lightSourceType: 0
+  _idleClipSet:
+    _down: {fileID: 7400000, guid: 55d7c22988371664fa2d69f011314c21, type: 2}
+    _side: {fileID: 7400000, guid: a0727ffa4ab778640b8abbe63cba7889, type: 2}
+    _up: {fileID: 7400000, guid: e3adc95083b30894baec001d6caea495, type: 2}
+  _walkClipSet:
+    _down: {fileID: 7400000, guid: be88ff6dc6f3f3c4bb8979df5932902e, type: 2}
+    _side: {fileID: 7400000, guid: 1dcb7b3425febc8439e5b1c77bf63eed, type: 2}
+    _up: {fileID: 7400000, guid: 210c787ad11cc6348ad9d64150bc7087, type: 2}
