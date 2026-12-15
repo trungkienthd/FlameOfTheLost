@@ -6,7 +6,7 @@ namespace FlameOfTheLost
     {
         // --- States ---
         //  1. References
-        private CharacterAITargetDetectionHandler TargetDetectionHandler
+        private CharacterTargetDetectionHandler TargetDetectionHandler
         {
             get => this.CharacterRootController is CharacterAIRootController characterAIRootController ? characterAIRootController.TargetDetectionHandler : null;
         }

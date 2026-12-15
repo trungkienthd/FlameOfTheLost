@@ -1,7 +1,8 @@
 namespace FlameOfTheLost
 {
-    public static class CharacterAITargetValidationUtility
+    public static class CharacterTargetValidationUtility
     {
+        // --- Public APIs ---
         public static bool CanTarget(CharacterFaction selfFaction, CharacterFaction targetFaction)
         {
             if (selfFaction == targetFaction) return false;
@@ -9,24 +10,24 @@ namespace FlameOfTheLost
             return selfFaction switch
             {
                 CharacterFaction.Ally =>
-                    targetFaction == CharacterFaction.Enemy     ||
+                    targetFaction == CharacterFaction.Enemy ||
                     targetFaction == CharacterFaction.Neutral,
 
                 CharacterFaction.Enemy =>
-                    targetFaction == CharacterFaction.Player    ||
-                    targetFaction == CharacterFaction.Ally      ||
+                    targetFaction == CharacterFaction.Player ||
+                    targetFaction == CharacterFaction.Ally ||
                     targetFaction == CharacterFaction.Neutral,
 
                 CharacterFaction.Neutral =>
-                    targetFaction == CharacterFaction.Player    ||
-                    targetFaction == CharacterFaction.Enemy     ||
+                    targetFaction == CharacterFaction.Player ||
+                    targetFaction == CharacterFaction.Enemy ||
                     targetFaction == CharacterFaction.Ally,
 
                 CharacterFaction.Player =>
-                    targetFaction == CharacterFaction.Enemy     ||
+                    targetFaction == CharacterFaction.Enemy ||
                     targetFaction == CharacterFaction.Neutral,
 
-                _ => false,
+                _ => false
             };
         }
 

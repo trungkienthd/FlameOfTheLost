@@ -385,7 +385,7 @@ namespace FlameOfTheLost
 
             if (target.HPController != null && target.HPController.IsDead) return false;
 
-            return CharacterAITargetValidationUtility.CanTarget(this.CharacterRootController.Faction, target.Faction);
+            return CharacterTargetValidationUtility.CanTarget(this.CharacterRootController.Faction, target.Faction);
         }
         private void BeginEngagement(CharacterRootController target)
         {

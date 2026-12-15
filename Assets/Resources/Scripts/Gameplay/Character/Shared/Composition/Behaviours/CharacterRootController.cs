@@ -109,10 +109,9 @@ namespace FlameOfTheLost
         public InventoryController InventoryController => _inventoryController;
 
         [Header("References - Target Detection")]
-        [SerializeField] private CharacterAITargetDetectionHandler _targetDetectionHandler;
-        public CharacterAITargetDetectionHandler TargetDetectionHandler => _targetDetectionHandler;
-
+        [SerializeField] private CharacterTargetDetectionHandler _targetDetectionHandler;
         [SerializeField] private Collider2D _detectionIdentityCollider;
+        public CharacterTargetDetectionHandler TargetDetectionHandler => _targetDetectionHandler;
         public Collider2D DetectionIdentityCollider => _detectionIdentityCollider;
 
         [Header("References - Rebirth")]
@@ -136,6 +135,7 @@ namespace FlameOfTheLost
             this.StatusEffectController?.CacheConfigIfNull(this.Profile.StatusEffectGuardConfig);
             this.ProgressionController?.CacheConfigIfNull(this.Profile.ProgressionConfig);
             this.RebirthController?.CacheConfigIfNull(this.Profile.RebirthConfig);
+            this.TargetDetectionHandler?.CacheConfigIfNull(this.Profile.TargetDetectionConfig);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -192,7 +192,7 @@ namespace FlameOfTheLost
 
             if (this.InventoryController == null) _inventoryController = this.GetComponentInChildren<InventoryController>(true);
 
-            if (this.TargetDetectionHandler == null) _targetDetectionHandler = this.GetComponentInChildren<CharacterAITargetDetectionHandler>(true);
+            if (this.TargetDetectionHandler == null) _targetDetectionHandler = this.GetComponentInChildren<CharacterTargetDetectionHandler>(true);
 
             if (this.RebirthController == null) _rebirthController = this.GetComponentInChildren<CharacterRebirthController>(true);
 
@@ -206,7 +206,11 @@ namespace FlameOfTheLost
 
             if (this.TargetDetectionHandler == null)
             {
-                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(CharacterAITargetDetectionHandler)} assigned.", this);
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing {nameof(CharacterTargetDetectionHandler)}.", this);
+            }
+            else if (this.Profile != null && this.Profile.TargetDetectionConfig == null)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No Target Detection Config assigned in Character Profile.", this);
             }
 
             if (this.RebirthController == null)

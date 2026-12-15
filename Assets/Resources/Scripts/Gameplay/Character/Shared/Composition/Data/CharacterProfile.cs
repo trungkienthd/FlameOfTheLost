@@ -54,7 +54,12 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterRebirthConfig _rebirthConfig;
         public CharacterRebirthConfig RebirthConfig => _rebirthConfig;
 
-        // 9. Initial Status Effects
+        //  9. Target Detection
+        [Header("Target Detection")]
+        [SerializeField] private CharacterTargetDetectionConfig _targetDetectionConfig;
+        public CharacterTargetDetectionConfig TargetDetectionConfig => _targetDetectionConfig;
+
+        // 10. Initial Status Effects
         [Header("Initial Status Effects")]
         [SerializeField] private List<StatusEffectApplicationEntry> _initialStatusEffects = new();
         public IReadOnlyList<StatusEffectApplicationEntry> InitialStatusEffects => _initialStatusEffects;

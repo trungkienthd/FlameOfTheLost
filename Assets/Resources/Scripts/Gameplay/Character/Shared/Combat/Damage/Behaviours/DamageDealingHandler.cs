@@ -108,7 +108,7 @@ namespace FlameOfTheLost
 
             if (!this.RespectFactionTargetMatrix) return true;
 
-            return CharacterAITargetValidationUtility.CanTarget(this.SourceCharacterFaction, target.CharacterFaction);
+            return CharacterTargetValidationUtility.CanTarget(this.SourceCharacterFaction, target.CharacterFaction);
         }
 
         //  2. IHitPostProcessor implementation

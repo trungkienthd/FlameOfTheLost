@@ -13,8 +13,8 @@ namespace FlameOfTheLost
         // --- References ---
         //  1. Target Detection
         [Header("References - Target Detection")]
-        [SerializeField] private CharacterAITargetDetectionHandler _targetDetectionHandler;
-        private CharacterAITargetDetectionHandler TargetDetectionHandler => _targetDetectionHandler;
+        [SerializeField] private CharacterTargetDetectionHandler _targetDetectionHandler;
+        private CharacterTargetDetectionHandler TargetDetectionHandler => _targetDetectionHandler;
 
         //  2. Brain
         private SirAldricBrainController AldricBrain => this.NPCBrainController as SirAldricBrainController;
@@ -242,16 +242,16 @@ namespace FlameOfTheLost
         }
         private CharacterRootController FindEngagementTarget()
         {
-            CharacterAITargetDetectionHandler detector = this.TargetDetectionHandler;
+            CharacterTargetDetectionHandler detector = this.TargetDetectionHandler;
 
             if (detector == null || detector.IsDeathDisabled) return null;
 
-            CharacterRootController target = detector.FindNearestTarget(CharacterAITargetDetectionRangeType.AttackRange, this.IsValidEngagementTarget);
+            CharacterRootController target = detector.FindNearestTarget(CharacterTargetDetectionRangeType.AttackRange, this.IsValidEngagementTarget);
 
             if (target != null)
                 return target;
 
-            return detector.FindNearestTarget(CharacterAITargetDetectionRangeType.Alert, this.IsValidEngagementTarget);
+            return detector.FindNearestTarget(CharacterTargetDetectionRangeType.Alert, this.IsValidEngagementTarget);
         }
         private bool IsValidEngagementTarget(CharacterRootController target)
         {
@@ -260,10 +260,10 @@ namespace FlameOfTheLost
             if (!target.gameObject.activeInHierarchy) return false;
             if (target.HPController != null && target.HPController.IsDead) return false;
 
-            CharacterAITargetDetectionHandler detector = this.TargetDetectionHandler;
+            CharacterTargetDetectionHandler detector = this.TargetDetectionHandler;
             if (detector == null || !detector.IsTargetDetected(target)) return false;
 
-            if (!CharacterAITargetValidationUtility.CanTarget(this.NPCRootController.Faction, target.Faction)) return false;
+            if (!CharacterTargetValidationUtility.CanTarget(this.NPCRootController.Faction, target.Faction)) return false;
 
             if (this.AldricBrain.IsAllied)
             {
@@ -747,7 +747,7 @@ namespace FlameOfTheLost
             if (!target.gameObject.activeInHierarchy) return false;
             if (target.HPController != null && target.HPController.IsDead) return false;
 
-            return CharacterAITargetValidationUtility.CanTarget(this.NPCRootController.Faction, target.Faction);
+            return CharacterTargetValidationUtility.CanTarget(this.NPCRootController.Faction, target.Faction);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -759,7 +759,7 @@ namespace FlameOfTheLost
             {
                 NPCRootController root = this.NPCRootController;
                 if (root == null) root = this.GetComponentInParent<NPCRootController>();
-                if (root != null) _targetDetectionHandler = root.GetComponentInChildren<CharacterAITargetDetectionHandler>(true);
+                if (root != null) _targetDetectionHandler = root.GetComponentInChildren<CharacterTargetDetectionHandler>(true);
             }
         }
         protected override void ValidateInternalReferences()
@@ -773,7 +773,7 @@ namespace FlameOfTheLost
 
             if (this.TargetDetectionHandler == null)
             {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(SirAldricCombatHandler)}] {nameof(CharacterAITargetDetectionHandler)} is missing.", this);
+                Debug.LogError($"[{this.gameObject.name}.{nameof(SirAldricCombatHandler)}] {nameof(CharacterTargetDetectionHandler)} is missing.", this);
             }
         }
         protected override void InitializeInternalState()

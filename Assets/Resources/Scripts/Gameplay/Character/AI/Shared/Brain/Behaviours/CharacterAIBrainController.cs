@@ -18,7 +18,7 @@ namespace FlameOfTheLost
             ? this.CharacterRootController.VisualController
             : null;
 
-        protected CharacterAITargetDetectionHandler TargetDetectionHandler => this.CharacterRootController != null
+        protected CharacterTargetDetectionHandler TargetDetectionHandler => this.CharacterRootController != null
             ? this.CharacterRootController.TargetDetectionHandler
             : null;
 

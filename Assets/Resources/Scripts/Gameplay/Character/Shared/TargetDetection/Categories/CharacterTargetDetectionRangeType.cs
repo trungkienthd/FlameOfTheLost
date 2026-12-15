@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public enum CharacterAITargetDetectionRangeType
+    public enum CharacterTargetDetectionRangeType
     {
         Alert = 0,
         AttackRange = 1,
