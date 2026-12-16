@@ -100,7 +100,6 @@ namespace FlameOfTheLost
         public CharacterProgressionUpgradeHandler ProgressionUpgradeHandler => _progressionUpgradeHandler;
 
         [Header("References - Reward")]
-
         [SerializeField] private CharacterRewardWalletController _rewardWalletController;
         public CharacterRewardWalletController RewardWalletController => _rewardWalletController;
 
@@ -117,6 +116,11 @@ namespace FlameOfTheLost
         [Header("References - Rebirth")]
         [SerializeField] private CharacterRebirthController _rebirthController;
         public CharacterRebirthController RebirthController => _rebirthController;
+
+        // --- Data / Configs ---
+        public virtual CharacterTargetDetectionConfig ResolvedTargetDetectionConfig => this.Profile != null
+            ? this.Profile.TargetDetectionConfig
+            : null;
 
         // --- Runtime ---
         //  1. Character Life State
@@ -135,7 +139,7 @@ namespace FlameOfTheLost
             this.StatusEffectController?.CacheConfigIfNull(this.Profile.StatusEffectGuardConfig);
             this.ProgressionController?.CacheConfigIfNull(this.Profile.ProgressionConfig);
             this.RebirthController?.CacheConfigIfNull(this.Profile.RebirthConfig);
-            this.TargetDetectionHandler?.CacheConfigIfNull(this.Profile.TargetDetectionConfig);
+            this.TargetDetectionHandler?.CacheConfigIfNull(this.ResolvedTargetDetectionConfig);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -208,9 +212,9 @@ namespace FlameOfTheLost
             {
                 Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing {nameof(CharacterTargetDetectionHandler)}.", this);
             }
-            else if (this.Profile != null && this.Profile.TargetDetectionConfig == null)
+            else if (this.Profile != null && this.ResolvedTargetDetectionConfig == null)
             {
-                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No Target Detection Config assigned in Character Profile.", this);
+                Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No Target Detection Config could be resolved.", this);
             }
 
             if (this.RebirthController == null)

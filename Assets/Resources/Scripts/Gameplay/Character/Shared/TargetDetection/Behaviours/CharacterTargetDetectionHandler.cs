@@ -241,6 +241,35 @@ namespace FlameOfTheLost
         }
 
         //  6. Detection Source Composition
+        public void ApplyDetectionConfig(CharacterTargetDetectionConfig config)
+        {
+            if (_isReconciling)
+            {
+                Debug.LogError($"[{this.CharacterName}.{this.GetType().Name}] Cannot change Target Detection Config while detection sources are being reconciled.", this);
+                return;
+            }
+
+            // Avoid unnecessary immediate reconciliation when the same configuration has already been applied.
+            if (this.Config == config && this.IsCompositionReady) return;
+
+            // Replace the previous configuration rather than caching only when null.
+            this.SetConfig(config);
+
+            // If called before Awake/binding, initialization will construct the detection sources later.
+            if (!this.AreSupportingSubBehavioursBound())
+            {
+                _isCompositionReady = false;
+
+                this.ClearAllTargets();
+
+                return;
+            }
+
+            // The Handler is already initialized. Reconcile the hierarchy immediately.
+            this.ReconcileDetectionSources();
+        }
+
+        //  7. Detection Source Composition
         public void ReconcileDetectionSources()
         {
             if (_isReconciling) return;
@@ -373,13 +402,13 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            // Config
-            if (this.CharacterRootController != null && this.CharacterRootController.Profile != null)
+            // a. Config
+            if (this.CharacterRootController != null)
             {
-                this.CacheConfigIfNull(this.CharacterRootController.Profile.TargetDetectionConfig);
+                this.CacheConfigIfNull(this.CharacterRootController.ResolvedTargetDetectionConfig);
             }
 
-            // Sub-Behaviours
+            // b. Sub-Behaviours
             if (this.CompositionHandler == null || this.CompositionHandler.gameObject != this.gameObject)
             {
                 _compositionHandler = this.GetComponent<CharacterTargetDetectionCompositionHandler>();

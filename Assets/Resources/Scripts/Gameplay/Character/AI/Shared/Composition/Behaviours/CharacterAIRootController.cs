@@ -19,6 +19,38 @@ namespace FlameOfTheLost
             get;
         }
 
+        // --- Runtime ---
+        // 1. Variant Target Detection
+        private CharacterTargetDetectionConfig _variantTargetDetectionConfig;
+        public CharacterTargetDetectionConfig VariantTargetDetectionConfig => _variantTargetDetectionConfig;
+        public override CharacterTargetDetectionConfig ResolvedTargetDetectionConfig => this.VariantTargetDetectionConfig != null
+            ? this.VariantTargetDetectionConfig
+            : base.ResolvedTargetDetectionConfig;
+
+        // --- Public APIs ---
+        // 1. Variant Configuration
+        public void ApplyVariantTargetDetectionConfig(CharacterTargetDetectionConfig variantConfig)
+        {
+            // Null explicitly clears any previous variant override.
+            _variantTargetDetectionConfig = variantConfig;
+
+            CharacterTargetDetectionHandler detectionHandler = this.TargetDetectionHandler;
+
+            // Support configuration before CharacterRootController has completed its internal reference caching.
+            if (detectionHandler == null)
+            {
+                detectionHandler = this.GetComponentInChildren<CharacterTargetDetectionHandler>(true);
+            }
+
+            if (detectionHandler == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing {nameof(CharacterTargetDetectionHandler)}.", this);
+                return;
+            }
+
+            detectionHandler.ApplyDetectionConfig(this.ResolvedTargetDetectionConfig);
+        }
+
         // --- Helpers ---
         protected override void CacheCharacterConfigs()
         {
@@ -34,7 +66,6 @@ namespace FlameOfTheLost
 
             base.CacheInternalReferences();
         }
-
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();

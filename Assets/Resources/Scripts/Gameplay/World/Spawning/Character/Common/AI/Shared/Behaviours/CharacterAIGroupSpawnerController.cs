@@ -208,16 +208,24 @@ namespace FlameOfTheLost
             if (variant.CharacterProfile == null) return null;
             if (variant.CharacterProfile.Prefab == null) return null;
 
+            // a. Instantiate
             GameObject spawnedCharacter = UnityEngine.Object.Instantiate(variant.CharacterProfile.Prefab, this.CharacterAIGroupRoot);
 
             if (spawnedCharacter == null) return null;
 
+            // b. GameObject Naming
             spawnedCharacter.name = this.GetSpawnedCharacterGameObjectName(variant.CharacterProfile.Prefab, spawnedCharacterIndex);
 
+            // c. Runtime Registration
             this.RegisterSpawnedCharacter(spawnEntry, spawnedCharacter);
 
+            // d. Target Detection Configuration
+            this.ConfigureSpawnedCharacterTargetDetection(spawnedCharacter, spawnEntry);
+
+            // e. Other Character Configurations
             this.ConfigureSpawnedCharacter(spawnedCharacter, spawnPoint, spawnEntry);
 
+            // f. Character Refreshment
             CharacterRefreshHandler refreshHandler = spawnedCharacter.GetComponentInChildren<CharacterRefreshHandler>(true);
 
             if (refreshHandler == null)
@@ -233,6 +241,7 @@ namespace FlameOfTheLost
 
             refreshHandler.Refresh(spawnResult, CharacterRefreshOrigin.DefaultSpawnPoint);
 
+            // g. Spawn Notification
             this.NotifySpawnedCharacter(spawnPoint, spawnEntry, spawnedCharacter);
 
             return spawnedCharacter;
@@ -289,6 +298,32 @@ namespace FlameOfTheLost
             }
 
             visualController.SetConfig(resolvedVisualConfig);
+        }
+        private void ConfigureSpawnedCharacterTargetDetection(GameObject spawnedCharacter, CharacterAISpawnEntry spawnEntry)
+        {
+            if (spawnedCharacter == null) return;
+            if (spawnEntry == null) return;
+
+            CharacterAIVariantProfile variant = spawnEntry.CharacterAIVariant;
+
+            if (variant == null) return;
+
+            CharacterAIRootController rootController = spawnedCharacter.GetComponentInChildren<CharacterAIRootController>(true);
+            if (rootController == null)
+            {
+                Debug.LogWarning($"[{spawnedCharacter.name}.{nameof(CharacterAIGroupSpawnerController)}] Spawned Character AI has no {nameof(CharacterAIRootController)}.", spawnedCharacter);
+                return;
+            }
+
+            // The prefab's Character Profile must match the Character Profile referenced by the variant.
+            if (rootController.CharacterAIProfile != variant.CharacterProfile)
+            {
+                Debug.LogError($"[{spawnedCharacter.name}.{nameof(CharacterAIGroupSpawnerController)}] The spawned Character AI Profile does not match the Character Profile referenced by its variant.", spawnedCharacter);
+                return;
+            }
+
+            // Pass the optional override, NOT the resolved configuration. Null restores the Character Profile's default configuration.
+            rootController.ApplyVariantTargetDetectionConfig(variant.TargetDetectionConfig);
         }
         private void ConfigureSpawnedCharacterInventory(GameObject spawnedCharacter, CharacterAISpawnEntry spawnEntry)
         {

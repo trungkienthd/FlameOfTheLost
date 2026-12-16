@@ -16,11 +16,20 @@ namespace FlameOfTheLost
             ? this.VisualConfig
             : (this.CharacterProfile != null ? this.CharacterProfile.DefaultVisualConfig : null);
 
-        //  3. Initial Inventory
+        //  3. Target Detection
+        [Header("Target Detection")]
+        [SerializeField] private CharacterTargetDetectionConfig _targetDetectionConfig;
+        public CharacterTargetDetectionConfig TargetDetectionConfig => _targetDetectionConfig;
+        public CharacterTargetDetectionConfig ResolvedTargetDetectionConfig => this.TargetDetectionConfig != null
+            ? this.TargetDetectionConfig
+            : (this.CharacterProfile != null ? this.CharacterProfile.TargetDetectionConfig : null);
+
+        //  4. Initial Inventory
         [Header("Initial Inventory")]
         [SerializeField] private List<InventoryItemEntry> _initialInventoryEntries = new();
         public IReadOnlyList<InventoryItemEntry> InitialInventoryEntries => _initialInventoryEntries;
 
-        public virtual bool IsValid => CharacterProfile != null;
+        // --- Validation ---
+        public virtual bool IsValid => this.CharacterProfile != null;
     }
 }
