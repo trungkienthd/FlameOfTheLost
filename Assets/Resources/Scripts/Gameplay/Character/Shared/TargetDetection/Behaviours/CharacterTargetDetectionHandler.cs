@@ -60,7 +60,7 @@ namespace FlameOfTheLost
         public bool HasAttackRangeTarget    => this.CurrentAttackRangeTarget    != null;
         public bool HasFleeRangeTarget      => this.CurrentFleeRangeTarget      != null;
 
-        public CharacterRootController CurrentAlertTarget       => this.FindNearestTarget(CharacterTargetDetectionRangeType.Alert);
+        public CharacterRootController CurrentAlertTarget       => this.FindNearestTarget(CharacterTargetDetectionRangeType.AlertRange);
         public CharacterRootController CurrentAttackRangeTarget => this.FindNearestTarget(CharacterTargetDetectionRangeType.AttackRange);
         public CharacterRootController CurrentFleeRangeTarget   => this.FindNearestTarget(CharacterTargetDetectionRangeType.FleeRange);
 

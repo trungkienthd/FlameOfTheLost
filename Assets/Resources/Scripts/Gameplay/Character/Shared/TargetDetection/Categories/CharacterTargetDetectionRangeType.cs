@@ -2,8 +2,8 @@ namespace FlameOfTheLost
 {
     public enum CharacterTargetDetectionRangeType
     {
-        Alert = 0,
+        AlertRange  = 0,
         AttackRange = 1,
-        FleeRange = 2,
+        FleeRange   = 2,
     }
 }

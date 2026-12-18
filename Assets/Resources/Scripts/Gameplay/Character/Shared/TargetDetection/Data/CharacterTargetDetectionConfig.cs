@@ -83,14 +83,14 @@ namespace FlameOfTheLost
         }
 
         // --- Unity Editor ---
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            if (!this.IsValid)
-            {
-                Debug.LogWarning($"[{this.name}.{this.GetType().Name}] Invalid Target Detection Config: check range types, duplicate or missing Trigger Configs, Collider Configs and synchronization interval.", this);
-            }
-        }
-#endif
+//#if UNITY_EDITOR
+//        private void OnValidate()
+//        {
+//            if (!this.IsValid)
+//            {
+//                Debug.LogWarning($"[{this.name}.{this.GetType().Name}] Invalid Target Detection Config: check range types, duplicate or missing Trigger Configs, Collider Configs and synchronization interval.", this);
+//            }
+//        }
+//#endif
     }
 }

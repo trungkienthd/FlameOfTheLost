@@ -251,7 +251,7 @@ namespace FlameOfTheLost
             if (target != null)
                 return target;
 
-            return detector.FindNearestTarget(CharacterTargetDetectionRangeType.Alert, this.IsValidEngagementTarget);
+            return detector.FindNearestTarget(CharacterTargetDetectionRangeType.AlertRange, this.IsValidEngagementTarget);
         }
         private bool IsValidEngagementTarget(CharacterRootController target)
         {

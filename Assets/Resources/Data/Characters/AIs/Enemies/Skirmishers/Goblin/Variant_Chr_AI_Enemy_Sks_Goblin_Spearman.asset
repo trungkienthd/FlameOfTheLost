@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Variant_Chr_AI_Enemy_Sks_Goblin_Spearman
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyVariantProfile
   _visualConfig: {fileID: 11400000, guid: 8bf4ec7fbd91b5e4cbc2007177c4d1b4, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 1907110341b2ac440ba6556e18d627cc, type: 2}
   _initialInventoryEntries:
   - _runtimeId: 
     _item: {fileID: 11400000, guid: e54ed08d3edbd4f439b237ff40ed99a0, type: 2}

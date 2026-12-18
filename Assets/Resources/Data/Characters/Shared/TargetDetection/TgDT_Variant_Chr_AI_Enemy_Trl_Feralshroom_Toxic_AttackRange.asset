@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cfbedd38dc5f1c43911c287fb905af9, type: 3}
+  m_Name: TgDT_Variant_Chr_AI_Enemy_Trl_Feralshroom_Toxic_AttackRange
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionTriggerConfig
+  _rangeType: 1
+  _colliderConfiguration:
+    _colliderType: 1
+    _boxConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _size: {x: 1, y: 1}
+      _edgeRadius: 0
+      _autoTiling: 0
+    _circleConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 1
+      _radius: 2.75
+    _capsuleConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _size: {x: 1, y: 1}
+      _direction: 0
+    _polygonConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _paths: []

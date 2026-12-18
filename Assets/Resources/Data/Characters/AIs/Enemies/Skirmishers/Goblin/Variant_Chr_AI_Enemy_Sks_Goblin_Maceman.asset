@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Variant_Chr_AI_Enemy_Sks_Goblin_Maceman
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyVariantProfile
   _visualConfig: {fileID: 11400000, guid: ae7c116b500d452479b03b993edc2bab, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 2945a988c39dc97488c43277b7ecef85, type: 2}
   _initialInventoryEntries:
   - _runtimeId: 
     _item: {fileID: 11400000, guid: 7d924b324ba015848ba85e64226ade07, type: 2}

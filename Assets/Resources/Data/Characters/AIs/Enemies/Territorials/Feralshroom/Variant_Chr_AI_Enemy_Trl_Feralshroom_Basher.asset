@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Variant_Chr_AI_Enemy_Trl_Feralshroom_Basher
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.TerritorialEnemyVariantProfile
   _visualConfig: {fileID: 11400000, guid: 819226a64e576a7458bec7da527051c1, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 009b7a18c7370b447883168c5cf550cb, type: 2}
   _initialInventoryEntries:
-  - _item: {fileID: 11400000, guid: 0a6af31139b4477468a9317b38295408, type: 2}
+  - _runtimeId: 
+    _item: {fileID: 11400000, guid: 0a6af31139b4477468a9317b38295408, type: 2}
     _quantity: 1
     _equipped: 0
   _characterProfile: {fileID: 11400000, guid: 4f61df02305fa58428490d75122ee4f0, type: 2}

@@ -28,5 +28,6 @@ MonoBehaviour:
   _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}
   _progressionConfig: {fileID: 11400000, guid: 13e8895b8b3489342b82009b5cfbb868, type: 2}
   _rebirthConfig: {fileID: 11400000, guid: 5c4b8037f42b14f4f82a20fd1a6c08f2, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 009b7a18c7370b447883168c5cf550cb, type: 2}
   _initialStatusEffects: []
   _rewardDropProfile: {fileID: 11400000, guid: 0155129f0eff00a40aaa6e7cc5d0b95e, type: 2}
