@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Variant_Chr_Enemy_Trl_Aquabara_Ocean
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.TerritorialEnemyVariantProfile
   _visualConfig: {fileID: 11400000, guid: 089526d93c990c54598f3832fbeec678, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 3cbfa79978f1ab04d91321839f0d111f, type: 2}
   _initialInventoryEntries:
-  - _item: {fileID: 11400000, guid: b22e53e2ad3aa3a458902b84802a1081, type: 2}
+  - _runtimeId: 
+    _item: {fileID: 11400000, guid: b22e53e2ad3aa3a458902b84802a1081, type: 2}
     _quantity: 1
     _equipped: 0
   _characterProfile: {fileID: 11400000, guid: f81522b5ec002f04a9e38033d80b0e30, type: 2}
