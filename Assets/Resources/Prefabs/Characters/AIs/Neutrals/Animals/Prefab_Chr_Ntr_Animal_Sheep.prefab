@@ -1042,6 +1042,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3010903007007120142}
   - component: {fileID: 2984552275537423042}
+  - component: {fileID: 4363669791429028899}
+  - component: {fileID: 213827560565853007}
+  - component: {fileID: 8568164352889909840}
   m_Layer: 11
   m_Name: CharacterAITargetDetectionHandler
   m_TagString: Untagged
@@ -1078,8 +1081,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAITargetDetectionHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 0}
-  _synchronizationInterval: 0.25
+  _config: {fileID: 0}
+  _compositionHandler: {fileID: 0}
+  _queryHandler: {fileID: 0}
+  _synchronizationHandler: {fileID: 0}
+  _detectionSources: []
   _isDeathDisabled: 0
+  _isCompositionReady: 0
+--- !u!114 &4363669791429028899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279642106349344466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c010e62ce0a244419a3d4670bbc4a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionCompositionHandler
+  _enableDebugLogs: 0
+--- !u!114 &213827560565853007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279642106349344466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f9b6e4504d251142a33bf6ef7d06d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionQueryHandler
+  _enableDebugLogs: 0
+--- !u!114 &8568164352889909840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3279642106349344466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a067c8a284285146b6921e09b0180d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionSynchronizationHandler
+  _enableDebugLogs: 0
   _nextSynchronizationTime: 0
 --- !u!1 &3466107018582189977
 GameObject:
@@ -1503,6 +1550,110 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7885808065752713411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4774542158607198000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6716930705525284669}
+  - component: {fileID: 2211595986424830274}
+  - component: {fileID: 515051947641950629}
+  - component: {fileID: 4766086421586156227}
+  - component: {fileID: 1644066601217098202}
+  m_Layer: 11
+  m_Name: AI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6716930705525284669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774542158607198000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1958295898750495628}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2211595986424830274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774542158607198000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e90b68d42897fe64aa3108939b02a524, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalBrainController
+  _enableDebugLogs: 0
+  _characterRootController: {fileID: 4607058540974835824}
+  _isDeathDisabled: 0
+  _roamingHandler: {fileID: 515051947641950629}
+  _damageReactionHandler: {fileID: 4766086421586156227}
+  _fleeHandler: {fileID: 1644066601217098202}
+  _roamingConfig: {fileID: 11400000, guid: f447361876f098d4db24971b5265b4de, type: 2}
+  _fleeConfig: {fileID: 11400000, guid: a959e1044ba43764e9674d372370daab, type: 2}
+  _currentState: 0
+  _lieDownReason: 0
+  _stateEndTime: 0
+  _stateAfterStandUp: 0
+  _homeAreaEntry:
+    _bottomLeftPosition: {x: 0, y: 0}
+    _topRightPosition: {x: 0, y: 0}
+    _returnReachDistance: 0
+--- !u!114 &515051947641950629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774542158607198000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334ffaf470edb2249a049fc767814b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalRoamingHandler
+  _enableDebugLogs: 0
+  _moveDirection: {x: 0, y: 0}
+  _isReturningHome: 0
+--- !u!114 &4766086421586156227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774542158607198000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7470395f584cba4bbb29d9ed1d10301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalDamageReactionHandler
+  _enableDebugLogs: 0
+--- !u!114 &1644066601217098202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4774542158607198000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c5a16ef5b7f17498e5d9ee768543f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalFleeHandler
+  _enableDebugLogs: 0
 --- !u!1 &4856545198022986909
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,7 +1666,7 @@ GameObject:
   - component: {fileID: 2186992303451969627}
   - component: {fileID: 1809796276287283270}
   m_Layer: 11
-  m_Name: AlertDetectionTrigger
+  m_Name: AlertRangeDetectionTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1595,10 +1746,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 4607058540974835824}
-  _targetDetectionHandler: {fileID: 6876548098441464559}
   _triggerCollider: {fileID: 2186992303451969627}
   _rangeType: 0
+  _isColliderConfigured: 0
 --- !u!1 &5071599894840746684
 GameObject:
   m_ObjectHideFlags: 0
@@ -1691,10 +1841,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 4607058540974835824}
-  _targetDetectionHandler: {fileID: 6876548098441464559}
   _triggerCollider: {fileID: 4252346403928242840}
   _rangeType: 2
+  _isColliderConfigured: 0
 --- !u!1 &5700391693417721261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1740,6 +1889,7 @@ Transform:
   - {fileID: 6982967656615038945}
   - {fileID: 5124242344316616345}
   - {fileID: 5576577992161214983}
+  - {fileID: 6716930705525284669}
   - {fileID: 4552085992903301406}
   - {fileID: 4853484231694447815}
   - {fileID: 6614100604265843248}
@@ -1855,10 +2005,10 @@ MonoBehaviour:
   _targetDetectionHandler: {fileID: 6876548098441464559}
   _detectionIdentityCollider: {fileID: 9018929215944393908}
   _rebirthController: {fileID: 1696545774758700705}
-  _brainController: {fileID: 3651768557668748175}
+  _brainController: {fileID: 2211595986424830274}
   _rewardDropProvider: {fileID: 1455315541117202278}
   _profile: {fileID: 11400000, guid: abf73163e51ba4340923c6125ecbac29, type: 2}
-  _animalBrainController: {fileID: 3651768557668748175}
+  _animalBrainController: {fileID: 2211595986424830274}
 --- !u!114 &4811904327274334773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3190,13 +3340,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5576577992161214983}
   - component: {fileID: 6876548098441464559}
-  - component: {fileID: 3651768557668748175}
-  - component: {fileID: 7875508947672627293}
-  - component: {fileID: 4367454383403884976}
-  - component: {fileID: 113404505951001011}
-  - component: {fileID: 3930862694833791080}
+  - component: {fileID: 9155563049929303944}
+  - component: {fileID: 1410696696752110134}
+  - component: {fileID: 1897831030632427587}
   m_Layer: 11
-  m_Name: AI
+  m_Name: TargetDetection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3233,91 +3381,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionHandler
   _enableDebugLogs: 0
   _characterRootController: {fileID: 4607058540974835824}
-  _synchronizationInterval: 0.25
+  _config: {fileID: 11400000, guid: 0e4fce27eeafa9a48a16e71168214420, type: 2}
+  _compositionHandler: {fileID: 9155563049929303944}
+  _queryHandler: {fileID: 1410696696752110134}
+  _synchronizationHandler: {fileID: 1897831030632427587}
+  _detectionSources: []
   _isDeathDisabled: 0
+  _isCompositionReady: 0
+--- !u!114 &9155563049929303944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8375807933337851288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c010e62ce0a244419a3d4670bbc4a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionCompositionHandler
+  _enableDebugLogs: 0
+--- !u!114 &1410696696752110134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8375807933337851288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f9b6e4504d251142a33bf6ef7d06d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionQueryHandler
+  _enableDebugLogs: 0
+--- !u!114 &1897831030632427587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8375807933337851288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a067c8a284285146b6921e09b0180d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionSynchronizationHandler
+  _enableDebugLogs: 0
   _nextSynchronizationTime: 0
---- !u!114 &3651768557668748175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8375807933337851288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e90b68d42897fe64aa3108939b02a524, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalBrainController
-  _enableDebugLogs: 0
-  _characterRootController: {fileID: 4607058540974835824}
-  _isDeathDisabled: 0
-  _roamingHandler: {fileID: 7875508947672627293}
-  _damageReactionHandler: {fileID: 4367454383403884976}
-  _fleeHandler: {fileID: 113404505951001011}
-  _roamingConfig: {fileID: 11400000, guid: 99c4f33473a143a4d92bdca793b65fd9, type: 2}
-  _fleeConfig: {fileID: 11400000, guid: 4959549b9ca00e54db960aca4024ad0e, type: 2}
-  _currentState: 0
-  _lieDownReason: 0
-  _stateEndTime: 0
-  _stateAfterStandUp: 0
-  _homeAreaEntry:
-    _bottomLeftPosition: {x: 0, y: 0}
-    _topRightPosition: {x: 0, y: 0}
-    _returnReachDistance: 0
---- !u!114 &7875508947672627293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8375807933337851288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 334ffaf470edb2249a049fc767814b99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalRoamingHandler
-  _enableDebugLogs: 0
-  _moveDirection: {x: 0, y: 0}
-  _isReturningHome: 0
---- !u!114 &4367454383403884976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8375807933337851288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7470395f584cba4bbb29d9ed1d10301, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalThreatHandler
-  _enableDebugLogs: 0
---- !u!114 &113404505951001011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8375807933337851288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1c5a16ef5b7f17498e5d9ee768543f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalFleeHandler
-  _enableDebugLogs: 0
---- !u!114 &3930862694833791080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8375807933337851288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7470395f584cba4bbb29d9ed1d10301, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AnimalDamageReactionHandler
-  _enableDebugLogs: 0
 --- !u!1 &8695689901375971674
 GameObject:
   m_ObjectHideFlags: 0

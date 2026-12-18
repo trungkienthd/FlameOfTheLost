@@ -1405,7 +1405,7 @@ GameObject:
   - component: {fileID: 2824026965855872081}
   - component: {fileID: 3697527495176951019}
   m_Layer: 9
-  m_Name: AlertDetectionTrigger
+  m_Name: AlertRangeDetectionTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
