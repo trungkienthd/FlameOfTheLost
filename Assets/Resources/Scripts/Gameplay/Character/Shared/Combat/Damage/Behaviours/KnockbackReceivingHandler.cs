@@ -50,7 +50,7 @@ namespace FlameOfTheLost
             if (this.Rigidbody2D == null) return;
 
             // Prevent new knockback during temporary incapacitation.
-            if (this.CharacterRootController != null && this.CharacterRootController.HPController != null && this.CharacterRootController.HPController.IsRebirthing) return;
+            if (this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsRebirthing) return;
 
             // Calculate effective force with status effect modifiers.
             float effectiveForce = Mathf.Max(0f, force * this.KnockbackTakenMultiplier + this.KnockbackTakenAdditiveFlat);

@@ -5,9 +5,9 @@ namespace FlameOfTheLost
 {
     public class FPController : CharacterResourcePoolController
     {
-        // --- States ---
+        // --- Runtime ---
         //  1. FP-related states
-        [Header("States")]
+        [Header("Runtime")]
         [SerializeField] private bool _isSilenced = false;
         public bool IsSilenced
         {
@@ -24,14 +24,8 @@ namespace FlameOfTheLost
         //  2. Status Effect Stat Periodic
         public override StatusEffectStatPeriodicTarget Target => StatusEffectStatPeriodicTarget.FP;
 
-        //  3. Events
+        // --- Events ---
         public event Action<bool> OnSilenceStateChanged; // (isSilenced)
-
-        // --- Unity Callbacks ---
-        protected override void Awake()
-        {
-            base.Awake();
-        }
 
         // --- Public APIs ---
         //  1. Silence State Setter
@@ -83,12 +77,12 @@ namespace FlameOfTheLost
 
                 case StatusEffectStatPeriodicMethodType.Damage:
                     this.ApplyRawDelta(-tickAmount);
-                    Debug.LogWarning($"[{this.gameObject.name}.FPController] FP periodic Damage used. Prefer Drain.");
+                    Debug.LogWarning($"[{this.BrainBehaviour.CharacterName}.{nameof(FPController)}] FP periodic Damage used. Prefer Drain.");
                     break;
 
                 case StatusEffectStatPeriodicMethodType.Heal:
                     this.ApplyRawDelta(+tickAmount);
-                    Debug.LogWarning($"[{this.gameObject.name}.FPController] FP periodic Heal used. Prefer Restore.");
+                    Debug.LogWarning($"[{this.BrainBehaviour.CharacterName}.{nameof(FPController)}] FP periodic Heal used. Prefer Restore.");
                     break;
             }
         }

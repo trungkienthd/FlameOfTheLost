@@ -21,7 +21,7 @@ namespace FlameOfTheLost
             CharacterRootController characterRoot = other.GetComponentInParent<CharacterRootController>();
             if (characterRoot == null) return;
 
-            HPController hpCtrl = characterRoot.HPController;
+            HPController hpCtrl = characterRoot.ResourcesController.HP;
             if (hpCtrl == null) return;
             if (hpCtrl.IsDead) return;
 
@@ -42,10 +42,10 @@ namespace FlameOfTheLost
             CharacterRootController characterRoot = other.GetComponentInParent<CharacterRootController>();
             if (characterRoot == null) return;
 
-            HPController hpCtrl = characterRoot.HPController;
-            if (hpCtrl == null) return;
+            HPController hpController = characterRoot.ResourcesController.HP;
+            if (hpController == null) return;
 
-            _triggeredHPControllers.Remove(hpCtrl);
+            _triggeredHPControllers.Remove(hpController);
         }
 
         // --- Helpers ---

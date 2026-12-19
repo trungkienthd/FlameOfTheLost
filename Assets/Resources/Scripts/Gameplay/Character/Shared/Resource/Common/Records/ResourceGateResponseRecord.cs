@@ -17,5 +17,10 @@ namespace FlameOfTheLost
             get;
             set;
         }
+        public bool WasPaid 
+        {
+            get; 
+            set; 
+        }
     }
 }

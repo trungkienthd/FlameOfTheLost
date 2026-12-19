@@ -5,23 +5,23 @@ namespace FlameOfTheLost
 {
     public class StaminaController : CharacterResourcePoolController
     {
-        // --- States ---
+        // --- Configs ---
         //  1. Regeneration Configuration
-        [Header("Regeneration")]
+        [Header("Configs - Regeneration")]
         [SerializeField] private float _staminaRegenRate = 5f;      // Stamina points per second
         [SerializeField] private float _staminaRegenDelay = 1.0f;   // seconds after spending before regen resumes
-        public float StaminaRegenRate
-        {
-            get => _staminaRegenRate;
-            private set => _staminaRegenRate = value;
-        }
-        public float StaminaRegenDelay
-        {
-            get => _staminaRegenDelay;
-            private set => _staminaRegenDelay = value;
-        }
+        public float StaminaRegenRate => _staminaRegenRate;
+        public float StaminaRegenDelay => _staminaRegenDelay;
 
-        //  2. Runtime regen state
+        //  2. Fatigue
+        [Header("Configs - Reserve / Exhaustion")]
+        [SerializeField] private float _minStaminaReserve = 0;
+        [SerializeField] private float _exhaustedThresholdRatio = 0.1f; // 10% => exhausted
+        public float MinStaminaReserve => _minStaminaReserve;
+        public float ExhaustedThresholdRatio => _exhaustedThresholdRatio;
+
+        // --- Runtime ---
+        //  1. Runtime regen state
         private float _regenResumeTime;
         private float _regenAccumulator;
         public float RegenResumeTime
@@ -35,25 +35,8 @@ namespace FlameOfTheLost
             private set => _regenAccumulator = value;
         }
 
-        //  3. Fatigue Configuration
-        [Header("Reserve / Exhaustion")]
-        [SerializeField] private float _minStaminaReserve = 0;
-        [SerializeField] private float _exhaustedThresholdRatio = 0.1f; // 10% => exhausted
-
-        public float MinStaminaReserve
-        {
-            get => _minStaminaReserve;
-            private set => _minStaminaReserve = Mathf.Max(0f, value);
-        }
-
-        public float ExhaustedThresholdRatio
-        {
-            get => _exhaustedThresholdRatio;
-            private set => _exhaustedThresholdRatio = Mathf.Clamp01(value);
-        }
-
-        //  4. Stamina-related states
-        [Header("States")]
+        //  2. Stamina-related states
+        [Header("Runtime - Stamina-related states")]
         [SerializeField] private bool _isFatigued = false;
         public bool IsFatigued
         {
@@ -67,10 +50,10 @@ namespace FlameOfTheLost
             }
         }
 
-        //  5. Status Effects Stat Modifiers
-        [Header("Status Effects Stat Modifier (Runtime)")]
-        [SerializeField] private float _staminaRegenRateAdditiveFlat = 1f;
-        [SerializeField] private float _staminaRegenDelayAdditiveFlat = 1f;
+        //  3. Status Effects Stat Modifiers
+        [Header("Runtime - Status Effects Stat Modifier")]
+        [SerializeField] private float _staminaRegenRateAdditiveFlat = 0f;
+        [SerializeField] private float _staminaRegenDelayAdditiveFlat = 0f;
         public float StaminaRegenRateAdditiveFlat
         {
             get => _staminaRegenRateAdditiveFlat;
@@ -82,23 +65,12 @@ namespace FlameOfTheLost
             private set => _staminaRegenDelayAdditiveFlat = value;
         }
 
-        //  6. Status Effect Stat Periodic
+        //  4. Status Effect Stat Periodic
         public override StatusEffectStatPeriodicTarget Target => StatusEffectStatPeriodicTarget.Stamina;
 
         // --- Events ---
         public event Action<bool> OnFatigueStateChanged; // (isFatigued)
 
-        // --- Unity Callbacks ---
-        protected override void Awake()
-        {
-            base.Awake();
-
-            // Start with regen immediately available
-            this.RegenResumeTime = 0f;
-            this.RegenAccumulator = 0f;
-
-            this.EvaluateFatigueState();
-        }
         protected override void Update()
         {
             if (this.IsDeathDisabled) return;
@@ -107,7 +79,10 @@ namespace FlameOfTheLost
 
             base.Update();
 
+            // Periodic effects may have caused a lifecycle transition.
             if (this.IsDeathDisabled) return;
+
+            if (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated) return;
 
             this.TickRegen(Time.deltaTime);
         }
@@ -115,66 +90,34 @@ namespace FlameOfTheLost
         // --- Public APIs ---
         //  1.1 Computes the "effective" regen parameters given base values + status effect modifiers
         public float EffectiveStaminaRegenRate => Mathf.Max(0f, this.StaminaRegenRate + this.StaminaRegenRateAdditiveFlat);
+
         //  1.2. Computes the "effective" regen delay given base value + status effect modifiers
         public float EffectiveRegenDelay => Mathf.Max(0f, this.StaminaRegenDelay + this.StaminaRegenDelayAdditiveFlat);
 
-        //  2. Computes the "effective" stamina cost given the base cost: Cost = ceil( baseCost * multiplier + additiveFlat ), clamped to >= 0. True if spending cost would not violate reserve.
-        public override bool CanSpendCost(int baseCostValue)
+        //  2. Compute the "effective" stamina cost
+        public override bool CanSpendEffectiveCost(int effectiveCostValue)
         {
-            if (this.IsDeathDisabled) return false;
+            if (!base.CanSpendEffectiveCost(effectiveCostValue)) return false;
+
             if (this.CharacterRootController != null && this.CharacterRootController.IsIncapacitated) return false;
 
-            int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
+            if (effectiveCostValue == 0) return true;
 
-            // Reserve can be fractional, stamina is int
             int reserveInt = Mathf.FloorToInt(this.MinStaminaReserve);
-            int after = this.CurrentValue - effectiveCostValue;
 
-            return after >= reserveInt;
-        }
+            int staminaAfterCost = this.CurrentValue - effectiveCostValue;
 
-        //  3. Attempts to spend stamina (with SE scaling) while respecting reserve. Regen delay timer is automatically applied.
-        public override bool TrySpendCost(int baseCostValue)
-        {
-            if (baseCostValue < 0) return false;
-            if (baseCostValue == 0) return true;
-            if (!this.CanSpendCost(baseCostValue)) return false;
-
-            int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
-            this.CurrentValue -= effectiveCostValue;
-
-            // Trigger regen delay
-            // spending pushes regen out
-            this.RegenResumeTime = Time.time + this.EffectiveRegenDelay;
-            this.RegenAccumulator = 0f; // reset accumulator
-
-            this.EvaluateFatigueState();
-
-            return true;
+            return staminaAfterCost >= reserveInt;
         }
 
         //  4. Direct Setters Overrides
         //      4.1. Current Value Setter  
         public override void SetCurrentValue(int amount)
         {
-            base.SetCurrentValue(amount);
-
-            // Regen state is automatically reset on direct set
             this.RegenResumeTime = 0f;
             this.RegenAccumulator = 0f;
 
-            this.EvaluateFatigueState();
-        }
-        //     4.2. Max Value Setter
-        public override void SetMaxValue(int amount, bool keepRatio = true)
-        {
-            base.SetMaxValue(amount, keepRatio);
-            this.EvaluateFatigueState();
-        }
-        //     4.3. Min Stamina Reserve Setter
-        public void SetMinStaminaReserve(float reserve)
-        {
-            this.MinStaminaReserve = reserve;
+            base.SetCurrentValue(amount);
         }
 
         //  5. Status Effect Stat Modifier Handlers
@@ -214,7 +157,24 @@ namespace FlameOfTheLost
             this.EvaluateFatigueState();
         }
 
+        // --- Internal APIs ---
+        internal override void CommitEffectiveCostWithoutNotification(int effectiveCostValue)
+        {
+            base.CommitEffectiveCostWithoutNotification(effectiveCostValue);
+
+            if (effectiveCostValue <= 0) return;
+
+            this.ApplyRegenDelayAfterDrain();
+        }
+
         // --- Helpers ---
+        protected override void OnPoolValueChanged()
+        {
+            base.OnPoolValueChanged();
+
+            this.EvaluateFatigueState();
+        }
+
         private void TickRegen(float dt)
         {
             if (dt <= 0) return;
@@ -280,6 +240,17 @@ namespace FlameOfTheLost
                     Debug.LogWarning($"[{this.gameObject.name}.StaminaController] Stamina periodic Heal used. Prefer Restore.");
                     break;
             }
+
+            this.EvaluateFatigueState();
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void InitializeInternalState()
+        {
+            base.InitializeInternalState();
+
+            this.RegenResumeTime = 0f;
+            this.RegenAccumulator = 0f;
 
             this.EvaluateFatigueState();
         }

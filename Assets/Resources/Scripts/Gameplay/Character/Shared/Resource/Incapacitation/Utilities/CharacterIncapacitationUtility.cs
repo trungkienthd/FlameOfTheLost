@@ -11,16 +11,16 @@ namespace FlameOfTheLost
         public static void SuspendCharacterSystems(CharacterRootController character)
         {
             if (character == null) return;
-            if (character.HPController == null) return;
-            if (!character.HPController.IsRebirthing) return;
+            if (character.ResourcesController.HP == null) return;
+            if (!character.ResourcesController.HP.IsRebirthing) return;
 
-            CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, character.HPController.LifeState);
+            CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, character.ResourcesController.HP.LifeState);
 
             var handlers = GetOrderedHandlers(character);
 
             foreach (var handler in handlers)
             {
-                if (!character.HPController.IsRebirthing) break;
+                if (!character.ResourcesController.HP.IsRebirthing) break;
 
                 if (handler is UnityEngine.Object obj && obj == null) continue;
 
@@ -39,8 +39,8 @@ namespace FlameOfTheLost
         public static void ResumeCharacterSystems(CharacterRootController character)
         {
             if (character == null) return;
-            if (character.HPController == null) return;
-            if (!character.HPController.IsAlive) return;
+            if (character.ResourcesController.HP == null) return;
+            if (!character.ResourcesController.HP.IsAlive) return;
 
             CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, CharacterLifeState.Alive);
 
@@ -49,7 +49,7 @@ namespace FlameOfTheLost
             // Resume in reverse order.
             for (int i = handlers.Length - 1; i >= 0; i--)
             {
-                if (!character.HPController.IsAlive) break;
+                if (!character.ResourcesController.HP.IsAlive) break;
 
                 var handler = handlers[i];
                 if (handler is UnityEngine.Object obj && obj == null) continue;

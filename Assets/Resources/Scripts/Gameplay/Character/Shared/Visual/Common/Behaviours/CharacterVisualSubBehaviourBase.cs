@@ -10,7 +10,7 @@ namespace FlameOfTheLost
             : null;
 
         protected HPController HPController => this.CharacterRootController != null
-            ? this.CharacterRootController.HPController
+            ? this.CharacterRootController.ResourcesController.HP
             : null;
 
         // --- Data / Configs ---

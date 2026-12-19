@@ -130,7 +130,7 @@ namespace FlameOfTheLost
             ? this.CharacterRootController.CombatLoadoutController
             : null;
         private HPController HPController => this.CharacterRootController != null
-            ? this.CharacterRootController.HPController
+            ? this.CharacterRootController.ResourcesController.HP
             : null;
         private CharacterMovementHandler MovementHandler => this.CharacterRootController != null
             ? this.CharacterRootController.MovementHandler
@@ -383,7 +383,7 @@ namespace FlameOfTheLost
             if (target == this.CharacterRootController) return false;
             if (!target.gameObject.activeInHierarchy) return false;
 
-            if (target.HPController != null && target.HPController.IsDead) return false;
+            if (target.ResourcesController.HP != null && target.IsDead) return false;
 
             return CharacterTargetValidationUtility.CanTarget(this.CharacterRootController.Faction, target.Faction);
         }

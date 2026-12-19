@@ -71,16 +71,14 @@ namespace FlameOfTheLost
         public DamageReceivingHandler DamageReceivingHandler => _damageReceivingHandler;
         public KnockbackReceivingHandler KnockbackReceivingHandler => _knockbackReceivingHandler;
 
+        // --- References - Resources ---
         [Header("References - Resources")]
         [SerializeField] private CharacterResourcesController _resourcesController;
-        [SerializeField] private HPController _hpController; 
-        [SerializeField] private FPController _fpController;
-        [SerializeField] private StaminaController _staminaController;
-        [SerializeField] private CharacterDeathHandler _deathHandler;
         public CharacterResourcesController ResourcesController => _resourcesController;
-        public HPController HPController => _hpController;
-        public FPController FPController => _fpController;
-        public StaminaController StaminaController => _staminaController;
+
+        // --- References - Death ---
+        [Header("References - Death")]
+        [SerializeField] private CharacterDeathHandler _deathHandler;
         public CharacterDeathHandler DeathHandler => _deathHandler;
 
         [Header("References - Status Effects")]
@@ -121,8 +119,10 @@ namespace FlameOfTheLost
 
         // --- Runtime ---
         //  1. Character Life State
-        public bool IsAlive => this.HPController != null && this.HPController.IsAlive;
-        public bool IsIncapacitated => this.HPController != null && this.HPController.IsIncapacitated;
+        public bool IsAlive         => this.ResourcesController != null && this.ResourcesController.IsAlive;
+        public bool IsDead          => this.ResourcesController != null && this.ResourcesController.IsDead;
+        public bool IsRebirthing    => this.ResourcesController != null && this.ResourcesController.IsRebirthing;
+        public bool IsIncapacitated => this.ResourcesController != null && this.ResourcesController.IsIncapacitated;
 
         // --- Helpers ---
         protected virtual void CacheCharacterConfigs()
@@ -175,11 +175,9 @@ namespace FlameOfTheLost
             if (this.DamageReceivingHandler == null) _damageReceivingHandler = this.GetComponentInChildren<DamageReceivingHandler>(true);
             if (this.KnockbackReceivingHandler == null) _knockbackReceivingHandler = this.GetComponentInChildren<KnockbackReceivingHandler>(true);
 
-            if (this.ResourcesController    == null) _resourcesController   = this.GetComponentInChildren<CharacterResourcesController>(true);
-            if (this.HPController           == null) _hpController          = this.GetComponentInChildren<HPController>(true);
-            if (this.FPController           == null) _fpController          = this.GetComponentInChildren<FPController>(true);
-            if (this.StaminaController      == null) _staminaController     = this.GetComponentInChildren<StaminaController>(true);
-            if (this.DeathHandler           == null) _deathHandler          = this.GetComponentInChildren<CharacterDeathHandler>(true);
+            if (this.ResourcesController == null) _resourcesController = this.GetComponentInChildren<CharacterResourcesController>(true);
+
+            if (this.DeathHandler == null) _deathHandler = this.GetComponentInChildren<CharacterDeathHandler>(true);
 
             if (this.StatusEffectController == null) _statusEffectController  = this.GetComponentInChildren<StatusEffectController>(true);
 
@@ -201,6 +199,11 @@ namespace FlameOfTheLost
             base.ValidateInternalReferences();
 
             if (this.Profile == null) Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] No Character Profile assigned.", this);
+            
+            if (this.ResourcesController == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing {nameof(CharacterResourcesController)}.", this);
+            }
 
             if (this.TargetDetectionHandler == null)
             {

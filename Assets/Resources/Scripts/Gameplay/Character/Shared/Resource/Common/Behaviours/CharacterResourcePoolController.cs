@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public abstract class CharacterResourcePoolController : CharacterBehaviourControllerBase, 
-        IStatusEffectStatModifierMultiplierConsumer, 
-        IStatusEffectStatModifierAdditiveConsumer, 
+    public abstract class CharacterResourcePoolController : CharacterResourcesSubBehaviourBase,
+        IStatusEffectStatModifierMultiplierConsumer,
+        IStatusEffectStatModifierAdditiveConsumer,
         IStatusEffectStatPeriodicConsumer
     {
         // --- Runtime ---
@@ -14,18 +14,18 @@ namespace FlameOfTheLost
         [Header("Runtime - Resource Pool Settings")]
         [SerializeField, Min(0)] private int _currentValue;
         [SerializeField, Min(1)] private int _maxValue = 100;
+
         public int CurrentValue
         {
             get => _currentValue;
             protected set
             {
-                int clampedValue = Mathf.Clamp(value, 0, this.MaxValue);
-                if (_currentValue == clampedValue) return;
+                if (!this.SetRawCurrentValueWithoutNotification(value)) return;
 
-                _currentValue = clampedValue;
-                this.OnValueChanged?.Invoke(_currentValue, this.MaxValue);
+                this.PublishValueChanged();
             }
         }
+
         public int MaxValue
         {
             get => _maxValue;
@@ -34,7 +34,7 @@ namespace FlameOfTheLost
 
         //  2. Status Effect Stat Modifiers
         [Header("Runtime - Status Effects Stat Modifiers (General Cost)")]
-        [SerializeField] private float _costMultiplier = 1.0f;
+        [SerializeField] private float _costMultiplier = 1f;
         [SerializeField] private float _costAdditiveFlat = 0f;
         public float CostMultiplier
         {
@@ -48,17 +48,15 @@ namespace FlameOfTheLost
         }
 
         //  3. Status Effect Stat Periodic
-        //      3.1. Stat Periodic Target Type
-        public abstract StatusEffectStatPeriodicTarget Target
-        {
-            get;
-        }
+        public abstract StatusEffectStatPeriodicTarget Target { get; }
 
-        //      3.2. Stat Periodic streams injected by StatPeriodicHandler.Recompute()
-        [SerializeField] private List<RuntimeStatusEffectStatPeriodicStream> _runtimeStatPeriodicStreams = new();
+        [SerializeField]
+        private List<RuntimeStatusEffectStatPeriodicStream> _runtimeStatPeriodicStreams = new();
         protected IReadOnlyList<RuntimeStatusEffectStatPeriodicStream> RuntimeStatPeriodicStreams => _runtimeStatPeriodicStreams;
 
-        //  4. Death Disable State (Runtime)
+        private uint _periodicStreamVersion;
+
+        //  4. Death Disable State
         [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
         public bool IsDeathDisabled
@@ -79,87 +77,151 @@ namespace FlameOfTheLost
         }
 
         // --- Public APIs ---
-        //  1. Compute effective cost value after modifiers
+        //  1. Cost Calculation
         public int ComputeEffectiveCostValue(int baseCostValue)
         {
             if (baseCostValue <= 0) return 0;
 
             float rawValue = baseCostValue * this.CostMultiplier + this.CostAdditiveFlat;
+
             return Mathf.Max(0, Mathf.CeilToInt(rawValue));
         }
 
-        //  2. Adds immediately (e.g., item, script action). Does not change regen timers.
+        //  2. Resource Restoration
         public virtual void Restore(int amount)
         {
             if (this.IsDeathDisabled) return;
             if (amount <= 0) return;
 
-            this.ApplyRawDelta(+amount);
+            this.ApplyRawDelta(amount);
         }
 
-        //  3. Can spend check
+        //  3. Cost Affordability
         public virtual bool CanSpendCost(int baseCostValue)
         {
-            if (this.IsDeathDisabled) return false;
+            if (baseCostValue < 0) return false;
 
             int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
+
+            return this.CanSpendEffectiveCost(effectiveCostValue);
+        }
+
+        public virtual bool CanSpendEffectiveCost(int effectiveCostValue)
+        {
+            if (this.IsDeathDisabled) return false;
+            if (effectiveCostValue < 0) return false;
+
             return this.CurrentValue >= effectiveCostValue;
         }
 
-        //  4. Spend immediately (No regen timers).
+        //  4. Immediate Cost Payment
         public virtual bool TrySpendCost(int baseCostValue)
         {
-            if (baseCostValue < 0) return false;   
-            if (baseCostValue == 0) return true;   
-            if (!this.CanSpendCost(baseCostValue)) return false;
+            if (baseCostValue < 0) return false;
 
             int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
-            this.CurrentValue -= effectiveCostValue;
+
+            return this.TrySpendEffectiveCost(effectiveCostValue);
+        }
+
+        public bool TrySpendEffectiveCost(int effectiveCostValue)
+        {
+            if (!this.CanSpendEffectiveCost(effectiveCostValue)) return false;
+
+            if (effectiveCostValue == 0) return true;
+
+            this.CommitEffectiveCostWithoutNotification(effectiveCostValue);
+
+            this.CompleteEffectiveCost(effectiveCostValue);
 
             return true;
         }
 
-        //  5. Direct setters
+        //  5. Direct Value Setters
         public virtual void SetCurrentValue(int amount)
         {
             this.CurrentValue = amount;
         }
+
         public virtual void SetMaxValue(int amount, bool keepRatio = true)
         {
             amount = Mathf.Max(1, amount);
+
             if (amount == this.MaxValue) return;
 
-            float ratio = (this.MaxValue > 0) ? (float)this.CurrentValue / this.MaxValue : 1f;
+            int previousCurrentValue = this.CurrentValue;
+
+            float previousRatio = (float)this.CurrentValue / this.MaxValue;
+
             this.MaxValue = amount;
 
-            if (keepRatio)
-            {
-                this.CurrentValue = Mathf.RoundToInt(ratio * this.MaxValue);
-            }
-            else
-            {
-                this.CurrentValue = Mathf.Min(this.CurrentValue, this.MaxValue);
-            }
+            int newCurrentValue = keepRatio
+                ? Mathf.RoundToInt(previousRatio * this.MaxValue)
+                : Mathf.Min(previousCurrentValue, this.MaxValue);
+
+            newCurrentValue = this.ResolveCurrentValueAfterMaxChange(previousCurrentValue, newCurrentValue);
+
+            this.SetRawCurrentValueWithoutNotification(newCurrentValue);
+
+            this.OnMaxValueChanged();
+
+            // Publish even when only MaxValue changed.
+            this.PublishValueChanged();
         }
 
-        //  6. IStatusEffectStatModifierMultiplierConsumer & IStatusEffectStatModifierAdditiveConsumer implementation
+        //  6. Status Effect Stat Modifier Consumers
         public abstract void SetStatusEffectStatModifierMultiplier(StatusEffectStatModifierTarget target, float multiplier);
         public abstract void SetStatusEffectStatModifierAdditiveFlat(StatusEffectStatModifierTarget target, float additiveFlat);
 
-        //  7. IStatusEffectStatPeriodicConsumer implementation
+        //  7. Status Effect Stat Periodic Consumer
         public virtual void SetActivePeriodicStreams(IReadOnlyList<RuntimeStatusEffectStatPeriodicStream> streams)
         {
-            // Store a copy so each consumer owns its own accumulators
-            _runtimeStatPeriodicStreams.Clear();
-            if (streams == null) return;
+            var previousStreams = _runtimeStatPeriodicStreams;
 
-            for (int i = 0; i < streams.Count; i++)
+            var newStreams = new List<RuntimeStatusEffectStatPeriodicStream>();
+
+            if (streams != null && !this.IsDeathDisabled)
             {
-                var s = streams[i];
-                if (s == null) continue;
+                var matched = new bool[previousStreams.Count];
 
-                // Copy stream, accumulator starts at 0 for this consumer
-                _runtimeStatPeriodicStreams.Add(new RuntimeStatusEffectStatPeriodicStream(s.StatPeriodicContribution, s.Source, s.TickInterval, s.TickAmountPerSecond));
+                for (int i = 0; i < streams.Count; i++)
+                {
+                    var sourceStream = streams[i];
+
+                    if (sourceStream == null) continue;
+
+                    var newStream = new RuntimeStatusEffectStatPeriodicStream(sourceStream.StatPeriodicContribution, sourceStream.Source, sourceStream.TickInterval, sourceStream.TickAmountPerSecond);
+
+                    // Preserve the accumulated time of a matching stream.
+                    for (int j = 0; j < previousStreams.Count; j++)
+                    {
+                        if (matched[j]) continue;
+
+                        var previousStream = previousStreams[j];
+
+                        if (previousStream == null) continue;
+
+                        if (!UnityEngine.Object.ReferenceEquals(previousStream.StatPeriodicContribution,    sourceStream.StatPeriodicContribution)) continue;
+                        if (!UnityEngine.Object.ReferenceEquals(previousStream.Source,                      sourceStream.Source))                   continue;
+
+                        if (!Mathf.Approximately(previousStream.TickInterval, sourceStream.TickInterval)) continue;
+
+                        newStream.Accumulator = previousStream.Accumulator;
+
+                        matched[j] = true;
+
+                        break;
+                    }
+
+                    newStreams.Add(newStream);
+                }
+            }
+
+            _runtimeStatPeriodicStreams = newStreams;
+
+            unchecked
+            {
+                _periodicStreamVersion++;
             }
         }
 
@@ -168,28 +230,46 @@ namespace FlameOfTheLost
         {
             this.IsDeathDisabled = false;
 
-            _runtimeStatPeriodicStreams.Clear();
+            this.ClearPeriodicStreams();
+
             this.SetCurrentValue(this.MaxValue);
         }
 
-        //  9. Character Death Handling (Disable resource pool depletion if death is disabled)
+        //  9. Character Death
         public virtual void DisableResourcePoolAfterCharacterDeath(CharacterDeathContext context)
         {
             this.IsDeathDisabled = true;
-            _runtimeStatPeriodicStreams.Clear();
+
+            this.ClearPeriodicStreams();
+        }
+
+        // --- Internal APIs ---
+        // Called only after effective-cost validation.
+        internal virtual void CommitEffectiveCostWithoutNotification(int effectiveCostValue)
+        {
+            this.SetRawCurrentValueWithoutNotification(this.CurrentValue - effectiveCostValue);
+        }
+
+        // Invoked after deductions have been committed.
+        internal virtual void CompleteEffectiveCost(int effectiveCostValue)
+        {
+            if (effectiveCostValue <= 0) return;
+
+            this.PublishValueChanged();
         }
 
         // --- Helpers ---
-        //  1. Subclass-specific application of a stat periodic tick
+        //  1. Periodic Effects
         protected abstract void ApplyStatPeriodicTick(StatusEffectStatPeriodicContributionEntry periodic, int tickAmount, RuntimeStatusEffect source);
 
-        //  2. Ticking stat periodic streams
         protected virtual void TickStatPeriodic(float dt)
         {
             if (dt <= 0f) return;
             if (this.IsDeathDisabled) return;
 
             if (_runtimeStatPeriodicStreams == null || this.RuntimeStatPeriodicStreams.Count == 0) return;
+
+            uint streamVersion = _periodicStreamVersion;
 
             for (int i = 0; i < this.RuntimeStatPeriodicStreams.Count; i++)
             {
@@ -198,58 +278,88 @@ namespace FlameOfTheLost
                 if (stream == null) continue;
                 if (stream.TickInterval <= 0f) continue;
 
-                // Accumulate.
                 stream.Accumulator += dt;
 
-                // Tick as needed.
                 while (stream.Accumulator >= stream.TickInterval)
                 {
                     stream.Accumulator -= stream.TickInterval;
 
-                    float rawTick = stream.TickAmountPerSecond * stream.TickInterval;
-
-                    int tickAmount = Mathf.CeilToInt(rawTick);
+                    int tickAmount = Mathf.CeilToInt(stream.TickAmountPerSecond * stream.TickInterval);
                     if (tickAmount <= 0) continue;
 
                     this.ApplyStatPeriodicTick(stream.StatPeriodicContribution, tickAmount, stream.Source);
 
-                    // A periodic tick may confirm permanent death.
+                    // A tick may cause death or stream recomputation.
                     if (this.IsDeathDisabled) return;
+
+                    if (_periodicStreamVersion != streamVersion) return;
                 }
             }
         }
 
-        //  3. Applies a raw signed delta directly to the resource pool.
-        //      Positive = restore/regen, Negative = drain/cost.
-        //      No damage or side effects are applied here.
+        private void ClearPeriodicStreams()
+        {
+            _runtimeStatPeriodicStreams.Clear();
+
+            unchecked
+            {
+                _periodicStreamVersion++;
+            }
+        }
+
+        //  2. Raw Resource Manipulation
+        protected bool SetRawCurrentValueWithoutNotification(int value)
+        {
+            int clampedValue = Mathf.Clamp(value, 0, this.MaxValue);
+
+            if (_currentValue == clampedValue) return false;
+
+            _currentValue = clampedValue;
+
+            return true;
+        }
+
         protected void ApplyRawDelta(int delta)
         {
             if (delta == 0) return;
 
-            int newValue = this.CurrentValue + delta;
-            newValue = Mathf.Clamp(newValue, 0, this.MaxValue);
-
-            if (newValue == this.CurrentValue) return;
-
-            this.CurrentValue = newValue;
+            this.CurrentValue += delta;
         }
 
-        //  4. FOTL Base Behaviour Overrides
+        //  3. Value Change Hooks
+        protected void PublishValueChanged()
+        {
+            this.OnPoolValueChanged();
+
+            this.OnValueChanged?.Invoke(this.CurrentValue, this.MaxValue);
+        }
+
+        protected virtual void OnPoolValueChanged()
+        {
+        }
+
+        protected virtual void OnMaxValueChanged()
+        {
+        }
+
+        protected virtual int ResolveCurrentValueAfterMaxChange(int previousCurrentValue, int newCurrentValue)
+        {
+            return newCurrentValue;
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
         protected override void InitializeInternalState()
         {
             base.InitializeInternalState();
 
             _maxValue = Mathf.Max(1, _maxValue);
-
-            // Initial spawn/scene-load behaviour: resource starts full.
-            // Use backing field directly to avoid firing OnValueChanged during Awake.
             _currentValue = _maxValue;
         }
         protected override void InitializePregameplayState()
         {
             base.InitializePregameplayState();
 
-            this.OnValueChanged?.Invoke(this.CurrentValue, this.MaxValue);
+            this.PublishValueChanged();
         }
     }
 }

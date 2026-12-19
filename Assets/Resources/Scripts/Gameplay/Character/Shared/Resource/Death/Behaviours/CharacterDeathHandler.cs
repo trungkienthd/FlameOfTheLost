@@ -12,7 +12,10 @@ namespace FlameOfTheLost
         [Header("References - Player Spawner")]
         [SerializeField] private PlayerSpawnerController _playerSpawnerController;
         private PlayerSpawnerController PlayerSpawnerController => _playerSpawnerController;
-        private HPController HPController => this.CharacterRootController.HPController;
+
+        private CharacterResourcesController ResourcesController => this.CharacterRootController?.ResourcesController;
+        private HPController HPController => this.ResourcesController?.HP;
+
         private CharacterVisualController VisualController => this.CharacterRootController.VisualController;
 
         //  2. Game Save (Player Only)
@@ -26,7 +29,14 @@ namespace FlameOfTheLost
             ? this.HPController.LastDeathCause
             : null;
 
-        //  2. Other Runtime States
+        //  2. Subscription tracking
+        private HPController _subscribedHPController;
+
+        private CharacterVisualController _subscribedVisualController;
+
+        private bool _eventBindingInitialized;
+
+        //  3. Other Runtime States
         private bool _hasHandledTechnicalDeath = false;
         private bool _hasHandledDeathAnimationFinished = false;
         private bool _hasDistributedReward = false;
@@ -52,7 +62,8 @@ namespace FlameOfTheLost
         // --- Unity Callbacks ---
         private void OnEnable()
         {
-            this.CacheInternalReferences();
+            if (!_eventBindingInitialized) return;
+
             this.BindEvents();
         }
         private void OnDisable()
@@ -62,7 +73,7 @@ namespace FlameOfTheLost
 
         // --- Public Methods ---
         //  1. ICharacterPlacementRefreshable Implementation
-        public int RefreshmentConfigurePriority => 10;
+        public int RefreshmentConfigurePriority => 9;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.HasHandledTechnicalDeath = false;
@@ -74,27 +85,35 @@ namespace FlameOfTheLost
         //  1. Event Binding
         private void BindEvents()
         {
-            if (this.HPController == null) return;
+            this.UnbindEvents();
 
-            this.HPController.OnDeath -= this.HandleTechnicalDeath;
-            this.HPController.OnDeath += this.HandleTechnicalDeath;
+            _subscribedHPController = this.HPController;
+            _subscribedVisualController = this.VisualController;
 
-            if (this.VisualController == null) return;
+            if (_subscribedHPController != null)
+            {
+                _subscribedHPController.OnDeath += this.HandleTechnicalDeath;
+            }
 
-            this.VisualController.OnDeathAnimationFinished -= this.HandleDeathAnimationFinished;
-            this.VisualController.OnDeathAnimationFinished += this.HandleDeathAnimationFinished;
+            if (_subscribedVisualController != null)
+            {
+                _subscribedVisualController.OnDeathAnimationFinished += this.HandleDeathAnimationFinished;
+            }
         }
         private void UnbindEvents()
         {
-            if (this.HPController != null)
+            if (_subscribedHPController != null)
             {
-                this.HPController.OnDeath -= this.HandleTechnicalDeath;
+                _subscribedHPController.OnDeath -= this.HandleTechnicalDeath;
             }
 
-            if (this.VisualController != null)
+            if (_subscribedVisualController != null)
             {
-                this.VisualController.OnDeathAnimationFinished -= this.HandleDeathAnimationFinished;
+                _subscribedVisualController.OnDeathAnimationFinished -= this.HandleDeathAnimationFinished;
             }
+
+            _subscribedHPController = null;
+            _subscribedVisualController = null;
         }
 
         //  2. Event Handlers
@@ -133,14 +152,27 @@ namespace FlameOfTheLost
         {
             if (this.CharacterRootController == null) return;
 
-            IEnumerable<ICharacterDeathDisableable> disableableSystems = this.CharacterRootController
+            var disableableSystems = this.CharacterRootController
                 .GetComponentsInChildren<MonoBehaviour>(true)
                 .OfType<ICharacterDeathDisableable>()
-                .OrderBy(system => system.DeathDisablePriority);
+                .OrderBy(system => system.DeathDisablePriority)
+                .ToArray();
 
             foreach (ICharacterDeathDisableable disableableSystem in disableableSystems)
             {
-                disableableSystem.DisableAfterCharacterDeath(context);
+                // A callback may have refreshed or removed the character.
+                if (this.HPController == null || !this.HPController.IsDead) break;
+
+                if (disableableSystem is UnityEngine.Object obj && obj == null) continue;
+
+                try
+                {
+                    disableableSystem.DisableAfterCharacterDeath(context);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogException(exception, this);
+                }
             }
         }
 
@@ -246,26 +278,55 @@ namespace FlameOfTheLost
         }
 
         // --- FOTLMonoBehaviour Overrides ---
-        protected override void CacheInternalReferences()
+        protected override void CacheExternalReferences()
         {
-            base.CacheInternalReferences();
+            base.CacheExternalReferences();
 
-            if (this.PlayerSpawnerController == null) _playerSpawnerController = UnityEngine.Object.FindFirstObjectByType<PlayerSpawnerController>();
+            if (this.CharacterRootController is not PlayerRootController) return;
 
-            // Only Player characters require the GameSaveController reference.
-            if (this.CharacterRootController is PlayerRootController && this.GameSaveController == null)
+            if (this.PlayerSpawnerController == null)
+            {
+                _playerSpawnerController = UnityEngine.Object.FindFirstObjectByType<PlayerSpawnerController>();
+            }
+
+            if (this.GameSaveController == null)
             {
                 _gameSaveController = UnityEngine.Object.FindFirstObjectByType<GameSaveController>();
             }
         }
-        protected override void ValidateInternalReferences()
+        protected override void ValidateExternalReferences()
         {
-            base.ValidateInternalReferences();
+            base.ValidateExternalReferences();
 
-            if (this.CharacterRootController is PlayerRootController && this.PlayerSpawnerController == null)
+            if (this.CharacterRootController is not PlayerRootController) return;
+
+            if (this.PlayerSpawnerController == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterDeathHandler)}] No {nameof(PlayerSpawnerController)} reference found. Player characters will not respawn on death.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterDeathHandler)}] Missing {nameof(PlayerSpawnerController)}.", this);
             }
+
+            if (this.GameSaveController == null)
+            {
+                Debug.LogWarning($"[{this.CharacterName}.{nameof(CharacterDeathHandler)}] Missing {nameof(GameSaveController)}.", this);
+            }
+        }
+        protected override void BindExternalReferences()
+        {
+            base.BindExternalReferences();
+
+            _eventBindingInitialized = true;
+
+            if (this.isActiveAndEnabled)
+                this.BindEvents();
+        }
+
+        protected override void UnbindExternalReferences()
+        {
+            this.UnbindEvents();
+
+            _eventBindingInitialized = false;
+
+            base.UnbindExternalReferences();
         }
     }
 }

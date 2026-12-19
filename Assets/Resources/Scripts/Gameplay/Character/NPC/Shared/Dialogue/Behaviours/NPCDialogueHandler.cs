@@ -38,11 +38,11 @@ namespace FlameOfTheLost
             if (this.DialogueProfile == null) return false;
 
             // Reject dead NPCs.
-            HPController npcHP = this.NPCRootController.HPController;
+            HPController npcHP = this.NPCRootController.ResourcesController.HP;
             if (npcHP != null && npcHP.IsDead) return false;
 
             // Reject dead Players.
-            HPController playerHP = player.HPController;
+            HPController playerHP = player.ResourcesController.HP;
             if (playerHP != null && playerHP.IsDead) return false;
 
             GameConditionController conditions = this.GetGameConditionController();

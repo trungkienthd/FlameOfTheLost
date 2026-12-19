@@ -33,9 +33,9 @@ namespace FlameOfTheLost
         private IReadOnlyDictionary<CharacterProgressionDerivedStatType, int> DerivedStatValueMap => _derivedStatValueMap;
 
         // --- References ---
-        private HPController HPController => this.CharacterRootController.HPController;
-        private FPController FPController => this.CharacterRootController.FPController;
-        private StaminaController StaminaController => this.CharacterRootController.StaminaController;
+        private HPController HPController => this.CharacterRootController.ResourcesController.HP;
+        private FPController FPController => this.CharacterRootController.ResourcesController.FP;
+        private StaminaController StaminaController => this.CharacterRootController.ResourcesController.Stamina;
         private CharacterCombatLoadoutController CombatLoadoutController => this.CharacterRootController.CombatLoadoutController;
 
         // --- Events ---

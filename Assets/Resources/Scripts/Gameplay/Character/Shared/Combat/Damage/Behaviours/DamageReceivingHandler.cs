@@ -7,7 +7,7 @@ namespace FlameOfTheLost
     public class DamageReceivingHandler : CharacterBehaviourControllerBase, IStatusEffectFlagConsumer
     {
         // --- References ---
-        private HPController HPController => this.CharacterRootController.HPController;
+        private HPController HPController => this.CharacterRootController.ResourcesController.HP;
         private CharacterCombatController CombatController => this.CharacterRootController.CombatController;
 
         [Header("References - Knockback")]

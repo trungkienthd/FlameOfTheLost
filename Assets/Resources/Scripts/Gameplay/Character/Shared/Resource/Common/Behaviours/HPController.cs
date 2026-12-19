@@ -3,19 +3,27 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class HPController : CharacterResourcePoolController, IDamageable, IVirtualHPGrantedConsumer
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(HPDamageHandler))]
+    [RequireComponent(typeof(HPVirtualHPHandler))]
+    [RequireComponent(typeof(HPLifeStateHandler))]
+    public class HPController : CharacterResourcePoolController,
+        IDamageable,
+        IVirtualHPGrantedConsumer
     {
         // --- References ---
-        private CharacterVisualController VisualController => this.CharacterRootController != null
-            ? this.CharacterRootController.VisualController
-            : null;
-        private CharacterRebirthController RebirthController => this.CharacterRootController != null
-            ? this.CharacterRootController.RebirthController
-            : null;
+        [Header("References - HP Sub-Behaviours")]
+        [SerializeField] private HPDamageHandler    _damageHandler;
+        [SerializeField] private HPVirtualHPHandler _virtualHPHandler;
+        [SerializeField] private HPLifeStateHandler _lifeStateHandler;
+        private HPDamageHandler     DamageHandler       => _damageHandler;
+        private HPVirtualHPHandler  VirtualHPHandler    => _virtualHPHandler;
+        private HPLifeStateHandler  LifeStateHandler    => _lifeStateHandler;
+
+        private CharacterVisualController VisualController => this.CharacterRootController?.VisualController;
 
         // --- Runtime ---
-        //  1. Status Effect Stat Modifier
-        //      1.1. Damage Received Modifiers
+        //  1. Damage Received Modifiers
         [Header("Runtime - Damage Received Modifiers")]
         [SerializeField] private float _damageReceivedMultiplier = 1f;
         [SerializeField] private float _damageReceivedAdditiveFlat = 0f;
@@ -30,7 +38,7 @@ namespace FlameOfTheLost
             private set => _damageReceivedAdditiveFlat = value;
         }
 
-        //      1.2. Virtual HP: External damage affects this first before Current HP, however HP self-cost does not affect this.
+        //  2. Virtual HP
         [Header("Runtime - Virtual HP")]
         [SerializeField] private int _currentVirtualHP;
         [SerializeField] private int _maxVirtualHP;
@@ -45,65 +53,57 @@ namespace FlameOfTheLost
             private set => _maxVirtualHP = Mathf.Clamp(value, 0, this.MaxValue);
         }
 
-        //  2. Life State (Runtime)
+        //  3. Character Life State
         [Header("Runtime - Life State")]
         [SerializeField] private CharacterLifeState _lifeState = CharacterLifeState.Alive;
         public CharacterLifeState LifeState => _lifeState;
+
+        [SerializeField] private CharacterDeathCauseEntry _lastDeathCause;
+        public CharacterDeathCauseEntry LastDeathCause => _lastDeathCause;
+
         public bool IsAlive         => this.LifeState == CharacterLifeState.Alive;
         public bool IsRebirthing    => this.LifeState == CharacterLifeState.Rebirthing;
         public bool IsDead          => this.LifeState == CharacterLifeState.Dead;
         public bool IsIncapacitated => this.LifeState != CharacterLifeState.Alive;
 
-        [SerializeField] private CharacterDeathCauseEntry _lastDeathCause;
-        public CharacterDeathCauseEntry LastDeathCause
-        {
-            get => _lastDeathCause;
-            private set => _lastDeathCause = value;
-        }
+        //  4. Character Faction
+        public CharacterFaction CharacterFaction => this.CharacterRootController != null
+            ? this.CharacterRootController.Faction
+            : default;
 
-        //  3. Character Faction
-        public CharacterFaction CharacterFaction => this.CharacterRootController.Faction;
-
-        //  4. Status Effect Stat Periodic (Type)
+        //  5. Status Effect Stat Periodic
         public override StatusEffectStatPeriodicTarget Target => StatusEffectStatPeriodicTarget.HP;
 
         // --- Events ---
         public event Action<int> OnDamageTaken;
         public event Action<int> OnHealed;
+
         public event Action<CharacterLifeState> OnLifeStateChanged;
         public event Action<CharacterDeathCauseEntry> OnDeath;
+
         public event Action<int, int> OnVirtualHPChanged;
 
         // --- Public APIs ---
-        //  1. Primarily spend HP for damage taking (Virtual HP is considered first)
+        //  1. Damage
         public void TakeDamage(int damageAmount, CharacterDeathCauseEntry deathCause)
         {
-            if (this.IsDead || this.IsDeathDisabled) return;
-            if (damageAmount <= 0) return;
-
-            // Apply DamageReceived modifiers (external damage only)
-            int effectiveDamage = this.ComputeEffectiveDamageReceived(damageAmount);
-            if (effectiveDamage <= 0) return;
-
-            this.ApplyExternalHPDamage
-            (
-                effectiveDamage,
-                bypassVirtualHP: false,
-                deathCause: deathCause,
-                fallbackReason: "External damage"
-            );
+            this.DamageHandler?.TakeDamage(damageAmount, deathCause);
         }
 
-        //  2. Heal & Restore
+        //  2. Healing
         public void Heal(int healAmount)
         {
             if (!this.IsAlive || this.IsDeathDisabled) return;
             if (healAmount <= 0) return;
 
+            int previousValue = this.CurrentValue;
+
             this.Restore(healAmount);
 
-            this.OnHealed?.Invoke(healAmount);
+            int actualRestoration = this.CurrentValue - previousValue;
+            if (actualRestoration > 0) this.OnHealed?.Invoke(actualRestoration);
         }
+
         public override void Restore(int amount)
         {
             if (!this.IsAlive) return;
@@ -111,406 +111,324 @@ namespace FlameOfTheLost
             base.Restore(amount);
         }
 
-        //  3. Value setter
+        //  3. Direct Value Setter
         public override void SetCurrentValue(int amount)
         {
-            if (this.IsIncapacitated && amount > 0)
+            if (this.IsIncapacitated) return;
+
+            if (amount <= 0)
+            {
+                this.Kill(CharacterDeathCauseGenerationUtility.Unknown("Direct HP depletion"));
+
                 return;
+            }
 
             base.SetCurrentValue(amount);
         }
 
-        //  4. Kill: This will pass Virtual HP, and affect Current HP directly
+        //  4. Explicit Kill
         public void Kill(CharacterDeathCauseEntry deathCause)
         {
-            if (this.IsDead) return;
-
-            // Explicit Kill bypasses Rebirth eligibility.
-            this.CurrentValue = 0;
-
-            this.FinalizeDeath(deathCause, "Instant Kill");
+            this.LifeStateHandler?.Kill(deathCause);
         }
 
-        //  5. TrySpend override not to account for Virtual HP, but only Current HP (Value)
+        //  5. HP Cost
+        public override bool CanSpendEffectiveCost(int effectiveCostValue)
+        {
+            if (!this.IsAlive) return false;
+
+            return base.CanSpendEffectiveCost(effectiveCostValue);
+        }
+
         public bool TrySpendCost(int baseCostValue, CharacterDeathCauseEntry deathCause)
         {
             if (!this.IsAlive || this.IsDeathDisabled) return false;
 
             if (baseCostValue < 0) return false;
-            if (baseCostValue == 0) return true;
 
             int effectiveCostValue = this.ComputeEffectiveCostValue(baseCostValue);
 
-            this.CurrentValue -= effectiveCostValue;
+            if (!this.CanSpendEffectiveCost(effectiveCostValue)) return false;
 
-            CharacterHPDepletionResult result = this.ResolveHPDepletion(deathCause, "HP self-cost", allowRebirth: false);
+            if (effectiveCostValue == 0) return true;
 
-            this.VisualController?.PlaySelfCostSequence(result == CharacterHPDepletionResult.DeathConfirmed);
+            if (this.DamageHandler == null) return false;
+
+            // Explicit-cause HP self-cost.
+            this.DamageHandler.ApplySelfCost(effectiveCostValue, deathCause);
 
             return true;
         }
-        public override bool TrySpendCost(int baseCostValue)
-        {
-            if (!this.CanSpendCost(baseCostValue)) return false;
 
-            return this.TrySpendCost
-            (
-                baseCostValue,
-                CharacterDeathCauseGenerationUtility.Self
-                (
-                    selfCharacter: this.CharacterRootController,
-                    sourceObject: this.gameObject,
-                    reason: "HP self-cost"
-                )
-            );
-        }
-        public override bool CanSpendCost(int baseCostValue)
-        {
-            if (!this.IsAlive) return false;
-            if (this.IsDeathDisabled) return false;
-
-            return base.CanSpendCost(baseCostValue);
-        }
-
-        // 6. Virtual HP handling
-        //      6.1. Set Virtual HP granted from Status Effect Modifiers
+        //  6. Virtual HP
         public void SetVirtualHPGranted(int grantedMaxVirtualHP)
         {
-            grantedMaxVirtualHP = Mathf.Max(0, grantedMaxVirtualHP);
-
-            int oldMaxVirtualHP = this.MaxVirtualHP;
-
-            this.MaxVirtualHP = grantedMaxVirtualHP;
-
-            int delta = this.MaxVirtualHP - oldMaxVirtualHP;
-
-            // Incapacitated characters cannot receive Virtual HP.
-            this.CurrentVirtualHP = this.IsAlive
-                ? Mathf.Clamp(this.CurrentVirtualHP + delta, 0, this.MaxVirtualHP)
-                : 0;
-
-            this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
+            this.VirtualHPHandler?.SetVirtualHPGranted(grantedMaxVirtualHP);
         }
 
-        //      6.2. Add Virtual HP
         public void RestoreVirtualHP(int amount)
         {
-            if (!this.IsAlive || this.IsDeathDisabled) return;
-            if (amount <= 0) return;
-
-            this.CurrentVirtualHP = Mathf.Clamp(this.CurrentVirtualHP + amount, 0, this.MaxVirtualHP);
-
-            this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
+            this.VirtualHPHandler?.RestoreVirtualHP(amount);
         }
 
-        //  7. Status Efect Stat Modifiers hooks
+        //  7. Status Effect Stat Modifiers
         public override void SetStatusEffectStatModifierMultiplier(StatusEffectStatModifierTarget target, float multiplier)
         {
             switch (target)
             {
                 case StatusEffectStatModifierTarget.DamageReceived:
                     this.DamageReceivedMultiplier = multiplier;
-                    return;
+                    break;
+
                 case StatusEffectStatModifierTarget.HPCost:
                     this.CostMultiplier = multiplier;
-                    return;
-                default:
-                    return;
+                    break;
             }
         }
+
         public override void SetStatusEffectStatModifierAdditiveFlat(StatusEffectStatModifierTarget target, float additiveFlat)
         {
             switch (target)
             {
                 case StatusEffectStatModifierTarget.DamageReceived:
                     this.DamageReceivedAdditiveFlat = additiveFlat;
-                    return;
+                    break;
+
                 case StatusEffectStatModifierTarget.HPCost:
                     this.CostAdditiveFlat = additiveFlat;
-                    return;
-                default:
-                    return;
+                    break;
             }
         }
 
-        //  8. Refresh Pool for Placement
+        //  8. Character Refresh
         public override void RefreshPoolAfterPlace(CharacterRefreshContext context)
         {
-            // Reset lifecycle before the base class restores HP.
-            _lifeState = CharacterLifeState.Alive;
+            this.SetLifeStateWithoutNotification(CharacterLifeState.Alive);
 
-            this.LastDeathCause = null;
+            this.SetLastDeathCause(null);
+
+            this.SetVirtualHPValuesWithoutNotification(0, 0);
 
             base.RefreshPoolAfterPlace(context);
 
-            this.MaxVirtualHP = 0;
-            this.CurrentVirtualHP = 0;
-
-            this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
-
-            this.OnLifeStateChanged?.Invoke(this.LifeState);
+            this.PublishVirtualHPChanged();
+            this.PublishLifeStateChanged();
         }
 
         // --- Internal APIs ---
-        // 1. Complete an active Rebirth. Intended to be called only by CharacterRebirthController.
+        //  1. Resource Cost Finalization
+        internal override void CompleteEffectiveCost(int effectiveCostValue)
+        {
+            if (effectiveCostValue <= 0) return;
+
+            CharacterDeathCauseEntry deathCause = CharacterDeathCauseGenerationUtility.Self(this.CharacterRootController, this.gameObject, "HP self-cost");
+
+            this.CompleteSelfCost(deathCause);
+        }
+
+        internal void CompleteSelfCost(CharacterDeathCauseEntry deathCause)
+        {
+            CharacterHPDepletionResult result = this.ResolveHPDepletion(deathCause, "HP self-cost", allowRebirth: false);
+
+            this.PublishValueChanged();
+
+            if (result == CharacterHPDepletionResult.None && this.IsAlive)
+            {
+                this.VisualController?.PlaySelfCostSequence(false);
+            }
+            else if (result == CharacterHPDepletionResult.DeathConfirmed && this.IsDead)
+            {
+                this.VisualController?.PlaySelfCostSequence(true);
+            }
+        }
+
+        //  2. Life State Delegation
+        internal CharacterHPDepletionResult ResolveHPDepletion(CharacterDeathCauseEntry deathCause, string fallbackReason, bool allowRebirth)
+        {
+            if (this.LifeStateHandler == null) return CharacterHPDepletionResult.None;
+
+            return this.LifeStateHandler.ResolveHPDepletion(deathCause, fallbackReason, allowRebirth);
+        }
+
         internal bool TryCompleteRebirth(int restoredHP)
         {
-            if (!this.IsRebirthing) return false;
-            if (this.IsDeathDisabled) return false;
-            if (this.RebirthController == null) return false;
-
-            int resolvedHP = Mathf.Clamp(restoredHP, 1, this.MaxValue);
-
-            this.LastDeathCause = null;
-
-            // Establish the new life state before publishing HP changes.
-            _lifeState = CharacterLifeState.Alive;
-
-            this.CurrentValue = resolvedHP;
-
-            // Protect against a subscriber causing another lifecycle transition.
-            if (!this.IsAlive) return false;
-
-            this.OnLifeStateChanged?.Invoke(this.LifeState);
-
-            return this.IsAlive;
+            return this.LifeStateHandler != null && this.LifeStateHandler.TryCompleteRebirth(restoredHP);
         }
 
-        // --- Helpers ---
-        //  1. Compute the effective damage received (for TakeDamage only)
-        private int ComputeEffectiveDamageReceived(int baseDamage)
+        //  3. Raw HP State
+        internal bool SetRealHPWithoutNotification(int amount)
         {
-            if (baseDamage <= 0) return 0;
-
-            float raw = baseDamage * this.DamageReceivedMultiplier + this.DamageReceivedAdditiveFlat;
-            // clamp to non-negative, then round up (same style as cost)
-            return Mathf.Max(0, Mathf.CeilToInt(raw));
+            return this.SetRawCurrentValueWithoutNotification(amount);
         }
 
-        //  2. 
-        private CharacterHPDepletionResult ResolveHPDepletion(CharacterDeathCauseEntry deathCause, string fallbackReason, bool allowRebirth)
+        internal void PublishRealHPChanged()
         {
-            if (this.IsDead) return CharacterHPDepletionResult.DeathConfirmed;
-
-            if (this.IsRebirthing) return CharacterHPDepletionResult.RebirthStarted;
-
-            if (this.CurrentValue > 0) return CharacterHPDepletionResult.None;
-
-            CharacterRebirthController rebirthController = this.RebirthController;
-
-            // Rebirth eligibility is owned by the Rebirth Controller.
-            if (allowRebirth && rebirthController != null && rebirthController.CanBeginRebirth())
-            {
-                this.BeginRebirth(rebirthController, deathCause, fallbackReason);
-
-                // Rebirth initialization can invoke lifecycle callbacks.
-                if (this.IsDead) return CharacterHPDepletionResult.DeathConfirmed;
-
-                if (this.IsRebirthing) return CharacterHPDepletionResult.RebirthStarted;
-
-                // A callback may have already restored or refreshed the character.
-                if (this.CurrentValue > 0) return CharacterHPDepletionResult.None;
-            }
-
-            // Rebirth is unavailable or could not be established.
-            this.ConfirmTechnicalDeath(deathCause, fallbackReason);
-
-            return CharacterHPDepletionResult.DeathConfirmed;
+            this.PublishValueChanged();
         }
-        private void BeginRebirth(CharacterRebirthController rebirthController, CharacterDeathCauseEntry deathCause, string fallbackReason)
+
+        //  4. Virtual HP State
+        internal void SetVirtualHPValuesWithoutNotification(int currentVirtualHP, int maxVirtualHP)
         {
-            CharacterDeathCauseEntry resolvedCause = deathCause ?? CharacterDeathCauseGenerationUtility.Unknown(fallbackReason);
+            this.MaxVirtualHP = maxVirtualHP;
+            this.CurrentVirtualHP = currentVirtualHP;
+        }
 
-            _lifeState = CharacterLifeState.Rebirthing;
+        internal int AbsorbDamageWithVirtualHP(int damageAmount)
+        {
+            return this.VirtualHPHandler != null
+                ? this.VirtualHPHandler.AbsorbDamageWithoutNotification(damageAmount)
+                : damageAmount;
+        }
 
-            this.LastDeathCause = null;
-
-            this.CurrentVirtualHP = 0;
-
-            // Initialize the Rebirth attempt first.
-            rebirthController.BeginRebirth(resolvedCause);
-
-            if (!this.IsRebirthing) return;
-
+        internal void PublishVirtualHPChanged()
+        {
             this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
+        }
 
-            if (!this.IsRebirthing) return;
+        //  5. Life State
+        internal void SetLifeStateWithoutNotification(CharacterLifeState lifeState)
+        {
+            _lifeState = lifeState;
+        }
 
+        internal void SetLastDeathCause(CharacterDeathCauseEntry deathCause)
+        {
+            _lastDeathCause = deathCause;
+        }
+
+        internal void PublishLifeStateChanged()
+        {
             this.OnLifeStateChanged?.Invoke(this.LifeState);
         }
-        private void ConfirmTechnicalDeath(CharacterDeathCauseEntry deathCause, string fallbackReason)
+
+        internal void PublishDeath(CharacterDeathCauseEntry deathCause)
         {
-            if (this.IsDead) return;
-
-            bool wasRebirthing = this.IsRebirthing;
-
-            this.LastDeathCause = deathCause ?? CharacterDeathCauseGenerationUtility.Unknown(fallbackReason ?? "Unknown death cause");
-
-            _lifeState = CharacterLifeState.Dead;
-
-            this.CurrentValue = 0;
-
-            if (wasRebirthing)
-            {
-                this.RebirthController?.NotifyRebirthInterrupted(this.LastDeathCause);
-            }
-
-            this.OnDeath?.Invoke(this.LastDeathCause);
-
-            this.OnLifeStateChanged?.Invoke(this.LifeState);
+            this.OnDeath?.Invoke(deathCause);
         }
-        private void FinalizeDeath(CharacterDeathCauseEntry deathCause, string fallbackReason)
+
+        //  6. Damage Events and Presentation
+        internal void PublishDamageTaken(int damageAmount)
         {
-            if (this.IsDead) return;
+            if (damageAmount <= 0) return;
 
-            this.ConfirmTechnicalDeath(deathCause, fallbackReason);
-
-            this.PlayDamageSequence(CharacterHPDepletionResult.DeathConfirmed);
+            this.OnDamageTaken?.Invoke(damageAmount);
         }
-        private void PlayDamageSequence(CharacterHPDepletionResult result)
+
+        internal void PlayDamageSequence(CharacterHPDepletionResult result)
         {
             switch (result)
             {
                 case CharacterHPDepletionResult.None:
-                    this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: false);
+                    if (this.IsAlive)
+                    {
+                        this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: false);
+                    }
                     break;
 
                 case CharacterHPDepletionResult.RebirthStarted:
-                    // Rebirth presentation is handled by the Visual Controller through the Incapacitation lifecycle.
+                    // Rebirth presentation is handled separately.
                     break;
 
                 case CharacterHPDepletionResult.DeathConfirmed:
-                    this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: true);
+                    if (this.IsDead)
+                    {
+                        this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: true);
+                    }
                     break;
             }
         }
 
-        //  4. External Damage
-        private void ApplyExternalHPDamage(int effectiveDamage, bool bypassVirtualHP, CharacterDeathCauseEntry deathCause, string fallbackReason)
+        // --- Helpers ---
+        //  1. Max HP Changes
+        protected override int ResolveCurrentValueAfterMaxChange(int previousCurrentValue, int newCurrentValue)
         {
-            if (this.IsDead || this.IsDeathDisabled) return;
-            if (effectiveDamage <= 0) return;
+            if (this.IsAlive && previousCurrentValue > 0) return Mathf.Max(1, newCurrentValue);
 
-            if (this.IsRebirthing)
-            {
-                this.FinalizeDeath(deathCause, "Rebirth interrupted: " + fallbackReason);
-                return;
-            }
-
-            int remainingDamage = effectiveDamage;
-
-            // a. Virtual HP absorption.
-            if (!bypassVirtualHP && this.CurrentVirtualHP > 0)
-            {
-                int absorbed = Mathf.Min(this.CurrentVirtualHP, remainingDamage);
-
-                this.CurrentVirtualHP -= absorbed;
-                remainingDamage -= absorbed;
-
-                this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
-            }
-
-            // b. Apply real HP damage.
-            if (remainingDamage > 0)
-            {
-                this.CurrentValue -= remainingDamage;
-                this.OnDamageTaken?.Invoke(remainingDamage);
-            }
-
-            // c. Resolve HP depletion.
-            CharacterHPDepletionResult result = this.ResolveHPDepletion(deathCause, fallbackReason, allowRebirth: true);
-
-            // d. Resolve presentation.
-            this.PlayDamageSequence(result);
+            return newCurrentValue;
         }
 
-        //  5. Apply periodic damage according to policies
-        private void ApplyPeriodicDamage(int amount, bool treatAsTrueDamage, bool bypassVirtualHP, RuntimeStatusEffect sourceStatusEffect)
+        protected override void OnMaxValueChanged()
         {
-            if (this.IsDead || this.IsDeathDisabled) return;
-            if (amount <= 0) return;
+            base.OnMaxValueChanged();
 
-            CharacterDeathCauseEntry deathCause = this.CreateDeathCauseFromStatusEffectSource(sourceStatusEffect);
-
-            // Non-true damage is treated as HP self-cost.
-            if (!treatAsTrueDamage)
-            {
-                if (this.IsRebirthing) return;
-
-                this.TrySpendCost(amount, deathCause);
-                return;
-            }
-
-            // True damage ignores DamageReceived modifiers.
-            this.ApplyExternalHPDamage(amount, bypassVirtualHP, deathCause, "Status effect periodic damage");
+            this.VirtualHPHandler?.ClampVirtualHPToMaxHP();
         }
 
-        //  5. Status Effect Stat Periodic handler
+        //  2. Periodic Status Effects
         protected override void ApplyStatPeriodicTick(StatusEffectStatPeriodicContributionEntry periodic, int tickAmount, RuntimeStatusEffect sourceStatusEffect)
         {
-            if (periodic == null) return;
-            if (tickAmount <= 0) return;
-            if (this.IsDead) return;
+            if (periodic == null || tickAmount <= 0) return;
+            if (this.IsDead || this.IsDeathDisabled) return;
             if (periodic.Target != StatusEffectStatPeriodicTarget.HP) return;
 
             switch (periodic.Method)
             {
                 case StatusEffectStatPeriodicMethodType.Damage:
-                    this.ApplyPeriodicDamage(tickAmount, periodic.TreatHPDamageAsTrueDamage, periodic.TrueDamageBypassVirtualHP, sourceStatusEffect);
+
+                    this.DamageHandler?.ApplyPeriodicDamage(tickAmount, periodic.TreatHPDamageAsTrueDamage, periodic.TrueDamageBypassVirtualHP, sourceStatusEffect);
+                    break;
+
+                case StatusEffectStatPeriodicMethodType.Drain:
+
+                    this.DamageHandler?.ApplyPeriodicDamage( tickAmount, treatAsTrueDamage: false, bypassVirtualHP: true, sourceStatusEffect: sourceStatusEffect);
                     break;
 
                 case StatusEffectStatPeriodicMethodType.Heal:
-                    this.Heal(tickAmount);
-                    break;
-
-                // Not recommended for HP, but make it robust:
-                case StatusEffectStatPeriodicMethodType.Drain:
-                    // interpret as cost
-                    CharacterDeathCauseEntry deathCause = this.CreateDeathCauseFromStatusEffectSource(sourceStatusEffect);
-                    this.TrySpendCost(tickAmount, deathCause);
-                    break;
-
                 case StatusEffectStatPeriodicMethodType.Restore:
-                    // interpret as heal
+
                     this.Heal(tickAmount);
                     break;
             }
         }
-        private CharacterDeathCauseEntry CreateDeathCauseFromStatusEffectSource(RuntimeStatusEffect source)
-        {
-            GameObject sourceObject = source != null ? source.Source : null;
-
-            CharacterRootController sourceCharacter = sourceObject != null
-                ? sourceObject.GetComponentInParent<CharacterRootController>()
-                : null;
-
-            return CharacterDeathCauseGenerationUtility.FromDamageSource
-            (
-                victim: this.CharacterRootController,
-                sourceCharacter: sourceCharacter,
-                sourceObject: sourceObject,
-                reason: source?.Profile != null
-                    ? $"Status effect: {source.Profile.name}"
-                    : "Status effect periodic"
-            );
-        }
 
         // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
+        {
+            base.CacheInternalReferences();
+
+            if (this.DamageHandler      == null) _damageHandler     = this.GetComponent<HPDamageHandler>();
+            if (this.VirtualHPHandler   == null) _virtualHPHandler  = this.GetComponent<HPVirtualHPHandler>();
+            if (this.LifeStateHandler   == null) _lifeStateHandler  = this.GetComponent<HPLifeStateHandler>();
+        }
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (this.DamageHandler      == null) Debug.LogError($"[{this.BrainBehaviour.CharacterName}.{nameof(HPController)}] Missing {nameof(HPDamageHandler)}.", this);
+            if (this.VirtualHPHandler   == null) Debug.LogError($"[{this.BrainBehaviour.CharacterName}.{nameof(HPController)}] Missing {nameof(HPVirtualHPHandler)}.", this);
+            if (this.LifeStateHandler   == null) Debug.LogError($"[{this.BrainBehaviour.CharacterName}.{nameof(HPController)}] Missing {nameof(HPLifeStateHandler)}.", this);
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.DamageHandler?.Bind(this);
+            this.VirtualHPHandler?.Bind(this);
+            this.LifeStateHandler?.Bind(this);
+        }
         protected override void InitializeInternalState()
         {
             base.InitializeInternalState();
 
             _lifeState = CharacterLifeState.Alive;
-            this.LastDeathCause = null;
+            _lastDeathCause = null;
 
             _maxVirtualHP = Mathf.Clamp(_maxVirtualHP, 0, this.MaxValue);
-            _currentVirtualHP = Mathf.Clamp(_currentVirtualHP, 0, this.MaxVirtualHP);
+            _currentVirtualHP = Mathf.Clamp(_currentVirtualHP, 0, _maxVirtualHP);
         }
         protected override void InitializePregameplayState()
         {
             base.InitializePregameplayState();
 
-            this.OnVirtualHPChanged?.Invoke(this.CurrentVirtualHP, this.MaxVirtualHP);
+            this.PublishVirtualHPChanged();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.LifeStateHandler?.Unbind(this);
+            this.VirtualHPHandler?.Unbind(this);
+            this.DamageHandler?.Unbind(this);
+
+            base.UnbindInternalReferences();
         }
     }
 }

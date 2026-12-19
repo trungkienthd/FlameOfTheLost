@@ -10,21 +10,12 @@ namespace FlameOfTheLost
         ICharacterDeathDisableable
     {
         // --- References ---
-        private CharacterAIRootController CharacterAIRootController => this.CharacterRootController as CharacterAIRootController;
+        private CharacterResourcesController ResourcesController => this.CharacterRootController?.ResourcesController;
+        private HPController        HPController        => this.ResourcesController?.HP;
+        private FPController        FPController        => this.ResourcesController?.FP;
+        private StaminaController   StaminaController   => this.ResourcesController?.Stamina;
 
-        private HPController HPController => this.CharacterRootController != null
-            ? this.CharacterRootController.HPController
-            : null;
-        private FPController FPController => this.CharacterRootController != null
-            ? this.CharacterRootController.FPController
-            : null;
-        private StaminaController StaminaController => this.CharacterRootController != null
-            ? this.CharacterRootController.StaminaController
-            : null;
-
-        private Rigidbody2D Rigidbody2D => this.CharacterRootController != null
-            ? this.CharacterRootController.Rigidbody2D
-            : null;
+        private Rigidbody2D Rigidbody2D => this.CharacterRootController?.Rigidbody2D;
 
         // --- Data / Config ---
         public CharacterRebirthConfig RebirthConfig => this.Config;
@@ -39,12 +30,14 @@ namespace FlameOfTheLost
             private set => _isRebirthEnabled = value;
         }
 
-        //  2. Rebirth Count
+        //  2. Rebirth
         [Header("Runtime - Rebirth")]
+
+        //      2.1. Rebirth Count
         [SerializeField] private int _rebirthCount;
         public int RebirthCount => _rebirthCount;
 
-        //  3. Rebirth Timing
+        //      2.2. Rebirth Timing
         [SerializeField] private float _rebirthStartTime;
         [SerializeField] private float _rebirthEndTime;
         public float RebirthStartTime => _rebirthStartTime;

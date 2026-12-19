@@ -208,7 +208,7 @@ namespace FlameOfTheLost
 
             if (this.Player == null) _player = UnityEngine.Object.FindFirstObjectByType<PlayerRootController>();
             if (this.Player == null) return false;
-            if (this.Player.HPController != null && this.Player.HPController.IsDead) return false;
+            if (this.Player.ResourcesController.HP != null && this.Player.IsDead) return false;
 
             if (this.NPCRootController == null) return false;
 

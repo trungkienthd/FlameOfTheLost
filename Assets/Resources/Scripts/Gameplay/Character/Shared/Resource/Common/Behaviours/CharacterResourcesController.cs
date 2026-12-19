@@ -3,33 +3,44 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
+    [DisallowMultipleComponent]
     [RequireComponent(typeof(HPController))]
     [RequireComponent(typeof(FPController))]
     [RequireComponent(typeof(StaminaController))]
-    public class CharacterResourcesController : CharacterBehaviourControllerBase, 
+    [RequireComponent(typeof(CharacterResourceCostHandler))]
+    public class CharacterResourcesController : CharacterBehaviourControllerBase,
         ICharacterResourcesGateContext,
         ICharacterRefreshable,
         ICharacterDeathDisableable
     {
-        // --- States ---
-        //  1. References
-        public HPController HP => this.CharacterRootController.HPController;
-        public FPController FP => this.CharacterRootController.FPController;
-        public StaminaController Stamina => this.CharacterRootController.StaminaController;
+        // --- References ---
+        //  1. Resource Pools
+        [Header("References - Resource Pools")]
+        [SerializeField] private HPController       _hpController;
+        [SerializeField] private FPController       _fpController;
+        [SerializeField] private StaminaController  _staminaController;
+        public HPController HP              => _hpController;
+        public FPController FP              => _fpController;
+        public StaminaController Stamina    => _staminaController;
 
-        //  2. Runtime Reservation(s) states
-        private int _nextReservationId = 1;
-        private int NextReservationID
-        {
-            get => _nextReservationId;
-            set => _nextReservationId = value;
-        }
+        //  2. Sub-Behaviours
+        [Header("References - Sub-Behaviours")]
+        [SerializeField] private CharacterResourceCostHandler _costHandler;
+        private CharacterResourceCostHandler CostHandler => _costHandler;
 
-        private readonly Dictionary<int, ResourceReservationRecord> _reservations = new Dictionary<int, ResourceReservationRecord>(32);
-        public Dictionary<int, ResourceReservationRecord> ReservationRecords => _reservations;
+        // --- Runtime ---
+        //  1. Character Life State
+        public CharacterLifeState LifeState => this.HP != null
+            ? this.HP.LifeState
+            : CharacterLifeState.Dead;
 
-        //  3. Death Disable State (Runtime)
-        [Header("Death Disable (Runtime)")]
+        public bool IsAlive         => this.HP != null && this.HP.IsAlive;
+        public bool IsRebirthing    => this.HP != null && this.HP.IsRebirthing;
+        public bool IsDead          => this.HP != null && this.HP.IsDead;
+        public bool IsIncapacitated => this.HP != null && this.HP.IsIncapacitated;
+
+        //  2. Death Disable State
+        [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
         public bool IsDeathDisabled
         {
@@ -38,194 +49,122 @@ namespace FlameOfTheLost
         }
 
         // --- Public APIs ---
-        //  1. Gate + spend in one call for OnStart costs. If cost.CostType is OnHit/OnEnd, this will reserve (spend) instead of only spending at end.
+        //  1. Resource Cost Checking
+        public ResourceGateResponseRecord CheckCost(ResourceCostEntry baseCost)
+        {
+            if (this.CostHandler == null)
+            {
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.Unknown);
+            }
+
+            return this.CostHandler.CheckCost(baseCost);
+        }
+
+        //  2. Resource Payment
         public ResourceGateResponseRecord TryPayCost(ResourceCostEntry baseCost, out int reservationID)
         {
             reservationID = -1;
 
-            if (this.IsDeathDisabled)
+            if (this.CostHandler == null)
             {
-                return new ResourceGateResponseRecord
-                {
-                    IsAccepted = false,
-                    RejectType = GateRejectType.CharacterIsDead,
-                };
+                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.Unknown);
             }
 
-            if (this.HP == null || this.HP.IsIncapacitated)
-            {
-                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsIncapacitated);
-            }
-
-            var gate = ResourceCostUtility.Check(this, baseCost);
-            if (!gate.IsAccepted) return gate;
-
-            var runtimeCost = gate.RuntimeCost;
-
-            switch (runtimeCost.CostTriggerType)
-            {
-                case ResourceCostTriggerType.OnAttackStart:
-                    if (!this.TrySpendCost(runtimeCost))
-                    {
-                        return new ResourceGateResponseRecord
-                        {
-                            IsAccepted = false,
-                            RejectType = GateRejectType.Unknown,
-                            RuntimeCost = runtimeCost,
-                        };
-                    }
-                    break;
-                case ResourceCostTriggerType.OnHitConfirmed:
-                case ResourceCostTriggerType.OnAttackEnd:
-                    // strict reserve model
-                    if (!this.TryReserveCost(runtimeCost, out reservationID))
-                        return new ResourceGateResponseRecord
-                        {
-                            IsAccepted = false,
-                            RejectType = GateRejectType.Unknown,
-                            RuntimeCost = runtimeCost,
-                        };
-                    break;
-            }
-
-            // Paying a lethal HP cost may have changed the life state.
-            if (this.IsDeathDisabled || this.HP.IsDead)
-            {
-                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsDead, runtimeCost);
-            }
-
-            if (this.HP.IsIncapacitated)
-            {
-                return ResourceCostUtility.GetRejectedGateResponse(GateRejectType.CharacterIsIncapacitated, runtimeCost);
-            }
-
-            return gate;
+            return this.CostHandler.TryPayCost(baseCost, out reservationID);
         }
 
-        //      1a. Overload without reservation handle output
-        public ResourceGateResponseRecord TryPayCost(ResourceCostEntry baseCost) => this.TryPayCost(baseCost, out _);
+        public ResourceGateResponseRecord TryPayCost(ResourceCostEntry baseCost)
+        {
+            return this.TryPayCost(baseCost, out _);
+        }
 
-        //  2. Get the Reserved Cost's record
-        public bool TryGetReservationRecord(int reservationId, out ResourceReservationRecord record)
+        //  3. Resource Reservations
+        public IReadOnlyDictionary<int, ResourceReservationRecord> ReservationRecords => this.CostHandler?.ReservationRecords;
+
+        public bool TryGetReservationRecord(int reservationID, out ResourceReservationRecord record)
         {
             record = default;
-            return this.ReservationRecords != null && this.ReservationRecords.TryGetValue(reservationId, out record);
+
+            return this.CostHandler != null && this.CostHandler.TryGetReservationRecord(reservationID, out record);
         }
 
-        //  3. Handle Reserved Cost (Cancel + Refund or Consume)
-        //      3.1. Cancels a reservation and refunds based on ratio, then removes it. 
-        public bool CancelReservedCost(int reservationID, float refundRatio = 1.0f)
+        public bool CancelReservedCost(int reservationID, float refundRatio = 1f)
         {
-            if (reservationID < 0) return false;
-            if (!this.ReservationRecords.TryGetValue(reservationID, out var record)) return false;
-
-            // Remove before publishing resource restoration callbacks.
-            this.ReservationRecords.Remove(reservationID);
-
-            this.RefundReservedCost(record, refundRatio);
-
-            return true;
+            return this.CostHandler != null && this.CostHandler.CancelReservedCost(reservationID, refundRatio);
         }
 
-        //      3.2. Consumes a reservation without refund, then removes it. 
         public bool ConsumeReservedCost(int reservationID)
         {
-            if (reservationID < 0) return false;
-            return this.ReservationRecords.Remove(reservationID);
+            return this.CostHandler != null && this.CostHandler.ConsumeReservedCost(reservationID);
         }
 
-        //  4. ICharacterRefreshable implementation
+        //  4. ICharacterRefreshable Implementation
         public int RefreshmentConfigurePriority => 10;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.IsDeathDisabled = false;
 
-            // Clear all reservations(no refunds).
-            this.ClearAllResourceReservations();
+            this.CostHandler?.ClearAllResourceReservations();
 
             this.HP?.RefreshPoolAfterPlace(context);
             this.FP?.RefreshPoolAfterPlace(context);
             this.Stamina?.RefreshPoolAfterPlace(context);
         }
 
-        //  5. ICharacterDeathDisableable implementation
+        //  5. ICharacterDeathDisableable Implementation
         public int DeathDisablePriority => 60;
         public void DisableAfterCharacterDeath(CharacterDeathContext context)
         {
             this.IsDeathDisabled = true;
 
-            // Do not refund. Dead characters do not need attack-cost restoration.
-            this.ClearAllResourceReservations();
+            // Permanently dead characters do not receive refunds.
+            this.CostHandler?.ClearAllResourceReservations();
 
             this.HP?.DisableResourcePoolAfterCharacterDeath(context);
             this.FP?.DisableResourcePoolAfterCharacterDeath(context);
             this.Stamina?.DisableResourcePoolAfterCharacterDeath(context);
         }
 
-        // --- Helpers ---
-        //  1. Try to spend a cost immediately. (OnStart costs)
-        private bool TrySpendCost(RuntimeResourceCost runtimeCost)
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
         {
-            if (!runtimeCost.HasAnyCost) return true;
+            base.CacheInternalReferences();
 
-            if (runtimeCost.StaminaCost > 0 && !this.Stamina.CanSpendCost(runtimeCost.StaminaCost)) return false;
-            if (runtimeCost.FPCost > 0      && !this.FP.CanSpendCost(runtimeCost.FPCost))           return false;
-            if (runtimeCost.HPCost > 0      && !this.HP.CanSpendCost(runtimeCost.HPCost))           return false;
+            if (this.HP         == null) _hpController      = this.GetComponent<HPController>();
+            if (this.FP         == null) _fpController      = this.GetComponent<FPController>();
+            if (this.Stamina    == null) _staminaController = this.GetComponent<StaminaController>();
 
-            // Spend order: Stamina -> FP -> HP
-            // (HP last because it's rare and can be self-kill sensitive.)
-            if (runtimeCost.StaminaCost > 0)    this.Stamina.TrySpendCost(runtimeCost.StaminaCost);
-            if (runtimeCost.FPCost > 0)         this.FP.TrySpendCost(runtimeCost.FPCost);
-            if (runtimeCost.HPCost > 0)         this.HP.TrySpendCost(runtimeCost.HPCost);
-
-            return true;
+            if (this.CostHandler == null) _costHandler = this.GetComponent<CharacterResourceCostHandler>();
         }
-
-        //  2. Strict reserve model: reserve now == spend now, later it may refund if the skill cancels.
-        private bool TryReserveCost(RuntimeResourceCost runtimeCost, out int reservationID)
+        protected override void ValidateInternalReferences()
         {
-            reservationID = -1;
+            base.ValidateInternalReferences();
 
-            if (this.IsDeathDisabled || this.HP == null || this.HP.IsIncapacitated) return false;
-            if (!runtimeCost.HasAnyCost) return true;
-            if (!this.TrySpendCost(runtimeCost)) return false;
-            if (this.IsDeathDisabled || this.HP.IsIncapacitated) return false; // Second check, preventing a new resource reservation from being created after a lethal HP cost has already triggered death.
+            if (this.HP         == null) Debug.LogError($"[{this.CharacterName}.{nameof(CharacterResourcesController)}] Missing {nameof(HPController)}.",       this);
+            if (this.FP         == null) Debug.LogError($"[{this.CharacterName}.{nameof(CharacterResourcesController)}] Missing {nameof(FPController)}.",       this);
+            if (this.Stamina    == null) Debug.LogError($"[{this.CharacterName}.{nameof(CharacterResourcesController)}] Missing {nameof(StaminaController)}.",  this);
 
-            reservationID = this.NextReservationID++;
-            this.ReservationRecords[reservationID] = new ResourceReservationRecord
-            {
-                ReservedCost = runtimeCost,
-                CreatedFrame = Time.frameCount,
-            };
-            return true;
-
+            if (this.CostHandler == null) Debug.LogError($"[{this.CharacterName}] Missing CharacterResourceCostHandler.", this);
         }
-
-        //  3. Refund a previously reserved/spent cost:
-        //      refundRatio = 1 => full refund;
-        //      0.5 => half refund;
-        //      0 => none.
-        private void RefundReservedCost(ResourceReservationRecord reservationRecord, float refundRatio = 1.0f)
+        protected override void BindInternalReferences()
         {
-            var reservedCost = reservationRecord.ReservedCost;
-            if (!reservedCost.HasAnyCost) return;
+            base.BindInternalReferences();
 
-            refundRatio = Mathf.Clamp01(refundRatio);
+            this.HP?.Bind(this);
+            this.FP?.Bind(this);
+            this.Stamina?.Bind(this);
 
-            int staminaRefund = Mathf.RoundToInt(reservedCost.StaminaCost * refundRatio);
-            int fpRefund = Mathf.RoundToInt(reservedCost.FPCost * refundRatio);
-            int hpRefund = Mathf.RoundToInt(reservedCost.HPCost * refundRatio);
-
-            if (staminaRefund > 0 && this.Stamina != null) this.Stamina.Restore(staminaRefund);
-            if (fpRefund > 0 && this.FP != null) this.FP.Restore(fpRefund);
-            if (hpRefund > 0 && this.HP != null) this.HP.Restore(hpRefund);
+            this.CostHandler?.Bind(this);
         }
-
-        //  4. Clear all reservations.
-        private void ClearAllResourceReservations()
+        protected override void UnbindInternalReferences()
         {
-            this.ReservationRecords.Clear();
-            this.NextReservationID = 1;
+            this.CostHandler?.Unbind(this);
+
+            this.Stamina?.Unbind(this);
+            this.FP?.Unbind(this);
+            this.HP?.Unbind(this);
+
+            base.UnbindInternalReferences();
         }
     }
 }

@@ -24,7 +24,7 @@ namespace FlameOfTheLost
         {
             if (!this.IsPhysicalCandidate(target)) return false;
 
-            if (target.HPController != null && target.HPController.IsDead) return false;
+            if (target.ResourcesController.HP != null && target.IsDead) return false;
 
             return CharacterTargetValidationUtility.CanTarget(this.CharacterRootController, target);
         }

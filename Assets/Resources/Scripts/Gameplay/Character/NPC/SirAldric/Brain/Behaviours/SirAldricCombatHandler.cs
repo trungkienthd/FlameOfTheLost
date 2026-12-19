@@ -6,7 +6,7 @@ namespace FlameOfTheLost
     public class SirAldricCombatHandler : NPCBrainSubBehaviourBase
     {
         // --- Data / Configs ---
-        [Header("Combat Config (Data)")]
+        [Header("Config - Combat")]
         [SerializeField] private SirAldricCombatConfig _combatConfig;
         public SirAldricCombatConfig CombatConfig => _combatConfig;
 
@@ -22,7 +22,7 @@ namespace FlameOfTheLost
         //  3. Character Components
         private CharacterCombatController           CombatController        => this.NPCRootController?.CombatController;
         private CharacterCombatLoadoutController    CombatLoadoutController => this.NPCRootController?.CombatLoadoutController;
-        private HPController                        HPController            => this.NPCRootController?.HPController;
+        private HPController                        HPController            => this.NPCRootController?.ResourcesController.HP;
         private CharacterMovementHandler            MovementHandler         => this.NPCRootController?.MovementHandler;
         private CharacterDodgeController            DodgeController         => this.NPCRootController?.DodgeController;
         private InventoryController                 InventoryController     => this.NPCRootController?.InventoryController;
@@ -258,7 +258,7 @@ namespace FlameOfTheLost
             if (target == null || this.NPCRootController == null || this.CombatConfig == null) return false;
             if (target == this.NPCRootController) return false;
             if (!target.gameObject.activeInHierarchy) return false;
-            if (target.HPController != null && target.HPController.IsDead) return false;
+            if (target.ResourcesController.HP != null && target.IsDead) return false;
 
             CharacterTargetDetectionHandler detector = this.TargetDetectionHandler;
             if (detector == null || !detector.IsTargetDetected(target)) return false;
@@ -269,7 +269,7 @@ namespace FlameOfTheLost
             {
                 PlayerRootController player = this.AldricBrain.Player;
                 if (player == null || !player.gameObject.activeInHierarchy) return false;
-                if (player.HPController != null && player.HPController.IsDead) return false;
+                if (player.ResourcesController.HP != null && player.IsDead) return false;
 
                 float targetToPlayer = Vector2.Distance(target.transform.position, player.transform.position);
                 float aldricToPlayer = Vector2.Distance(this.CurrentPosition, player.transform.position);
@@ -745,7 +745,7 @@ namespace FlameOfTheLost
         {
             if (target == null || this.NPCRootController == null || target == this.NPCRootController) return false;
             if (!target.gameObject.activeInHierarchy) return false;
-            if (target.HPController != null && target.HPController.IsDead) return false;
+            if (target.ResourcesController.HP != null && target.IsDead) return false;
 
             return CharacterTargetValidationUtility.CanTarget(this.NPCRootController.Faction, target.Faction);
         }

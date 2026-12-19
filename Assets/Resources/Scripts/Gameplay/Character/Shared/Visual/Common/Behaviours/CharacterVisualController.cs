@@ -63,9 +63,9 @@ namespace FlameOfTheLost
         }
 
         // 2. Character Life State
-        public bool IsRebirthing => this.CharacterRootController != null && this.CharacterRootController.HPController != null && this.CharacterRootController.HPController.IsRebirthing;
+        public bool IsRebirthing => this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsRebirthing;
 
-        public bool IsPermanentlyDead => this.CharacterRootController != null && this.CharacterRootController.HPController != null && this.CharacterRootController.HPController.IsDead;
+        public bool IsPermanentlyDead => this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsDead;
 
         public bool IsOrdinaryAnimationBlocked => this.IsRebirthing || this.IsPermanentlyDead;
 

@@ -107,7 +107,7 @@ namespace FlameOfTheLost
         {
             if (this.Player == null) return false;
             if (!this.Player.gameObject.activeInHierarchy) return false;
-            if (this.Player.HPController != null && this.Player.HPController.IsDead) return false;
+            if (this.Player.ResourcesController.HP != null && this.Player.IsDead) return false;
 
             return true;
         }
