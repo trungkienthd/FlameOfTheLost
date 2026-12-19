@@ -25,8 +25,8 @@ MonoBehaviour:
   _dodgeConfig: {fileID: 0}
   _defaultVisualConfig: {fileID: 0}
   _combatConfig: {fileID: 0}
-  _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}
+  _statusEffectConfig: {fileID: 11400000, guid: a961758c56b467042943293a73447823, type: 2}
   _progressionConfig: {fileID: 0}
   _rebirthConfig: {fileID: 11400000, guid: 5c4b8037f42b14f4f82a20fd1a6c08f2, type: 2}
-  _initialStatusEffects: []
+  _targetDetectionConfig: {fileID: 0}
   _hostilityResponseType: 0

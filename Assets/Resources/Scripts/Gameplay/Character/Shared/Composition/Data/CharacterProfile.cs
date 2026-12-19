@@ -39,10 +39,10 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterCombatConfig _combatConfig;
         public CharacterCombatConfig CombatConfig => _combatConfig;
 
-        //  6. Status Effects
+        // 6. Status Effects
         [Header("Status Effects")]
-        [SerializeField] private StatusEffectGuardConfig _statusEffectGuardConfig;
-        public StatusEffectGuardConfig StatusEffectGuardConfig => _statusEffectGuardConfig;
+        [SerializeField] private StatusEffectConfig _statusEffectConfig;
+        public StatusEffectConfig StatusEffectConfig => _statusEffectConfig;
 
         //  7.  Progression
         [Header("Progression")]
@@ -58,10 +58,5 @@ namespace FlameOfTheLost
         [Header("Target Detection")]
         [SerializeField] private CharacterTargetDetectionConfig _targetDetectionConfig;
         public CharacterTargetDetectionConfig TargetDetectionConfig => _targetDetectionConfig;
-
-        // 10. Initial Status Effects
-        [Header("Initial Status Effects")]
-        [SerializeField] private List<StatusEffectApplicationEntry> _initialStatusEffects = new();
-        public IReadOnlyList<StatusEffectApplicationEntry> InitialStatusEffects => _initialStatusEffects;
     }
 }

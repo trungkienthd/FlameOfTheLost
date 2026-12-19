@@ -4,72 +4,31 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class StatusEffectFlagHandler : FOTLMonoBehaviour
+    public class StatusEffectFlagHandler : StatusEffectContributionHandlerBase
     {
-        // --- States ---
-        //  1. References
-        [Header("References")]
-        [SerializeField] private StatusEffectController _statusEffectController;
+        // --- References ---
         private List<IStatusEffectFlagConsumer> _flagConsumers = new();
-        private StatusEffectController StatusEffectController
-        {
-            get => _statusEffectController;
-            set => _statusEffectController = value;
-        }
-        private List<IStatusEffectFlagConsumer> FlagConsumers
-        {
-            get => _flagConsumers;
-            set => _flagConsumers = value;
-        }
+        private List<IStatusEffectFlagConsumer> FlagConsumers => _flagConsumers;
 
-        //  2. Aggregated Dictionary: Flag => IsActive (boolean)
-        [Header("SE Flag Map (Runtime)")]
+        // --- Runtime ---
+        [Header("Runtime - SE Flag Active Map")]
         [SerializeField] private StatusEffectFlagActiveMap _flagActiveMap = new();
+        private static readonly StatusEffectFlagTarget[] KnownFlags = (StatusEffectFlagTarget[])Enum.GetValues(typeof(StatusEffectFlagTarget));
 
         // --- Events ---
         public event Action OnFlagsRecomputed;
 
-        // --- Unity Callbacks ---
-        private void OnDisable()
-        {
-            if (this.StatusEffectController == null) return;
-            this.StatusEffectController.OnRuntimeListChanged -= this.HandleRuntimeChanged;
-            this.StatusEffectController.OnRuntimeValuesChanged -= this.HandleRuntimeChanged;
-        }
-        private void OnDestroy()
-        {
-            if (this.StatusEffectController == null) return;
-            this.StatusEffectController.OnRuntimeListChanged -= this.HandleRuntimeChanged;
-            this.StatusEffectController.OnRuntimeValuesChanged -= this.HandleRuntimeChanged;
-        }
-
         // --- Public APIs ---
-        public void Bind(StatusEffectController controller)
-        {
-            if (controller == null) return;
-
-            // Unbind previous (if any)
-            if (this.StatusEffectController != null)
-            {
-                this.StatusEffectController.OnRuntimeListChanged -= this.HandleRuntimeChanged;
-                this.StatusEffectController.OnRuntimeValuesChanged -= this.HandleRuntimeChanged;
-            }
-
-            this.StatusEffectController = controller;
-            this.StatusEffectController.OnRuntimeListChanged += this.HandleRuntimeChanged;
-            this.StatusEffectController.OnRuntimeValuesChanged += this.HandleRuntimeChanged;
-
-            this.RegisterConsumers();
-            this.Recompute();
-        }
-
+        // 1. Flag Query
         public bool HasFlag(StatusEffectFlagTarget flag)
         {
             if (flag == StatusEffectFlagTarget.None) return false;
+
             return _flagActiveMap.TryGetValue(flag, out bool isActive) && isActive;
         }
 
-        public void ClearAndApply()
+        // 2. Reset
+        public override void ClearAndApply()
         {
             _flagActiveMap.Clear();
 
@@ -78,11 +37,12 @@ namespace FlameOfTheLost
             this.OnFlagsRecomputed?.Invoke();
         }
 
-        public void Recompute()
+        // 3. Recompute
+        public override void Recompute()
         {
             _flagActiveMap.Clear();
 
-            if (this.StatusEffectController == null)
+            if (!this.IsBound)
             {
                 this.ApplyAllKnownFlagsAsInactiveToConsumers();
 
@@ -91,7 +51,8 @@ namespace FlameOfTheLost
                 return;
             }
 
-            var runtimeStatusEffects = this.StatusEffectController.RuntimeStatusEffects;
+            var runtimeStatusEffects = this.RuntimeStatusEffects;
+
             if (runtimeStatusEffects == null || runtimeStatusEffects.Count == 0)
             {
                 this.ApplyAllKnownFlagsAsInactiveToConsumers();
@@ -101,12 +62,11 @@ namespace FlameOfTheLost
                 return;
             }
 
-            foreach (var runtimeStatusEffect in runtimeStatusEffects)
+            foreach (var effect in runtimeStatusEffects)
             {
-                if (runtimeStatusEffect == null) continue;
-                if (!runtimeStatusEffect.IsActive) continue;
+                if (!StatusEffectFlagHandler.IsActive(effect)) continue;
 
-                var flags = runtimeStatusEffect.RuntimeFlags;
+                var flags = effect.RuntimeFlags;
                 if (flags == null || flags.Count == 0) continue;
 
                 foreach (var flag in flags)
@@ -125,34 +85,37 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
-        private void RegisterConsumers()
+        // 1. Consumer Registration
+        protected override void RegisterConsumers()
         {
-            this.FlagConsumers = new List<IStatusEffectFlagConsumer>();
+            _flagConsumers.Clear();
 
             if (this.StatusEffectController == null) return;
 
             var behaviours = this.StatusEffectController.GetStatusEffectConsumerBehaviours();
+
             foreach (var behaviour in behaviours)
             {
-                if (behaviour is IStatusEffectFlagConsumer consumer) this.FlagConsumers.Add(consumer);
+                if (behaviour is IStatusEffectFlagConsumer consumer)
+                {
+                    this.FlagConsumers.Add(consumer);
+                }
             }
         }
-        private void HandleRuntimeChanged()
-        {
-            this.Recompute();
-        }
 
+        // 2. Consumer Distribution
         private void ApplyFlagsToConsumers()
         {
             if (this.FlagConsumers == null || this.FlagConsumers.Count == 0) return;
 
             foreach (var consumer in this.FlagConsumers)
             {
-                foreach (StatusEffectFlagTarget flagType in Enum.GetValues(typeof(StatusEffectFlagTarget)))
+                foreach (StatusEffectFlagTarget flagType in KnownFlags)
                 {
                     if (flagType == StatusEffectFlagTarget.None) continue;
 
                     bool isActive = _flagActiveMap.TryGetValue(flagType, out bool active) && active;
+
                     consumer.SetStatusEffectFlag(flagType, isActive);
                 }
             }
@@ -164,20 +127,13 @@ namespace FlameOfTheLost
 
             foreach (var consumer in this.FlagConsumers)
             {
-                foreach (StatusEffectFlagTarget flagType in Enum.GetValues(typeof(StatusEffectFlagTarget)))
+                foreach (StatusEffectFlagTarget flagType in KnownFlags)
                 {
                     if (flagType == StatusEffectFlagTarget.None) continue;
 
                     consumer.SetStatusEffectFlag(flagType, false);
                 }
             }
-        }
-
-        protected override void CacheInternalReferences()
-        {
-            base.CacheInternalReferences();
-
-            if (this.StatusEffectController == null) this.StatusEffectController = this.GetComponent<StatusEffectController>();
         }
     }
 }

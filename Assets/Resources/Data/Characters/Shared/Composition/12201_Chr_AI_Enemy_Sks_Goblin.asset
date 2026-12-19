@@ -25,9 +25,8 @@ MonoBehaviour:
   _dodgeConfig: {fileID: 11400000, guid: c8c205336bbc80c4c820e4c00b8c8748, type: 2}
   _defaultVisualConfig: {fileID: 11400000, guid: 70e947256ccef2947a146d3dc3c54327, type: 2}
   _combatConfig: {fileID: 11400000, guid: 6159b19bff3602543ab87c4564e4afa2, type: 2}
-  _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}
+  _statusEffectConfig: {fileID: 11400000, guid: a961758c56b467042943293a73447823, type: 2}
   _progressionConfig: {fileID: 11400000, guid: d9a8621dd38a04744ba68329cfca1ee3, type: 2}
   _rebirthConfig: {fileID: 11400000, guid: 5c4b8037f42b14f4f82a20fd1a6c08f2, type: 2}
   _targetDetectionConfig: {fileID: 11400000, guid: 3a83bd50ec7823742b1770e3477f0195, type: 2}
-  _initialStatusEffects: []
   _rewardDropProfile: {fileID: 11400000, guid: 6c8b15249a159c44b8ad3b700b452b16, type: 2}

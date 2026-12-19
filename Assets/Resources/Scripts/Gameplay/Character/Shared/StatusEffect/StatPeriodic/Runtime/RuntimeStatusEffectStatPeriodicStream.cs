@@ -6,20 +6,22 @@ namespace FlameOfTheLost
     [Serializable]
     public sealed class RuntimeStatusEffectStatPeriodicStream
     {
+        // --- Identity ---
         [SerializeField] private StatusEffectStatPeriodicContributionEntry _periodicContribution;
-        [SerializeField] private RuntimeStatusEffect _source;
         public StatusEffectStatPeriodicContributionEntry StatPeriodicContribution
         {
             get => _periodicContribution;
             private set => _periodicContribution = value;
         }
+
+        private RuntimeStatusEffect _source;
         public RuntimeStatusEffect Source
         {
             get => _source;
             private set => _source = value;
         }
 
-        // Pre-clamped values (handler clamps; consumer just uses them)
+        // --- Resolved Configuration ---
         [SerializeField] private float _tickInterval;
         [SerializeField] private float _tickAmountPerSecond;
         public float TickInterval
@@ -33,7 +35,7 @@ namespace FlameOfTheLost
             private set => _tickAmountPerSecond = value;
         }
 
-        // Consumer-side accumulator
+        // --- Runtime ---
         [SerializeField] private float _accumulator;
         public float Accumulator
         {
@@ -41,13 +43,30 @@ namespace FlameOfTheLost
             set => _accumulator = value;
         }
 
+        // --- Constructor ---
         public RuntimeStatusEffectStatPeriodicStream(StatusEffectStatPeriodicContributionEntry periodic, RuntimeStatusEffect source, float tickInterval, float amountPerSecond)
         {
             this.StatPeriodicContribution = periodic;
+
             this.Source = source;
+
             this.TickInterval = tickInterval;
+
             this.TickAmountPerSecond = amountPerSecond;
+
             this.Accumulator = 0f;
+        }
+
+        // --- Internal APIs ---
+        internal void UpdateContribution(StatusEffectStatPeriodicContributionEntry periodic, float tickInterval, float amountPerSecond)
+        {
+            this.StatPeriodicContribution = periodic;
+
+            this.TickInterval = tickInterval;
+
+            this.TickAmountPerSecond = amountPerSecond;
+
+            // Do not reset Accumulator. Tick progress is preserved when the stream is updated.
         }
     }
 }

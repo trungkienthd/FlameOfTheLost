@@ -1,178 +1,173 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class StatusEffectStatPeriodicHandler : MonoBehaviour
+    public sealed class StatusEffectStatPeriodicHandler : StatusEffectContributionHandlerBase
     {
-        // --- States ---
-        //  1. References
-        [Header("References")]
-        [SerializeField] private StatusEffectController _statusEffectController;
-        private StatusEffectController StatusEffectController
-        {
-            get => _statusEffectController;
-            set => _statusEffectController = value;
-        }
+        // --- References ---
+        // One authoritative periodic consumer per resource target.
+        private readonly Dictionary<StatusEffectStatPeriodicTarget, IStatusEffectStatPeriodicConsumer> _consumers = new();
 
-        //  2. Consumers discovered in children (HP/FP/Stamina etc.)
-        [Header("SE Periodic Map (Runtime)")]
-        [SerializeField] private StatusEffectStatPeriodicTargetToConsumerDictionary _consumersByTarget = new();
-        private IReadOnlyDictionary<StatusEffectStatPeriodicTarget, List<IStatusEffectStatPeriodicConsumer>> PeriodicConsumersByTarget => _consumersByTarget;
-
-        // --- Unity Callbacks ---
-        private void OnDisable()
-        {
-            if (this.StatusEffectController == null) return;
-            this.StatusEffectController.OnRuntimeListChanged    -= this.HandleRuntimeChanged;
-            this.StatusEffectController.OnRuntimeValuesChanged  -= this.HandleRuntimeChanged;
-        }
-        private void OnDestroy()
-        {
-            if (this.StatusEffectController == null) return;
-            this.StatusEffectController.OnRuntimeListChanged    -= this.HandleRuntimeChanged;
-            this.StatusEffectController.OnRuntimeValuesChanged  -= this.HandleRuntimeChanged;
-        }
+        // --- Runtime ---
+        // A stable identity based on the runtime source effect and the contribution's original index in its profile.
+        private Dictionary<(RuntimeStatusEffect source, int contributionIndex), RuntimeStatusEffectStatPeriodicStream> _streams = new();
 
         // --- Public APIs ---
-        public void Bind(StatusEffectController controller)
+        public override void Recompute()
         {
-            this.StatusEffectController = controller;
+            if (!this.EnsureBound()) return;
 
-            if (this.StatusEffectController != null)
-            {
-                this.StatusEffectController.OnRuntimeListChanged    -= this.HandleRuntimeChanged;
-                this.StatusEffectController.OnRuntimeValuesChanged  -= this.HandleRuntimeChanged;
+            var nextStreams = new Dictionary<(RuntimeStatusEffect source, int contributionIndex), RuntimeStatusEffectStatPeriodicStream>();
 
-                this.StatusEffectController.OnRuntimeListChanged    += this.HandleRuntimeChanged;
-                this.StatusEffectController.OnRuntimeValuesChanged  += this.HandleRuntimeChanged;
-            }
-
-            this.RegisterConsumers();
-            this.Recompute();
-        }
-
-        public void Recompute()
-        {
-            if (this.StatusEffectController == null) return;
-
-            // Build streams per target
             var streamsByTarget = new Dictionary<StatusEffectStatPeriodicTarget, List<RuntimeStatusEffectStatPeriodicStream>>();
 
-            var runtimeStatusEffects = this.StatusEffectController.RuntimeStatusEffects;
-            if (runtimeStatusEffects != null)
+            foreach (var effect in this.RuntimeStatusEffects)
             {
-                foreach (var runtimeStatusEffect in runtimeStatusEffects)
+                if (!StatusEffectStatPeriodicHandler.IsActive(effect)) continue;
+
+                var rawEntries = effect.Profile.StatPeriodics;
+                if (rawEntries == null) continue;
+
+                for (int i = 0; i < rawEntries.Count; ++i)
                 {
-                    if (runtimeStatusEffect == null) continue;
+                    var rawEntry = rawEntries[i];
 
-                    var statPeriodics = runtimeStatusEffect.RuntimeScaledStatPeriodics;
-                    if (statPeriodics == null || statPeriodics.Count <= 0) continue;
+                    if (rawEntry == null || !rawEntry.IsEnabled) continue;
 
-                    foreach (var statPeriodic in statPeriodics)
+                    if (!StatusEffectStatPeriodicUtility.ValidateMethod(rawEntry.Target, rawEntry.Method)) continue;
+
+                    // Resolve potency and stack scaling.
+                    float scaledAmountPerSecond = rawEntry.AmountPerSecond * effect.Potency * effect.CurrentStacks;
+
+                    // Apply guards.
+                    float amountPerSecond = this.ClampAmount(rawEntry.Target, scaledAmountPerSecond);
+                    if (float.IsNaN(amountPerSecond) || float.IsInfinity(amountPerSecond) || amountPerSecond <= 0f) continue;
+
+                    float tickInterval = this.ClampInterval(rawEntry.TickInterval);
+                    if (float.IsNaN(tickInterval) || float.IsInfinity(tickInterval) || tickInterval <= 0f) continue;
+
+                    // Preserve the existing scaled contribution contract.
+                    var scaledEntry = rawEntry.Clone();
+
+                    scaledEntry.AmountPerSecond = scaledAmountPerSecond;
+
+                    var key = (effect, i);
+
+                    // Create a new stream only when no existing stream represents this particular contribution.
+                    if (!_streams.TryGetValue(key, out var stream))
                     {
-                        if (statPeriodic == null) continue;
-                        if (!statPeriodic.IsEnabled) continue;
-
-                        // Debug.Log($"Processing SE '{runtimeStatusEffect.Profile.DisplayName}' stat periodic contribution: Target={statPeriodic.Target}, Method={statPeriodic.Method}, AmountPerSecond={statPeriodic.AmountPerSecond}, TickInterval={statPeriodic.TickInterval}");
-
-                        float interval = this.ClampTickInterval(statPeriodic.TickInterval);
-                        float amountPerSecond = this.ClampAmountPerSecond(statPeriodic.Target, statPeriodic.AmountPerSecond);
-
-                        if (interval <= 0f) continue;
-                        if (amountPerSecond <= 0f) continue;
-
-                        if (!streamsByTarget.TryGetValue(statPeriodic.Target, out var list))
-                        {
-                            list = new List<RuntimeStatusEffectStatPeriodicStream>();
-                            streamsByTarget[statPeriodic.Target] = list;
-                        }
-
-                        list.Add(new RuntimeStatusEffectStatPeriodicStream(statPeriodic, runtimeStatusEffect, interval, amountPerSecond));
+                        stream = new RuntimeStatusEffectStatPeriodicStream(scaledEntry, effect, tickInterval, amountPerSecond);
                     }
+                    else
+                    {
+                        // Preserve the existing accumulator.
+                        stream.UpdateContribution(scaledEntry, tickInterval, amountPerSecond);
+                    }
+
+                    nextStreams.Add(key, stream);
+
+                    if (!streamsByTarget.TryGetValue(rawEntry.Target, out var streams))
+                    {
+                        streams = new List<RuntimeStatusEffectStatPeriodicStream>();
+
+                        streamsByTarget.Add(rawEntry.Target,streams);
+                    }
+
+                    streams.Add(stream);
                 }
             }
 
-            // Push streams to consumers
-            foreach (var kvp in this.PeriodicConsumersByTarget)
+            // Replace the active stream map with the reconciled map. Existing valid stream instances remain unchanged.
+            _streams = nextStreams;
+
+            // Distribute relevant streams to resource consumers.
+            foreach (var pair in _consumers)
             {
-                var target = kvp.Key;
-                var consumers = kvp.Value;
-
-                streamsByTarget.TryGetValue(target, out var streams);
-                streams ??= new List<RuntimeStatusEffectStatPeriodicStream>(0);
-
-                foreach (var consumer in consumers)
+                if (!streamsByTarget.TryGetValue(pair.Key, out var streams))
                 {
-                    consumer?.SetActivePeriodicStreams(streams);
+                    streams = new List<RuntimeStatusEffectStatPeriodicStream>();
                 }
+
+                pair.Value.SetActivePeriodicStreams(streams);
             }
         }
 
-        public void ClearAndApply()
+        public override void ClearAndApply()
         {
-            foreach (var kvp in this.PeriodicConsumersByTarget)
-            {
-                var consumers = kvp.Value;
+            _streams.Clear();
 
-                foreach (var consumer in consumers)
-                {
-                    consumer?.SetActivePeriodicStreams(new List<RuntimeStatusEffectStatPeriodicStream>(0));
-                }
+            var emptyStreams = Array.Empty<RuntimeStatusEffectStatPeriodicStream>();
+
+            foreach (var consumer in _consumers.Values)
+            {
+                consumer.SetActivePeriodicStreams(emptyStreams);
             }
         }
 
         // --- Helpers ---
-        private void HandleRuntimeChanged()
+        // 1. Consumer Registration
+        protected override void RegisterConsumers()
         {
-            this.Recompute();
-        }
-        private void RegisterConsumers()
-        {
-            _consumersByTarget.Clear();
+            _consumers.Clear();
 
-            if (this.StatusEffectController == null) return;
+            var behaviours = this.StatusEffectController.GetStatusEffectConsumerBehaviours();
 
-            var allBehaviours = this.StatusEffectController.GetStatusEffectConsumerBehaviours();
-            for (int i = 0; i < allBehaviours.Length; i++)
+            foreach (var behaviour in behaviours)
             {
-                var behaviour = allBehaviours[i];
                 if (behaviour is not IStatusEffectStatPeriodicConsumer consumer) continue;
 
-                // NEW: direct mapping via consumer.PeriodicTarget
-                this.RegisterConsumer(consumer.Target, consumer);
+                if (_consumers.ContainsKey(consumer.Target))
+                {
+                    Debug.LogError($"[{this.BrainBehaviour.CharacterName}.{nameof(StatusEffectStatPeriodicHandler)}] Multiple periodic consumers for {consumer.Target}; only the first will be used.", this);
+                    continue;
+                }
+
+                _consumers.Add(consumer.Target, consumer);
             }
         }
-        private void RegisterConsumer(StatusEffectStatPeriodicTarget target, IStatusEffectStatPeriodicConsumer consumer)
+
+        // 2. Guard Configuration
+        private float ClampInterval(float value)
         {
-            if (!this.PeriodicConsumersByTarget.TryGetValue(target, out var list))
+            StatusEffectGuardConfig guard = this.GuardConfig;
+
+            if (guard == null) return Mathf.Max(0.01f, value);
+
+            return Mathf.Clamp(value, guard.MinTickInterval, guard.MaxTickInterval);
+        }
+
+        private float ClampAmount(StatusEffectStatPeriodicTarget target, float value)
+        {
+            StatusEffectGuardConfig guard = this.GuardConfig;
+
+            if (guard == null) return Mathf.Max(0f, value);
+
+            switch (target)
             {
-                list = new List<IStatusEffectStatPeriodicConsumer>();
-                _consumersByTarget[target] = list;
+                case StatusEffectStatPeriodicTarget.HP:
+                    return Mathf.Clamp(value, 0f, guard.MaxHPPerSecond);
+
+                case StatusEffectStatPeriodicTarget.FP:
+                    return Mathf.Clamp(value, 0f, guard.MaxFPPerSecond);
+
+                case StatusEffectStatPeriodicTarget.Stamina:
+                    return Mathf.Clamp(value, 0f, guard.MaxStaminaPerSecond);
+
+                default:
+                    return 0f;
             }
-
-            // avoid duplicates if CacheConsumers() is called redundantly (still cheap, but safe)
-            if (!list.Contains(consumer)) list.Add(consumer);
         }
 
-        private float ClampTickInterval(float raw)
+        // --- Binding Hooks ---
+        protected override void OnUnbound(StatusEffectController brainBehaviour)
         {
-            var guard = this.StatusEffectController?.GuardConfig;
-            if (guard == null) return Mathf.Max(0.01f, raw);
-            return Mathf.Clamp(raw, guard.MinTickInterval, guard.MaxTickInterval);
-        }
-        private float ClampAmountPerSecond(StatusEffectStatPeriodicTarget target, float rawValue)
-        {
-            var guard = this.StatusEffectController?.GuardConfig;
-            if (guard == null) return rawValue;
+            _streams.Clear();
 
-            return target switch
-            {
-                StatusEffectStatPeriodicTarget.HP       => Mathf.Clamp(rawValue, float.MinValue, guard.MaxHPPerSecond),
-                StatusEffectStatPeriodicTarget.FP       => Mathf.Clamp(rawValue, float.MinValue, guard.MaxFPPerSecond),
-                StatusEffectStatPeriodicTarget.Stamina  => Mathf.Clamp(rawValue, float.MinValue, guard.MaxStaminaPerSecond),
-                _ => rawValue,
-            };
+            _consumers.Clear();
+
+            base.OnUnbound(brainBehaviour);
         }
     }
 }

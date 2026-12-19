@@ -5391,9 +5391,6 @@ MonoBehaviour:
   _staminaController: {fileID: 597506092}
   _deathHandler: {fileID: 597506091}
   _statusEffectController: {fileID: 1986072702}
-  _statusEffectFlagHandler: {fileID: 1986072701}
-  _statusEffectStatModifierHandler: {fileID: 1986072700}
-  _statusEffectStatPeriodicHandler: {fileID: 1986072699}
   _progressionController: {fileID: 1040696509}
   _progressionUpgradeHandler: {fileID: 1040696508}
   _rewardWalletController: {fileID: 2132625775}
@@ -10318,7 +10315,7 @@ MonoBehaviour:
   _enableDebugLogs: 1
   _characterRootController: {fileID: 344431554}
   _playerSpawnerController: {fileID: 585747468}
-  _gameSaveController: {fileID: 0}
+  _gameSaveController: {fileID: 2132763792}
 --- !u!114 &597506092
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476350,6 +476347,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1986072703}
   - component: {fileID: 1986072702}
+  - component: {fileID: 1986072704}
+  - component: {fileID: 1986072707}
+  - component: {fileID: 1986072706}
+  - component: {fileID: 1986072705}
   - component: {fileID: 1986072701}
   - component: {fileID: 1986072700}
   - component: {fileID: 1986072699}
@@ -476372,9 +476373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10687779d0ed13d40909a4918af9ae12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectStatPeriodicHandler
-  _statusEffectController: {fileID: 1986072702}
-  _consumersByTarget:
-    _keys: 
+  _enableDebugLogs: 0
 --- !u!114 &1986072700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476388,7 +476387,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectStatModifierHandler
   _enableDebugLogs: 1
-  _statusEffectController: {fileID: 1986072702}
   _modifierAggregateMap:
     _keys: 
     _values: []
@@ -476405,7 +476403,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectFlagHandler
   _enableDebugLogs: 1
-  _statusEffectController: {fileID: 1986072702}
   _flagActiveMap:
     _keys: 
     _values: 
@@ -476423,8 +476420,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectController
   _enableDebugLogs: 1
   _characterRootController: {fileID: 344431554}
-  _config: {fileID: 11400000, guid: e258a45908c1df341bb1a6d2734929bb, type: 2}
-  _statusEffectVFXInstancePrefab: {fileID: 8740500497781535910, guid: 89762261fcc319e49b11d0bfb94586a9, type: 3}
+  _config: {fileID: 11400000, guid: 6865168822ce2394994669fbb6d320fd, type: 2}
+  _applicationHandler: {fileID: 1986072704}
+  _lifetimeHandler: {fileID: 1986072707}
+  _immunityHandler: {fileID: 1986072706}
+  _flagHandler: {fileID: 1986072701}
+  _statModifierHandler: {fileID: 1986072700}
+  _statPeriodicHandler: {fileID: 1986072699}
+  _vfxController: {fileID: 1986072705}
   _isDeathDisabled: 0
 --- !u!4 &1986072703
 Transform:
@@ -476441,6 +476444,60 @@ Transform:
   m_Children: []
   m_Father: {fileID: 344431553}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1986072704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986072698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e7c4f893b4aff4b8d084fbf3728a8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectApplicationHandler
+  _enableDebugLogs: 0
+--- !u!114 &1986072705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986072698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a806a93631904784ca0e93f61df2dc21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectVFXController
+  _enableDebugLogs: 0
+  _statusEffectVFXInstancePrefab: {fileID: 8740500497781535910, guid: 89762261fcc319e49b11d0bfb94586a9, type: 3}
+  _statusEffectVFXHolder: {fileID: 79831048}
+--- !u!114 &1986072706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986072698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a611ddf044f644d80830ca0a968ddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectImmunityHandler
+  _enableDebugLogs: 0
+--- !u!114 &1986072707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986072698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5fd12da9762b84ca11663806dc5951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectLifetimeHandler
+  _enableDebugLogs: 0
 --- !u!21 &1988000318
 Material:
   serializedVersion: 8

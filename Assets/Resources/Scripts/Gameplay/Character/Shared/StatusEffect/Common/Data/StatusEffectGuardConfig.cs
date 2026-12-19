@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [CreateAssetMenu(fileName = "SEGuard_Character", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffects/CharacterGuardConfig")]
+    [CreateAssetMenu(fileName = "SEGuard_Character", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffect/Character/CharacterGuardConfig")]
     public class StatusEffectGuardConfig : CharacterData
     {
         [Header("Global Floors & Ceilings (Multipliers)")]

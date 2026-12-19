@@ -85,13 +85,10 @@ namespace FlameOfTheLost
 
         [Header("References - Status Effects")]
         [SerializeField] private StatusEffectController _statusEffectController;
-        [SerializeField] private StatusEffectFlagHandler _statusEffectFlagHandler;
-        [SerializeField] private StatusEffectStatModifierHandler _statusEffectStatModifierHandler;
-        [SerializeField] private StatusEffectStatPeriodicHandler _statusEffectStatPeriodicHandler;
         public StatusEffectController StatusEffectController => _statusEffectController;
-        public StatusEffectFlagHandler StatusEffectFlagHandler => _statusEffectFlagHandler;
-        public StatusEffectStatModifierHandler StatusEffectStatModifierHandler => _statusEffectStatModifierHandler;
-        public StatusEffectStatPeriodicHandler StatusEffectStatPeriodicHandler => _statusEffectStatPeriodicHandler;
+        public StatusEffectFlagHandler          StatusEffectFlagHandler         => this.StatusEffectController?.FlagHandler;
+        public StatusEffectStatModifierHandler  StatusEffectStatModifierHandler => this.StatusEffectController?.StatModifierHandler;
+        public StatusEffectStatPeriodicHandler  StatusEffectStatPeriodicHandler => this.StatusEffectController?.StatPeriodicHandler;
 
         [Header("References - Progression")]
         [SerializeField] private CharacterProgressionController _progressionController;
@@ -136,7 +133,7 @@ namespace FlameOfTheLost
             this.DodgeController?.CacheConfigIfNull(this.Profile.DodgeConfig);
             this.VisualController?.CacheConfigIfNull(this.Profile.DefaultVisualConfig);
             this.CombatController?.CacheConfigIfNull(this.Profile.CombatConfig);
-            this.StatusEffectController?.CacheConfigIfNull(this.Profile.StatusEffectGuardConfig);
+            this.StatusEffectController?.CacheConfigIfNull(this.Profile.StatusEffectConfig);
             this.ProgressionController?.CacheConfigIfNull(this.Profile.ProgressionConfig);
             this.RebirthController?.CacheConfigIfNull(this.Profile.RebirthConfig);
             this.TargetDetectionHandler?.CacheConfigIfNull(this.ResolvedTargetDetectionConfig);
@@ -184,10 +181,7 @@ namespace FlameOfTheLost
             if (this.StaminaController      == null) _staminaController     = this.GetComponentInChildren<StaminaController>(true);
             if (this.DeathHandler           == null) _deathHandler          = this.GetComponentInChildren<CharacterDeathHandler>(true);
 
-            if (this.StatusEffectController             == null) _statusEffectController            = this.GetComponentInChildren<StatusEffectController>(true);
-            if (this.StatusEffectFlagHandler            == null) _statusEffectFlagHandler           = this.GetComponentInChildren<StatusEffectFlagHandler>(true);
-            if (this.StatusEffectStatModifierHandler    == null) _statusEffectStatModifierHandler   = this.GetComponentInChildren<StatusEffectStatModifierHandler>(true);
-            if (this.StatusEffectStatPeriodicHandler    == null) _statusEffectStatPeriodicHandler   = this.GetComponentInChildren<StatusEffectStatPeriodicHandler>(true);
+            if (this.StatusEffectController == null) _statusEffectController  = this.GetComponentInChildren<StatusEffectController>(true);
 
             if (this.ProgressionController      == null) _progressionController     = this.GetComponentInChildren<CharacterProgressionController>(true);
             if (this.ProgressionUpgradeHandler  == null) _progressionUpgradeHandler = this.GetComponentInChildren<CharacterProgressionUpgradeHandler>(true);
