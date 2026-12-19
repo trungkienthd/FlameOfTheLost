@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FlameOfTheLost
 {
     [CreateAssetMenu(fileName = "SE_New", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffect/Common/StatusEffectProfile")]
-    public class StatusEffectProfile : ScriptableObject,
+    public class StatusEffectProfile : CharacterData,
         IIdentityProvider,
         IIconProvider
     {

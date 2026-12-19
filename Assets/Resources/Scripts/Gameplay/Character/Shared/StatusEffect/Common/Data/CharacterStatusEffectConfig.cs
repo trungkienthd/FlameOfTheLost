@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FlameOfTheLost
 {
     [CreateAssetMenu(fileName = "SE_Character", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffect/Character/CharacterStatusEffectConfig")]
-    public class StatusEffectConfig : CharacterData
+    public class CharacterStatusEffectConfig : CharacterData
     {
         // --- Initial Status Effects ---
         [Header("Initial Status Effects")]
@@ -13,7 +13,7 @@ namespace FlameOfTheLost
 
         // --- Guards ---
         [Header("Guards")]
-        [SerializeField] private StatusEffectGuardConfig _statusEffectGuardConfig;
-        public StatusEffectGuardConfig GuardConfig => _statusEffectGuardConfig;
+        [SerializeField] private CharacterStatusEffectGuardConfig _statusEffectGuardConfig;
+        public CharacterStatusEffectGuardConfig GuardConfig => _statusEffectGuardConfig;
     }
 }

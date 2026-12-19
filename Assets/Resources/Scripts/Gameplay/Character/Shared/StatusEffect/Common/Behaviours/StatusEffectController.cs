@@ -8,13 +8,12 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(StatusEffectApplicationHandler), typeof(StatusEffectLifetimeHandler), typeof(StatusEffectImmunityHandler))]
     [RequireComponent(typeof(StatusEffectFlagHandler), typeof(StatusEffectStatModifierHandler), typeof(StatusEffectStatPeriodicHandler))]
     [RequireComponent(typeof(StatusEffectVFXController))]
-    public class StatusEffectController
-        : CharacterConfiguredBehaviourBase<StatusEffectConfig>,
+    public class StatusEffectController : CharacterConfiguredBehaviourBase<CharacterStatusEffectConfig>,
           ICharacterRefreshable,
           ICharacterDeathDisableable
     {
         // --- Data / Configs ---
-        public StatusEffectGuardConfig GuardConfig => this.Config?.GuardConfig;
+        public CharacterStatusEffectGuardConfig GuardConfig => this.Config?.GuardConfig;
 
         // --- References ---
         [Header("References - Sub-Behaviours")]
@@ -442,7 +441,7 @@ namespace FlameOfTheLost
 
             if (this.Config != null && this.GuardConfig == null)
             {
-                Debug.LogWarning($"[{this.CharacterName}.{nameof(StatusEffectController)}] {nameof(StatusEffectGuardConfig)} is missing; default guards will be used.", this);
+                Debug.LogWarning($"[{this.CharacterName}.{nameof(StatusEffectController)}] {nameof(CharacterStatusEffectGuardConfig)} is missing; default guards will be used.", this);
             }
 
             if (this.ApplicationHandler == null || this.LifetimeHandler == null || this.ImmunityHandler == null || this.FlagHandler == null || this.StatModifierHandler == null || this.StatPeriodicHandler == null || this.VFXController == null)

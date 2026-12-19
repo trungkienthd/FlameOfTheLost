@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [CreateAssetMenu(fileName = "SEGuard_Character", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffect/Character/CharacterGuardConfig")]
-    public class StatusEffectGuardConfig : CharacterData
+    [CreateAssetMenu(fileName = "SEGuard_Character", menuName = "Data/FlameOfTheLost/Character/Shared/StatusEffect/Character/CharacterStatusEffectGuardConfig")]
+    public class CharacterStatusEffectGuardConfig : CharacterData
     {
         [Header("Global Floors & Ceilings (Multipliers)")]
         [SerializeField, Min(0f)] private float _minMovementSpeedScale = 0f;     // Allows 0 for Stunned effects

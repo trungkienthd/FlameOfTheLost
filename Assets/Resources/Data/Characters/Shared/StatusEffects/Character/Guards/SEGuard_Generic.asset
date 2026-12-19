@@ -9,16 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7eb70ea0d7c66274e94901499fe248d7, type: 3}
+  m_Script: {fileID: 11500000, guid: 1525d2997a40c6741b9cca4129bc0a8e, type: 3}
   m_Name: SEGuard_Generic
   m_EditorClassIdentifier: 
   _minMovementSpeedScale: 0
   _maxMovementSpeedScale: 3
-  _minCooldownScaleRemaining: 0
-  _maxCooldownScaleRemaining: 1
   _allowNegativeRegen: 0
-  _minDamageReceivingScale: 0
-  _minDamageDealingScale: 0
-  _minKnockbackReceivingScale: 0
-  _minKnockbackDealingScale: 0
+  _minDamageTakenScale: 0
+  _minDamageDealtScale: 0
+  _minKnockbackTakenScale: 0
+  _minKnockbackDealtScale: 0
   _minCostScale: 0
+  _minTickInterval: 0.05
+  _maxTickInterval: 10
+  _maxHPPerSecond: 9999
+  _maxFPPerSecond: 9999
+  _maxStaminaPerSecond: 9999

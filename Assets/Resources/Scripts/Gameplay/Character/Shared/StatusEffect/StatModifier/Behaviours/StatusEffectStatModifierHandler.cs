@@ -275,7 +275,7 @@ namespace FlameOfTheLost
         // 5. Guard Configuration
         private float ClampMultiplier(StatusEffectStatModifierTarget target, float value)
         {
-            StatusEffectGuardConfig guardConfig = this.GuardConfig;
+            CharacterStatusEffectGuardConfig guardConfig = this.GuardConfig;
 
             if (guardConfig == null) return Mathf.Max(0f, value);
 
@@ -308,7 +308,7 @@ namespace FlameOfTheLost
 
         private float ClampAddFlat(StatusEffectStatModifierTarget target, float value)
         {
-            StatusEffectGuardConfig guardConfig = this.GuardConfig;
+            CharacterStatusEffectGuardConfig guardConfig = this.GuardConfig;
 
             if (guardConfig == null) return value;
 

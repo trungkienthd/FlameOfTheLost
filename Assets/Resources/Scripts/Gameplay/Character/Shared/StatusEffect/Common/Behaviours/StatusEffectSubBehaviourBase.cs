@@ -8,9 +8,9 @@ namespace FlameOfTheLost
 
         protected CharacterRootController CharacterRootController => this.StatusEffectController?.GetCharacter();
 
-        protected StatusEffectConfig Config => this.StatusEffectController?.Config;
+        protected CharacterStatusEffectConfig Config => this.StatusEffectController?.Config;
 
-        protected StatusEffectGuardConfig GuardConfig => this.Config?.GuardConfig;
+        protected CharacterStatusEffectGuardConfig GuardConfig => this.Config?.GuardConfig;
 
         protected IReadOnlyList<RuntimeStatusEffect> RuntimeStatusEffects => this.StatusEffectController.RuntimeStatusEffects;
     }

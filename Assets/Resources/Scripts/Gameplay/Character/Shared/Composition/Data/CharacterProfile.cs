@@ -41,8 +41,8 @@ namespace FlameOfTheLost
 
         // 6. Status Effects
         [Header("Status Effects")]
-        [SerializeField] private StatusEffectConfig _statusEffectConfig;
-        public StatusEffectConfig StatusEffectConfig => _statusEffectConfig;
+        [SerializeField] private CharacterStatusEffectConfig _statusEffectConfig;
+        public CharacterStatusEffectConfig StatusEffectConfig => _statusEffectConfig;
 
         //  7.  Progression
         [Header("Progression")]

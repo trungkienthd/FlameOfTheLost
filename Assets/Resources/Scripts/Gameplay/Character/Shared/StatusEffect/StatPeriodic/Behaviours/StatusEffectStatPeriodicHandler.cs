@@ -131,7 +131,7 @@ namespace FlameOfTheLost
         // 2. Guard Configuration
         private float ClampInterval(float value)
         {
-            StatusEffectGuardConfig guard = this.GuardConfig;
+            CharacterStatusEffectGuardConfig guard = this.GuardConfig;
 
             if (guard == null) return Mathf.Max(0.01f, value);
 
@@ -140,7 +140,7 @@ namespace FlameOfTheLost
 
         private float ClampAmount(StatusEffectStatPeriodicTarget target, float value)
         {
-            StatusEffectGuardConfig guard = this.GuardConfig;
+            CharacterStatusEffectGuardConfig guard = this.GuardConfig;
 
             if (guard == null) return Mathf.Max(0f, value);
 
