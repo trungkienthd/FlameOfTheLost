@@ -4,10 +4,10 @@ namespace FlameOfTheLost
 {
     [RequireComponent(typeof(CharacterCombatResourcesHandler), typeof(CharacterCombatStatusEffectApplicationHandler), typeof(CharacterCombatAttackExecutionHandler))]
     public class CharacterCombatController : CharacterConfiguredBehaviourBase<CharacterCombatConfig>,
-        IStatusEffectFlagConsumer, 
         ICharacterRefreshable, 
         ICharacterDeathDisableable, 
         ICharacterIncapacitationHandler,
+        IStatusEffectFlagConsumer,
         IStatusEffectStatModifierMultiplierConsumer, 
         IStatusEffectStatModifierAdditiveConsumer
     {
@@ -19,6 +19,7 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterCombatHitReceivingHandler             _hitReceivingHandler;
         [SerializeField] private DamageReceivingHandler                         _damageReceivingHandler;
         [SerializeField] private KnockbackReceivingHandler                      _knockbackReceivingHandler;
+        [SerializeField] private CharacterCombatLoadoutController               _combatLoadoutController;
         internal CharacterCombatAttackExecutionHandler          AttackExecutionHandler      => _attackExecutionHandler;
         public CharacterCombatResourcesHandler                  CombatResourcesHandler      => _combatResourcesHandler;
         public CharacterCombatAimingHandler                     CombatAimingHandler         => _combatAimingHandler;
@@ -26,7 +27,7 @@ namespace FlameOfTheLost
         public CharacterCombatHitReceivingHandler               HitReceivingHandler         => _hitReceivingHandler;
         public DamageReceivingHandler                           DamageReceivingHandler      => _damageReceivingHandler;
         public KnockbackReceivingHandler                        KnockbackReceivingHandler   => _knockbackReceivingHandler;
-        internal CharacterCombatLoadoutController               CombatLoadoutController     => this.CharacterRootController?.CombatLoadoutController;
+        internal CharacterCombatLoadoutController               CombatLoadoutController     => _combatLoadoutController;
 
         [Header("References - Execution")]
         [SerializeField] private MeleeHitboxController _meleeHitboxController;
@@ -225,14 +226,17 @@ namespace FlameOfTheLost
         protected override void CacheInternalReferences()
         {
             base.CacheInternalReferences();
-            if (this.AttackExecutionHandler     == null) _attackExecutionHandler = this.GetComponent<CharacterCombatAttackExecutionHandler>();
-            if (this.CombatResourcesHandler     == null) _combatResourcesHandler = this.GetComponent<CharacterCombatResourcesHandler>();
+            if (this.AttackExecutionHandler     == null) _attackExecutionHandler    = this.GetComponent<CharacterCombatAttackExecutionHandler>();
+            if (this.CombatResourcesHandler     == null) _combatResourcesHandler    = this.GetComponent<CharacterCombatResourcesHandler>();
             if (this.CombatStatusEffectHandler  == null) _combatStatusEffectHandler = this.GetComponent<CharacterCombatStatusEffectApplicationHandler>();
-            if (this.CombatAimingHandler        == null) _combatAimingHandler = this.GetComponentInChildren<CharacterCombatAimingHandler>(true);
-            if (this.HitReceivingHandler        == null) _hitReceivingHandler = this.GetComponentInChildren<CharacterCombatHitReceivingHandler>(true);
-            if (this.DamageReceivingHandler     == null) _damageReceivingHandler = this.GetComponentInChildren<DamageReceivingHandler>(true);
+            if (this.CombatAimingHandler        == null) _combatAimingHandler       = this.GetComponentInChildren<CharacterCombatAimingHandler>(true);
+            if (this.HitReceivingHandler        == null) _hitReceivingHandler       = this.GetComponentInChildren<CharacterCombatHitReceivingHandler>(true);
 
-            if (this.KnockbackReceivingHandler == null) _knockbackReceivingHandler = this.GetComponentInChildren<KnockbackReceivingHandler>(true);
+            if (this.DamageReceivingHandler     == null) _damageReceivingHandler    = this.GetComponentInChildren<DamageReceivingHandler>(true);
+            if (this.KnockbackReceivingHandler  == null) _knockbackReceivingHandler = this.GetComponentInChildren<KnockbackReceivingHandler>(true);
+
+            if (this.CombatLoadoutController == null) _combatLoadoutController = this.GetComponentInChildren<CharacterCombatLoadoutController>(true);
+
             if (this.MeleeHitboxController == null) _meleeHitboxController = this.GetComponentInChildren<MeleeHitboxController>(true);
 
             if (this.RangedAnchorDown   == null) _rangedAnchorDown = this.transform.Find("RangedAnchors/RangedAnchor_Down");
@@ -262,6 +266,7 @@ namespace FlameOfTheLost
             this.KnockbackReceivingHandler?.Bind(this);
             this.HitReceivingHandler?.Bind(this);
             this.AttackExecutionHandler?.Bind(this);
+            this.CombatLoadoutController?.Bind(this);
         }
         protected override void CleanupStates()
         {
@@ -270,6 +275,7 @@ namespace FlameOfTheLost
         }
         protected override void UnbindInternalReferences()
         {
+            this.CombatLoadoutController?.Bind(this);
             this.AttackExecutionHandler?.Unbind(this);
             this.HitReceivingHandler?.Unbind(this);
             this.KnockbackReceivingHandler?.Unbind(this);

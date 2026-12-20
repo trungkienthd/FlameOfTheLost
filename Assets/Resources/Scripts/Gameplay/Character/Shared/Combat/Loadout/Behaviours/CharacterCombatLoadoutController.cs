@@ -9,28 +9,22 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(CharacterCombatLoadoutProjectileHandler))]
     [RequireComponent(typeof(CharacterCombatLoadoutSpecialSkillHandler))]
     [RequireComponent(typeof(CharacterCombatLoadoutConsumableItemHandler))]
-    public class CharacterCombatLoadoutController : CharacterBehaviourControllerBase, 
+    public class CharacterCombatLoadoutController : CharacterCombatSubBehaviourBase, 
         IStatusEffectFlagConsumer, 
         ICharacterDeathDisableable,
         ISaveDataHandler<PlayerCombatLoadoutSaveData>
     {
         // --- Referneces ---
         //  1. Character
-        private CharacterCombatController CombatController => this.CharacterRootController != null
-            ? this.CharacterRootController.CombatController
-            : null;
+        internal string CharacterName => this.CharacterName;
         internal InventoryController InventoryController => this.CharacterRootController != null
             ? this.CharacterRootController.InventoryController
             : null;
         internal CharacterProgressionController ProgressionController => this.CharacterRootController != null
             ? this.CharacterRootController.ProgressionController
             : null;
-        internal CharacterCombatResourcesHandler CombatResourcesHandler => this.CharacterRootController != null
-            ? this.CharacterRootController.CombatResourcesHandler
-            : null;
-        internal CharacterCombatStatusEffectApplicationHandler CombatStatusEffectApplicationHandler => this.CharacterRootController != null
-            ? this.CharacterRootController.CombatStatusEffectApplicationHandler
-            : null;
+        internal CharacterCombatResourcesHandler CombatResourcesHandler => this.CombatController?.CombatResourcesHandler;
+        internal CharacterCombatStatusEffectApplicationHandler CombatStatusEffectApplicationHandler => this.CombatController?.CombatStatusEffectHandler;
 
         //  2. Sub-Behaviours
         [Header("References - Sub Behaviours")]

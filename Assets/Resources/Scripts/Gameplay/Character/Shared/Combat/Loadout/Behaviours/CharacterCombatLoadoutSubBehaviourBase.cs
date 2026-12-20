@@ -6,7 +6,7 @@ namespace FlameOfTheLost
         protected CharacterCombatLoadoutController CombatLoadoutController => this.BrainBehaviour;
 
         protected CharacterRootController CharacterRootController => this.CombatLoadoutController != null
-            ? this.CombatLoadoutController.GetCharacter()
+            ? this.CombatLoadoutController.CharacterRootController
             : null;
 
         protected string CharacterName => this.CombatLoadoutController != null

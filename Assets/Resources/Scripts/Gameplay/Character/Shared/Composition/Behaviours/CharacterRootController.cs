@@ -57,19 +57,9 @@ namespace FlameOfTheLost
 
         [Header("References - Combat")]
         [SerializeField] private CharacterCombatController _combatController;
-        [SerializeField] private CharacterCombatLoadoutController _combatLoadoutController;
-        [SerializeField] private CharacterCombatAimingHandler _combatAimingHandler;
-        [SerializeField] private CharacterCombatResourcesHandler _combatResourcesHandler;
-        [SerializeField] private CharacterCombatStatusEffectApplicationHandler _combatStatusEffectApplicationHandler;
-        [SerializeField] private DamageReceivingHandler _damageReceivingHandler;
-        [SerializeField] private KnockbackReceivingHandler _knockbackReceivingHandler;
         public CharacterCombatController CombatController => _combatController;
-        public CharacterCombatLoadoutController CombatLoadoutController => _combatLoadoutController;
-        public CharacterCombatAimingHandler CombatAimingHandler => _combatAimingHandler;
-        public CharacterCombatResourcesHandler CombatResourcesHandler => _combatResourcesHandler;
-        public CharacterCombatStatusEffectApplicationHandler CombatStatusEffectApplicationHandler => _combatStatusEffectApplicationHandler;
-        public DamageReceivingHandler DamageReceivingHandler => _damageReceivingHandler;
-        public KnockbackReceivingHandler KnockbackReceivingHandler => _knockbackReceivingHandler;
+        public CharacterCombatLoadoutController CombatLoadoutController => this.CombatController.CombatLoadoutController;
+        public DamageReceivingHandler DamageReceivingHandler => this.CombatController.DamageReceivingHandler;
 
         // --- References - Resources ---
         [Header("References - Resources")]
@@ -166,14 +156,7 @@ namespace FlameOfTheLost
             }
             if (this.RewardVFXHandler == null) _rewardVFXHandler = this.GetComponentInChildren<CharacterRewardVFXHandler>(true);
 
-            if (this.CombatController                       == null) _combatController                      = this.GetComponentInChildren<CharacterCombatController>(true);
-            if (this.CombatLoadoutController                == null) _combatLoadoutController               = this.GetComponentInChildren<CharacterCombatLoadoutController>(true);
-            if (this.CombatAimingHandler                    == null) _combatAimingHandler                   = this.GetComponentInChildren<CharacterCombatAimingHandler>(true);
-            if (this.CombatResourcesHandler                 == null) _combatResourcesHandler                = this.GetComponentInChildren<CharacterCombatResourcesHandler>(true);
-            if (this.CombatStatusEffectApplicationHandler   == null) _combatStatusEffectApplicationHandler  = this.GetComponentInChildren<CharacterCombatStatusEffectApplicationHandler>(true);
-
-            if (this.DamageReceivingHandler == null) _damageReceivingHandler = this.GetComponentInChildren<DamageReceivingHandler>(true);
-            if (this.KnockbackReceivingHandler == null) _knockbackReceivingHandler = this.GetComponentInChildren<KnockbackReceivingHandler>(true);
+            if (this.CombatController == null) _combatController = this.GetComponentInChildren<CharacterCombatController>(true);
 
             if (this.ResourcesController == null) _resourcesController = this.GetComponentInChildren<CharacterResourcesController>(true);
 
