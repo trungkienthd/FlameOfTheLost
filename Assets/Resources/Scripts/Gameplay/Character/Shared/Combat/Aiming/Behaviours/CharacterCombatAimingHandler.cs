@@ -2,21 +2,19 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterCombatAimingHandler : CharacterBehaviourControllerBase
-    { 
+    public class CharacterCombatAimingHandler : CharacterCombatSubBehaviourBase
+    {
         // --- References ---
         [Header("References")]
         [SerializeField] private MonoBehaviour _aimingProviderBehaviour;
         private MonoBehaviour AimingProviderBehaviour => _aimingProviderBehaviour;
         private ICombatAimingProvider AimingProvider => this.AimingProviderBehaviour as ICombatAimingProvider;
 
-        private CharacterVisualController VisualController => this.CharacterRootController.VisualController;
+        private CharacterVisualController VisualController => this.CharacterRootController?.VisualController;
 
         private Transform AimingOrigin => this.CharacterRootController != null
             ? this.CharacterRootController.transform
             : this.transform;
-
-        private CharacterCombatController CharacterCombatController => this.CharacterRootController.CombatController;
 
         // --- Runtime ---
         private bool _isFacingLocked = false;                 // Runtime aim/facing
@@ -87,9 +85,7 @@ namespace FlameOfTheLost
             this.SnapshotAttackDirection(attackDirection);
             this.ApplyFacingFromAimDirection(attackDirection);
 
-            // Lock immediately after applying the attack direction.
-            // This happens before TriggerAttack(), so movement cannot replace
-            // the facing on the attack animation's first frame.
+            // Lock immediately after applying the attack direction. This happens before TriggerAttack(), so movement cannot replace the facing on the attack animation's first frame.
             this.LockFacing();
         }
 
@@ -105,7 +101,7 @@ namespace FlameOfTheLost
         //      1.1. Lock facing at the start of attack animation to prevent aim changes during active frames
         private void LockFacing()
         {
-            if (this.IsFacingLocked) return;
+            if (this.IsFacingLocked || this.CombatController == null || !this.CombatController.LockFacingDuringActiveFrames) return;
 
             this.IsFacingLocked = true;
             this.VisualController?.LockFacing();
@@ -113,6 +109,7 @@ namespace FlameOfTheLost
         //      1.2 Unlock facing after attack active window or attack is interrupted
         private void UnlockFacing()
         {
+            if (!this.IsFacingLocked) return;
             this.IsFacingLocked = false;
             this.VisualController?.UnlockFacing();
         }
@@ -122,32 +119,19 @@ namespace FlameOfTheLost
         {
             aimDirection = Vector2.zero;
 
-            if (this.AimingProvider == null)
-            {
-                return false;
-            }
+            if (this.AimingProvider == null) return false;
+            if (!this.AimingProvider.TryGetAimDirection(this.AimingOrigin, out Vector2 providerDirection)) return false;
 
-            if (!this.AimingProvider.TryGetAimDirection(this.AimingOrigin, out Vector2 providerDirection))
-            {
-                return false;
-            }
+            if (providerDirection.sqrMagnitude <= Mathf.Epsilon) return false;
 
-            if (providerDirection.sqrMagnitude <= Mathf.Epsilon)
-            {
-                return false;
-            }
-
-            float deadzone = this.CharacterCombatController != null ? this.CharacterCombatController.DeadzoneRadius : 0.1f;
+            float deadzone = this.CombatController != null ? this.CombatController.DeadzoneRadius : 0.1f;
             providerDirection = AimingUtility.ApplyDeadzone(providerDirection, deadzone);
 
-            if (providerDirection.sqrMagnitude <= Mathf.Epsilon)
-            {
-                return false;
-            }
+            if (providerDirection.sqrMagnitude <= Mathf.Epsilon) return false;
 
-            if (this.CharacterCombatController != null && this.CharacterCombatController.MaxAimVectorLength > 0f)
+            if (this.CombatController != null && this.CombatController.MaxAimVectorLength > 0f)
             {
-                providerDirection = AimingUtility.ClampLength(providerDirection, this.CharacterCombatController.MaxAimVectorLength);
+                providerDirection = AimingUtility.ClampLength(providerDirection, this.CombatController.MaxAimVectorLength);
             }
 
             aimDirection = providerDirection.normalized;
@@ -157,11 +141,11 @@ namespace FlameOfTheLost
         //  3. Apply Facing
         private void ApplyFacingFromAimDirection(Vector2 aimDirection)
         {
-            if (this.CharacterCombatController == null || !this.CharacterCombatController.AimingOverridesFacing) return;
+            if (this.CombatController == null || !this.CombatController.AimingOverridesFacing) return;
 
             if (aimDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
-            Vector2 snappedDirection = AimingUtility.SnapDirection(aimDirection, this.CharacterCombatController.FacingSnapType);
+            Vector2 snappedDirection = AimingUtility.SnapDirection(aimDirection, this.CombatController.FacingSnapType);
 
             if (snappedDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
@@ -202,7 +186,7 @@ namespace FlameOfTheLost
                 case CharacterFacingStatus.Side:
                     return isFacingRight ? Vector2.right : Vector2.left;
                 default:
-                    Debug.LogWarning($"[{this.CharacterName}.CharacterCombatAimingHandler] Unknown FacingStatusType '{facingStatus}', defaulting to Vector2.right");
+                    Debug.LogWarning($"[{this.CharacterName}.{nameof(CharacterCombatAimingHandler)}] Unknown {nameof(CharacterFacingStatus)} '{facingStatus}', defaulting to Vector2.right");
                     return Vector2.right;
             }
         }
@@ -212,9 +196,9 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            if (this.AimingProviderBehaviour == null)
+            if (this.AimingProvider == null)
             {
-                Debug.LogError($"[{this.CharacterName}.CharacterCombatAimingHandler] No AimingProvider assigned, aiming will not work!", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatAimingHandler)}] No {nameof(ICombatAimingProvider)} assigned, aiming will not work!", this);
             }
         }
     }

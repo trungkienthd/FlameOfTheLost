@@ -49,6 +49,7 @@ namespace FlameOfTheLost
         public override void EnableHitbox(HitboxActivationContext payload, AttackSide attackSideType)
         {
             base.EnableHitbox(payload, attackSideType);
+            if (!this.IsActive) return;
 
             // Reset states
             this.TimeAlive = 0f;

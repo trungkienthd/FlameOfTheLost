@@ -1,22 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterCombatStatusEffectApplicationHandler : CharacterBehaviourControllerBase
+    public class CharacterCombatStatusEffectApplicationHandler : CharacterCombatSubBehaviourBase
     {
         // --- References ---
-        private StatusEffectController StatusEffectController => this.CharacterRootController.StatusEffectController;
-
-        // --- Runtime ---
-        //  1. Application-Limit Tracking
-        //      1.1. Hitbox ID -> Receiver -> Applied Status Effects
-        private readonly Dictionary<int, Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>>> _firstHitAppliedMap = new();
-        private IReadOnlyDictionary<int, Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>>> FirstHitAppliedMap => _firstHitAppliedMap;
-
-        //      1.2. Hitbox ID -> Receiver -> Target ID -> Status Effects
-        private readonly Dictionary<int, Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>>> _oncePerTargetMap = new();
-        private IReadOnlyDictionary<int, Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>>> OncePerTargetMap => _oncePerTargetMap;
+        private StatusEffectController StatusEffectController => this.CharacterRootController?.StatusEffectController;
 
         // --- Public APIs ---
         //  1. Generic apply-to-self
@@ -33,7 +24,7 @@ namespace FlameOfTheLost
             GameObject source = sourceOverride != null ? sourceOverride : this.gameObject;
 
             float chance = Mathf.Clamp01(application.Chance);
-            if (chance < 1f && Random.value > chance) return false;
+            if (chance <= 0f || (chance < 1f && Random.value >= chance)) return false;
 
             uint runtimeId = this.StatusEffectController.ApplyStatusEffect(application.StatusEffect, source, application.Potency);
 
@@ -74,196 +65,59 @@ namespace FlameOfTheLost
                 if (application == null || !application.IsValid) continue;
 
                 float chance = Mathf.Clamp01(application.Chance);
-                if (chance < 1f && Random.value > chance) continue;
+                if (chance <= 0f || (chance < 1f && Random.value >= chance)) continue;
 
                 this.StatusEffectController.ApplyStatusEffect(application.StatusEffect, this.CharacterRootController.gameObject, application.Potency);
             }
         }
 
-        //  3. Self Effects on Confirmed Hit
-        public void ApplySkillStatusEffectsToSelfOnHitConfirmed(RuntimeSkill runtimeSkill, GameObject hitboxGameObject, int hitTargetID)
+        // Limits are scoped to the entire attack execution, not the collider instance.
+        private readonly Dictionary<RuntimeCombatAttack, HashSet<(SkillStatusEffectReceiverType, StatusEffectProfile, int)>> _attackApplications = new();
+
+        internal void ApplyAttackEffectsOnHit(RuntimeCombatAttack attack, int targetID, CharacterRootController target, bool toSelf)
         {
-            if (runtimeSkill == null) return;
-            if (hitboxGameObject == null) return;
-            if (this.StatusEffectController == null) return;
+            if (!this.IsBound || attack == null) return;
 
-            int hitboxID = hitboxGameObject.GetInstanceID();
+            var receiver = toSelf ? SkillStatusEffectReceiverType.Self : SkillStatusEffectReceiverType.Target;
 
-            this.ApplyToReceiverOnHitConfirmed
-            (
-                receiverStatusEffectController: this.StatusEffectController,
-                receiverType: SkillStatusEffectReceiverType.Self,
-                runtimeSkill: runtimeSkill,
-                hitboxID: hitboxID,
-                targetID: hitTargetID
-            );
-        }
+            var controller = toSelf ? this.StatusEffectController : target?.StatusEffectController;
+            if (controller == null) return;
 
-        //  4. Target Effects on Confirmed Hit
-        public void ApplySkillStatusEffectsToTargetOnHitConfirmed(RuntimeSkill runtimeSkill, CharacterRootController characterTarget, GameObject hitboxGameObject)
-        {
-            if (runtimeSkill == null) return;
-            if (characterTarget == null) return;
-            if (hitboxGameObject == null) return;
-
-            // Apply to TARGET
-            StatusEffectController targetStatusEffectController = characterTarget.StatusEffectController;
-            if (targetStatusEffectController == null) return;
-
-            int hitboxId = hitboxGameObject.GetInstanceID();
-            int targetId = characterTarget.GetInstanceID();
-
-            this.ApplyToReceiverOnHitConfirmed
-            (
-                receiverStatusEffectController: targetStatusEffectController,
-                receiverType: SkillStatusEffectReceiverType.Target,
-                runtimeSkill: runtimeSkill,
-                hitboxID: hitboxId,
-                targetID: targetId
-            );
-        }
-
-        //  5. Tracking Cleanup
-        public void ClearTrackingForHitbox(GameObject hitboxGameObject)
-        {
-            if (hitboxGameObject == null) return;
-
-            int id = hitboxGameObject.GetInstanceID();
-
-            _firstHitAppliedMap.Remove(id);
-            _oncePerTargetMap.Remove(id);
-        }
-        public void ClearRuntimeTrackingAfterCharacterRefreshment()
-        {
-            _firstHitAppliedMap.Clear();
-            _oncePerTargetMap.Clear();
-        }
-
-        // --- Helpers ---
-        //  1. Apply to Receiver
-        private void ApplyToReceiverOnHitConfirmed(StatusEffectController receiverStatusEffectController, SkillStatusEffectReceiverType receiverType, RuntimeSkill runtimeSkill, int hitboxID, int targetID)
-        {
-            if (receiverStatusEffectController == null) return;
-
-            if (runtimeSkill == null) return;
-
-            foreach (var application in runtimeSkill.EnumerateStatusEffectApplications(SkillStatusEffectTriggerType.OnHitConfirmed, receiverType))
+            foreach (var application in attack.Skill.EnumerateStatusEffectApplications(SkillStatusEffectTriggerType.OnHitConfirmed, receiver))
             {
-                if (application == null || !application.IsValid) continue;
+                if (application == null || !application.IsValid || !this.CombatController.IsCurrent(attack)) continue;
 
-                // a. Check application limits without registering.
-                if (this.HasReachedApplicationLimit(application.Limit, receiverType, application.StatusEffect, hitboxID, targetID)) continue;
+                var limit = application.Limit;
+                bool limited = limit != SkillStatusEffectApplicationLimitType.EveryValidHit;
+                if (limited && limit != SkillStatusEffectApplicationLimitType.FirstHitOnly && limit != SkillStatusEffectApplicationLimitType.OncePerTargetPerAttack) continue;
 
-                // b. Roll application probability.
+                var key = (receiver, application.StatusEffect, limit == SkillStatusEffectApplicationLimitType.FirstHitOnly ? 0 : targetID);
+                if (limited && _attackApplications.TryGetValue(attack, out var existing) && existing.Contains(key)) continue;
+
                 float chance = Mathf.Clamp01(application.Chance);
-                if (chance <= 0f) continue;
-                if (chance < 1f && Random.value >= chance) continue;
+                if (chance <= 0f || (chance < 1f && Random.value >= chance)) continue;
 
-                // c. Attempt actual Status Effect application.
-                uint runtimeID = receiverStatusEffectController.ApplyStatusEffect(application.StatusEffect, this.CharacterRootController.gameObject, application.Potency);
+                uint runtimeID = controller.ApplyStatusEffect(application.StatusEffect, this.CharacterRootController.gameObject, application.Potency);
+                if (runtimeID == 0 || !limited || !this.CombatController.IsCurrent(attack)) continue;
 
-                if (runtimeID == 0) continue;
+                if (!_attackApplications.TryGetValue(attack, out var applied))
+                {
+                    applied = new HashSet<(SkillStatusEffectReceiverType, StatusEffectProfile, int)>();
+                    _attackApplications.Add(attack, applied);
+                }
 
-                // d. Register only after successful application.
-                this.RegisterSuccessfulApplication(application.Limit, receiverType, application.StatusEffect, hitboxID, targetID);
+                applied.Add(key);
             }
         }
 
-        //  2. Application Limits
-        private bool HasReachedApplicationLimit(SkillStatusEffectApplicationLimitType limit, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect, int hitboxID, int targetID)
+        internal void ClearAttackTracking(RuntimeCombatAttack attack) => _attackApplications.Remove(attack);
+
+        public void ClearRuntimeTrackingAfterCharacterRefreshment() => _attackApplications.Clear();
+
+        protected override void OnUnbound(CharacterCombatController brainBehaviour)
         {
-            if (statusEffect == null) return true;
-
-            switch (limit)
-            {
-                case SkillStatusEffectApplicationLimitType.EveryValidHit:
-                    return false;
-
-                case SkillStatusEffectApplicationLimitType.FirstHitOnly:
-                    {
-                        if (!this.FirstHitAppliedMap.TryGetValue(hitboxID, out var receiverMap)) return false;
-
-                        if (!receiverMap.TryGetValue(receiverType, out var appliedSet)) return false;
-
-                        return appliedSet.Contains(statusEffect);
-                    }
-
-                case SkillStatusEffectApplicationLimitType.OncePerTargetPerAttack:
-                    {
-                        if (!this.OncePerTargetMap.TryGetValue(hitboxID, out var receiverMap)) return false;
-
-                        if (!receiverMap.TryGetValue(receiverType, out var targetMap)) return false;
-                        if (!targetMap.TryGetValue(targetID, out var appliedSet)) return false;
-
-                        return appliedSet.Contains(statusEffect);
-                    }
-
-                default:
-                    Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatStatusEffectApplicationHandler)}] Unhandled application limit: {limit}.", this);
-
-                    // Unknown limits should not accidentally allow unlimited Status Effect applications.
-                    return true;
-            }
-        }
-        private void RegisterSuccessfulApplication(SkillStatusEffectApplicationLimitType limit, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect, int hitboxID, int targetID)
-        {
-            switch (limit)
-            {
-                case SkillStatusEffectApplicationLimitType.EveryValidHit:
-                    return;
-
-                case SkillStatusEffectApplicationLimitType.FirstHitOnly:
-                    this.TryRegisterFirstHitApplication(hitboxID, receiverType, statusEffect);
-                    return;
-
-                case SkillStatusEffectApplicationLimitType.OncePerTargetPerAttack:
-                    this.TryRegisterOncePerTargetApplication(hitboxID, receiverType, targetID, statusEffect);
-                    return;
-
-                default:
-                    return;
-            }
-        }
-
-        //  3. First-Hit Registration
-        private bool TryRegisterFirstHitApplication(int hitboxID, SkillStatusEffectReceiverType receiverType, StatusEffectProfile statusEffect)
-        {
-            if (!this.FirstHitAppliedMap.TryGetValue(hitboxID, out Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>> receiverMap))
-            {
-                receiverMap = new Dictionary<SkillStatusEffectReceiverType, HashSet<StatusEffectProfile>>();
-                _firstHitAppliedMap[hitboxID] = receiverMap;
-            }
-
-            if (!receiverMap.TryGetValue(receiverType, out HashSet<StatusEffectProfile> appliedSet))
-            {
-                appliedSet = new HashSet<StatusEffectProfile>();
-                receiverMap[receiverType] = appliedSet;
-            }
-
-            return appliedSet.Add(statusEffect);
-        }
-
-        private bool TryRegisterOncePerTargetApplication(int hitboxID, SkillStatusEffectReceiverType receiverType, int targetID, StatusEffectProfile statusEffect)
-        {
-            if (!this.OncePerTargetMap.TryGetValue(hitboxID, out Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>> receiverMap))
-            {
-                receiverMap = new Dictionary<SkillStatusEffectReceiverType, Dictionary<int, HashSet<StatusEffectProfile>>>();
-                _oncePerTargetMap[hitboxID] = receiverMap;
-            }
-
-            if (!receiverMap.TryGetValue(receiverType, out Dictionary<int, HashSet<StatusEffectProfile>> targetMap))
-            {
-                targetMap = new Dictionary<int, HashSet<StatusEffectProfile>>();
-                receiverMap[receiverType] = targetMap;
-            }
-
-            if (!targetMap.TryGetValue(targetID, out HashSet<StatusEffectProfile> appliedSet))
-            {
-                appliedSet = new HashSet<StatusEffectProfile>();
-                targetMap[targetID] = appliedSet;
-            }
-
-            return appliedSet.Add(statusEffect);
+            _attackApplications.Clear();
+            base.OnUnbound(brainBehaviour);
         }
     }
 }

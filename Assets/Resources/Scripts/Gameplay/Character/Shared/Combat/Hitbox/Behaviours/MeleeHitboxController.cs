@@ -59,6 +59,7 @@ namespace FlameOfTheLost
         public override void EnableHitbox(HitboxActivationContext payload, AttackSide attackSideType)
         {
             base.EnableHitbox(payload, attackSideType);
+            if (!this.IsActive) return;
 
             if ((this.ActiveRuntimeSkill != null) && (this.ActiveRuntimeSkill.Profile is MeleeSkillProfile) && (this.ActiveRuntimeSkill.TryGetMeleeHitboxShape(attackSideType, out var meleeHitboxShape)))
             {
@@ -185,3 +186,4 @@ namespace FlameOfTheLost
         }
     }
 }
+

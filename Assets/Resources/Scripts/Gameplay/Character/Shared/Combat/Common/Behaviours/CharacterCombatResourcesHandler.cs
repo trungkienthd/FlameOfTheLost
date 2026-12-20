@@ -1,289 +1,118 @@
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace FlameOfTheLost
 {
-    public class CharacterCombatResourcesHandler : CharacterBehaviourControllerBase
+    public class CharacterCombatResourcesHandler : CharacterCombatSubBehaviourBase
     {
-        // --- States ---
-        //  1. References
-        public CharacterResourcesController ResourcesController => this.CharacterRootController.ResourcesController;
+        public CharacterResourcesController ResourcesController => this.CharacterRootController?.ResourcesController;
 
-        //  2. Active reservation IDs
-        private readonly List<int> _activeReservationIDs = new();
-        private List<int> ActiveReservationIDs => _activeReservationIDs;
-
-        // --- Public APIs ---
-        //  0. Pay Cost Immediately
         public bool TryPayImmediateCost(ResourceCostEntry resourceCost)
         {
-            if (this.ResourcesController == null) return false;
+            if (!this.EnsureBound() || this.ResourcesController == null) return false;
+
             if (!resourceCost.HasAnyCost) return true;
 
-            ResourceGateResponseRecord payResponseRecord = this.ResourcesController.TryPayCost(resourceCost, out int reservationId);
-            if (!payResponseRecord.IsAccepted)
-            {
-                Debug.Log($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Immediate cost is rejected: {payResponseRecord.RejectType}");
-                return false;
-            }
+            var response = this.ResourcesController.TryPayCost(resourceCost, out int id);
+            if (!response.IsAccepted) return false;
 
-            if (reservationId >= 1)
+            if (id >= 1)
             {
-                this.ResourcesController.ConsumeReservedCost(reservationId);
+                this.ResourcesController.ConsumeReservedCost(id);
             }
 
             return true;
         }
 
-        //  1. Runs the resource gate and pays up-front according to CostTriggerType:
-        //      OnAttackStart: pay immediately
-        //      OnAttackEnd/OnHitConfirmed: strict reserve model => reserve now, allow refund if cast fails/cancels
-        public bool TryPaySkillCost(RuntimeSkill runtimeSkill, out int reservationID)
+        internal bool TryPayAttackCost(RuntimeCombatAttack attack)
         {
-            reservationID = -1;
+            if (!this.EnsureBound() || this.ResourcesController == null || attack == null) return false;
 
-            if (this.ResourcesController == null || runtimeSkill == null) return false;
+            var response = this.ResourcesController.TryPayCost(attack.Skill.ResourceCost, out int id);
+            if (!response.IsAccepted) return false;
 
-            ResourceGateResponseRecord payResponseRecord = this.ResourcesController.TryPayCost(runtimeSkill.ResourceCost, out reservationID);
-            if (!payResponseRecord.IsAccepted)
-            {
-                Debug.Log($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Cost is Rejected: {payResponseRecord.RejectType.ToString()}");
-                reservationID = -1;
-                return false;
-            }
-
-            // Track only real reservations
-            if (reservationID >= 1) this.ActiveReservationIDs.Add(reservationID);
+            attack.ReservationID = id;
 
             return true;
         }
 
-        //  2. Reservation Resolution
-        //      2.1.1. Attack Window End resolution
-        public void ResolveOnAttackWindowEnd(SkillStyle skillStyle)
+        private bool TryGetTrigger(RuntimeCombatAttack attack, out ResourceCostTriggerType trigger)
         {
-            if (this.ResourcesController == null) 
+            trigger = default;
+
+            if (attack == null || attack.ReservationID < 1 || this.ResourcesController == null) return false;
+
+            if (!this.ResourcesController.TryGetReservationRecord(attack.ReservationID, out var record))
             {
-                this.ClearAttackReservations();
-                return; 
+                attack.ReservationID = -1;
+                return false;
             }
 
-            // Iterate backwards because we may remove items.
-            for (int i = this.ActiveReservationIDs.Count - 1; i >= 0; i--)
+            trigger = record.ReservedCost.CostTriggerType;
+
+            return true;
+        }
+
+        private void Resolve(RuntimeCombatAttack attack, bool refund)
+        {
+            int id = attack.ReservationID;
+            if (id < 1) return;
+
+            // Clear before calling resources: refund may synchronously invoke character callbacks.
+            attack.ReservationID = -1;
+
+            if (refund)
             {
-                int reservationID = this.ActiveReservationIDs[i];
-                if (!this.ResourcesController.TryGetReservationRecord(reservationID, out var record))
-                {
-                    // Already resolved elsewhere
-                    this.ActiveReservationIDs.RemoveAt(i);
-                    continue;
-                }
-
-                switch (record.ReservedCost.CostTriggerType)
-                {
-                    case ResourceCostTriggerType.OnAttackEnd:
-                        // Always consume on smooth window end.
-                        this.ResourcesController.ConsumeReservedCost(reservationID);
-                        this.ActiveReservationIDs.RemoveAt(i);
-                        break;
-
-                    case ResourceCostTriggerType.OnHitConfirmed:
-                        switch (skillStyle)
-                        {
-                            case SkillStyle.Melee:
-                                // Your rule: for melee, if still here at End -> no hit confirmed -> Consume.
-                                // (If a hit confirmed earlier, it should have been removed already.)
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                this.ActiveReservationIDs.RemoveAt(i);
-                                break;
-                            case SkillStyle.Ranged:
-                                // Ranged: projectile/hitbox decides later. Do nothing here.
-                                break;
-                            default:
-                                Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown SkillStyleType in OnAttackWindowEnd resolution. Consume reservation to avoid free casts.");
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                this.ActiveReservationIDs.RemoveAt(i);
-                                break;
-                        }
-                        break;
-
-                    default:
-                        // Unknown trigger => safest is to consume to avoid free casts.
-                        Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown CostTriggerType. Consume reservation to avoid free casts.");
-                        this.ResourcesController.ConsumeReservedCost(reservationID);
-                        this.ActiveReservationIDs.RemoveAt(i);
-                        break;
-                }
+                this.ResourcesController?.CancelReservedCost(id, 1f);
+            }
+            else
+            {
+                this.ResourcesController?.ConsumeReservedCost(id);
             }
         }
 
-        //      2.1.2. Attack Window Interrupt resolution
-        public void ResolveOnAttackWindowInterrupt(SkillStyle skillStyle)
+        internal void ResolveOnHitConfirmed(RuntimeCombatAttack attack)
         {
-            if (this.ResourcesController == null)
+            if (this.TryGetTrigger(attack, out var trigger) && trigger == ResourceCostTriggerType.OnHitConfirmed)
             {
-                this.ClearAttackReservations();
+                this.Resolve(attack, false);
+            }
+        }
+
+        internal void ResolveWindowEnded(RuntimeCombatAttack attack)
+        {
+            if (!this.TryGetTrigger(attack, out var trigger)) return;
+
+            if (trigger != ResourceCostTriggerType.OnHitConfirmed || attack.Skill.Style != SkillStyle.Ranged)
+            {
+                this.Resolve(attack, false);
+            }
+        }
+
+        internal void ResolveInterrupted(RuntimeCombatAttack attack)
+        {
+            if (!this.TryGetTrigger(attack, out var trigger)) return;
+            if (attack.ReleasedProjectile)
+            {
+                if (trigger != ResourceCostTriggerType.OnHitConfirmed)
+                {
+                    this.Resolve(attack, false);
+                }
                 return;
             }
 
-            for (int i = this.ActiveReservationIDs.Count - 1; i >= 0; i--)
-            {
-                int reservationID = this.ActiveReservationIDs[i];
-
-                if (!this.ResourcesController.TryGetReservationRecord(reservationID, out var record))
-                {
-                    this.ActiveReservationIDs.RemoveAt(i);
-                    continue;
-                }
-
-                switch (record.ReservedCost.CostTriggerType)
-                {
-                    case ResourceCostTriggerType.OnAttackEnd:
-                        switch (skillStyle)
-                        {
-                            case SkillStyle.Melee:
-                                // Melee: hitbox was enabled since WindowStart -> Consume
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                            case SkillStyle.Ranged:
-                                // Ranged: projectile never created -> Cancel + Refund
-                                this.ResourcesController.CancelReservedCost(reservationID, 1f);
-                                break;
-                            default:
-                                Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown SkillStyleType in OnAttackWindowInterrupt resolution. Consume reservation to avoid free casts.");
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                        }
-                        this.ActiveReservationIDs.RemoveAt(i);
-                        break;
-
-                    case ResourceCostTriggerType.OnHitConfirmed:
-                        switch (skillStyle)
-                        {
-                            case SkillStyle.Melee:
-                                // Your rule: if still here at Interrupt -> no hit confirmed -> Consume
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                            case SkillStyle.Ranged:
-                                // Ranged: projectile never created -> Cancel + Refund
-                                this.ResourcesController.CancelReservedCost(reservationID, 1f);
-                                break;
-                            default:
-                                Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown SkillStyleType in OnAttackWindowInterrupt resolution. Consume reservation to avoid free casts.");
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                        }
-                        this.ActiveReservationIDs.RemoveAt(i);
-                        break;
-
-                    default:
-                        // Unknown trigger => safest: cancel on interrupt for ranged, consume for melee.
-                        Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown CostTriggerType. Cancel reservation for Ranged, Consume for Melee to avoid free casts.");
-                        
-                        switch (skillStyle)
-                        {
-                            case SkillStyle.Melee:
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                            case SkillStyle.Ranged:
-                                this.ResourcesController.CancelReservedCost(reservationID, 1f);
-                                break;
-                            default:
-                                Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown SkillStyleType in Unknown CostTriggerType resolution. Consume reservation to avoid free casts.");
-                                this.ResourcesController.ConsumeReservedCost(reservationID);
-                                break;
-                        }
-
-                        this.ActiveReservationIDs.RemoveAt(i);
-                        break;
-                }
-            }
+            // Preserve existing melee-after-start consume policy, ranged-before-release refund.
+            this.Resolve(attack, !attack.WindowStarted || attack.Skill.Style == SkillStyle.Ranged);
         }
 
-        //      2.2.1. Resolved when a hit is confirmed by a hitbox (melee or projectile) (any OnHitConfirmed reservations)
-        public void ResolveOnHitConfirmed(SkillStyle skillStyle = SkillStyle.Default)
+        internal void ResolveFinalOutcome(RuntimeCombatAttack attack)
         {
-            if (this.ResourcesController == null)
-            {
-                this.ClearAttackReservations();
-                return;
-            }
+            if (!this.TryGetTrigger(attack, out var trigger)) return;
 
-            for (int i = this.ActiveReservationIDs.Count - 1; i >= 0; i--)
-            {
-                int reservationID = this.ActiveReservationIDs[i];
-
-                if (!this.ResourcesController.TryGetReservationRecord(reservationID, out var record))
-                {
-                    this.ActiveReservationIDs.RemoveAt(i);
-                    continue;
-                }
-
-                if (record.ReservedCost.CostTriggerType != ResourceCostTriggerType.OnHitConfirmed) continue;
-
-                // Hit happened => consume for both melee and ranged.
-                this.ResourcesController.ConsumeReservedCost(reservationID);
-                this.ActiveReservationIDs.RemoveAt(i);
-            }
+            bool refund = trigger == ResourceCostTriggerType.OnHitConfirmed && attack.Skill.Style == SkillStyle.Ranged && !attack.HasConfirmedHit;
+            this.Resolve(attack, refund);
         }
 
-        //      2.2.2. Called when a hitbox is disabled without any confirmed hit (OnHitConfirmed reservations)
-        //          This is the "miss / no collision / expired" path.
-        //          Resolves any OnHitConfirmed reservations.
-        //              - Melee: typically already handled by End/Interrupt logic (consume). We keep it safe: consume (to match your current melee rules).
-        //              - Ranged: cancel + refund (projectile never hit).
-        public void ResolveOnHitboxDisabledWithoutHit(SkillStyle skillStyle = SkillStyle.Default)
+        // Authoritative resource reservation store is cleared by CharacterResourcesController on death/refresh; attack generation invalidation prevents stale callbacks.
+        public void ClearCombatReservationsAfterCharacterRefreshment() 
         {
-            if (this.ResourcesController == null)
-            {
-                this.ClearAttackReservations();
-                return;
-            }
-
-            for (int i = this.ActiveReservationIDs.Count - 1; i >= 0; i--)
-            {
-                int reservationID = this.ActiveReservationIDs[i];
-
-                if (!this.ResourcesController.TryGetReservationRecord(reservationID, out var record))
-                {
-                    this.ActiveReservationIDs.RemoveAt(i);
-                    continue;
-                }
-
-                if (record.ReservedCost.CostTriggerType != ResourceCostTriggerType.OnHitConfirmed) continue;
-
-                switch (skillStyle)
-                {
-                    case SkillStyle.Melee:
-                        // Match your melee rule set: no hit by the time it ends => consume.
-                        this.ResourcesController.ConsumeReservedCost(reservationID);
-                        break;
-                    case SkillStyle.Ranged:
-                        // Ranged miss => refund fully.
-                        this.ResourcesController.CancelReservedCost(reservationID, 1f);
-                        break;
-                    default:
-                        Debug.LogWarning($"[{this.gameObject.name}.{nameof(CharacterCombatResourcesHandler)}] Unknown SkillStyleType in OnHitboxDisabledWithoutHit resolution. Consume reservation to avoid free casts.");
-                        this.ResourcesController.ConsumeReservedCost(reservationID);
-                        break;
-                }
-
-                this.ActiveReservationIDs.RemoveAt(i);
-            }    
-
-        }
-
-        //  3. Refresh for Respawn: Clears all runtime reservation
-        public void ClearCombatReservationsAfterCharacterRefreshment()
-        {
-            this.ClearAttackReservations();
-        }
-
-        // --- Helpers ---
-        //  1. Clears all runtime reservation tracking for the current cast/attack. Hardly used (ONLY when the whole cast/attack lifecycle is concluded)
-        private void ClearAttackReservations()
-        {
-            this.ActiveReservationIDs.Clear();
         }
     }
 }

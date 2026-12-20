@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class KnockbackReceivingHandler : FOTLMonoBehaviour, 
-        IStatusEffectStatModifierMultiplierConsumer, 
+    public class KnockbackReceivingHandler : CharacterCombatSubBehaviourBase, IStatusEffectFlagConsumer,
+        IStatusEffectStatModifierMultiplierConsumer,
         IStatusEffectStatModifierAdditiveConsumer
     {
         // --- References ---
@@ -15,9 +15,6 @@ namespace FlameOfTheLost
             private set => _rigidbody2D = value;
         }
 
-        [SerializeField] private CharacterRootController _characterRootController;
-        private CharacterRootController CharacterRootController => _characterRootController;
-
         // --- Data / Configs ---
         [Header("Configs")]
         [SerializeField] private float _massScale = 1f;
@@ -28,8 +25,17 @@ namespace FlameOfTheLost
         }
 
         // --- Runtime ---
-        //  1. Status Effects Modifiers
-        [Header("Runtime - Status Effects Modifiers")]
+        //  1. Status Effect Flags
+        [Header("Runtime - Status Effect Flags")]
+        [SerializeField] private bool _ignoreKnockbackReceived;
+        public bool IgnoreKnockbackReceived
+        {
+            get => _ignoreKnockbackReceived;
+            private set => _ignoreKnockbackReceived = value;
+        }
+
+        //  2. Status Effect Modifiers
+        [Header("Runtime - Status Effect Modifiers")]
         [SerializeField] private float _knockbackTakenMultiplier = 1f;
         [SerializeField] private float _knockbackTakenAdditiveFlat = 0f;
         public float KnockbackTakenMultiplier
@@ -41,16 +47,16 @@ namespace FlameOfTheLost
         {
             get => _knockbackTakenAdditiveFlat;
             private set => _knockbackTakenAdditiveFlat = value;
-        }
+        }        
 
         // --- Public APIs ---
         //  1. Apply knockback
         public void ApplyKnockback(Vector2 direction, float force)
         {
-            if (this.Rigidbody2D == null) return;
+            if (!this.IsBound || this.Rigidbody2D == null || this.IgnoreKnockbackReceived) return;
 
             // Prevent new knockback during temporary incapacitation.
-            if (this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsRebirthing) return;
+            if (this.CharacterRootController != null && this.CharacterRootController.ResourcesController?.HP != null && this.CharacterRootController.IsRebirthing) return;
 
             // Calculate effective force with status effect modifiers.
             float effectiveForce = Mathf.Max(0f, force * this.KnockbackTakenMultiplier + this.KnockbackTakenAdditiveFlat);
@@ -64,6 +70,14 @@ namespace FlameOfTheLost
             Vector2 knockbackForce = direction.normalized * effectiveForce * this.MassScale;
 
             this.Rigidbody2D.AddForce(knockbackForce, ForceMode2D.Impulse);
+        }
+
+        public void SetStatusEffectFlag(StatusEffectFlagTarget target, bool value)
+        {
+            if (target == StatusEffectFlagTarget.IgnoreKnockbackReceived)
+            {
+                this.IgnoreKnockbackReceived = value;
+            }
         }
 
         //  2. Status Effect Stat Modifier application
@@ -88,8 +102,6 @@ namespace FlameOfTheLost
             base.CacheInternalReferences();
 
             if (this.Rigidbody2D == null) this.Rigidbody2D = this.GetComponentInParent<Rigidbody2D>();
-
-            if (this.CharacterRootController == null) _characterRootController = this.GetComponentInParent<CharacterRootController>();
         }
     }
 }

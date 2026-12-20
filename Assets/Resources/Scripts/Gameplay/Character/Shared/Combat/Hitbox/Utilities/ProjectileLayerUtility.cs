@@ -19,11 +19,11 @@ namespace FlameOfTheLost
         {
             if (!projectile || !owner) return;
 
-            // Map owner layer -> projectile layer
+            // a. Map owner layer -> projectile layer
             int target = ProjectileLayerUtility.OwnerToProjectileLayer(owner.layer);
             ProjectileLayerUtility.SetLayerRecursively(projectile, target);
 
-            // Set faction on All damagers that live anywhere on the Prefab
+            // b. Set faction on All damagers that live anywhere on the Prefab
             var faction = ProjectileLayerUtility.LayerToFaction(owner.layer);
             var damageConfigurators = projectile.GetComponentsInChildren<MonoBehaviour>(true).OfType<IDamageConfigurator>(); // interface, not concrete
             foreach (var cfg in damageConfigurators)
@@ -31,7 +31,7 @@ namespace FlameOfTheLost
                 cfg.SetSourceCharacterFaction(faction);
             }
 
-            // 3) Prevent immediate self-collision/deflection
+            // c. Prevent immediate self-collision/deflection
             ProjectileLayerUtility.IgnoreOwnerCollisions(projectile, owner);
         }
 
@@ -58,8 +58,8 @@ namespace FlameOfTheLost
             if (ownerLayer == LAYER_ENEMY)  return LAYER_PROJECTILE_ENEMY;
 
             // Sensible Default
-            Debug.LogWarning("[ProjectileLayerUtility] Unsupported owner layer. Defaulting to Player's Projectile");
-            return LAYER_PROJECTILE_PLAYER;
+            Debug.LogWarning($"[{nameof(ProjectileLayerUtility)}] Unsupported owner layer. Retaining projectile prefab layer");
+            return -1;
         }
 
         private static CharacterFaction LayerToFaction(int ownerLayer)
@@ -69,8 +69,8 @@ namespace FlameOfTheLost
             if (ownerLayer == LAYER_ENEMY)  return CharacterFaction.Enemy;
 
             // Sensible Default
-            Debug.LogWarning("[ProjectileLayerUtility] Unsupported owner layer. Defaulting to Player's faction");
-            return CharacterFaction.Player;
+            Debug.LogWarning($"[{nameof(ProjectileLayerUtility)}] Unsupported owner layer. Using Neutral faction");
+            return CharacterFaction.Neutral;
         }
 
         public static void SetLayerRecursively(GameObject go, int layer)
@@ -90,6 +90,7 @@ namespace FlameOfTheLost
         {
             var projectileCollisions = projectile.GetComponentsInChildren<Collider2D>(true);
             var ownerCollisions = owner.GetComponentsInChildren<Collider2D>(true);
+
             for (int i = 0; i < projectileCollisions.Length; i++)
             {
                 for (int j = 0; j < ownerCollisions.Length; j++)

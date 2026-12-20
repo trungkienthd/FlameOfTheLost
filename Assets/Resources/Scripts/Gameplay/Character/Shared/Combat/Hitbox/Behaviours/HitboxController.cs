@@ -3,242 +3,196 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [RequireComponent(typeof(DamageDealingHandler))]
-    public abstract class HitboxController : FOTLMonoBehaviour
+    [RequireComponent(typeof(DamageDealingHandler), typeof(KnockbackDealingHandler))]
+    public abstract class HitboxController : FOTLMonoBehaviour, IDamager, IDamageConfigurator, IHitFilter, IHitPostProcessor
     {
-        // --- References ---
-        //  1. Damage Configurator
-        [Header("Damage Configurator (Cached)")]
-        [SerializeField] private MonoBehaviour _damageConfiguratorSource;
-        protected MonoBehaviour DamageConfiguratorSource => _damageConfiguratorSource;
-
-        private IDamageConfigurator _damageConfigurator;
-        protected IDamageConfigurator DamageConfigurator
-        {
-            get => _damageConfigurator;
-            private set => _damageConfigurator = value;
-        }
-
-        //  2. Runtime Context (Bound per attack instance)
-        [Header("Runtime Context (Bound per attack instance)")]
-        [SerializeField] private CharacterCombatController _attackerCombatController;
-        [SerializeField] private RuntimeSkill _activeRuntimeSkill;
-        protected CharacterCombatController AttackerCombatController
-        {
-            get => _attackerCombatController;
-            private set => _attackerCombatController = value;
-        }
-        protected RuntimeSkill ActiveRuntimeSkill
-        {
-            get => _activeRuntimeSkill;
-            private set => _activeRuntimeSkill = value;
-        }
-
-        [Header("Harvest Damage Source (Optional)")]
+        [Header("References - Sub-Behaviours")]
+        [SerializeField] private DamageDealingHandler _damageDealingHandler;
+        [SerializeField] private KnockbackDealingHandler _knockbackDealingHandler;
         [SerializeField] private HarvestDamageSourceProvider _harvestDamageSourceProvider;
+        protected DamageDealingHandler DamageDealingHandler => _damageDealingHandler;
+        protected KnockbackDealingHandler KnockbackDealingHandler => _knockbackDealingHandler;
         protected HarvestDamageSourceProvider HarvestDamageSourceProvider => _harvestDamageSourceProvider;
 
-        // --- Runtime States ---
         [Header("State (Runtime)")]
-        [SerializeField] private bool _isActive = false;
-        [SerializeField] private bool _hasConfirmedHit = false;             // True after at least one valid target has been hit during the current enable window.
-        [SerializeField] private bool _hasDisabledWithoutHit = false;       // expired without ever confirming a hit
-        protected bool IsActive
+        [SerializeField] private bool _isActive;
+        [SerializeField] private bool _hasConfirmedHit;
+        [SerializeField] private bool _hasDisabledWithoutHit;
+        protected bool IsActive 
         {
             get => _isActive;
-            set => _isActive = value;
+            set => _isActive = value; 
         }
         protected bool HasConfirmedHit
         {
-            get => _hasConfirmedHit;
-            set => _hasConfirmedHit = value;
+            get => _hasConfirmedHit; 
+            set => _hasConfirmedHit = value; 
         }
-        protected bool HasDisabledWithoutHit
+        protected bool HasDisabledWithoutHit 
         {
-            get => _hasDisabledWithoutHit;
+            get => _hasDisabledWithoutHit; 
             set => _hasDisabledWithoutHit = value;
         }
         protected abstract bool AllowMultipleTargetsPerEnableWindow
         {
-            get;
+            get; 
         }
 
-        //  2. Hit registry (per enable window)
         private readonly HashSet<int> _hitTargetIds = new();
         protected HashSet<int> HitTargetIDs => _hitTargetIds;
 
-        // --- Public APIs ---
-        //      1.1 Binding Context
-        public virtual void BindHitContext(CharacterCombatController attackerCombatController, RuntimeSkill runtimeSkill)
+        private CharacterCombatController _attackerCombatController;
+        private RuntimeCombatAttack _attack;
+        protected RuntimeSkill ActiveRuntimeSkill => _attack?.Skill;
+
+        public bool IsConfigured => this.DamageDealingHandler != null && this.KnockbackDealingHandler != null && this.DamageDealingHandler.IsBound && this.KnockbackDealingHandler.IsBound;
+        public int EffectiveDamageAmount => this.DamageDealingHandler != null ? this.DamageDealingHandler.EffectiveDamageAmount : 0;
+        public float EffectiveKnockbackForce => this.KnockbackDealingHandler != null ? this.KnockbackDealingHandler.EffectiveKnockbackForce : 0f;
+        public CharacterFaction SourceCharacterFaction 
         {
-            this.AttackerCombatController = attackerCombatController;
-            this.ActiveRuntimeSkill = runtimeSkill;
+            get; 
+            private set; 
         }
-        //      1.2. Clearing Context
+        public CharacterRootController SourceCharacter 
+        {
+            get;
+            private set; 
+        }
+        public Transform OriginTransform 
+        {
+            get;
+            private set; 
+        }
+
+        // --- Public APIs ---
+        //  1. Interfaces' implementation
+        public void SetDamageAmount(int value) => _damageDealingHandler?.ConfigureDamage(value);
+        public void SetKnockbackForce(float force) => _knockbackDealingHandler?.ConfigureKnockback(force);
+        public void SetOrigin(Transform origin) => this.OriginTransform = origin != null ? origin : this.transform;
+        public void SetSourceCharacterFaction(CharacterFaction faction) => this.SourceCharacterFaction = faction;
+        public void SetSourceCharacterRootController(CharacterRootController sourceCharacter) => this.SourceCharacter = sourceCharacter;
+        public bool CanHit(IDamageable target) => this.IsActive && this.IsConfigured && _damageDealingHandler.CanHit(target);
+        public void OnSuccessfulHit() 
+        {
+        }
+
+        public virtual void BindHitContext(CharacterCombatController attackerCombatController, RuntimeCombatAttack attack)
+        {
+            if (this.IsActive) this.DisableHitbox();
+            _attackerCombatController = attackerCombatController;
+            _attack = attack;
+        }
+
         public virtual void ClearHitContext()
         {
-            this.AttackerCombatController = null;
-            this.ActiveRuntimeSkill = null;
+            _attackerCombatController = null;
+            _attack = null;
         }
 
-        //  2. Hit Registration
         public bool TryRegisterHitTarget(UnityEngine.Object target)
         {
-            if (!this.IsActive) return false;
-            if (target == null) return false;
-
-            int targetID = target.GetInstanceID();
-
-            // Already hit this target during this enable window
-            if (this.HitTargetIDs.Contains(targetID)) return false;
-
-            // If we don't allow multi-target, block after first hit is confirmed
+            if (!this.IsActive || target == null) return false;
             if (!this.AllowMultipleTargetsPerEnableWindow && this.HasConfirmedHit) return false;
 
-            // Register hit
-            this.HitTargetIDs.Add(targetID);
-            return true;
+            return this.HitTargetIDs.Add(target.GetInstanceID());
         }
 
-        //  2. Hit Confirmation: Notification
-        //      2.1. Notify the Hit, called by DamageReceivingHandler (on target) when a valid hit actually happened
         public virtual void NotifyHitConfirmed(UnityEngine.Object target, CharacterRootController characterTarget)
         {
-            if (!this.IsActive) return;
-            if (target == null) return;
+            if (!this.IsActive || target == null) return;
 
             this.HasConfirmedHit = true;
 
-            this.ForwardHitConfirmedToCombat
-            (
-                hitTarget: target,
-                characterTarget: characterTarget
-            );
+            if (_attackerCombatController != null)
+            {
+                _attackerCombatController.OnHitConfirmedFromHitbox(_attack, target, characterTarget, this.gameObject);
+            }
         }
 
-        //      2.2. Notify disabled before hit
         public void NotifyHitboxDisabledWithoutHit()
         {
-            if (!this.IsActive) return;
-            if (this.AttackerCombatController == null) return;          // prevents startup spam
-            if (this.ActiveRuntimeSkill == null) return;                // prevents startup spam
-            if (this.HasConfirmedHit) return;                           // not a "miss"
-            if (this.HasDisabledWithoutHit) return;                     // only once
-
-            this.HasDisabledWithoutHit = true;
-            this.ForwardHitboxDisabledWithoutHitToCombat();
+            // The final result is reported exactly once by DisableHitbox, not independently.
+            if (this.IsActive && !this.HasConfirmedHit) this.HasDisabledWithoutHit = true;
         }
 
-        //  3. Hitbox Activation / Deactivation
-        //      3.1. Enable the Hitbox
         public virtual void EnableHitbox(HitboxActivationContext payload, AttackSide attackSideType)
         {
-            this.IsActive = true;
-            this.HasConfirmedHit = false; 
-            this.HasDisabledWithoutHit = false;
-
-            this.HitTargetIDs.Clear();
-
-            if (this.DamageConfigurator == null) return;
-
-            this.DamageConfigurator.SetDamageAmount(payload.DamageAmount);
-            this.DamageConfigurator.SetKnockbackForce(payload.KnockbackForce);
-
-            if (payload.AttackOrigin != null)
+            if (!this.IsConfigured)
             {
-                this.DamageConfigurator.SetOrigin(payload.AttackOrigin);
+                Debug.LogError($"[{this.gameObject.name}] Hitbox dealing handlers are missing or unbound.", this);
+                return;
+            }
+            if (this.IsActive)
+            {
+                Debug.LogWarning($"[{this.gameObject.name}] Hitbox is already active.", this);
+                return;
             }
 
-            this.DamageConfigurator.SetSourceCharacterFaction(payload.SourceFaction);
+            this.HasConfirmedHit = false;
+            this.HasDisabledWithoutHit = false;
+            this.HitTargetIDs.Clear();
 
-            if (this.AttackerCombatController != null)
+            this.DamageDealingHandler.ConfigureDamage(payload.DamageAmount, payload.DamageMultiplier ?? 1f, payload.DamageAdditive);
+            this.KnockbackDealingHandler.ConfigureKnockback(payload.KnockbackForce, payload.KnockbackMultiplier ?? 1f, payload.KnockbackAdditive);
+
+            this.SetOrigin(payload.AttackOrigin);
+            this.SetSourceCharacterFaction(payload.SourceFaction);
+            this.SetSourceCharacterRootController(_attackerCombatController != null ? _attackerCombatController.GetCharacter() : null);
+
+            this.IsActive = true;
+
+            if (_attackerCombatController != null)
             {
-                CharacterRootController sourceCharacter = this.AttackerCombatController.GetCharacterRootController();
-                this.DamageConfigurator.SetSourceCharacterRootController(sourceCharacter);
+                _attackerCombatController.OnHitboxActivated(_attack);
             }
         }
 
-        //      3.2. Disable the Hitbox
         public virtual void DisableHitbox()
         {
             if (!this.IsActive) return;
-
-            // IMPORTANT: must notify BEFORE IsActive becomes false
             this.NotifyHitboxDisabledWithoutHit();
-
-            this.AttackerCombatController?.CombatStatusEffectHandler.ClearTrackingForHitbox(this.gameObject);
-
             this.IsActive = false;
 
+            var brain = _attackerCombatController;
+            var attack = _attack;
             this.ClearHarvestDamage();
             this.ClearHitContext();
+            this.HitTargetIDs.Clear();
+            if (brain != null) brain.OnHitboxEnded(attack);
         }
 
-        //  4. Damage Harvest
         public void ConfigureHarvestDamage(RuntimeHarvestDamage runtimeHarvestDamage)
-        {
-            if (this.HarvestDamageSourceProvider == null) return;
+            => this.HarvestDamageSourceProvider?.ConfigureHarvestDamage(runtimeHarvestDamage);
 
-            this.HarvestDamageSourceProvider.ConfigureHarvestDamage(runtimeHarvestDamage);
-        }
+        public void ClearHarvestDamage() => this.HarvestDamageSourceProvider?.ClearHarvestDamage();
 
-        public void ClearHarvestDamage()
-        {
-            if (this.HarvestDamageSourceProvider == null) return;
-
-            this.HarvestDamageSourceProvider.ClearHarvestDamage();
-        }
-
-        // --- Helpers ---
-        protected void ForwardHitConfirmedToCombat(UnityEngine.Object hitTarget, CharacterRootController characterTarget)
-        {
-            if (this.AttackerCombatController == null) return;
-            if (this.ActiveRuntimeSkill == null) return;
-            if (hitTarget == null) return;
-
-            this.AttackerCombatController.OnHitConfirmedFromHitbox
-            (
-                runtimeSkill: this.ActiveRuntimeSkill,
-                hitTarget: hitTarget,
-                characterTarget: characterTarget,
-                hitboxGameObject: this.gameObject
-            );
-        }
-        protected void ForwardHitboxDisabledWithoutHitToCombat()
-        {
-            if (this.AttackerCombatController == null) return;
-            if (this.ActiveRuntimeSkill == null) return;
-
-            this.AttackerCombatController.OnHitboxDisabledWithoutHit
-            (
-                runtimeSkill: this.ActiveRuntimeSkill
-            );
-        }
+        // Also covers external projectile destruction or pooling.
+        protected virtual void OnDisable() => this.DisableHitbox();
 
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
             base.CacheInternalReferences();
 
-            if (this.DamageConfiguratorSource != null) this.DamageConfigurator = this.DamageConfiguratorSource as IDamageConfigurator;
-            if (this.DamageConfigurator == null) this.DamageConfigurator = this.GetComponent<IDamageConfigurator>(); // DamageDealingHandler
-
+            if (this.DamageDealingHandler == null) _damageDealingHandler = this.GetComponent<DamageDealingHandler>();
+            if (this.KnockbackDealingHandler == null) _knockbackDealingHandler = this.GetComponent<KnockbackDealingHandler>();
             if (this.HarvestDamageSourceProvider == null) _harvestDamageSourceProvider = this.GetComponent<HarvestDamageSourceProvider>();
         }
+
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();
-
-            if (this.DamageConfigurator == null)
+            if (this.DamageDealingHandler == null || this.KnockbackDealingHandler == null)
             {
-                Debug.LogError
-                (
-                    $"[{this.gameObject.name}.{this.GetType().Name}] " +
-                    $"Missing {nameof(IDamageConfigurator)} " +
-                    $"on the same GameObject.",
-                    this
-                );
+                Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Missing hitbox dealing handler(s).", this);
             }
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.DamageDealingHandler?.Bind(this);
+            this.KnockbackDealingHandler?.Bind(this);
         }
         protected override void InitializeInternalState()
         {
@@ -247,15 +201,26 @@ namespace FlameOfTheLost
             this.IsActive = false;
             this.HasConfirmedHit = false;
             this.HasDisabledWithoutHit = false;
-
             this.HitTargetIDs.Clear();
+
             this.ClearHarvestDamage();
 
             var collider = this.GetComponent<Collider2D>();
-            if (collider != null)
-            {
-                collider.isTrigger = true;
-            }
+            if (collider != null) collider.isTrigger = true;
+        }
+        protected override void CleanupStates()
+        {
+            this.DisableHitbox();
+
+            base.CleanupStates();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.KnockbackDealingHandler?.Unbind(this);
+            this.DamageDealingHandler?.Unbind(this);
+
+            base.UnbindInternalReferences();
         }
     }
 }
+
