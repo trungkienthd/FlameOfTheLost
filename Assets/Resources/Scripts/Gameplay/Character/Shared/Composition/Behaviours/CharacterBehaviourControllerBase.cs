@@ -4,7 +4,7 @@ namespace FlameOfTheLost
 {
     public abstract class CharacterBehaviourControllerBase : FOTLMonoBehaviour
     {
-        [Header("References (Character Root)")]
+        [Header("References (Character Behaviour Base)")]
         [SerializeField] private CharacterRootController _characterRootController;
         protected CharacterRootController CharacterRootController => _characterRootController;
 

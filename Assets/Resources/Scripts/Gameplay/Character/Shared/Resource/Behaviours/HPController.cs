@@ -12,7 +12,7 @@ namespace FlameOfTheLost
         IVirtualHPGrantedConsumer
     {
         // --- References ---
-        [Header("References - HP Sub-Behaviours")]
+        [Header("References (HPController) - HP Sub-Behaviours")]
         [SerializeField] private HPDamageHandler    _damageHandler;
         [SerializeField] private HPVirtualHPHandler _virtualHPHandler;
         [SerializeField] private HPLifeStateHandler _lifeStateHandler;

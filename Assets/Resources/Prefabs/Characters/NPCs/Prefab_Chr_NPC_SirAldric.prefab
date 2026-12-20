@@ -543,6 +543,7 @@ Transform:
   - {fileID: 4850332424821996244}
   - {fileID: 7327481537721080484}
   - {fileID: 6818531670934602859}
+  - {fileID: 1829239358111424801}
   - {fileID: 818370074960959110}
   - {fileID: 432773749509883264}
   - {fileID: 8416657956587011103}
@@ -591,10 +592,7 @@ MonoBehaviour:
   _damageReceivingHandler: {fileID: 640907151301577450}
   _knockbackReceivingHandler: {fileID: 3428398561481822784}
   _resourcesController: {fileID: 5114849423010723221}
-  _hpController: {fileID: 433946037739703976}
-  _fpController: {fileID: 9175673641726330691}
-  _staminaController: {fileID: 8429522114104023021}
-  _deathHandler: {fileID: 6704732013930524375}
+  _deathHandler: {fileID: 0}
   _statusEffectController: {fileID: 1085464735567518346}
   _progressionController: {fileID: 6875982797931800057}
   _progressionUpgradeHandler: {fileID: 1318192872676275235}
@@ -3052,6 +3050,54 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &6728437808052833463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1829239358111424801}
+  - component: {fileID: 7412999179210290228}
+  m_Layer: 9
+  m_Name: Death
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1829239358111424801
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728437808052833463}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1995989521200070052}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7412999179210290228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728437808052833463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a461e7c8b584ac479ca3e01b4c82837, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDeathHandler
+  _enableDebugLogs: 0
+  _characterRootController: {fileID: 6865655374679774475}
+  _playerSpawnerController: {fileID: 0}
+  _gameSaveController: {fileID: 0}
 --- !u!1 &6970859113509622910
 GameObject:
   m_ObjectHideFlags: 0
@@ -3228,9 +3274,12 @@ GameObject:
   - component: {fileID: 6818531670934602859}
   - component: {fileID: 5114849423010723221}
   - component: {fileID: 433946037739703976}
-  - component: {fileID: 6704732013930524375}
   - component: {fileID: 9175673641726330691}
   - component: {fileID: 8429522114104023021}
+  - component: {fileID: 8690114011290235136}
+  - component: {fileID: 7872956905507806957}
+  - component: {fileID: 5260417696408805982}
+  - component: {fileID: 5403902855697525105}
   m_Layer: 9
   m_Name: Resource
   m_TagString: Untagged
@@ -3267,6 +3316,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterResourcesController
   _enableDebugLogs: 0
   _characterRootController: {fileID: 6865655374679774475}
+  _hpController: {fileID: 433946037739703976}
+  _fpController: {fileID: 9175673641726330691}
+  _staminaController: {fileID: 8429522114104023021}
+  _costHandler: {fileID: 8690114011290235136}
   _isDeathDisabled: 0
 --- !u!114 &433946037739703976
 MonoBehaviour:
@@ -3281,13 +3334,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.HPController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
   _currentValue: 0
   _maxValue: 50
   _costMultiplier: 1
   _costAdditiveFlat: 0
   _runtimeStatPeriodicStreams: []
   _isDeathDisabled: 0
+  _damageHandler: {fileID: 7872956905507806957}
+  _virtualHPHandler: {fileID: 5260417696408805982}
+  _lifeStateHandler: {fileID: 5403902855697525105}
   _damageReceivedMultiplier: 1
   _damageReceivedAdditiveFlat: 0
   _currentVirtualHP: 0
@@ -3298,22 +3353,6 @@ MonoBehaviour:
     _sourceCharacter: {fileID: 0}
     _sourceObject: {fileID: 0}
     _reason: 
---- !u!114 &6704732013930524375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7706634159749968001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a461e7c8b584ac479ca3e01b4c82837, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDeathHandler
-  _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
-  _playerSpawnerController: {fileID: 0}
-  _gameSaveController: {fileID: 0}
 --- !u!114 &9175673641726330691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3327,7 +3366,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.FPController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
   _currentValue: 0
   _maxValue: 50
   _costMultiplier: 1
@@ -3348,7 +3386,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StaminaController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
   _currentValue: 0
   _maxValue: 50
   _costMultiplier: 1
@@ -3362,6 +3399,58 @@ MonoBehaviour:
   _isFatigued: 0
   _staminaRegenRateAdditiveFlat: 1
   _staminaRegenDelayAdditiveFlat: 1
+--- !u!114 &8690114011290235136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7706634159749968001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1791e70f3af544da8dc2afadeeb957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterResourceCostHandler
+  _enableDebugLogs: 0
+--- !u!114 &7872956905507806957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7706634159749968001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268fa3a68e95ece4bb1346d0bfbe97ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.HPDamageHandler
+  _enableDebugLogs: 0
+--- !u!114 &5260417696408805982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7706634159749968001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6832c6cadd8d95a48b37c260fd056bc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.HPVirtualHPHandler
+  _enableDebugLogs: 0
+--- !u!114 &5403902855697525105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7706634159749968001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6d7f5707b5ade74f9f8cd6875f1dee8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.HPLifeStateHandler
+  _enableDebugLogs: 0
 --- !u!1 &7878689021746924319
 GameObject:
   m_ObjectHideFlags: 0
