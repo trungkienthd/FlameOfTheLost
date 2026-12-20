@@ -4,6 +4,6 @@ namespace FlameOfTheLost
     {
         protected CharacterCombatController CombatController => this.BrainBehaviour;
         internal CharacterRootController CharacterRootController => this.CombatController?.GetCharacter();
-        internal string CharacterName => this.CombatController != null ? this.CombatController.CharacterName : this.gameObject.name;
+        public string CharacterName => this.CombatController != null ? this.CombatController.CharacterName : this.gameObject.name;
     }
 }

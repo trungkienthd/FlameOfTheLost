@@ -199,6 +199,7 @@ GameObject:
   - component: {fileID: 1630354534231161380}
   - component: {fileID: 7850563785406082179}
   - component: {fileID: 2660899981686013516}
+  - component: {fileID: 6170746384252251504}
   m_Layer: 9
   m_Name: Combat
   m_TagString: Untagged
@@ -241,19 +242,22 @@ MonoBehaviour:
   _enableDebugLogs: 0
   _characterRootController: {fileID: 6865655374679774475}
   _config: {fileID: 11400000, guid: 6159b19bff3602543ab87c4564e4afa2, type: 2}
+  _attackExecutionHandler: {fileID: 6170746384252251504}
+  _combatResourcesHandler: {fileID: 7850563785406082179}
+  _combatAimingHandler: {fileID: 237954125147507585}
+  _combatStatusEffectHandler: {fileID: 2660899981686013516}
+  _hitReceivingHandler: {fileID: 3011335156590735447}
+  _damageReceivingHandler: {fileID: 640907151301577450}
+  _knockbackReceivingHandler: {fileID: 3428398561481822784}
+  _combatLoadoutController: {fileID: 4368946929572320840}
   _meleeHitboxController: {fileID: 5451419206218653223}
   _rangedAnchorDown: {fileID: 7640716890720929056}
   _rangedAnchorSide: {fileID: 7876698227641268546}
   _rangedAnchorUp: {fileID: 7988932576262593769}
-  _isInAttackWindow: 0
   _cannotAttack: 0
   _cannotCastSpecialSkill: 0
   _ignoreAttackLock: 0
   _isDeathDisabled: 0
-  _attackSequence: 0
-  _attackStartedTime: 0
-  _attackHitboxActivationTime: 0
-  _attackExpectedEndTime: 0
 --- !u!114 &7850563785406082179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,7 +271,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatResourcesHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
 --- !u!114 &2660899981686013516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,7 +284,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatStatusEffectHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
+--- !u!114 &6170746384252251504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179606257406148050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c05f0ec6def844e8997e131fa1c449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAttackExecutionHandler
+  _enableDebugLogs: 0
+  _isInAttackWindow: 0
+  _attackSequence: 0
+  _attackStartedTime: 0
+  _attackHitboxActivationTime: 0
+  _attackExpectedEndTime: 0
 --- !u!1 &1228058599722666116
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,7 +348,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAimingHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
   _aimingProviderBehaviour: {fileID: 237954125147507585}
 --- !u!114 &6783745557910923288
 MonoBehaviour:
@@ -394,7 +413,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatLoadoutController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 6865655374679774475}
   _capacityHandler: {fileID: 9129017124550195206}
   _weaponHandler: {fileID: 4117660106774842423}
   _projectileHandler: {fileID: 8795839730247797613}
@@ -585,14 +603,8 @@ MonoBehaviour:
   _statusEffectVFXHolder: {fileID: 5115614558049592650}
   _rewardVFXHandler: {fileID: 8690135875247748728}
   _combatController: {fileID: 1630354534231161380}
-  _combatLoadoutController: {fileID: 4368946929572320840}
-  _combatAimingHandler: {fileID: 237954125147507585}
-  _combatResourcesHandler: {fileID: 7850563785406082179}
-  _combatStatusEffectApplicationHandler: {fileID: 2660899981686013516}
-  _damageReceivingHandler: {fileID: 640907151301577450}
-  _knockbackReceivingHandler: {fileID: 3428398561481822784}
   _resourcesController: {fileID: 5114849423010723221}
-  _deathHandler: {fileID: 0}
+  _deathHandler: {fileID: 7412999179210290228}
   _statusEffectController: {fileID: 1085464735567518346}
   _progressionController: {fileID: 6875982797931800057}
   _progressionUpgradeHandler: {fileID: 1318192872676275235}
@@ -2183,6 +2195,7 @@ GameObject:
   - component: {fileID: 6918806332630405917}
   - component: {fileID: 5451419206218653223}
   - component: {fileID: 6371138858072933730}
+  - component: {fileID: 2847952211351903616}
   m_Layer: 13
   m_Name: MeleeHitbox
   m_TagString: Untagged
@@ -2271,11 +2284,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _damageConfiguratorSource: {fileID: 0}
-  _attackerCombatController: {fileID: 0}
-  _activeRuntimeSkill:
-    _profile: {fileID: 0}
-    _provisionType: 0
+  _damageDealingHandler: {fileID: 6371138858072933730}
+  _knockbackDealingHandler: {fileID: 2847952211351903616}
   _harvestDamageSourceProvider: {fileID: 0}
   _isActive: 1
   _hasConfirmedHit: 0
@@ -2316,19 +2326,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
+  _respectFactionTargetMatrix: 1
   _baseDamageAmount: 0
-  _baseKnockbackForce: 0
-  _damageAmount: 0
-  _knockbackForce: 0
   _damageDealtMultiplier: 1
   _damageDealtAddFlat: 0
+  _damageAmount: 0
+--- !u!114 &2847952211351903616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5286983397197001802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ca5c045b1a8984c96465e0f68d31f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.KnockbackDealingHandler
+  _enableDebugLogs: 0
+  _baseKnockbackForce: 0
   _knockbackDealtMultiplier: 1
   _knockbackDealtAddFlat: 0
-  _originTransform: {fileID: 1995989521200070052}
-  _sourceCharacterFaction: 0
-  _sourceCharacterRootController: {fileID: 6865655374679774475}
-  _hasExplicitSourceFaction: 0
-  _respectFactionTargetMatrix: 1
+  _knockbackForce: 0
 --- !u!1 &5634486090613442789
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,6 +3744,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5971060020663411477}
   - component: {fileID: 9141118897804241427}
+  - component: {fileID: 3011335156590735447}
   - component: {fileID: 640907151301577450}
   - component: {fileID: 3428398561481822784}
   m_Layer: 9
@@ -3786,6 +3806,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.95, y: 1}
   m_Direction: 0
+--- !u!114 &3011335156590735447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8029691624646776289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 965e6d4f3d5317a4fa66189923ca8f15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatHitReceivingHandler
+  _enableDebugLogs: 0
+  _hitInvulnerabilityProviderSource: {fileID: 0}
 --- !u!114 &640907151301577450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3799,11 +3833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 0}
-  _knockbackHandler: {fileID: 3428398561481822784}
-  _hitInvulnerabilityProviderSource: {fileID: 0}
   _ignoreDamageReceived: 0
-  _ignoreKnockbackReceived: 0
 --- !u!114 &3428398561481822784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3818,8 +3848,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
   _rigidbody2D: {fileID: 3246697316765297893}
-  _characterRootController: {fileID: 0}
   _massScale: 1
+  _ignoreKnockbackReceived: 0
   _knockbackTakenMultiplier: 1
   _knockbackTakenAdditiveFlat: 0
 --- !u!1 &8114776505637887093

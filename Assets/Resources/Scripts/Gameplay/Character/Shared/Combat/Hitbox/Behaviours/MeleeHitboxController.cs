@@ -6,7 +6,7 @@ namespace FlameOfTheLost
     public class MeleeHitboxController : HitboxController
     {
         // --- References ---
-        [Header("References")]
+        [Header("References (MeleeHitboxController)")]
         [SerializeField] private PolygonCollider2D _polygonCollider2D;
         private PolygonCollider2D PolygonCollider2D
         {
@@ -14,9 +14,9 @@ namespace FlameOfTheLost
             set => _polygonCollider2D = value;
         }
 
-        // --- Runtime States ---
+        // --- Runtime ---
         //  1. Default hitbox shape
-        [Header("Shapes")]
+        [Header("Runtime (MeleeHitboxController) - Shapes")]
         [SerializeField] private MeleeHitboxShapeEntry _defaultMeleeHitbox;
         [SerializeField] private MeleeHitboxShapeEntry _overrideHitbox;
         [SerializeField] private bool _hasOverrideMeleeHitboxShape = false;
@@ -26,7 +26,9 @@ namespace FlameOfTheLost
             get => _overrideHitbox;
             set => _overrideHitbox = value;
         }
-        private MeleeHitboxShapeEntry ActiveMeleeHitbox => this.HasOverrideMeleeHitboxShape ? this.OverrideHitbox : this.DefaultMeleeHitbox;
+        private MeleeHitboxShapeEntry ActiveMeleeHitbox => this.HasOverrideMeleeHitboxShape 
+            ? this.OverrideHitbox 
+            : this.DefaultMeleeHitbox;
         private bool HasOverrideMeleeHitboxShape
         {
             get => _hasOverrideMeleeHitboxShape;

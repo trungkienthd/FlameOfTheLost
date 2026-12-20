@@ -16,7 +16,6 @@ namespace FlameOfTheLost
     {
         // --- Referneces ---
         //  1. Character
-        internal string CharacterName => this.CharacterName;
         internal InventoryController InventoryController => this.CharacterRootController != null
             ? this.CharacterRootController.InventoryController
             : null;

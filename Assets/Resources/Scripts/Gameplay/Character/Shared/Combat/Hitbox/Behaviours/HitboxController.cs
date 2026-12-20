@@ -6,15 +6,17 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(DamageDealingHandler), typeof(KnockbackDealingHandler))]
     public abstract class HitboxController : FOTLMonoBehaviour, IDamager, IDamageConfigurator, IHitFilter, IHitPostProcessor
     {
-        [Header("References - Sub-Behaviours")]
+        [Header("References (HitboxController) - Sub-Behaviours")]
         [SerializeField] private DamageDealingHandler _damageDealingHandler;
         [SerializeField] private KnockbackDealingHandler _knockbackDealingHandler;
-        [SerializeField] private HarvestDamageSourceProvider _harvestDamageSourceProvider;
         protected DamageDealingHandler DamageDealingHandler => _damageDealingHandler;
         protected KnockbackDealingHandler KnockbackDealingHandler => _knockbackDealingHandler;
+
+        [Header("References (HitboxController) - Harvesting")]
+        [SerializeField] private HarvestDamageSourceProvider _harvestDamageSourceProvider;
         protected HarvestDamageSourceProvider HarvestDamageSourceProvider => _harvestDamageSourceProvider;
 
-        [Header("State (Runtime)")]
+        [Header("Runtime (HitboxController) - States")]
         [SerializeField] private bool _isActive;
         [SerializeField] private bool _hasConfirmedHit;
         [SerializeField] private bool _hasDisabledWithoutHit;
