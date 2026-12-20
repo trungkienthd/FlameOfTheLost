@@ -32,36 +32,43 @@ namespace FlameOfTheLost
 
             this.SetInputBlocked(true);
 
-            yield return new WaitForSeconds(this.RespawnDelaySeconds);
-
-            // Refresh Player and place at the current recorded spawn.
-            bool placementSucceeded = this.PlayerSpawner.PlacePlayer();
-            if (!placementSucceeded)
+            try
             {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerRespawnHandler)}] Player respawn failed because Player placement was unsuccessful.", this);
+                yield return new WaitForSeconds(this.RespawnDelaySeconds);
 
-                this.SetInputBlocked(false);
+                // Refresh Player and place at the current recorded spawn.
+                if (!this.PlayerSpawner.PlacePlayer())
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerRespawnHandler)}] Player respawn failed because Player placement was unsuccessful.", this);
+                    yield break;
+                }
 
+                // Refresh world content after successful Player placement.
+                WorldRefreshController worldRefreshController = this.PlayerSpawner.WorldRefreshController;
+
+                if (worldRefreshController == null)
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerRespawnHandler)}] {nameof(WorldRefreshController)} is missing. Player Respawn will complete without refreshing world content.", this);
+                }
+                else if (PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(this.PlayerSpawner, out PlayerSpawnPlacementContext spawnContext))
+                {
+                    worldRefreshController.RefreshForPlayerRespawn(spawnContext);
+                }
+                else
+                {
+                    Debug.LogWarning($"[{this.gameObject.name}.{nameof(PlayerRespawnHandler)}] Could not resolve Player spawn context after respawn.", this);
+
+                    // Compatibility fallback.
+                    worldRefreshController.RefreshForPlayerRespawn();
+                }
+            }
+            finally
+            {
+                // Always restore Player input and respawn status.
                 _isRespawning = false;
 
-                yield break;
+                this.SetInputBlocked(false);
             }
-
-            if (PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(this.PlayerSpawner, out PlayerSpawnPlacementContext spawnContext))
-            {
-                this.PlayerSpawner.WorldRefreshController?.RefreshForPlayerRespawn(spawnContext);
-            }
-            else
-            {
-                Debug.LogWarning($"[{this.BrainBehaviour.gameObject.name}.{nameof(PlayerRespawnHandler)}] Could not resolve Player spawn context after respawn.", this);
-
-                // Compatibility fallback.
-                this.PlayerSpawner.WorldRefreshController?.RefreshForPlayerRespawn();
-            }
-
-            this.SetInputBlocked(false);
-
-            _isRespawning = false;
 
             this.PlayerSpawner.NotifyPlayerRespawned();
         }

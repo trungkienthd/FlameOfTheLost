@@ -276,6 +276,11 @@ namespace FlameOfTheLost
             {
                 Debug.LogWarning($"[{this.gameObject.name}.{nameof(PlayerSpawnerController)}] {nameof(PlayerInputHandler)} reference is missing. Respawn input blocking will not work.", this);
             }
+
+            if (this.WorldRefreshController == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(PlayerSpawnerController)}] {nameof(WorldRefreshController)} reference is missing. World content and Transient Game Conditions cannot be refreshed during Player Respawn.", this);
+            }
         }
         protected override void InitializePregameplayState()
         {

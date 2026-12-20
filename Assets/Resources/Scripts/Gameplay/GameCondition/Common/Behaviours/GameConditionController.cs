@@ -133,9 +133,21 @@ namespace FlameOfTheLost
 
             return this.StateHandler.GetConditionState(conditionKey);
         }
+        public bool GetInitialConditionState(GameConditionKey conditionKey)
+        {
+            if (this.StateHandler == null) return false;
+
+            return this.StateHandler.GetInitialConditionState(conditionKey);
+        }
+        public GameConditionPersistenceType GetConditionPersistenceType(GameConditionKey conditionKey)
+        {
+            if (this.StateHandler == null) return GameConditionPersistenceType.Persistent;
+
+            return this.StateHandler.GetConditionPersistenceType(conditionKey);
+        }
 
         //  3. State Updates
-        //  3.1. Individual State Updates
+        //      3.1. Individual State Updates
         public void SetConditionState(GameConditionKey conditionKey, bool value)
         {
             this.StateHandler?.SetConditionState(conditionKey, value);
@@ -149,7 +161,7 @@ namespace FlameOfTheLost
             this.SetConditionState(conditionKey, false);
         }
 
-        //  3.2. Condition Operations
+        //      3.2. Condition Operations
         public bool CanApplyConditionOperations(IReadOnlyList<GameConditionOperationEntry> operations)
         {
             if (this.StateHandler == null) return false;
@@ -164,9 +176,22 @@ namespace FlameOfTheLost
         }
 
         //  4. Reset
+        //      4.1. Full Reset
         public void ResetConditions()
         {
             this.StateHandler?.ResetConditions();
+        }
+
+        //      4.2. Selected Condition Reset
+        public void ResetConditions(IReadOnlyList<GameConditionKey> conditionKeys)
+        {
+            this.StateHandler?.ResetConditions(conditionKeys);
+        }
+
+        //      4.3. Transient Condition Reset
+        public void ResetTransientConditions()
+        {
+            this.StateHandler?.ResetTransientConditions();
         }
 
         //  5. ISaveDataHandler implementation

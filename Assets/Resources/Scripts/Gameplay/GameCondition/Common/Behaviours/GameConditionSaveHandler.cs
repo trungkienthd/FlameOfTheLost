@@ -16,6 +16,11 @@ namespace FlameOfTheLost
             {
                 if (pair.Key == GameConditionKey.None) continue;
 
+                GameConditionPersistenceType persistenceType = this.GameConditionController.GetConditionPersistenceType(pair.Key);
+
+                // Only Persistent conditions belong to Save Data.
+                if (persistenceType != GameConditionPersistenceType.Persistent) continue;
+
                 saveData.States[pair.Key] = pair.Value;
             }
 

@@ -6,7 +6,7 @@ namespace FlameOfTheLost
     public class WorldRefreshController : FOTLMonoBehaviour
     {
         // --- Public APIs ---
-        // 1. Player Respawn
+        //  1. Player Respawn
         public void RefreshForPlayerRespawn()
         {
             this.RefreshForPlayerRespawn(this.ResolveSelectedPlayerSpawnContext());
@@ -14,30 +14,35 @@ namespace FlameOfTheLost
 
         public void RefreshForPlayerRespawn(PlayerSpawnPlacementContext spawnContext)
         {
-            this.RefreshWorld(new WorldRefreshContext(WorldRefreshReason.PlayerRespawn, spawnContext));
+            var context = new WorldRefreshContext(WorldRefreshReason.PlayerRespawn, spawnContext);
+            this.RefreshWorld(context);
         }
 
-        // 2. Save Reload
+        //  2. Save Reload
         public void RefreshForSaveReload()
         {
             this.RefreshForSaveReload(this.ResolveSelectedPlayerSpawnContext());
         }
+
         public void RefreshForSaveReload(PlayerSpawnPlacementContext spawnContext)
         {
-            this.RefreshWorld(new WorldRefreshContext(WorldRefreshReason.SaveReload, spawnContext));
+            var context = new WorldRefreshContext(WorldRefreshReason.SaveReload, spawnContext);
+            this.RefreshWorld(context);
         }
 
-        // 3. Scene Arrival
+        //  3. Scene Arrival
         public void RefreshForSceneArrival()
         {
             this.RefreshForSceneArrival(this.ResolveSelectedPlayerSpawnContext());
         }
+
         public void RefreshForSceneArrival(PlayerSpawnPlacementContext spawnContext)
         {
-            this.RefreshWorld(new WorldRefreshContext(WorldRefreshReason.SceneArrival, spawnContext));
+            var context = new WorldRefreshContext(WorldRefreshReason.SceneArrival, spawnContext);
+            this.RefreshWorld(context);
         }
 
-        // 4. Initial Scene Entry
+        //  4. Initial Scene Entry
         public void RefreshForInitialSceneEntry()
         {
             this.RefreshForInitialSceneEntry(this.ResolveSelectedPlayerSpawnContext());
@@ -45,24 +50,72 @@ namespace FlameOfTheLost
 
         public void RefreshForInitialSceneEntry(PlayerSpawnPlacementContext spawnContext)
         {
-            this.RefreshWorld(new WorldRefreshContext(WorldRefreshReason.InitialSceneEntry, spawnContext));
+            var context = new WorldRefreshContext(WorldRefreshReason.InitialSceneEntry, spawnContext);
+            this.RefreshWorld(context);
         }
 
         // --- Helpers ---
-        // 1. Selected Player Spawn Context
+        //  1. Selected Player Spawn Context
         private PlayerSpawnPlacementContext ResolveSelectedPlayerSpawnContext()
         {
             PlayerSpawnerController playerSpawner = UnityEngine.Object.FindFirstObjectByType<PlayerSpawnerController>();
 
             if (PlayerSpawnPlacementContext.TryCreateFromSelectedSpawn(playerSpawner, out PlayerSpawnPlacementContext result)) return result;
 
-            Debug.LogWarning($"[{nameof(WorldRefreshController)}] Unable to resolve selected Player spawn context.", this);
-
+            Debug.LogWarning($"[{this.gameObject.name}.{nameof(WorldRefreshController)}] Unable to resolve selected Player spawn context.", this);
             return default;
         }
 
-        // 2. Refresh Dispatch
+        //  2. Refresh Coordination
         private void RefreshWorld(WorldRefreshContext context)
+        {
+            GameConditionController gameConditions = GameConditionController.Instance;
+
+            // Save Reload and Scene Arrival restore conditions through GameSaveController before reaching this method.
+            bool resetTransientConditions = context.IsPlayerRespawn;
+
+            bool shouldRebindGameplayReferences = false;
+
+            if (resetTransientConditions)
+            {
+                if (gameConditions == null)
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(WorldRefreshController)}] Cannot reset Transient Game Conditions because {nameof(GameConditionController)} is missing.", this);
+                }
+                else
+                {
+                    // Suspend gameplay observations while conditions and world content are being refreshed.
+                    gameConditions.UnbindGameplayReferences();
+
+                    shouldRebindGameplayReferences = true;
+                }
+            }
+
+            try
+            {
+                // Reset before any refreshed world content evaluates Game Condition states.
+                if (shouldRebindGameplayReferences)
+                {
+                    gameConditions.ResetTransientConditions();
+                }
+
+                this.DispatchWorldRefresh(context);
+            }
+            finally
+            {
+                // Recalculate gameplay-derived conditions and bind observers to the newly refreshed world content.
+                if (shouldRebindGameplayReferences && gameConditions != null)
+                {
+                    if (!gameConditions.BindGameplayReferences())
+                    {
+                        Debug.LogError($"[{this.gameObject.name}.{nameof(WorldRefreshController)}] Failed to rebind Game Condition gameplay references after Player Respawn.", this);
+                    }
+                }
+            }
+        }
+
+        //  3. Refresh Dispatch
+        private void DispatchWorldRefresh(WorldRefreshContext context)
         {
             MonoBehaviour[] behaviours = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 

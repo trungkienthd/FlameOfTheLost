@@ -6,6 +6,16 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(TutorialProgressFirstEnemyHandler))]
     public class TutorialProgressController : GameConditionProgressControllerBase
     {
+        // --- Configs ---
+        //  1. Tutorial Condition Keys
+        private static readonly GameConditionKey[] TUTORIAL_CONDITION_KEYS =
+        {
+            GameConditionKey.PlayerHasMultipleWeapons,
+            GameConditionKey.PlayerReadyToCycleWeapons,
+            GameConditionKey.PlayerHitByFirstEnemy,
+            GameConditionKey.FirstEnemyDefeated,
+        };
+
         // --- References ---
         //  1. Characters
         [Header("References (Characters)")]
@@ -76,7 +86,7 @@ namespace FlameOfTheLost
         {
             if (!this.EnsureBound()) return;
 
-            this.GameConditionController.ResetConditions();
+            this.GameConditionController.ResetConditions(TutorialProgressController.TUTORIAL_CONDITION_KEYS);
 
             this.EquipmentHandler?.RefreshConditions();
         }

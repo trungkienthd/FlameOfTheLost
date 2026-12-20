@@ -490,13 +490,18 @@ namespace FlameOfTheLost
             {
                 if (this.GameConditions == null)
                 {
-                    Debug.LogError($"[{nameof(GameSaveController)}] GameConditions is missing.", this);
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] GameConditions is missing.", this);
                     yield break;
                 }
 
+                // Direct scene entry does not restore Save Data. Preserve Persistent conditions and reset Transient conditions.
+                this.GameConditions.UnbindGameplayReferences();
+
+                this.GameConditions.ResetTransientConditions();
+
                 if (!this.GameConditions.BindGameplayReferences())
                 {
-                    Debug.LogError($"[{nameof(GameSaveController)}] Failed to initialize GameCondition gameplay references.", this);
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Failed to initialize GameCondition gameplay references.", this);
                 }
 
                 this.WorldRefreshController.RefreshForInitialSceneEntry();
