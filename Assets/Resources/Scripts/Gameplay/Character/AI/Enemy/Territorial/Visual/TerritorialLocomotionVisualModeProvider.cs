@@ -1,50 +1,43 @@
-using System;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public sealed class TerritorialLocomotionVisualModeProvider : CharacterBehaviourBase,
-        ICharacterLocomotionVisualModeProvider,
+    public sealed class TerritorialLocomotionVisualModeProvider : CharacterLocomotionVisualModeProviderBase,
         ICharacterRefreshable
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
         private TerritorialEnemyBrainController TerritorialEnemyBrainController
         {
             get
             {
                 if (this.CharacterRootController is EnemyRootController enemyRootController)
                 {
-                    if (enemyRootController.EnemyBrainController is TerritorialEnemyBrainController territorialEnemyBrainController)
-                    {
-                        return territorialEnemyBrainController;
-                    }
-                    return null;
+                    if (enemyRootController.EnemyBrainController is TerritorialEnemyBrainController territorialEnemyBrainController) return territorialEnemyBrainController;
                 }
+
                 return null;
             }
         }
-        
-        // this.CharacterRootController is EnemyRootController enemyRootController ? enemyRootController.EnemyBrainController : null; }
 
-        //  2. Locomotion Mode Mapping
+        // --- Configs ---
         [Header("Locomotion Mode Mapping")]
-        [SerializeField] private CharacterLocomotionMode _roamingMode = CharacterLocomotionMode.Default;
-        [SerializeField] private CharacterLocomotionMode _alertMode = CharacterLocomotionMode.Alert;
+        [SerializeField] private CharacterLocomotionMode _roamingMode       = CharacterLocomotionMode.Default;
+        [SerializeField] private CharacterLocomotionMode _alertMode         = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _readyToAttackMode = CharacterLocomotionMode.Alert;
-        [SerializeField] private CharacterLocomotionMode _preAttackMode = CharacterLocomotionMode.PreAttack;
-        [SerializeField] private CharacterLocomotionMode _attackingMode = CharacterLocomotionMode.Alert;
-        [SerializeField] private CharacterLocomotionMode _recoveringMode = CharacterLocomotionMode.Alert;
-        [SerializeField] private CharacterLocomotionMode _deadMode = CharacterLocomotionMode.Default;
-        private CharacterLocomotionMode RoamingMode => _roamingMode;
-        private CharacterLocomotionMode AlertMode => _alertMode;
-        private CharacterLocomotionMode ReadyToAttackMode => _readyToAttackMode;
-        private CharacterLocomotionMode PreAttackMode => _preAttackMode;
-        private CharacterLocomotionMode AttackingMode => _attackingMode;
-        private CharacterLocomotionMode RecoveringMode => _recoveringMode;
-        private CharacterLocomotionMode DeadMode => _deadMode;
+        [SerializeField] private CharacterLocomotionMode _preAttackMode     = CharacterLocomotionMode.PreAttack;
+        [SerializeField] private CharacterLocomotionMode _attackingMode     = CharacterLocomotionMode.Alert;
+        [SerializeField] private CharacterLocomotionMode _recoveringMode    = CharacterLocomotionMode.Alert;
+        [SerializeField] private CharacterLocomotionMode _deadMode          = CharacterLocomotionMode.Default;
 
-        //  3. Runtime Cache
+        private CharacterLocomotionMode RoamingMode         => _roamingMode;
+        private CharacterLocomotionMode AlertMode           => _alertMode;
+        private CharacterLocomotionMode ReadyToAttackMode   => _readyToAttackMode;
+        private CharacterLocomotionMode PreAttackMode       => _preAttackMode;
+        private CharacterLocomotionMode AttackingMode       => _attackingMode;
+        private CharacterLocomotionMode RecoveringMode      => _recoveringMode;
+        private CharacterLocomotionMode DeadMode            => _deadMode;
+
+        // --- Runtime ---
         [Header("Runtime")]
         [SerializeField] private CharacterLocomotionMode _currentResolvedMode = CharacterLocomotionMode.Default;
         private CharacterLocomotionMode CurrentResolvedMode
@@ -53,74 +46,76 @@ namespace FlameOfTheLost
             set => _currentResolvedMode = value;
         }
 
-        // --- Events ---
-        public event Action OnLocomotionVisualModeChanged;
-
         // --- Unity Callbacks ---
         private void OnEnable()
         {
+            if (!this.IsGameplayInitialized || !this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
         private void Update()
         {
+            if (!this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: false);
         }
 
         // --- Public APIs ---
         //  1. ICharacterLocomotionVisualModeProvider implementation
-        public CharacterLocomotionMode GetLocomotionMode()
+        public override CharacterLocomotionMode GetLocomotionMode()
         {
             return this.CurrentResolvedMode;
         }
-        public CharacterCarryItemType GetCarryItemType()
-        {
-            return CharacterCarryItemType.None;
-        }
-        public LightSourceType GetLightSourceType()
-        {
-            return LightSourceType.None;
-        }
 
-        //  2. ICharacterPlacementRefreshable implementation
+        //  2. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 92;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.CurrentResolvedMode = this.RoamingMode;
-            this.OnLocomotionVisualModeChanged?.Invoke();
+
+            this.NotifyLocomotionVisualModeChanged();
         }
 
         // --- Helpers ---
+        //  1. Mode Synchronization
         private void ResolveCurrentModeAndNotifyIfChanged(bool forceNotify)
         {
             CharacterLocomotionMode nextMode = this.ResolveLocomotionMode();
 
-            if (!forceNotify && this.CurrentResolvedMode == nextMode)
-            {
-                return;
-            }
+            if (!forceNotify && this.CurrentResolvedMode == nextMode) return;
 
             this.CurrentResolvedMode = nextMode;
-            this.OnLocomotionVisualModeChanged?.Invoke();
+
+            this.NotifyLocomotionVisualModeChanged();
         }
 
+        //  2. Mode Resolution
         private CharacterLocomotionMode ResolveLocomotionMode()
         {
-            if (this.TerritorialEnemyBrainController == null)
-            {
-                return this.RoamingMode;
-            }
+            if (this.TerritorialEnemyBrainController == null) return this.RoamingMode;
 
             return this.TerritorialEnemyBrainController.CurrentAIState switch
             {
-                TerritorialEnemyState.Roaming => this.RoamingMode,
-                TerritorialEnemyState.Alert => this.AlertMode,
+                TerritorialEnemyState.Roaming       => this.RoamingMode,
+                TerritorialEnemyState.Alert         => this.AlertMode,
                 TerritorialEnemyState.ReadyToAttack => this.ReadyToAttackMode,
-                TerritorialEnemyState.PreAttack => this.PreAttackMode,
-                TerritorialEnemyState.Attacking => this.AttackingMode,
-                TerritorialEnemyState.Recovering => this.RecoveringMode,
-                TerritorialEnemyState.Dead => this.DeadMode,
+                TerritorialEnemyState.PreAttack     => this.PreAttackMode,
+                TerritorialEnemyState.Attacking     => this.AttackingMode,
+                TerritorialEnemyState.Recovering    => this.RecoveringMode,
+                TerritorialEnemyState.Dead          => this.DeadMode,
+
                 _ => this.RoamingMode,
             };
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void InitializeGameplay()
+        {
+            base.InitializeGameplay();
+
+            if (!this.IsBound) return;
+
+            this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
     }
 }

@@ -18,7 +18,7 @@ namespace FlameOfTheLost
     {
         // --- References ---
         //  1. Core
-        [Header("References (Core)")]
+        [Header("References - Core")]
         [SerializeField] private SpriteRenderer _spriteRenderer;
         [SerializeField] private Animator _animator;
         [SerializeField] private Transform _characterFlipGroup;
@@ -27,7 +27,7 @@ namespace FlameOfTheLost
         public Transform CharacterFlipGroup => _characterFlipGroup;
 
         //  2. Sub-behaviours
-        [Header("References (Sub-Behaviours)")]
+        [Header("References - Sub-Behaviours")]
         [SerializeField] private CharacterVisualFacingHandler               _facingHandler;
         [SerializeField] private CharacterVisualLocomotionAnimationHandler  _locomotionAnimationHandler;
         [SerializeField] private CharacterVisualAttackAnimationHandler      _attackAnimationHandler;

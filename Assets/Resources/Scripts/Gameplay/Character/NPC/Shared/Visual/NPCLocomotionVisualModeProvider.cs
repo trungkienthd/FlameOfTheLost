@@ -1,10 +1,8 @@
-using System;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCLocomotionVisualModeProvider : CharacterBehaviourBase,
-        ICharacterLocomotionVisualModeProvider,
+    public class NPCLocomotionVisualModeProvider : CharacterLocomotionVisualModeProviderBase,
         ICharacterRefreshable
     {
         // --- Runtime ---
@@ -12,22 +10,11 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterLocomotionMode _locomotionMode = CharacterLocomotionMode.Default;
         private CharacterLocomotionMode LocomotionMode => _locomotionMode;
 
-        // --- Events ---
-        public event Action OnLocomotionVisualModeChanged;
-
         // --- Public APIs ---
         //  1. ICharacterLocomotionVisualModeProvider implementation
-        public CharacterLocomotionMode GetLocomotionMode()
+        public override CharacterLocomotionMode GetLocomotionMode()
         {
             return this.LocomotionMode;
-        }
-        public CharacterCarryItemType GetCarryItemType()
-        {
-            return CharacterCarryItemType.None;
-        }
-        public LightSourceType GetLightSourceType()
-        {
-            return LightSourceType.None;
         }
 
         //  2. Locomotion Mode
@@ -37,7 +24,7 @@ namespace FlameOfTheLost
 
             _locomotionMode = locomotionMode;
 
-            this.OnLocomotionVisualModeChanged?.Invoke();
+            this.NotifyLocomotionVisualModeChanged();
         }
 
         //  3. ICharacterRefreshable implementation

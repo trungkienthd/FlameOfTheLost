@@ -15,10 +15,14 @@ namespace FlameOfTheLost
 
         // --- References ---
         [Header("Optional Mode Provider")]
-        [SerializeField] private MonoBehaviour _locomotionModeProviderBehaviour;
-        private ICharacterLocomotionVisualModeProvider ConfiguredLocomotionModeProvider => _locomotionModeProviderBehaviour as ICharacterLocomotionVisualModeProvider;
-        private ICharacterLocomotionVisualModeProvider _boundProvider;
-        private ICharacterLocomotionVisualModeProvider LocomotionModeProvider => _boundProvider;
+        [SerializeField] private CharacterLocomotionVisualModeProviderBase _locomotionModeProviderBehaviour;
+
+        private CharacterLocomotionVisualModeProviderBase _boundProvider;
+        private CharacterLocomotionVisualModeProviderBase LocomotionModeProvider => _boundProvider != null && _boundProvider.IsBoundTo(this)
+            ? _boundProvider
+            : null;
+
+        internal CharacterRootController GetCharacter() => this.CharacterRootController;
 
         // --- Runtime ---
         [Header("Manual Runtime State")]
@@ -43,6 +47,7 @@ namespace FlameOfTheLost
             if (_manualLocomotionMode == locomotionMode) return;
 
             _manualLocomotionMode = locomotionMode;
+
             this.RequestRebuild();
         }
 
@@ -62,21 +67,15 @@ namespace FlameOfTheLost
             CharacterCarryItemType carryItemType = this.CurrentCarryItemType;
             LightSourceType lightSourceType = this.CurrentLightSourceType;
 
-            this.LogDebug
-            (
-                $"Applying locomotion overrides. " +
-                $"Mode: {locomotionMode}, " +
-                $"Carry: {carryItemType}, " +
-                $"Light: {lightSourceType}."
-            );
+            this.LogDebug($"Applying locomotion overrides. Mode: {locomotionMode}, Carry: {carryItemType}, Light: {lightSourceType}.");
 
-            AnimationClip realIdleDown  = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Down, locomotionMode, carryItemType, lightSourceType);
-            AnimationClip realIdleSide  = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Side, locomotionMode, carryItemType, lightSourceType);
-            AnimationClip realIdleUp    = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Up,   locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realIdleDown  = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Down,    locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realIdleSide  = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Side,    locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realIdleUp    = this.ActiveProfile.GetIdleClip(CharacterFacingStatus.Up,      locomotionMode, carryItemType, lightSourceType);
 
-            AnimationClip realWalkDown  = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Down, locomotionMode, carryItemType, lightSourceType);
-            AnimationClip realWalkSide  = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Side, locomotionMode, carryItemType, lightSourceType);
-            AnimationClip realWalkUp    = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Up,   locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realWalkDown  = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Down,    locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realWalkSide  = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Side,    locomotionMode, carryItemType, lightSourceType);
+            AnimationClip realWalkUp    = this.ActiveProfile.GetWalkClip(CharacterFacingStatus.Up,      locomotionMode, carryItemType, lightSourceType);
 
             AnimationClip placeholderIdleDown   = this.PlaceholderProfile.GetIdleClip(CharacterFacingStatus.Down);
             AnimationClip placeholderIdleSide   = this.PlaceholderProfile.GetIdleClip(CharacterFacingStatus.Side);
@@ -96,34 +95,53 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
-        private void ResolveProvider()
+        //  1. Provider Binding
+        private void BindProvider()
         {
+            if (this.LocomotionModeProvider != null && this.LocomotionModeProvider == _locomotionModeProviderBehaviour) return;
+
             this.UnbindProvider();
 
-            _boundProvider = this.ConfiguredLocomotionModeProvider;
-            if (_boundProvider == null)
+            CharacterLocomotionVisualModeProviderBase provider = _locomotionModeProviderBehaviour;
+
+            if (provider == null)
             {
                 this.LogDebug("No locomotion visual mode provider resolved.");
                 return;
             }
 
+            if (provider.IsBound && !provider.IsBoundTo(this))
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualLocomotionAnimationHandler)}] Mode provider is already bound to another locomotion handler.", this);
+                return;
+            }
+
+            _boundProvider = provider;
+
+            _boundProvider.Bind(this);
             _boundProvider.OnLocomotionVisualModeChanged += this.OnProviderModeChanged;
 
-            this.LogDebug($"Bound locomotion visual mode provider: {this.GetObjectName(this._locomotionModeProviderBehaviour)}.");
+            this.LogDebug($"Bound locomotion visual mode provider: {this.GetObjectName(_locomotionModeProviderBehaviour)}.");
         }
+
         private void UnbindProvider()
         {
-            if (_boundProvider == null) return;
+            CharacterLocomotionVisualModeProviderBase provider = _boundProvider;
 
-            _boundProvider.OnLocomotionVisualModeChanged -= this.OnProviderModeChanged;
             _boundProvider = null;
+
+            if (provider == null) return;
+
+            provider.OnLocomotionVisualModeChanged -= this.OnProviderModeChanged;
+            provider.Unbind(this);
         }
 
+        //  2. Mode Synchronization
         private void OnProviderModeChanged()
         {
-            CharacterLocomotionMode resolvedMode = this.LocomotionModeProvider != null
-                ? this.LocomotionModeProvider.GetLocomotionMode()
-                : this.ManualLocomotionMode;
+            if (!this.IsBound || this.LocomotionModeProvider == null) return;
+
+            CharacterLocomotionMode resolvedMode = this.CurrentLocomotionMode;
 
             this.LogDebug($"Provider locomotion mode changed. Resolved Mode: {resolvedMode}.");
 
@@ -144,7 +162,7 @@ namespace FlameOfTheLost
         {
             base.OnBound(visualController);
 
-            this.ResolveProvider();
+            this.BindProvider();
         }
         protected override void OnUnbinding(CharacterVisualController visualController)
         {
@@ -158,7 +176,35 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            if (this.PlaceholderProfile == null) _placeholderProfile = Resources.Load<CharacterLocomotionAnimationProfile>("Data/Animations/Locomotion/Generic/AniLcm_Generic");
+            if (this.PlaceholderProfile == null)
+            {
+                _placeholderProfile = Resources.Load<CharacterLocomotionAnimationProfile>("Data/Animations/Locomotion/Generic/AniLcm_Generic");
+            }
+
+            if (_locomotionModeProviderBehaviour != null) return;
+
+            CharacterLocomotionVisualModeProviderBase[] providers = this.GetComponents<CharacterLocomotionVisualModeProviderBase>();
+
+            if (providers.Length == 1)
+            {
+                _locomotionModeProviderBehaviour = providers[0];
+            }
+            else if (providers.Length > 1)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(CharacterVisualLocomotionAnimationHandler)}] Multiple mode providers found. Assign the intended provider explicitly.", this);
+            }
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.BindProvider();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.UnbindProvider();
+
+            base.UnbindInternalReferences();
         }
     }
 }

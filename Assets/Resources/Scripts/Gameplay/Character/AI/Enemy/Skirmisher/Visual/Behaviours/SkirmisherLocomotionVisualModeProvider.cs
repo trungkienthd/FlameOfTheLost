@@ -1,10 +1,8 @@
-using System;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterBehaviourBase,
-        ICharacterLocomotionVisualModeProvider,
+    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterLocomotionVisualModeProviderBase,
         ICharacterRefreshable
     {
         // --- References ---
@@ -14,10 +12,7 @@ namespace FlameOfTheLost
             {
                 if (this.CharacterRootController is EnemyRootController enemyRootController)
                 {
-                    if (enemyRootController.EnemyBrainController is SkirmisherEnemyBrainController skirmisherEnemyBrainController)
-                    {
-                        return skirmisherEnemyBrainController;
-                    }
+                    if (enemyRootController.EnemyBrainController is SkirmisherEnemyBrainController skirmisherEnemyBrainController) return skirmisherEnemyBrainController;
                 }
 
                 return null;
@@ -38,6 +33,7 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterLocomotionMode _retreatingMode        = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _returningMode         = CharacterLocomotionMode.Default;
         [SerializeField] private CharacterLocomotionMode _deadMode              = CharacterLocomotionMode.Default;
+
         private CharacterLocomotionMode IdleMode                => _idleMode;
         private CharacterLocomotionMode WanderingMode           => _wanderingMode;
         private CharacterLocomotionMode AlertMode               => _alertMode;
@@ -60,46 +56,38 @@ namespace FlameOfTheLost
             set => _currentResolvedMode = value;
         }
 
-        // --- Events ---
-        public event Action OnLocomotionVisualModeChanged;
-
         // --- Unity Callbacks ---
         private void OnEnable()
         {
+            if (!this.IsGameplayInitialized || !this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
         private void Update()
         {
+            if (!this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: false);
         }
 
         // --- Public APIs ---
         //  1. ICharacterLocomotionVisualModeProvider implementation
-        public CharacterLocomotionMode GetLocomotionMode()
+        public override CharacterLocomotionMode GetLocomotionMode()
         {
             return this.CurrentResolvedMode;
         }
 
-        public CharacterCarryItemType GetCarryItemType()
-        {
-            return CharacterCarryItemType.None;
-        }
-
-        public LightSourceType GetLightSourceType()
-        {
-            return LightSourceType.None;
-        }
-
         //  2. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 92;
-
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.CurrentResolvedMode = this.IdleMode;
-            this.OnLocomotionVisualModeChanged?.Invoke();
+
+            this.NotifyLocomotionVisualModeChanged();
         }
 
         // --- Helpers ---
+        //  1. Mode Synchronization
         private void ResolveCurrentModeAndNotifyIfChanged(bool forceNotify)
         {
             CharacterLocomotionMode nextMode = this.ResolveLocomotionMode();
@@ -107,9 +95,11 @@ namespace FlameOfTheLost
             if (!forceNotify && this.CurrentResolvedMode == nextMode) return;
 
             this.CurrentResolvedMode = nextMode;
-            this.OnLocomotionVisualModeChanged?.Invoke();
+
+            this.NotifyLocomotionVisualModeChanged();
         }
 
+        //  2. Mode Resolution
         private CharacterLocomotionMode ResolveLocomotionMode()
         {
             if (this.SkirmisherEnemyBrainController == null) return this.IdleMode;
@@ -131,6 +121,16 @@ namespace FlameOfTheLost
 
                 _ => this.IdleMode,
             };
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void InitializeGameplay()
+        {
+            base.InitializeGameplay();
+
+            if (!this.IsBound) return;
+
+            this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
     }
 }

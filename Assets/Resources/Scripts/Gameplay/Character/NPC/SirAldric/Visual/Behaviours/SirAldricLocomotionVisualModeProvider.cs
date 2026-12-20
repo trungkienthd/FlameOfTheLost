@@ -1,10 +1,8 @@
-using System;
 using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public sealed class SirAldricLocomotionVisualModeProvider : CharacterBehaviourBase,
-        ICharacterLocomotionVisualModeProvider,
+    public sealed class SirAldricLocomotionVisualModeProvider : CharacterLocomotionVisualModeProviderBase,
         ICharacterRefreshable
     {
         // --- References ---
@@ -20,7 +18,7 @@ namespace FlameOfTheLost
 
         // --- Configs ---
         //  1. General
-        [Header("Confgs - Locomotion Mode Mapping - General")]
+        [Header("Configs - Locomotion Mode Mapping - General")]
         [SerializeField] private CharacterLocomotionMode _defaultMode = CharacterLocomotionMode.Default;
         private CharacterLocomotionMode DefaultMode => _defaultMode;
 
@@ -50,6 +48,7 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterLocomotionMode _specialAttackingMode  = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _recoveringMode        = CharacterLocomotionMode.Alert;
         [SerializeField] private CharacterLocomotionMode _retreatingMode        = CharacterLocomotionMode.Alert;
+
         private CharacterLocomotionMode AlertMode               => _alertMode;
         private CharacterLocomotionMode ChasingMode             => _chasingMode;
         private CharacterLocomotionMode PositioningMode         => _positioningMode;
@@ -77,32 +76,25 @@ namespace FlameOfTheLost
             set => _currentResolvedMode = value;
         }
 
-        // --- Events ---
-        public event Action OnLocomotionVisualModeChanged;
-
         // --- Unity Callbacks ---
         private void OnEnable()
         {
+            if (!this.IsGameplayInitialized || !this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
         private void Update()
         {
+            if (!this.IsBound) return;
+
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: false);
         }
 
         // --- Public APIs ---
         //  1. ICharacterLocomotionVisualModeProvider implementation
-        public CharacterLocomotionMode GetLocomotionMode()
+        public override CharacterLocomotionMode GetLocomotionMode()
         {
             return this.CurrentResolvedMode;
-        }
-        public CharacterCarryItemType GetCarryItemType()
-        {
-            return CharacterCarryItemType.None;
-        }
-        public LightSourceType GetLightSourceType()
-        {
-            return LightSourceType.None;
         }
 
         //  2. ICharacterRefreshable implementation
@@ -122,13 +114,14 @@ namespace FlameOfTheLost
 
             this.CurrentResolvedMode = nextMode;
 
-            this.OnLocomotionVisualModeChanged?.Invoke();
+            this.NotifyLocomotionVisualModeChanged();
         }
 
         //  2. Mode Resolution
         private CharacterLocomotionMode ResolveLocomotionMode()
         {
             SirAldricBrainController brain = this.SirAldricBrainController;
+
             if (brain == null) return this.DefaultMode;
 
             return brain.CurrentAIState switch
@@ -136,23 +129,23 @@ namespace FlameOfTheLost
                 // General
                 SirAldricAIState.None => this.DefaultMode,
 
-                // Non-combat
-                SirAldricAIState.Imprisoned         => this.ImprisonedMode,
-                SirAldricAIState.WaitingForPlayer   => this.WaitingForPlayerMode,
-                SirAldricAIState.Following          => this.FollowingMode,
-                SirAldricAIState.Regrouping         => this.RegroupingMode,
-                SirAldricAIState.Conversing         => this.ConversingMode,
-                SirAldricAIState.AssistingPuzzle    => this.AssistingPuzzleMode,
-                SirAldricAIState.Resting            => this.RestingMode,
+                // Non-Combat
+                SirAldricAIState.Imprisoned => this.ImprisonedMode,
+                SirAldricAIState.WaitingForPlayer => this.WaitingForPlayerMode,
+                SirAldricAIState.Following => this.FollowingMode,
+                SirAldricAIState.Regrouping => this.RegroupingMode,
+                SirAldricAIState.Conversing => this.ConversingMode,
+                SirAldricAIState.AssistingPuzzle => this.AssistingPuzzleMode,
+                SirAldricAIState.Resting => this.RestingMode,
 
                 // Combat
-                SirAldricAIState.Alert              => this.AlertMode,
-                SirAldricAIState.Chasing            => this.ChasingMode,
-                SirAldricAIState.Positioning        => this.PositioningMode,
-                SirAldricAIState.NormalAttacking    => this.NormalAttackingMode,
-                SirAldricAIState.SpecialAttacking   => this.SpecialAttackingMode,
-                SirAldricAIState.Recovering         => this.RecoveringMode,
-                SirAldricAIState.Retreating         => this.RetreatingMode,
+                SirAldricAIState.Alert => this.AlertMode,
+                SirAldricAIState.Chasing => this.ChasingMode,
+                SirAldricAIState.Positioning => this.PositioningMode,
+                SirAldricAIState.NormalAttacking => this.NormalAttackingMode,
+                SirAldricAIState.SpecialAttacking => this.SpecialAttackingMode,
+                SirAldricAIState.Recovering => this.RecoveringMode,
+                SirAldricAIState.Retreating => this.RetreatingMode,
 
                 // Hostile
                 SirAldricAIState.HostileAlert => this.HostileAlertMode,
@@ -166,9 +159,9 @@ namespace FlameOfTheLost
         }
 
         // --- FOTLMonoBehaviour Overrides ---
-        protected override void ValidateInternalReferences()
+        protected override void ValidateExternalReferences()
         {
-            base.ValidateInternalReferences();
+            base.ValidateExternalReferences();
 
             if (this.SirAldricBrainController == null)
             {
@@ -178,6 +171,8 @@ namespace FlameOfTheLost
         protected override void InitializeGameplay()
         {
             base.InitializeGameplay();
+
+            if (!this.IsBound) return;
 
             this.ResolveCurrentModeAndNotifyIfChanged(forceNotify: true);
         }
