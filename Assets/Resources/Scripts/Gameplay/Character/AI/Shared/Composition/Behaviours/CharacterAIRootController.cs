@@ -82,5 +82,17 @@ namespace FlameOfTheLost
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No compatible {nameof(CharacterAIInputHandler)} assigned.", this);
             }
         }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.BrainController?.Bind(this);
+        }
+        protected override void UnbindInternalReferences()
+        {
+            base.UnbindInternalReferences();
+
+            this.BrainController?.Unbind(this);
+        }
     }
 }

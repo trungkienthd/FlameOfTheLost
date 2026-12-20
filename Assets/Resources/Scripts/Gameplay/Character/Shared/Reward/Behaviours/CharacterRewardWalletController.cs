@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterRewardWalletController : CharacterBehaviourControllerBase, ISaveDataHandler<PlayerRewardSaveData>
+    public class CharacterRewardWalletController : CharacterBehaviourBase, ISaveDataHandler<PlayerRewardSaveData>
     {
         // --- States ---
         [Header("Lost Embers Amount (Runtime)")]

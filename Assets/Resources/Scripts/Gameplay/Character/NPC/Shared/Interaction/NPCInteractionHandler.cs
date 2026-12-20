@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCInteractionHandler : CharacterBehaviourControllerBase,
+    public class NPCInteractionHandler : NPCBehaviourBase,
         IPlayerInteractable,
         IPlayerInteractionPromptSource,
         IPlayerInteractionPromptRefreshNotifier,
@@ -11,7 +11,6 @@ namespace FlameOfTheLost
     {
         // --- References ---
         //  1. NPC Root
-        private NPCRootController NPCRootController => this.CharacterRootController as NPCRootController;
         private NPCBrainController NPCBrainController => this.NPCRootController?.NPCBrainController;
         private NPCDialogueHandler DialogueHandler => this.NPCRootController?.DialogueHandler;
 

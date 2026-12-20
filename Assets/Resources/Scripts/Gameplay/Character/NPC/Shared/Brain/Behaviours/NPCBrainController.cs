@@ -3,13 +3,10 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCBrainController : CharacterBehaviourControllerBase
+    public class NPCBrainController : NPCBehaviourBase
     {
         // --- References ---
-        //  1. NPC Root
-        public NPCRootController NPCRootController => this.CharacterRootController as NPCRootController;
-
-        //  2. Sub-behaviours
+        //  1. Sub-behaviours
         [Header("References - Sub-Behaviours")]
         [SerializeField] private NPCAttackReactionHandler _attackReactionHandler;
         internal NPCAttackReactionHandler AttackReactionHandler => _attackReactionHandler;

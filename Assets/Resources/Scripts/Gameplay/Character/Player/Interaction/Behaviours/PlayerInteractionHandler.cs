@@ -7,7 +7,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(PlayerInteractionPromptHandler))]
     [RequireComponent(typeof(PlayerInteractionPromptBlockerHandler))]
     [RequireComponent(typeof(PlayerInteractionHoldHandler))]
-    public class PlayerInteractionHandler : CharacterBehaviourControllerBase, 
+    public class PlayerInteractionHandler : PlayerBehaviourBase, 
         ICharacterRefreshable,
         ICharacterDeathDisableable
     {
@@ -30,9 +30,8 @@ namespace FlameOfTheLost
         private GameObject PlayerRoot => this.CharacterRootController != null
             ? this.CharacterRootController.CharacterRoot
             : null;
-        private PlayerRootController PlayerRootController => this.GetPlayer();
         private PlayerCarryLoadoutController CarryLoadoutController => this.PlayerRootController != null 
-            ? this.PlayerRootController.PlayerCarryLoadoutController
+            ? this.PlayerRootController.CarryLoadoutController
             : null;
         private InventoryController InventoryController => this.PlayerRootController != null 
             ? this.PlayerRootController.InventoryController
@@ -109,10 +108,6 @@ namespace FlameOfTheLost
         public GameObject GetInteractor() 
         {
             return this.PlayerRoot; 
-        }
-        public PlayerRootController GetPlayer()
-        {
-            return this.CharacterRootController is PlayerRootController player ? player : null;
         }
 
         //  2. Resolve Interaction Type

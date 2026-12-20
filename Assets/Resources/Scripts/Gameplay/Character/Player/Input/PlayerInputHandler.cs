@@ -18,7 +18,7 @@ namespace FlameOfTheLost
             get 
             {
                 var playerRootController = this.CharacterRootController as PlayerRootController;
-                return playerRootController != null ? playerRootController.PlayerCarryLoadoutController : null;
+                return playerRootController != null ? playerRootController.CarryLoadoutController : null;
             }
         }
         private PlayerInteractionHandler PlayerInteractionHandler
@@ -26,7 +26,7 @@ namespace FlameOfTheLost
             get
             {
                 var playerRootController = this.CharacterRootController as PlayerRootController;
-                return playerRootController != null ? playerRootController.PlayerInteractionHandler : null;
+                return playerRootController != null ? playerRootController.InteractionHandler : null;
             }
         }
 

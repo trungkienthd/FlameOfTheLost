@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class TargetCombatAimingProvider : CharacterBehaviourControllerBase, ICombatAimingProvider
+    public class TargetCombatAimingProvider : CharacterBehaviourBase, ICombatAimingProvider
     {
         // --- States ---
         //  1. References

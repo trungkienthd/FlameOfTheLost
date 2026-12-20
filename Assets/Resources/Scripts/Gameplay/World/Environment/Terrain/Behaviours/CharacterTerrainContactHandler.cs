@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterTerrainContactHandler : CharacterBehaviourControllerBase
+    public class CharacterTerrainContactHandler : CharacterBehaviourBase
     {
         // --- States ---
         //  1. Traversal type

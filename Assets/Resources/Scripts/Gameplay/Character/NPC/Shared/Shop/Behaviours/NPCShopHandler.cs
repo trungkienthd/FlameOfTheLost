@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public class NPCShopHandler : NPCBehaviourControllerBase
+    public class NPCShopHandler : NPCBehaviourBase
     {
     }
 }

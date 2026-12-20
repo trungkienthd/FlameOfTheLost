@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public abstract class CharacterAIBrainController : CharacterBehaviourControllerBase,
+    public abstract class CharacterAIBrainController : CharacterBehaviourBase,
         ICharacterRefreshable,
         ICharacterDeathDisableable,
         ICharacterIncapacitationHandler

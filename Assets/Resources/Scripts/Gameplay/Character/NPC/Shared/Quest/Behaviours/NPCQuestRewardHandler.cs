@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCQuestRewardHandler : NPCBehaviourControllerBase
+    public class NPCQuestRewardHandler : NPCBehaviourBase
     {
         // --- References ---
         [Header("References - Reward Grant Service")]

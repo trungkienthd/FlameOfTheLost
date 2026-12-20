@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterBehaviourControllerBase,
+    public sealed class SkirmisherLocomotionVisualModeProvider : CharacterBehaviourBase,
         ICharacterLocomotionVisualModeProvider,
         ICharacterRefreshable
     {

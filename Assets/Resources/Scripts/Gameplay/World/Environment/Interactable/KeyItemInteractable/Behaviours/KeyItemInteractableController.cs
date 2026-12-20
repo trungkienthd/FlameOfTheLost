@@ -69,7 +69,7 @@ namespace FlameOfTheLost
 
             if (!this.TryGetPlayer(interactor, out PlayerRootController player)) return false;
 
-            PlayerCarryLoadoutController carryLoadout = player.PlayerCarryLoadoutController;
+            PlayerCarryLoadoutController carryLoadout = player.CarryLoadoutController;
             if (carryLoadout == null) return false;
 
             return carryLoadout.IsActivelyCarryingItem(this.Profile.RequiredKeyItem);
@@ -82,7 +82,7 @@ namespace FlameOfTheLost
 
             if (!this.TryGetPlayer(interactor, out PlayerRootController player)) return false;
 
-            PlayerCarryLoadoutController carryLoadout = player.PlayerCarryLoadoutController;
+            PlayerCarryLoadoutController carryLoadout = player.CarryLoadoutController;
             if (carryLoadout == null) return false;
 
             // b. Validate operations before consuming the item.
@@ -160,7 +160,7 @@ namespace FlameOfTheLost
             if (!this.AreInteractionRequirementsSatisfied()) return this.Profile.RequirementsNotSatisfiedPromptText;
 
             InventoryController inventory = player.InventoryController;
-            PlayerCarryLoadoutController carryLoadout = player.PlayerCarryLoadoutController;
+            PlayerCarryLoadoutController carryLoadout = player.CarryLoadoutController;
             if (inventory == null || carryLoadout == null) return string.Empty;
 
             KeyItemProfile requiredKeyItem = this.Profile.RequiredKeyItem;

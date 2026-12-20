@@ -27,7 +27,7 @@ namespace FlameOfTheLost
                 return false;
             }
 
-            return player.PlayerCraftingController != null;
+            return player.CraftingController != null;
         }
         public bool TryInteract(GameObject interactor)
         {
@@ -36,7 +36,7 @@ namespace FlameOfTheLost
                 return false;
             }
 
-            PlayerCraftingController craftingController = player.PlayerCraftingController;
+            PlayerCraftingController craftingController = player.CraftingController;
 
             if (craftingController == null || this.CraftingPanelController == null)
             {

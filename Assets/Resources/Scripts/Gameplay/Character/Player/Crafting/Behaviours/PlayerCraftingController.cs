@@ -6,7 +6,7 @@ namespace FlameOfTheLost
 {
     [RequireComponent(typeof(PlayerCraftingValidationHandler))]
     [RequireComponent(typeof(PlayerCraftingExecutionHandler))]
-    public class PlayerCraftingController : CharacterBehaviourControllerBase,
+    public class PlayerCraftingController : PlayerBehaviourBase,
         ICharacterRefreshable,
         ICharacterDeathDisableable
     {

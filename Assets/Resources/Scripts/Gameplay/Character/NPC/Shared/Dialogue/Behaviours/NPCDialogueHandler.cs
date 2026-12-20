@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCDialogueHandler : NPCBehaviourControllerBase, ICharacterRefreshable
+    public class NPCDialogueHandler : NPCBehaviourBase, ICharacterRefreshable
     {
         // --- Data / Configs ---
         [Header("Configs - Dialogue")]

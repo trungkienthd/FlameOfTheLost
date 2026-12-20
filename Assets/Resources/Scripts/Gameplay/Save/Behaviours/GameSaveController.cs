@@ -154,7 +154,7 @@ namespace FlameOfTheLost
             saveData.Player.Reward          = this.Player.RewardWalletController?.CaptureSaveData();
             saveData.Player.Inventory       = this.Player.InventoryController?.CaptureSaveData();
             saveData.Player.CombatLoadout   = this.Player.CombatLoadoutController?.CaptureSaveData();
-            saveData.Player.CarryLoadout    = this.Player.PlayerCarryLoadoutController?.CaptureSaveData();
+            saveData.Player.CarryLoadout    = this.Player.CarryLoadoutController?.CaptureSaveData();
 
             // Migrate a previous single-scene spawn record.
             if (previousSaveData != null && previousSaveData.Version < 3 && previousSaveData.PlayerSpawn != null && previousSaveData.WorldLocation != null && !string.IsNullOrEmpty(previousSaveData.WorldLocation.SceneName))
@@ -243,7 +243,7 @@ namespace FlameOfTheLost
             this.Player.RewardWalletController.RestoreSaveData(playerData.Reward);
             this.Player.InventoryController.RestoreSaveData(playerData.Inventory);  // IMPORTANT: Inventory must be restored before loadouts.
             this.Player.CombatLoadoutController.RestoreSaveData(playerData.CombatLoadout);
-            this.Player.PlayerCarryLoadoutController.RestoreSaveData(playerData.CarryLoadout);
+            this.Player.CarryLoadoutController.RestoreSaveData(playerData.CarryLoadout);
 
             PlayerSpawnPlacementContext playerSpawnContext = default;
 
@@ -470,7 +470,7 @@ namespace FlameOfTheLost
             if (this.Player.RewardWalletController          == null) return false;
             if (this.Player.InventoryController             == null) return false;
             if (this.Player.CombatLoadoutController         == null) return false;
-            if (this.Player.PlayerCarryLoadoutController    == null) return false;
+            if (this.Player.CarryLoadoutController    == null) return false;
 
             return true;
         }

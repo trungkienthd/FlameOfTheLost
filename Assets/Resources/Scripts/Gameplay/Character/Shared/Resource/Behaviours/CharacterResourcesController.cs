@@ -8,7 +8,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(FPController))]
     [RequireComponent(typeof(StaminaController))]
     [RequireComponent(typeof(CharacterResourceCostHandler))]
-    public class CharacterResourcesController : CharacterBehaviourControllerBase,
+    public class CharacterResourcesController : CharacterBehaviourBase,
         ICharacterResourcesGateContext,
         ICharacterRefreshable,
         ICharacterDeathDisableable

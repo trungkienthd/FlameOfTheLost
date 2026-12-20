@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCLocomotionVisualModeProvider : CharacterBehaviourControllerBase,
+    public class NPCLocomotionVisualModeProvider : CharacterBehaviourBase,
         ICharacterLocomotionVisualModeProvider,
         ICharacterRefreshable
     {

@@ -206,5 +206,88 @@ namespace FlameOfTheLost
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No Rebirth Config assigned.", this);
             }
         }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            // a. Refreshment
+            this.RefreshHandler?.Bind(this);
+
+            // b. Input
+            this.InputHandler?.Bind(this);
+
+            // c. Movement
+            this.MovementHandler?.Bind(this);
+
+            // d. Dodge
+            this.DodgeController?.Bind(this);
+
+            // e. Terrain Contact
+            this.TerrainContactHandler?.Bind(this);
+
+            // f. Visual
+            this.VisualController?.Bind(this);
+            this.RewardVFXHandler?.Bind(this);
+
+            // g. Combat
+            this.CombatController?.Bind(this);
+
+            // h. Resources
+            this.ResourcesController?.Bind(this);
+
+            // i. Death
+            this.DeathHandler?.Bind(this);
+
+            // j. Status Effects
+            this.StatusEffectController?.Bind(this);
+
+            // k. Progression
+            this.ProgressionController?.Bind(this);
+            this.ProgressionUpgradeHandler?.Bind(this);
+
+            // l. Reward
+            this.RewardWalletController?.Bind(this);
+
+            // m. Target Detection
+            this.TargetDetectionHandler?.Bind(this);
+
+            // n. Rebirth
+            this.RebirthController?.Bind(this);
+        }
+
+        protected override void UnbindInternalReferences()
+        {
+            this.RebirthController?.Unbind(this);
+
+            this.TargetDetectionHandler?.Unbind(this);
+
+            this.RewardWalletController?.Unbind(this);
+
+            this.ProgressionUpgradeHandler?.Unbind(this);
+            this.ProgressionController?.Unbind(this);
+
+            this.StatusEffectController?.Unbind(this);
+
+            this.DeathHandler?.Unbind(this);
+
+            this.ResourcesController?.Unbind(this);
+
+            this.CombatController?.Unbind(this);
+
+            this.RewardVFXHandler?.Unbind(this);
+            this.VisualController?.Unbind(this);
+
+            this.TerrainContactHandler?.Unbind(this);
+
+            this.DodgeController?.Unbind(this);
+
+            this.MovementHandler?.Unbind(this);
+
+            this.InputHandler?.Unbind(this);
+
+            this.RefreshHandler?.Unbind(this);
+
+            base.UnbindInternalReferences();
+        }
     }
 }

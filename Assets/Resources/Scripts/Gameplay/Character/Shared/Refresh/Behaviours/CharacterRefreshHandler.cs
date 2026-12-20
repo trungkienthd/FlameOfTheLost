@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public class CharacterRefreshHandler : CharacterBehaviourControllerBase
+    public class CharacterRefreshHandler : CharacterBehaviourBase
     {
         public virtual void Refresh(CharacterRefreshTarget target,  CharacterRefreshOrigin refreshOrigin)
         {

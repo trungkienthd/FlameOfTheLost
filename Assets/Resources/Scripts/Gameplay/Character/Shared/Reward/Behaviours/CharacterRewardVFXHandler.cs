@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterRewardVFXHandler : CharacterBehaviourControllerBase
+    public class CharacterRewardVFXHandler : CharacterBehaviourBase
     {
         private static readonly int GainTrigger = Animator.StringToHash("Gain");
         private static readonly int ReleaseTrigger = Animator.StringToHash("Release");

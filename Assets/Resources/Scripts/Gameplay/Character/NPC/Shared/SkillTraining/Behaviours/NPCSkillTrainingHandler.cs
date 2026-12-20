@@ -1,6 +1,6 @@
 namespace FlameOfTheLost
 {
-    public class NPCSkillTrainingHandler : NPCBehaviourControllerBase
+    public class NPCSkillTrainingHandler : NPCBehaviourBase
     {
     }
 }

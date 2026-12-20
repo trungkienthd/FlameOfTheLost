@@ -15,9 +15,9 @@ namespace FlameOfTheLost
         [SerializeField] private PlayerInteractionHandler _playerInteractionHandler;
         [SerializeField] private PlayerCraftingController _playerCraftingController;
         public PlayerInput PlayerInput => _playerInput;
-        public PlayerCarryLoadoutController PlayerCarryLoadoutController => _playerCarryLoadoutController;
-        public PlayerInteractionHandler PlayerInteractionHandler => _playerInteractionHandler;
-        public PlayerCraftingController PlayerCraftingController => _playerCraftingController;
+        public PlayerCarryLoadoutController CarryLoadoutController => _playerCarryLoadoutController;
+        public PlayerInteractionHandler InteractionHandler => _playerInteractionHandler;
+        public PlayerCraftingController CraftingController => _playerCraftingController;
 
         public PlayerInputHandler PlayerInputHandler => base.InputHandler as PlayerInputHandler;
 
@@ -27,11 +27,10 @@ namespace FlameOfTheLost
             base.CacheInternalReferences();
 
             if (this.PlayerInput                    == null) _playerInput                   = this.GetComponentInChildren<PlayerInput>(true);
-            if (this.PlayerCarryLoadoutController   == null) _playerCarryLoadoutController  = this.GetComponentInChildren<PlayerCarryLoadoutController>(true);
-            if (this.PlayerInteractionHandler       == null) _playerInteractionHandler      = this.GetComponentInChildren<PlayerInteractionHandler>(true);
-            if (this.PlayerCraftingController       == null) _playerCraftingController      = this.GetComponentInChildren<PlayerCraftingController>(true);
+            if (this.CarryLoadoutController   == null) _playerCarryLoadoutController  = this.GetComponentInChildren<PlayerCarryLoadoutController>(true);
+            if (this.InteractionHandler       == null) _playerInteractionHandler      = this.GetComponentInChildren<PlayerInteractionHandler>(true);
+            if (this.CraftingController       == null) _playerCraftingController      = this.GetComponentInChildren<PlayerCraftingController>(true);
         }
-
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();
@@ -46,20 +45,36 @@ namespace FlameOfTheLost
                 Debug.LogError($"{this.gameObject.name}.{this.GetType().Name} {nameof(CharacterInputHandler)} must be a {nameof(PlayerInputHandler)}.", this);
             }
 
-            if (this.PlayerCarryLoadoutController == null)
+            if (this.CarryLoadoutController == null)
             {
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(PlayerCarryLoadoutController)} assigned.", this);
             }
 
-            if (this.PlayerInteractionHandler == null)
+            if (this.InteractionHandler == null)
             {
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(PlayerInteractionHandler)} assigned.", this);
             }
 
-            if (this.PlayerCraftingController == null)
+            if (this.CraftingController == null)
             {
                 Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] No {nameof(PlayerCraftingController)} assigned.", this);
             }
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.CarryLoadoutController?.Bind(this);
+            this.InteractionHandler?.Bind(this);
+            this.CraftingController?.Bind(this);
+        }
+        protected override void UnbindInternalReferences()
+        {
+            base.UnbindInternalReferences();
+
+            this.CraftingController?.Unbind(this);
+            this.InteractionHandler?.Unbind(this);
+            this.CarryLoadoutController?.Unbind(this);
         }
     }
 }

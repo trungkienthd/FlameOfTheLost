@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class NPCQuestHandler : NPCBehaviourControllerBase
+    public class NPCQuestHandler : NPCBehaviourBase
     {
         // --- References ---
         [Header("References - Quest Progression")]

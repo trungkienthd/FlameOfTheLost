@@ -117,5 +117,35 @@ namespace FlameOfTheLost
 
             this.ResetRuntimeFaction();
         }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.NPCBrainController?.Bind(this);
+            this.NPCInteractionHandler?.Bind(this);
+            this.DialogueHandler?.Bind(this);
+            this.QuestHandler?.Bind(this);
+            this.QuestRewardHandler?.Bind(this);
+
+            this.RewardDropProvider?.Bind(this);
+
+            this.ShopHandler?.Bind(this);
+            this.SkillTrainingHandler?.Bind(this);
+        }
+        protected override void UnbindInternalReferences()
+        {
+            base.UnbindInternalReferences();
+
+            this.SkillTrainingHandler?.Unbind(this);
+            this.ShopHandler?.Unbind(this);
+
+            this.RewardDropProvider?.Unbind(this);
+
+            this.QuestRewardHandler?.Unbind(this);
+            this.QuestHandler?.Unbind(this);
+            this.DialogueHandler?.Unbind(this);
+            this.NPCInteractionHandler?.Unbind(this);
+            this.NPCBrainController?.Unbind(this);
+        }
     }
 }

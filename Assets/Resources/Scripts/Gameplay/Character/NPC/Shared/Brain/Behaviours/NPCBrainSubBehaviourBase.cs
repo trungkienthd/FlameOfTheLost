@@ -5,7 +5,7 @@ namespace FlameOfTheLost
         // --- References ---
         protected NPCBrainController NPCBrainController => this.BrainBehaviour;
 
-        protected NPCRootController NPCRootController => this.NPCBrainController?.NPCRootController;
+        protected NPCRootController NPCRootController => this.NPCBrainController?.GetNPC();
 
         protected NPCProfile NPCProfile => this.NPCRootController?.NPCProfile;
     }

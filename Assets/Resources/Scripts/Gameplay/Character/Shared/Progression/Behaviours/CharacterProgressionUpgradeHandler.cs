@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterProgressionUpgradeHandler : CharacterBehaviourControllerBase,
+    public class CharacterProgressionUpgradeHandler : CharacterBehaviourBase,
         ICharacterRefreshable,
         ICharacterDeathDisableable
     {

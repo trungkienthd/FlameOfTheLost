@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CharacterDeathHandler : CharacterBehaviourControllerBase, ICharacterRefreshable
+    public class CharacterDeathHandler : CharacterBehaviourBase, ICharacterRefreshable
     {
         // --- References ---
         //  1. PLayer Spawner

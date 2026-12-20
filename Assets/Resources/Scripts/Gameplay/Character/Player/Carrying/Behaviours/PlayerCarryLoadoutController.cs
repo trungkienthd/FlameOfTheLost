@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class PlayerCarryLoadoutController : CharacterBehaviourControllerBase, 
+    public class PlayerCarryLoadoutController : PlayerBehaviourBase, 
         ICharacterRefreshable,
         ICharacterDeathDisableable,
         ISaveDataHandler<PlayerCarryLoadoutSaveData>

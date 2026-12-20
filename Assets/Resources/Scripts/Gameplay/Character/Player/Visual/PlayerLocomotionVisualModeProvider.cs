@@ -2,7 +2,7 @@ using System;
 
 namespace FlameOfTheLost
 {
-    public class PlayerLocomotionVisualModeProvider : CharacterBehaviourControllerBase, ICharacterLocomotionVisualModeProvider
+    public class PlayerLocomotionVisualModeProvider : CharacterBehaviourBase, ICharacterLocomotionVisualModeProvider
     {
         // --- States ---
         private PlayerCarryLoadoutController PlayerCarryLoadoutController
@@ -11,7 +11,7 @@ namespace FlameOfTheLost
             {
                 if (this.CharacterRootController is not PlayerRootController playerComponentController) return null;
 
-                return playerComponentController.PlayerCarryLoadoutController;
+                return playerComponentController.CarryLoadoutController;
             }
         }
 
