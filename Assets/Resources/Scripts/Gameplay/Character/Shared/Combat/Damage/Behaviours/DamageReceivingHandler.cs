@@ -3,44 +3,61 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [RequireComponent(typeof(CharacterCombatHitReceivingHandler), typeof(KnockbackReceivingHandler))]
-    public class DamageReceivingHandler : CharacterCombatSubBehaviourBase, IStatusEffectFlagConsumer
+    public class DamageReceivingHandler : CharacterCombatReceivingHandlerBase
     {
         // --- Runtime ---
         [Header("Runtime - Status Effects Flags")]
         [SerializeField] private bool _ignoreDamageReceived;
         public bool IgnoreDamageReceived => _ignoreDamageReceived;
 
-        // Retain the previous serialized provider assignment for existing prefabs.
-        [HideInInspector, SerializeField] private MonoBehaviour _hitInvulnerabilityProviderSource;
-        internal MonoBehaviour LegacyHitInvulnerabilityProviderSource => _hitInvulnerabilityProviderSource;
+        // --- Receiving Rules ---
+        protected override StatusEffectFlagTarget IgnoreReceivingFlagTarget => StatusEffectFlagTarget.IgnoreDamageReceived;
 
-        // --- Evenets ---
-        public event Action<DamageAppliedContext> OnDamageApplied;
-
-        // --- Public APIs ---
-        public void SetStatusEffectFlag(StatusEffectFlagTarget flagType, bool value)
+        protected override bool IgnoreReceiving
         {
-            if (flagType == StatusEffectFlagTarget.IgnoreDamageReceived) _ignoreDamageReceived = value;
+            get => _ignoreDamageReceived;
+            set => _ignoreDamageReceived = value;
         }
 
+        // Damage may still affect a character during Rebirth.
+        protected override bool CanReceiveDuringRebirth => true;
+
+        // --- Events ---
+        public event Action<DamageAppliedContext> OnDamageApplied;
+
         // --- Internal APIs ---
-        internal void ApplyDamage(IDamageable target, CharacterRootController source, GameObject sourceObject, int damageAmount)
+        internal void ApplyDamage(
+            IDamageable target,
+            CharacterRootController source,
+            GameObject sourceObject,
+            int damageAmount)
         {
-            if (!this.EnsureBound() || this.IgnoreDamageReceived || target == null) return;
+            if (!this.CanReceive()) return;
+            if (target == null) return;
 
-            var victim = this.CharacterRootController;
+            CharacterRootController victim
+                = this.CharacterRootController;
 
-            CharacterDeathCauseEntry deathCause = CharacterDeathCauseGenerationUtility.FromDamageSource
-            (
-                victim: victim, 
-                sourceCharacter: source, 
-                sourceObject: sourceObject, 
-                reason: "Direct damage"
-            );
+            CharacterDeathCauseEntry deathCause
+                = CharacterDeathCauseGenerationUtility.FromDamageSource
+                (
+                    victim: victim,
+                    sourceCharacter: source,
+                    sourceObject: sourceObject,
+                    reason: "Direct damage"
+                );
 
             target.TakeDamage(damageAmount, deathCause);
-            this.OnDamageApplied?.Invoke(new DamageAppliedContext(source, victim, damageAmount));
+
+            this.OnDamageApplied?.Invoke
+            (
+                new DamageAppliedContext
+                (
+                    source,
+                    victim,
+                    damageAmount
+                )
+            );
         }
     }
 }

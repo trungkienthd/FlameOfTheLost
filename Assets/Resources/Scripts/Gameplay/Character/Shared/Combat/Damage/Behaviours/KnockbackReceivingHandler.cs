@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class KnockbackReceivingHandler : CharacterCombatSubBehaviourBase, IStatusEffectFlagConsumer,
+    public class KnockbackReceivingHandler : CharacterCombatReceivingHandlerBase,
         IStatusEffectStatModifierMultiplierConsumer,
         IStatusEffectStatModifierAdditiveConsumer
     {
@@ -47,18 +47,27 @@ namespace FlameOfTheLost
         {
             get => _knockbackTakenAdditiveFlat;
             private set => _knockbackTakenAdditiveFlat = value;
-        }        
+        }
+
+        //  3. Receiving Rules (Overriden)
+        protected override StatusEffectFlagTarget IgnoreReceivingFlagTarget => StatusEffectFlagTarget.IgnoreKnockbackReceived;
+
+        protected override bool IgnoreReceiving
+        {
+            get => this.IgnoreKnockbackReceived;
+            set => this.IgnoreKnockbackReceived = value;
+        }
+
+        protected override bool CanReceiveDuringRebirth => false;
 
         // --- Public APIs ---
-        //  1. Apply knockback
+        //  1. Apply Knockback
         public void ApplyKnockback(Vector2 direction, float force)
         {
-            if (!this.IsBound || this.Rigidbody2D == null || this.IgnoreKnockbackReceived) return;
+            if (!this.CanReceive()) return;
+            if (this.Rigidbody2D == null) return;
 
-            // Prevent new knockback during temporary incapacitation.
-            if (this.CharacterRootController != null && this.CharacterRootController.ResourcesController?.HP != null && this.CharacterRootController.IsRebirthing) return;
-
-            // Calculate effective force with status effect modifiers.
+            // Calculate effective force with Status Effect modifiers.
             float effectiveForce = Mathf.Max(0f, force * this.KnockbackTakenMultiplier + this.KnockbackTakenAdditiveFlat);
 
             // Avoid cancelling existing velocity for an ineffective impulse.
@@ -72,15 +81,7 @@ namespace FlameOfTheLost
             this.Rigidbody2D.AddForce(knockbackForce, ForceMode2D.Impulse);
         }
 
-        public void SetStatusEffectFlag(StatusEffectFlagTarget target, bool value)
-        {
-            if (target == StatusEffectFlagTarget.IgnoreKnockbackReceived)
-            {
-                this.IgnoreKnockbackReceived = value;
-            }
-        }
-
-        //  2. Status Effect Stat Modifier application
+        //  2. Status Effect Modifier consumption
         public void SetStatusEffectStatModifierMultiplier(StatusEffectStatModifierTarget target, float multiplier)
         {
             if (target == StatusEffectStatModifierTarget.KnockbackReceived)
@@ -102,6 +103,16 @@ namespace FlameOfTheLost
             base.CacheInternalReferences();
 
             if (this.Rigidbody2D == null) this.Rigidbody2D = this.GetComponentInParent<Rigidbody2D>();
+        }
+
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (this.Rigidbody2D == null)
+            {
+                Debug.LogError($"[{this.CharacterName}.{nameof(KnockbackReceivingHandler)}] Missing {nameof(UnityEngine.Rigidbody2D)} reference.", this);
+            }
         }
     }
 }

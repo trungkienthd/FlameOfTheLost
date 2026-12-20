@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
+    [RequireComponent(typeof(DamageReceivingHandler), typeof(KnockbackReceivingHandler))]
     public sealed class CharacterCombatHitReceivingHandler : CharacterCombatSubBehaviourBase
     {
         // --- References ---
@@ -74,9 +75,12 @@ namespace FlameOfTheLost
         // --- Helpers ---
         private bool IsInvulnerable()
         {
-            var source = _hitInvulnerabilityProviderSource != null 
-                ? _hitInvulnerabilityProviderSource 
-                : this.CombatController.DamageReceivingHandler?.LegacyHitInvulnerabilityProviderSource;
+            var source = _hitInvulnerabilityProviderSource;
+
+            if (source is null)
+            {
+                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatHitReceivingHandler)}] {(nameof(ICharacterHitInvulnerabilityProvider))} is missing.", this);
+            }
 
             if (source is ICharacterHitInvulnerabilityProvider provider) return provider.IsHitInvulnerable;
 

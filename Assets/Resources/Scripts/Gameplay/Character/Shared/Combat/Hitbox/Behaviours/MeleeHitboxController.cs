@@ -14,13 +14,6 @@ namespace FlameOfTheLost
             set => _polygonCollider2D = value;
         }
 
-        private IDamager _damager;
-        public IDamager Damager
-        {
-            get => _damager;
-            private set => _damager = value;
-        }
-
         // --- Runtime States ---
         //  1. Default hitbox shape
         [Header("Shapes")]
@@ -133,8 +126,6 @@ namespace FlameOfTheLost
             base.CacheInternalReferences();
 
             if (this.PolygonCollider2D == null) this.PolygonCollider2D = this.GetComponent<PolygonCollider2D>();
-
-            if (this.Damager == null) this.Damager = this.GetComponent<IDamager>();
         }
         protected override void ValidateInternalReferences()
         {
@@ -142,12 +133,7 @@ namespace FlameOfTheLost
 
             if (this.PolygonCollider2D == null)
             {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(MeleeHitboxController)}] {nameof(PolygonCollider2D)} reference is missing.", this);
-            }
-
-            if (this.Damager == null)
-            {
-                Debug.LogError($"[{this.gameObject.name}.{nameof(MeleeHitboxController)}] Missing {nameof(IDamager)} on the same GameObject.", this);
+                Debug.LogError($"[{this.gameObject.name}.{nameof(MeleeHitboxController)}] {nameof(UnityEngine.PolygonCollider2D)} reference is missing.", this);
             }
         }
         protected override void InitializeInternalState()
