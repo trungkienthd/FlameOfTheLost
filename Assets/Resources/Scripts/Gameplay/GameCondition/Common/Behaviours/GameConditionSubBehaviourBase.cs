@@ -4,5 +4,10 @@ namespace FlameOfTheLost
     {
         // --- References ---
         protected GameConditionController GameConditionController => this.BrainBehaviour;
+
+        // --- Data / Configs ---
+        protected GameConditionSystemConfig Config => this.GameConditionController != null
+            ? this.GameConditionController.Config
+            : null;
     }
 }

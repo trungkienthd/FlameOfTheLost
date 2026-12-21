@@ -56,6 +56,11 @@ namespace FlameOfTheLost
             }
 
             GameSaveData saveData = this.CaptureSaveData(previousSaveData);
+            if (saveData == null || saveData.GameCondition == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Cannot save because Game Condition data could not be captured.", this);
+                return false;
+            }
 
             bool success = this.Repository.Save(saveData);
             if (!success) return false;
@@ -223,9 +228,19 @@ namespace FlameOfTheLost
             string currentSceneName = SceneManager.GetActiveScene().name;
 
             // a. Restore Game Conditions
-            this.GameConditions.UnbindGameplayReferences();     // Suspend gameplay observations while saved data is being restored.
+            this.GameConditions.UnbindGameplayReferences();
 
-            this.GameConditions.RestoreSaveData(saveData.GameCondition);
+            bool isSceneArrival = transitionRequest != null || mapTransitionRequest != null;
+            if (isSceneArrival)
+            {
+                // Restore Persistent conditions while resetting only Global and destination-scene Transient conditions.
+                this.GameConditions.RestoreSaveDataForSceneArrival(saveData.GameCondition, currentSceneName);
+            }
+            else
+            {
+                // Ordinary Save Reload resets all Transient conditions.
+                this.GameConditions.RestoreSaveData(saveData.GameCondition);
+            }
 
             // b. Restore current scene's spawn record
             PlayerSpawnSaveData spawnData = this.FindSceneSpawn(saveData, currentSceneName);
@@ -431,7 +446,11 @@ namespace FlameOfTheLost
         private bool CanSave()
         {
             if (this.Repository == null) return false;
-            if (this.GameConditions == null) return false;
+            if (this.GameConditions == null || !this.GameConditions.HasValidConfiguration)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] The Game Condition configuration is missing or invalid.", this);
+                return false;
+            }
             if (this.PlayerSpawnerController == null) return false;
             if (this.Player == null) return false;
 
@@ -461,7 +480,11 @@ namespace FlameOfTheLost
         }
         private bool CanRestore()
         {
-            if (this.GameConditions == null) return false;
+            if (this.GameConditions == null || !this.GameConditions.HasValidConfiguration)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] The Game Condition configuration is missing or invalid.", this);
+                return false;
+            }
             if (this.PlayerSpawnerController == null) return false;
             if (this.WorldRefreshController == null) return false;
             if (this.Player == null) return false;
@@ -486,6 +509,12 @@ namespace FlameOfTheLost
             // Wait until the scene's initial Start callbacks have completed.
             yield return null;
 
+            if (this.GameConditions == null || !this.GameConditions.HasValidConfiguration)
+            {
+                this.HandleGameplaySessionInitializationFailure("The Game Condition configuration is missing or invalid.");
+                yield break;
+            }
+
             if (!isWorldMapTransition && !isSceneTransitionPoint && journeyType == MainMenuJourneyType.None)
             {
                 if (this.GameConditions == null)
@@ -497,7 +526,7 @@ namespace FlameOfTheLost
                 // Direct scene entry does not restore Save Data. Preserve Persistent conditions and reset Transient conditions.
                 this.GameConditions.UnbindGameplayReferences();
 
-                this.GameConditions.ResetTransientConditions();
+                this.GameConditions.ResetTransientConditionsForScene(SceneManager.GetActiveScene().name);
 
                 if (!this.GameConditions.BindGameplayReferences())
                 {

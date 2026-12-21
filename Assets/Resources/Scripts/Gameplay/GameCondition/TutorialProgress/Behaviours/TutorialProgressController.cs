@@ -16,6 +16,11 @@ namespace FlameOfTheLost
             GameConditionKey.FirstEnemyDefeated,
         };
 
+        // --- Data / Configs ---
+        internal int FirstEnemyDefaultSpawnPointId => this.Config != null
+            ? this.Config.FirstEnemyDefaultSpawnPointId
+            : -1;
+
         // --- References ---
         //  1. Characters
         [Header("References (Characters)")]
@@ -58,12 +63,10 @@ namespace FlameOfTheLost
                 return false;
             }
 
-            // First-enemy monitoring is specific to the tutorial map.
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "GreenvaleBorderPath")
+            if (this.Config != null && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == this.Config.TutorialSceneName)
             {
                 if (this.FirstEnemyHandler != null)
                 {
-                    // A missing tutorial enemy should not block the entire gameplay session.
                     if (!this.FirstEnemyHandler.BindGameplayReferences())
                     {
                         Debug.LogWarning($"[{this.gameObject.name}.{nameof(TutorialProgressController)}] First-enemy tutorial monitoring could not be initialized.", this);

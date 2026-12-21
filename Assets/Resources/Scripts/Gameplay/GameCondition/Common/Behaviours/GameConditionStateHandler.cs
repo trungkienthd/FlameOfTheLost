@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,8 +9,15 @@ namespace FlameOfTheLost
         // --- Runtime ---
         //  1. Initial State Lookup
         private readonly Dictionary<GameConditionKey, GameConditionInitialStateEntry> _initialStateLookup = new();
-
         private Dictionary<GameConditionKey, GameConditionInitialStateEntry> InitialStateLookup => _initialStateLookup;
+
+        //  2. Scene Name Lookup
+        private readonly Dictionary<GameConditionKey, string> _sceneNameLookup = new();
+        private Dictionary<GameConditionKey, string> SceneNameLookup => _sceneNameLookup;
+
+        //  3. Configuration State
+        private bool _hasValidConfiguration;
+        public bool HasValidConfiguration => _hasValidConfiguration;
 
         // --- Public APIs ---
         //  1. State Queries
@@ -46,6 +54,27 @@ namespace FlameOfTheLost
 
             // Conditions without explicit configurations remain Persistent for backward compatibility.
             return GameConditionPersistenceType.Persistent;
+        }
+
+        public string GetConditionSceneName(GameConditionKey conditionKey)
+        {
+            if (!this.EnsureBound()) return string.Empty;
+
+            if (this.SceneNameLookup.TryGetValue(conditionKey, out string sceneName))
+            {
+                return sceneName;
+            }
+
+            // An empty scene name represents global scope.
+            return string.Empty;
+        }
+
+        public bool IsGlobalCondition(GameConditionKey conditionKey)
+        {
+            if (!this.EnsureBound()) return false;
+            if (conditionKey == GameConditionKey.None) return false;
+
+            return string.IsNullOrEmpty(this.GetConditionSceneName(conditionKey));
         }
 
         //  2. State Updates
@@ -141,6 +170,7 @@ namespace FlameOfTheLost
         public void ResetConditions()
         {
             if (!this.EnsureBound()) return;
+            if (!this.HasValidConfiguration) return;
 
             List<GameConditionKey> previousConditionKeys = new(this.GameConditionController.ConditionStates.Keys);
 
@@ -155,26 +185,34 @@ namespace FlameOfTheLost
         public void ResetConditions(IReadOnlyList<GameConditionKey> conditionKeys)
         {
             if (!this.EnsureBound()) return;
+            if (!this.HasValidConfiguration) return;
             if (conditionKeys == null || conditionKeys.Count == 0) return;
 
             this.ResetSelectedConditionStates(conditionKeys);
         }
 
-        //      3.3. Transient Condition Reset
+        //      3.3. All Transient Conditions Reset
         public void ResetTransientConditions()
         {
             if (!this.EnsureBound()) return;
+            if (!this.HasValidConfiguration) return;
 
-            List<GameConditionKey> transientConditionKeys = new();
+            this.ResetTransientConditionStates();
+        }
 
-            foreach (KeyValuePair<GameConditionKey, GameConditionInitialStateEntry> pair in this.InitialStateLookup)
+        //      3.4. Scene-Specific Transient Conditions Reset
+        public void ResetTransientConditionsForScene(string sceneName)
+        {
+            if (!this.EnsureBound()) return;
+            if (!this.HasValidConfiguration) return;
+
+            if (string.IsNullOrWhiteSpace(sceneName))
             {
-                if (pair.Value.PersistenceType != GameConditionPersistenceType.Transient) continue;
-
-                transientConditionKeys.Add(pair.Key);
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Cannot reset scene-specific conditions using an empty scene name.", this);
+                return;
             }
 
-            this.ResetSelectedConditionStates(transientConditionKeys);
+            this.ResetTransientConditionStates(sceneName);
         }
 
         // --- Internal APIs ---
@@ -183,28 +221,57 @@ namespace FlameOfTheLost
         {
             if (!this.EnsureBound()) return;
 
+            this.RebuildInitialStateLookup();
+
+            if (!this.HasValidConfiguration) return;
+
             this.RebuildDefaultConditionStates();
 
             this.RefreshRuntimeDebugEntries();
         }
 
         //  2. Save Restoration Support
-        internal void RestoreConditionStates(
-            IReadOnlyDictionary<GameConditionKey, bool> savedStates)
+        internal void RestoreConditionStates(IReadOnlyDictionary<GameConditionKey, bool> savedStates, string destinationSceneName = null)
         {
             if (!this.EnsureBound()) return;
+            if (!this.HasValidConfiguration) return;
 
             // a. Capture previously registered condition keys.
             List<GameConditionKey> previousConditionKeys = new(this.GameConditionController.ConditionStates.Keys);
 
-            // b. Initialize all conditions to their default values.
+            // b. Preserve transient states belonging to other scenes when restoring data for a scene transition.
+            Dictionary<GameConditionKey, bool> preservedTransientStates = new();
+
+            if (!string.IsNullOrEmpty(destinationSceneName))
+            {
+                foreach (KeyValuePair<GameConditionKey, bool> pair in this.GameConditionController.ConditionStates)
+                {
+                    GameConditionKey conditionKey = pair.Key;
+
+                    if (conditionKey == GameConditionKey.None) continue;
+
+                    if (this.GetConditionPersistenceType(conditionKey) != GameConditionPersistenceType.Transient) continue;
+
+                    if (this.ShouldResetTransientCondition(conditionKey, destinationSceneName)) continue;
+
+                    preservedTransientStates[conditionKey] = pair.Value;
+                }
+            }
+
+            // c. Initialize all conditions to their default values.
             this.RebuildDefaultConditionStates();
 
-            // c. Overlay Persistent saved values only.
+            GameConditionStateMap states = this.GameConditionController.MutableConditionStates;
+
+            // d. Restore transient states belonging to other scenes.
+            foreach (KeyValuePair<GameConditionKey, bool> pair in preservedTransientStates)
+            {
+                states[pair.Key] = pair.Value;
+            }
+
+            // e. Restore saved Persistent conditions only.
             if (savedStates != null)
             {
-                GameConditionStateMap states = this.GameConditionController.MutableConditionStates;
-
                 foreach (KeyValuePair<GameConditionKey, bool> pair in savedStates)
                 {
                     if (pair.Key == GameConditionKey.None) continue;
@@ -215,10 +282,10 @@ namespace FlameOfTheLost
                 }
             }
 
-            // d. Synchronize the Inspector representation.
+            // f. Synchronize the Inspector representation.
             this.RefreshRuntimeDebugEntries();
 
-            // e. Publish the final restored condition states.
+            // g. Publish the final restored condition states.
             this.PublishAllConditionStates(previousConditionKeys);
         }
 
@@ -227,31 +294,128 @@ namespace FlameOfTheLost
         private void RebuildInitialStateLookup()
         {
             this.InitialStateLookup.Clear();
+            this.SceneNameLookup.Clear();
 
-            IReadOnlyList<GameConditionInitialStateEntry> initialStates = this.GameConditionController.InitialStateEntries;
+            _hasValidConfiguration = false;
 
-            if (initialStates == null) return;
+            if (this.Config == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] {nameof(GameConditionSystemConfig)} is missing.", this);
+                return;
+            }
+
+            bool isValid = true;
+
+            // a. Register global condition definitions.
+            if (!this.RegisterInitialStateEntries(this.Config.InitialStateEntries, string.Empty))
+            {
+                isValid = false;
+            }
+
+            // b. Register scene-specific condition definitions.
+            IReadOnlyList<GameConditionSceneEntry> sceneConfigs = this.Config.SceneConfigs;
+
+            HashSet<string> registeredSceneNames = new(StringComparer.Ordinal);
+
+            if (sceneConfigs != null)
+            {
+                for (int i = 0; i < sceneConfigs.Count; i++)
+                {
+                    GameConditionSceneEntry sceneConfig = sceneConfigs[i];
+
+                    if (sceneConfig == null) continue;
+
+                    string sceneName = sceneConfig.SceneName;
+
+                    if (string.IsNullOrWhiteSpace(sceneName))
+                    {
+                        Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Scene configuration at index {i} has no valid scene name.", this);
+
+                        isValid = false;
+
+                        continue;
+                    }
+
+                    if (!registeredSceneNames.Add(sceneName))
+                    {
+                        Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Duplicate scene configuration: '{sceneName}'.", this);
+
+                        isValid = false;
+
+                        continue;
+                    }
+
+                    if (!this.RegisterInitialStateEntries(sceneConfig.InitialStateEntries, sceneName))
+                    {
+                        isValid = false;
+                    }
+                }
+            }
+
+            _hasValidConfiguration = isValid;
+        }
+
+        private bool RegisterInitialStateEntries(IReadOnlyList<GameConditionInitialStateEntry> initialStates, string sceneName)
+        {
+            if (initialStates == null) return true;
+
+            bool isValid = true;
+
+            string scopeName = string.IsNullOrEmpty(sceneName)
+                ? "Global"
+                : sceneName;
 
             for (int i = 0; i < initialStates.Count; i++)
             {
                 GameConditionInitialStateEntry entry = initialStates[i];
 
                 if (entry == null) continue;
-                if (entry.ConditionKey == GameConditionKey.None) continue;
 
-                if (this.InitialStateLookup.ContainsKey(entry.ConditionKey))
+                GameConditionKey conditionKey = entry.ConditionKey;
+
+                if (conditionKey == GameConditionKey.None || !Enum.IsDefined(typeof(GameConditionKey), conditionKey))
                 {
-                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Duplicate initial condition configuration: {entry.ConditionKey}. The last entry will be used.", this);
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Invalid condition key in scope '{scopeName}' at index {i}.", this);
+
+                    isValid = false;
+
+                    continue;
                 }
 
-                this.InitialStateLookup[entry.ConditionKey] = entry;
+                if (entry.PersistenceType != GameConditionPersistenceType.Persistent && entry.PersistenceType != GameConditionPersistenceType.Transient)
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Invalid persistence type for condition '{conditionKey}'.", this);
+
+                    isValid = false;
+
+                    continue;
+                }
+
+                // Each condition key must have exactly one configuration.
+                if (this.InitialStateLookup.ContainsKey(conditionKey))
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionStateHandler)}] Duplicate condition configuration: '{conditionKey}' in scope '{scopeName}'.", this);
+
+                    isValid = false;
+
+                    continue;
+                }
+
+                // Register initial state and persistence configuration.
+                this.InitialStateLookup.Add(conditionKey, entry);
+
+                // Only scene-specific conditions require a scene lookup entry.
+                if (!string.IsNullOrEmpty(sceneName))
+                {
+                    this.SceneNameLookup.Add(conditionKey, sceneName);
+                }
             }
+
+            return isValid;
         }
 
         private void RebuildDefaultConditionStates()
         {
-            this.RebuildInitialStateLookup();
-
             GameConditionStateMap states = this.GameConditionController.MutableConditionStates;
 
             states.Clear();
@@ -303,7 +467,38 @@ namespace FlameOfTheLost
             this.PublishConditionStates(changedKeys);
         }
 
-        //  3. Inspector / Debug State
+        //  3. Transient Condition Reset
+        private void ResetTransientConditionStates(string sceneName = null)
+        {
+            List<GameConditionKey> transientConditionKeys = new();
+
+            foreach (KeyValuePair<GameConditionKey, GameConditionInitialStateEntry> pair in this.InitialStateLookup)
+            {
+                if (!this.ShouldResetTransientCondition(pair.Key, sceneName)) continue;
+
+                transientConditionKeys.Add(pair.Key);
+            }
+
+            this.ResetSelectedConditionStates(transientConditionKeys);
+        }
+
+        private bool ShouldResetTransientCondition(GameConditionKey conditionKey, string sceneName)
+        {
+            if (this.GetConditionPersistenceType(conditionKey) != GameConditionPersistenceType.Transient) return false;
+
+            // No specified scene means all transient conditions.
+            if (sceneName == null) return true;
+
+            string conditionSceneName = this.GetConditionSceneName(conditionKey);
+
+            // Global transient conditions are affected by every scene refresh.
+            if (string.IsNullOrEmpty(conditionSceneName)) return true;
+
+            // Scene-specific transient conditions are affected only when their associated scene is refreshed.
+            return string.Equals(conditionSceneName, sceneName, StringComparison.Ordinal);
+        }
+
+        //  4. Inspector / Debug State
         private void RefreshRuntimeDebugEntries()
         {
             if (!this.EnsureBound()) return;
@@ -324,7 +519,7 @@ namespace FlameOfTheLost
             }
         }
 
-        //  4. State Publishing
+        //  5. State Publishing
         private void PublishAllConditionStates(IReadOnlyList<GameConditionKey> previousConditionKeys = null)
         {
             if (!this.EnsureBound()) return;

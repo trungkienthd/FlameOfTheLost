@@ -51,5 +51,5 @@ MonoBehaviour:
       _paths: []
   _conditionCombinationType: 0
   _conditionEntries:
-  - _conditionKey: 100
+  - _conditionKey: 101
     _requiredValue: 1

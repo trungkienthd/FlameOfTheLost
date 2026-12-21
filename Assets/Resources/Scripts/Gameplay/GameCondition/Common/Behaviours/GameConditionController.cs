@@ -32,9 +32,15 @@ namespace FlameOfTheLost
         private QuestProgressController QuestProgressController         => _questProgressController;
 
         // --- Data / Configs ---
-        [Header("Configs - Initial Condition States")]
-        [SerializeField] private List<GameConditionInitialStateEntry> _initialStateEntries = new();
-        internal IReadOnlyList<GameConditionInitialStateEntry> InitialStateEntries => _initialStateEntries;
+        [Header("Data / Configs")]
+        [SerializeField] private GameConditionSystemConfig _config;
+        public GameConditionSystemConfig Config => _config;
+
+        internal IReadOnlyList<GameConditionInitialStateEntry> InitialStateEntries => this.Config != null
+            ? this.Config.InitialStateEntries
+            : Array.Empty<GameConditionInitialStateEntry>();
+
+        public bool HasValidConfiguration => this.Config != null && this.StateHandler != null && this.StateHandler.HasValidConfiguration;
 
         // --- Runtime ---
         //  1. Authoritative Runtime State
@@ -77,6 +83,12 @@ namespace FlameOfTheLost
         public bool BindGameplayReferences()
         {
             if (_gameplayReferencesBound) return true;
+
+            if (!this.HasValidConfiguration)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] Cannot bind gameplay references because the Game Condition configuration is invalid.", this);
+                return false;
+            }
 
             if (this.TutorialProgressController == null)
             {
@@ -145,6 +157,18 @@ namespace FlameOfTheLost
 
             return this.StateHandler.GetConditionPersistenceType(conditionKey);
         }
+        public string GetConditionSceneName(GameConditionKey conditionKey)
+        {
+            if (this.StateHandler == null) return string.Empty;
+
+            return this.StateHandler.GetConditionSceneName(conditionKey);
+        }
+        public bool IsGlobalCondition(GameConditionKey conditionKey)
+        {
+            if (this.StateHandler == null) return false;
+
+            return this.StateHandler.IsGlobalCondition(conditionKey);
+        }
 
         //  3. State Updates
         //      3.1. Individual State Updates
@@ -194,6 +218,12 @@ namespace FlameOfTheLost
             this.StateHandler?.ResetTransientConditions();
         }
 
+        //      4.4. Scene-Specific Transient Condition Reset
+        public void ResetTransientConditionsForScene(string sceneName)
+        {
+            this.StateHandler?.ResetTransientConditionsForScene(sceneName);
+        }
+
         //  5. ISaveDataHandler implementation
         public GameConditionSaveData CaptureSaveData()
         {
@@ -208,6 +238,10 @@ namespace FlameOfTheLost
         public void RestoreSaveData(GameConditionSaveData saveData)
         {
             this.SaveHandler?.RestoreSaveData(saveData);
+        }
+        public void RestoreSaveDataForSceneArrival(GameConditionSaveData saveData, string destinationSceneName)
+        {
+            this.SaveHandler?.RestoreSaveDataForSceneArrival(saveData, destinationSceneName);
         }
 
         // --- Internal APIs ---
@@ -224,9 +258,9 @@ namespace FlameOfTheLost
         }
 
         //  3. Save Restoration Support
-        internal void RestoreConditionStates(IReadOnlyDictionary<GameConditionKey, bool> savedStates)
+        internal void RestoreConditionStates(IReadOnlyDictionary<GameConditionKey, bool> savedStates, string destinationSceneName = null)
         {
-            this.StateHandler?.RestoreConditionStates(savedStates);
+            this.StateHandler?.RestoreConditionStates(savedStates, destinationSceneName);
         }
 
         // --- Helpers ---
@@ -255,13 +289,15 @@ namespace FlameOfTheLost
         {
             base.ValidateInternalReferences();
 
-            if (this.StateHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.StateHandler)} reference is not assigned.", this);
-            if (this.SaveHandler    == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.SaveHandler)} reference is not assigned.", this);
-            if (this.SceneHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.SceneHandler)} reference is not assigned.", this);
+            if (this.StateHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(GameConditionStateHandler)}    reference is not assigned.", this);
+            if (this.SaveHandler    == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(GameConditionSaveHandler)}     reference is not assigned.", this);
+            if (this.SceneHandler   == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(GameConditionSceneHandler)}    reference is not assigned.", this);
 
-            if (this.TutorialProgressController     == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.TutorialProgressController)} reference is not assigned.", this);
+            if (this.TutorialProgressController     == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.TutorialProgressController)}  reference is not assigned.", this);
             if (this.MilestoneProgressController    == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.MilestoneProgressController)} reference is not assigned.", this);
-            if (this.QuestProgressController        == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.QuestProgressController)} reference is not assigned.", this);
+            if (this.QuestProgressController        == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(this.QuestProgressController)}     reference is not assigned.", this);
+
+            if (this.Config == null) Debug.LogError($"[{this.gameObject.name}.{nameof(GameConditionController)}] {nameof(GameConditionSystemConfig)} reference is not assigned.", this);
         }
         protected override void BindInternalReferences()
         {

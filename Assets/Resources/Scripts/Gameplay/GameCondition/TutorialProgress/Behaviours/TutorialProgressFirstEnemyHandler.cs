@@ -4,10 +4,10 @@ namespace FlameOfTheLost
 {
     public sealed class TutorialProgressFirstEnemyHandler : TutorialProgressSubBehaviourBase
     {
-        // --- Configs ---
-        [Header("Configs - First Enemy")]
-        [SerializeField, Min(1)] private int _firstEnemyDefaultSpawnPointId = 22001;
-        private int FirstEnemyDefaultSpawnPointId => _firstEnemyDefaultSpawnPointId;
+        // --- Data / Configs ---
+        private int FirstEnemyDefaultSpawnPointId => this.TutorialProgressController != null
+            ? this.TutorialProgressController.FirstEnemyDefaultSpawnPointId
+            : -1;
 
         // --- Runtime ---
         //  1. First Enemy

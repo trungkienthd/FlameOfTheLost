@@ -1,5 +1,6 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace FlameOfTheLost
 {
@@ -96,7 +97,9 @@ namespace FlameOfTheLost
                 // Reset before any refreshed world content evaluates Game Condition states.
                 if (shouldRebindGameplayReferences)
                 {
-                    gameConditions.ResetTransientConditions();
+                    string currentSceneName = SceneManager.GetActiveScene().name;
+
+                    gameConditions.ResetTransientConditionsForScene(currentSceneName);
                 }
 
                 this.DispatchWorldRefresh(context);
