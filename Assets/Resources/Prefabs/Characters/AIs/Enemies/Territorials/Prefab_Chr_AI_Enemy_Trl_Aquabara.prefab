@@ -160,7 +160,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAttackController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 6159b19bff3602543ab87c4564e4afa2, type: 2}
   _attackExecutionHandler: {fileID: 4325566229452228339}
   _combatResourcesHandler: {fileID: 6595876913947308818}
@@ -364,7 +363,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardVFXHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _animator: {fileID: 3827105656323725561}
   _gainColor: {r: 1, g: 0.95, b: 0.75, a: 1}
 --- !u!1 &1062086117060977983
@@ -572,7 +570,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.StatusEffectController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: a961758c56b467042943293a73447823, type: 2}
   _applicationHandler: {fileID: 7720223096360016838}
   _lifetimeHandler: {fileID: 6060018331782509054}
@@ -1078,7 +1075,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyInputHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _isDeathDisabled: 0
   _isHitSequenceInputBlocked: 0
 --- !u!50 &2414209636888704389
@@ -1158,7 +1154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: f9cdbf1c8b9c309498a5be3644112c80, type: 2}
   _isDeathDisabled: 0
   _cannotMove: 0
@@ -1178,7 +1173,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDodgeController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: c8c205336bbc80c4c820e4c00b8c8748, type: 2}
   _dodgeState: 0
   _currentDodgeDirection: {x: 0, y: 0}
@@ -1200,7 +1194,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTerrainContactHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _statusEffectController: {fileID: 1393597328117042318}
   _statusEffectApplicationHandler: {fileID: 7866186373435243057}
   _terrainStatusEffectRefreshInterval: 0.15
@@ -1764,7 +1757,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 7d97a1d750fd68748a7aaeb290790542, type: 2}
   _spriteRenderer: {fileID: 7600048867351805657}
   _animator: {fileID: 4076434700467451151}
@@ -1820,7 +1812,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.ToxicschroomLocomotionVisualModeProvider
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _roamingMode: 0
   _alertMode: 2
   _readyToAttackMode: 2
@@ -2144,7 +2135,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyRespawnHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
 --- !u!1 &4411541785981091845
 GameObject:
   m_ObjectHideFlags: 0
@@ -2440,7 +2430,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToxicschroomBrainController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _isDeathDisabled: 0
   _roamingConfig: {fileID: 11400000, guid: 494268d088d2f2d4793cff779c3aa119, type: 2}
   _attackConfig: {fileID: 11400000, guid: 2c24631a6a201534998e51c08bdc8e01, type: 2}
@@ -2912,7 +2901,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 950e8014d3cc28c4280e007e1bd86e3a, type: 2}
   _runtimeAttributeEntries: []
   _derivedStatValueMap:
@@ -2931,7 +2919,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionUpgradeHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _isDeathDisabled: 0
 --- !u!1 &6701913541024063028
 GameObject:
@@ -3048,7 +3035,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAITargetDetectionHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 1a88530d73bd0784fa990ddd53a6c3fd, type: 2}
   _compositionHandler: {fileID: 3001114245026961623}
   _queryHandler: {fileID: 208283325590860066}
@@ -3148,7 +3134,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterResourcesController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _hpController: {fileID: 747362109198033390}
   _fpController: {fileID: 4316563585464491958}
   _staminaController: {fileID: 8661116972999681238}
@@ -3330,7 +3315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAimingHandler
   _enableDebugLogs: 0
-  _aimingProviderBehaviour: {fileID: 8409896017933289271}
+  _aimingProviderBehaviour: {fileID: 1981644743018747951}
 --- !u!114 &1981644743018747951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3344,7 +3329,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.TargetCombatAimingProvider
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
 --- !u!1 &8455110112541317234
 GameObject:
   m_ObjectHideFlags: 0
@@ -3390,7 +3374,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRebirthController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 5c4b8037f42b14f4f82a20fd1a6c08f2, type: 2}
   _isRebirthEnabled: 0
   _rebirthCount: 0
@@ -3441,7 +3424,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDeathHandler
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _playerSpawnerController: {fileID: 0}
   _gameSaveController: {fileID: 0}
 --- !u!1 &8771510065011775348
@@ -3491,7 +3473,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardWalletController
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _currentAmount: 0
 --- !u!114 &3836884899214401589
 MonoBehaviour:
@@ -3506,7 +3487,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardDropProvider
   _enableDebugLogs: 0
-  _characterRootController: {fileID: 2842159701441206635}
   _config: {fileID: 11400000, guid: 7d3b181ae1249cf45bb83711eaf62c69, type: 2}
   _defaultDropOrigin: {fileID: 3072719509200343263}
   _dropAnchors:

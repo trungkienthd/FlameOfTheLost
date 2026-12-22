@@ -1485,7 +1485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAimingHandler
   _enableDebugLogs: 0
-  _aimingProviderBehaviour: {fileID: 7605741533168208685}
+  _aimingProviderBehaviour: {fileID: 7831681135368760181}
 --- !u!114 &7831681135368760181
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -18,7 +18,18 @@ namespace FlameOfTheLost
         // --- FOTLMonoBehaviour Overrides ---
         protected override bool InitializeBehaviour()
         {
-            return base.InitializeBehaviour() && this.EnsureBound();
+            if (!base.InitializeBehaviour()) return false;
+
+            if (!this.IsBound)
+            {
+                CharacterRootController characterRootController = this.GetComponentInParent<CharacterRootController>(true);
+                if (characterRootController != null)
+                {
+                    this.Bind(characterRootController);
+                }
+            }
+
+            return this.EnsureBound();
         }
     }
 }

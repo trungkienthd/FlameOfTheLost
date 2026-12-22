@@ -28,3 +28,4 @@ MonoBehaviour:
   _destinationSceneName: ForgottenSanctum
   _destinationArrivalKey: FromWhisperingGroveShrine
   _interactionPromptText: Enter the Forgotten Sanctum
+  _associatedPlayerSpawnPointProfile: {fileID: 11400000, guid: a54ebdbaaf1b8314587a40749c4fa07e, type: 2}
