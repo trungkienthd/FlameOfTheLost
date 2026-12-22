@@ -9,9 +9,9 @@ namespace FlameOfTheLost
         // --- Data / Configs ---
         //  1. Inventory
         [Header("Inventory")]
-        [SerializeField] private List<InventoryItemEntry> _initialItems = new();
+        [SerializeField] private List<ItemContainerItemEntry> _initialItemEntries = new();
         [SerializeField, Min(1)] private int _maximumEntryCount = 20;
-        public IReadOnlyList<InventoryItemEntry> InitialItems => _initialItems;
+        public IReadOnlyList<ItemContainerItemEntry> InitialItems => _initialItemEntries;
         public int MaximumEntryCount => Mathf.Max(1, _maximumEntryCount);
     }
 }

@@ -26,6 +26,7 @@ namespace FlameOfTheLost
         private PlayerSpawnerController PlayerSpawnerController => _playerSpawnerController;
         private PlayerRootController Player => _player;
         private WorldRefreshController WorldRefreshController => _worldRefreshController;
+        private ItemContainerCollectionController ItemContainerCollections => ItemContainerCollectionController.Instance;
 
         // --- Runtime ---
         private GameSaveFileRepository _repository;
@@ -44,11 +45,12 @@ namespace FlameOfTheLost
 
             // Load previous data to preserve records from other scenes.
             GameSaveData previousSaveData = null;
+
             if (this.Repository.HasSave())
             {
                 if (!this.Repository.TryLoad(out previousSaveData))
                 {
-                    Debug.LogError($"[{nameof(GameSaveController)}] An existing save file could not be loaded. Saving was aborted to prevent data loss.", this);
+                    Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] An existing save file could not be loaded. Saving was aborted to prevent data loss.", this);
                     return false;
                 }
 
@@ -61,10 +63,15 @@ namespace FlameOfTheLost
                 Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Cannot save because Game Condition data could not be captured.", this);
                 return false;
             }
+            if (saveData.ItemContainerCollections?.Records == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] Cannot save because ItemContainer collection data could not be captured.", this);
+                return false;
+            }
 
             bool success = this.Repository.Save(saveData);
             if (!success) return false;
-            
+
             this.GameSaved?.Invoke();
 
             return true;
@@ -139,14 +146,18 @@ namespace FlameOfTheLost
                 // a. Game Conditions
                 GameCondition = this.GameConditions.CaptureSaveData(),
 
-                // b. Player Spawn
-                PlayerSpawn =
-                    this.PlayerSpawnerController.CaptureSaveData(),
+                // b. Item Container Collections
+                ItemContainerCollections = this.ItemContainerCollections.CaptureSaveData(),
 
-                // c. Preserve other scenes' spawn records
-                ScenePlayerSpawns = previousSaveData?.ScenePlayerSpawns != null ? new List<PlayerSceneSpawnSaveEntry>(previousSaveData.ScenePlayerSpawns) : new List<PlayerSceneSpawnSaveEntry>(),
+                // c. Player Spawn
+                PlayerSpawn = this.PlayerSpawnerController.CaptureSaveData(),
 
-                // d. Player World Location
+                // d. Preserve other scenes' spawn records
+                ScenePlayerSpawns = previousSaveData?.ScenePlayerSpawns != null
+                    ? new List<PlayerSceneSpawnSaveEntry>(previousSaveData.ScenePlayerSpawns)
+                    : new List<PlayerSceneSpawnSaveEntry>(),
+
+                // e. Player World Location
                 WorldLocation = new PlayerWorldLocationSaveData
                 {
                     SceneName = currentSceneName,
@@ -154,7 +165,7 @@ namespace FlameOfTheLost
                 }
             };
 
-            // e. Persistent Player Systems
+            // f. Persistent Player Systems
             saveData.Player.Progression     = this.Player.ProgressionController?.CaptureSaveData();
             saveData.Player.Reward          = this.Player.RewardWalletController?.CaptureSaveData();
             saveData.Player.Inventory       = this.Player.InventoryController?.CaptureSaveData();
@@ -227,9 +238,13 @@ namespace FlameOfTheLost
 
             string currentSceneName = SceneManager.GetActiveScene().name;
 
-            // a. Restore Game Conditions
+            // a. Suspend Game Condition gameplay observations.
             this.GameConditions.UnbindGameplayReferences();
 
+            // b. Restore ItemContainer collection records.
+            this.ItemContainerCollections.RestoreSaveData(saveData.ItemContainerCollections);
+
+            // c. Restore Game Conditions.
             bool isSceneArrival = transitionRequest != null || mapTransitionRequest != null;
             if (isSceneArrival)
             {
@@ -242,7 +257,7 @@ namespace FlameOfTheLost
                 this.GameConditions.RestoreSaveData(saveData.GameCondition);
             }
 
-            // b. Restore current scene's spawn record
+            // d. Restore current scene's spawn record.
             PlayerSpawnSaveData spawnData = this.FindSceneSpawn(saveData, currentSceneName);
             if (spawnData == null)
             {
@@ -251,7 +266,7 @@ namespace FlameOfTheLost
 
             this.PlayerSpawnerController.RestoreSaveData(spawnData);
 
-            // c. Restore persistent Player systems
+            // e. Restore persistent Player systems
             PlayerSaveData playerData = saveData.Player ?? new PlayerSaveData();
 
             this.Player.ProgressionController.RestoreSaveData(playerData.Progression);
@@ -262,10 +277,10 @@ namespace FlameOfTheLost
 
             PlayerSpawnPlacementContext playerSpawnContext = default;
 
-            // d. Resolve Player placement
+            // f. Resolve Player placement
             if (mapTransitionRequest != null)
             {
-                // d.1. Scene Transition Point
+                // f.1. Scene Transition Point
                 MapTransitionPointController destinationPoint = GameSaveController.FindArrivalTransitionPoint(mapTransitionRequest.DestinationArrivalKey);
 
                 if (destinationPoint == null)
@@ -288,7 +303,7 @@ namespace FlameOfTheLost
             }
             else if(transitionRequest != null)
             {
-                // d.1. World Map Transition
+                // f.2. World Map Transition
                 WorldMapBoundaryTransitionHandler boundary = GameSaveController.FindArrivalBoundary(transitionRequest.DestinationBoundary);
                 if (boundary == null)
                 {
@@ -347,7 +362,7 @@ namespace FlameOfTheLost
                 }
             }
 
-            // e. Refresh world content after Player placement.
+            // g. Refresh world content after Player placement.
             if (mapTransitionRequest != null || transitionRequest != null)
             {
                 this.WorldRefreshController.RefreshForSceneArrival(playerSpawnContext);
@@ -357,7 +372,7 @@ namespace FlameOfTheLost
                 this.WorldRefreshController.RefreshForSaveReload(playerSpawnContext);
             }
 
-            // f. Rebind GameCondition gameplay dependencies.
+            // h. Rebind GameCondition gameplay dependencies.
             if (!this.GameConditions.BindGameplayReferences())
             {
                 Debug.LogError($"[{nameof(GameSaveController)}] Failed to bind GameCondition gameplay references.", this);
@@ -446,17 +461,21 @@ namespace FlameOfTheLost
         private bool CanSave()
         {
             if (this.Repository == null) return false;
+
             if (this.GameConditions == null || !this.GameConditions.HasValidConfiguration)
             {
                 Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] The Game Condition configuration is missing or invalid.", this);
                 return false;
             }
+
+            if (!this.ValidateItemContainerCollectionController()) return false;
+
             if (this.PlayerSpawnerController == null) return false;
             if (this.Player == null) return false;
 
             if (this.PlayerSpawnerController.IsSessionInitializing)
             {
-                Debug.LogWarning($"[{nameof(GameSaveController)}] Cannot save while the gameplay session is initializing.", this);
+                Debug.LogWarning($"[{this.gameObject.name}.{nameof(GameSaveController)}] Cannot save while the gameplay session is initializing.", this);
                 return false;
             }
 
@@ -476,6 +495,13 @@ namespace FlameOfTheLost
                 return false;
             }
 
+            // Collection records were introduced in version 4.
+            if (saveData.Version >= 4 && saveData.ItemContainerCollections?.Records == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] ItemContainer collection save data is missing or invalid.", this);
+                return false;
+            }
+
             return true;
         }
         private bool CanRestore()
@@ -485,17 +511,27 @@ namespace FlameOfTheLost
                 Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] The Game Condition configuration is missing or invalid.", this);
                 return false;
             }
+
+            if (!this.ValidateItemContainerCollectionController()) return false;
+
             if (this.PlayerSpawnerController == null) return false;
             if (this.WorldRefreshController == null) return false;
             if (this.Player == null) return false;
 
-            if (this.Player.ProgressionController           == null) return false;
-            if (this.Player.RewardWalletController          == null) return false;
-            if (this.Player.InventoryController             == null) return false;
-            if (this.Player.CombatLoadoutController         == null) return false;
-            if (this.Player.CarryLoadoutController    == null) return false;
+            if (this.Player.ProgressionController   == null) return false;
+            if (this.Player.RewardWalletController  == null) return false;
+            if (this.Player.InventoryController     == null) return false;
+            if (this.Player.CombatLoadoutController == null) return false;
+            if (this.Player.CarryLoadoutController  == null) return false;
 
             return true;
+        }
+        private bool ValidateItemContainerCollectionController()
+        {
+            if (this.ItemContainerCollections != null) return true;
+
+            Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] {nameof(ItemContainerCollectionController)} is missing.", this);
+            return false;
         }
 
         //  7. Gameplay Session Initialization
@@ -512,6 +548,12 @@ namespace FlameOfTheLost
             if (this.GameConditions == null || !this.GameConditions.HasValidConfiguration)
             {
                 this.HandleGameplaySessionInitializationFailure("The Game Condition configuration is missing or invalid.");
+                yield break;
+            }
+
+            if (!this.ValidateItemContainerCollectionController())
+            {
+                this.HandleGameplaySessionInitializationFailure($"{nameof(ItemContainerCollectionController)} is missing.");
                 yield break;
             }
 
@@ -763,10 +805,12 @@ namespace FlameOfTheLost
                 // d.1. Delete previous saved journey.
                 this.Repository.DeleteSave();
 
-                // d.2. Reset GameConditions.
+                // d.2. Reset persistent world progression.
                 this.GameConditions.UnbindGameplayReferences();
-                this.GameConditions.ResetConditions();
 
+                this.ItemContainerCollections.ResetCollectionRecords();
+
+                this.GameConditions.ResetConditions();
 
                 // d.3. Reset Player spawn selection.
                 if (!this.PlayerSpawnerController.ResetSpawnRecordToSceneDefault())
@@ -871,6 +915,8 @@ namespace FlameOfTheLost
             {
                 Debug.LogError($"[{this.gameObject.name}.{nameof(GameSaveController)}] {nameof(this.Player)} is missing.", this);
             }
+
+            this.ValidateItemContainerCollectionController();
         }
         protected override void InitializeGameplay()
         {

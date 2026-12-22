@@ -86,28 +86,23 @@ namespace FlameOfTheLost
             if (selectedEntry == null) return false;
             if (selectedEntry.Item == null) return false;
             if (selectedEntry.Quantity <= 0) return false;
+
+            if (this.CurrentContainerCtrl == null) return false;
             if (this.SourceInventoryController == null) return false;
             if (this.PlayerInventoryController == null) return false;
 
-            ItemProfile item = selectedEntry.Item;
-            int quantity = selectedEntry.Quantity;
+            if (!this.SourceInventoryController.ContainsEntry(selectedEntry)) return false;
 
-            bool removedFromSource = this.SourceInventoryController.TryRemoveFromEntry(selectedEntry, quantity);
-
-            if (!removedFromSource) return false;
-
-            bool addedToPlayer = this.PlayerInventoryController.TryAddItem(item, quantity);
-
-            if (!addedToPlayer)
-            {
-                this.SourceInventoryController.TryAddItem(item, quantity);
-
-                this.RefreshEntriesAndValidateSelection();
-                return false;
-            }
+            bool collected = this.CurrentContainerCtrl.TryCollectItem
+            (
+                entry: selectedEntry,
+                quantity: selectedEntry.Quantity,
+                targetInventory: this.PlayerInventoryController
+            );
 
             this.RefreshEntriesAndValidateSelection();
-            return true;
+
+            return collected;
         }
 
         // --- Internal APIs ---

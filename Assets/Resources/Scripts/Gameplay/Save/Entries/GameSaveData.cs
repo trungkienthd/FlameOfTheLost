@@ -7,7 +7,7 @@ namespace FlameOfTheLost
     public class GameSaveData
     {
         // --- Constants ---
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
 
         // --- Data ---
         public int Version = GameSaveData.CurrentVersion;
@@ -15,17 +15,20 @@ namespace FlameOfTheLost
         //  1. Game Conditions
         public GameConditionSaveData GameCondition = new();
 
-        //  2. Player Spawn
+        //  2. Item Container Collections
+        public ItemContainerCollectionSaveData ItemContainerCollections = new();
+
+        //  3. Player Spawn
         // Legacy field retained for compatibility.
         public PlayerSpawnSaveData PlayerSpawn = new();
 
         // Scene-specific spawn records.
         public List<PlayerSceneSpawnSaveEntry> ScenePlayerSpawns = new();
 
-        //  3. Player
+        //  4. Player
         public PlayerSaveData Player = new();
 
-        //  4. World Location
+        //  5. World Location
         public PlayerWorldLocationSaveData WorldLocation = new();
     }
 }

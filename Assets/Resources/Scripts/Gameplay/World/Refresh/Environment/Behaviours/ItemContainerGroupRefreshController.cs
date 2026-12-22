@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class ItemContainerGroupRefreshController : FOTLMonoBehaviour, IWorldRefreshable
+    public class ItemContainerGroupRefreshController : FOTLMonoBehaviour,
+        IWorldRefreshable
     {
         // --- References ---
         //  1. Item Containers
@@ -19,8 +20,6 @@ namespace FlameOfTheLost
         //  1. IWorldRefreshable
         public void RefreshWorldContent(WorldRefreshContext context)
         {
-            if (!context.IsPlayerRespawn && !context.IsSaveReload) return;
-
             this.RefreshItemContainers();
         }
 
@@ -32,7 +31,6 @@ namespace FlameOfTheLost
             for (int i = 0; i < this.ItemContainers.Count; i++)
             {
                 ItemContainerController itemContainer = this.ItemContainers[i];
-
                 if (itemContainer == null) continue;
 
                 itemContainer.RefreshInventory();
@@ -44,17 +42,30 @@ namespace FlameOfTheLost
         {
             base.ValidateExternalReferences();
 
-            if (this.ItemContainers == null || this.ItemContainers.Count == 0)
-            {
-                //Debug.LogWarning($"[{this.gameObject.name}.{nameof(ItemContainerGroupRefreshController)}] No {nameof(ItemContainerController)} references are configured.", this);
-                return;
-            }
+            if (this.ItemContainers == null) return;
+
+            HashSet<int> registeredContainerIds = new();
 
             for (int i = 0; i < this.ItemContainers.Count; i++)
             {
-                if (this.ItemContainers[i] != null) continue;
+                ItemContainerController itemContainer = this.ItemContainers[i];
 
-                Debug.LogWarning($"[{this.gameObject.name}.{nameof(ItemContainerGroupRefreshController)}] Item Container reference at index {i} is missing.", this);
+                if (itemContainer == null)
+                {
+                    Debug.LogWarning($"[{this.gameObject.name}.{this.GetType().Name}] ItemContainer reference at index {i} is missing.", this);
+                    continue;
+                }
+
+                if (itemContainer.Id <= 0)
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Invalid ItemContainer ID: {itemContainer.name}.", itemContainer);
+                    continue;
+                }
+
+                if (!registeredContainerIds.Add(itemContainer.Id))
+                {
+                    Debug.LogError($"[{this.gameObject.name}.{this.GetType().Name}] Duplicate ItemContainer ID: {itemContainer.Id}.", itemContainer);
+                }
             }
         }
     }

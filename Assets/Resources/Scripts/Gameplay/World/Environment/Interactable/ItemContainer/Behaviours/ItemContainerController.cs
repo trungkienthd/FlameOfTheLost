@@ -2,30 +2,42 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
+    [RequireComponent(typeof(ItemContainerInventoryHandler))]
     public class ItemContainerController : FOTLWorldObjectProfileBehaviour<ItemContainerProfile>,
         IPlayerInteractable,
         IPlayerInteractionPromptSource
     {
-        // --- Data / Configs
-        //  3. Prompt Settings
+        // --- Data / Configs ---
+        //  1. Prompt Settings
         [Header("Prompt Settings")]
         [SerializeField] private int _interactionPromptPriority = 100;
         public int InteractionPromptPriority => _interactionPromptPriority;
 
         // --- References ---
-        [Header("References")]
+        //  1. Sub-Behaviours
+        [Header("References - Sub-Behaviours")]
+        [SerializeField] private ItemContainerInventoryHandler _inventoryHandler;
+        private ItemContainerInventoryHandler InventoryHandler => _inventoryHandler;
+
+        //  2. Other Behaviours
+        [Header("References - Others")]
         [SerializeField] private InventoryController _inventoryController;
         [SerializeField] private ItemContainerPanelController _itemContainerPanelController;
-        private InventoryController InventoryController => _inventoryController;
+        internal InventoryController InventoryController => _inventoryController;
+
         private ItemContainerPanelController ItemContainerPanelController => _itemContainerPanelController;
 
         // --- Public APIs ---
+        //  1. Interaction
         public bool CanInteract(GameObject interactor)
         {
             if (interactor == null) return false;
             if (this.InventoryController == null) return false;
+            if (this.InventoryHandler == null) return false;
+            if (!this.InventoryHandler.IsInventoryReady) return false;
 
             InventoryController playerInventoryController = interactor.GetComponentInChildren<InventoryController>();
+
             return playerInventoryController != null;
         }
 
@@ -47,9 +59,10 @@ namespace FlameOfTheLost
             return true;
         }
 
+        //  2. Interaction Prompt
         public bool CanShowInteractionPrompt(GameObject interactor)
         {
-            return true;
+            return this.CanInteract(interactor);
         }
         public string GetInteractionPromptText(GameObject interactor)
         {
@@ -59,20 +72,21 @@ namespace FlameOfTheLost
         //  3. Inventory Refresh
         public void RefreshInventory()
         {
-            this.InitializeInventory();
+            // Close an open panel before invalidating its runtime entries.
+            if (this.ItemContainerPanelController != null && this.ItemContainerPanelController.CurrentContainerCtrl == this)
+            {
+                this.ItemContainerPanelController.Close();
+            }
+
+            this.InventoryHandler?.RefreshInventory();
         }
 
-        // --- Helpers ---
-        private void InitializeInventory()
+        //  4. Item Collection
+        public bool TryCollectItem(InventoryItemEntry entry, int quantity, InventoryController targetInventory)
         {
-            if (this.InventoryController == null) return;
-            if (this.Profile == null) return;
+            if (this.InventoryHandler == null) return false;
 
-            this.InventoryController.InitializeInventory
-            (
-                maximumEntryCount: this.Profile.MaximumEntryCount,
-                sourceEntries: this.Profile.InitialItems
-            );
+            return this.InventoryHandler.TryCollectItem(entry, quantity, targetInventory);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -80,16 +94,29 @@ namespace FlameOfTheLost
         {
             base.CacheInternalReferences();
 
-            if (this.InventoryController == null) _inventoryController = this.GetComponentInChildren<InventoryController>();
+            if (this.InventoryHandler == null) _inventoryHandler = this.GetComponent<ItemContainerInventoryHandler>();
+
+            if (this.InventoryController == null) _inventoryController = this.GetComponentInChildren<InventoryController>(true);
         }
         protected override void ValidateInternalReferences()
         {
             base.ValidateInternalReferences();
 
+            if (this.InventoryHandler == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(ItemContainerController)}] {nameof(ItemContainerInventoryHandler)} is missing.", this);
+            }
+
             if (this.InventoryController == null)
             {
-                Debug.LogError($"[{this.name}.{nameof(ItemContainerController)}]" + $"requires an {nameof(InventoryController)}.", this);
+                Debug.LogError($"[{this.gameObject.name}.{nameof(ItemContainerController)}] {nameof(InventoryController)} is missing.", this);
             }
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.InventoryHandler?.Bind(this);
         }
         protected override void CacheExternalReferences()
         {
@@ -101,11 +128,11 @@ namespace FlameOfTheLost
                 if (canvas != null) _itemContainerPanelController = canvas.GetComponentInChildren<ItemContainerPanelController>(true);
             }
         }
-        protected override void InitializePregameplayState()
+        protected override void UnbindInternalReferences()
         {
-            base.InitializePregameplayState();
+            this.InventoryHandler?.Unbind(this);
 
-            this.InitializeInventory();
+            base.UnbindInternalReferences();
         }
     }
 }

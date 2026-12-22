@@ -465,6 +465,54 @@ namespace FlameOfTheLost
             this.NotifyInventoryRestored();
         }
 
+        // --- Internal APIs ---
+        //  1. Item Transfer
+        internal bool TryTransferItemTo(InventoryItemEntry sourceEntry, int quantity, InventoryController targetInventory, Action commitBeforeNotifications = null)
+        {
+            // a. Validate the transfer.
+            if (targetInventory == null) return false;
+            if (targetInventory == this) return false;
+
+            if (sourceEntry == null) return false;
+            if (sourceEntry.Item == null) return false;
+            if (sourceEntry.Equipped) return false;
+            if (quantity <= 0) return false;
+
+            if (!this.ContainsEntry(sourceEntry)) return false;
+            if (sourceEntry.Quantity < quantity) return false;
+
+            ItemProfile item = sourceEntry.Item;
+
+            if (!targetInventory.CanAddItem(item, quantity)) return false;
+
+            // b. Add to the target without publishing inventory events.
+            bool added = targetInventory.TryAddItemEntryInternal
+            (
+                item: item,
+                quantity: quantity
+            );
+
+            if (!added) return false;
+
+            // c. Remove from the source.
+            sourceEntry.Quantity -= quantity;
+
+            if (sourceEntry.IsEmpty)
+            {
+                _items.Remove(sourceEntry);
+            }
+
+            // d. Commit related domain state. This callback must be non-throwing.
+            commitBeforeNotifications?.Invoke();
+
+            // e. Publish only after the transfer is committed.
+            this.OnItemRemoved?.Invoke(item, quantity);
+
+            targetInventory.OnItemAdded?.Invoke(item, quantity);
+
+            return true;
+        }
+
         // --- Helpers ---
         private bool IsExcluded(SkillProfile skill, List<SkillProfile> excludedSkills)
         {
