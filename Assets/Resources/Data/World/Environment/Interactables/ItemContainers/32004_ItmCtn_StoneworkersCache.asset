@@ -25,9 +25,8 @@ MonoBehaviour:
   _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
   _initialVisualLocalScale: {x: 1, y: 1, z: 1}
   _configureIconAtStart: 1
-  _initialItems:
-  - _runtimeId: 
-    _item: {fileID: 11400000, guid: 721c7d036524bc846b64cd856cd235ce, type: 2}
+  _initialItemEntries:
+  - _item: {fileID: 11400000, guid: 721c7d036524bc846b64cd856cd235ce, type: 2}
     _quantity: 1
-    _equipped: 0
+    _refreshType: 1
   _maximumEntryCount: 20

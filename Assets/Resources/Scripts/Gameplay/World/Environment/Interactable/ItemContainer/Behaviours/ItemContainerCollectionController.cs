@@ -99,7 +99,7 @@ namespace FlameOfTheLost
         // --- Helpers ---
         private void HandleActiveSceneChanged(Scene previousScene, Scene nextScene)
         {
-            if (this != Instance) return;
+            if (this != ItemContainerCollectionController.Instance) return;
 
             if (nextScene.name == ItemContainerCollectionController.MAIN_MENU_SCENE_NAME)
             {
