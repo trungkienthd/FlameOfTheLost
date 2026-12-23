@@ -63,11 +63,13 @@ namespace FlameOfTheLost
         }
 
         // 2. Character Life State
-        public bool IsRebirthing => this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsRebirthing;
+        public bool IsPreRebirthing => this.CharacterRootController?.IsPreRebirthing == true;
+        public bool IsRebirthing => this.CharacterRootController?.IsRebirthing == true;
 
-        public bool IsPermanentlyDead => this.CharacterRootController != null && this.CharacterRootController.ResourcesController.HP != null && this.CharacterRootController.IsDead;
+        public bool IsInRebirthProcess => this.IsPreRebirthing || this.IsRebirthing;
 
-        public bool IsOrdinaryAnimationBlocked => this.IsRebirthing || this.IsPermanentlyDead;
+        public bool IsPermanentlyDead => this.CharacterRootController?.IsDead == true;
+        public bool IsOrdinaryAnimationBlocked => this.CharacterRootController?.IsIncapacitated == true;
 
         // --- Statics ---
         //  1. Animator Parameter IDs
@@ -80,7 +82,8 @@ namespace FlameOfTheLost
         public static readonly int AttackID             = Animator.StringToHash("Attack");
         public static readonly int HitID                = Animator.StringToHash("Hit");
         public static readonly int DodgeID              = Animator.StringToHash("Dodge");
-        public static readonly int RebirthingID         = Animator.StringToHash("Rebirthing");
+        public static readonly int RebirthEnterID       = Animator.StringToHash("RebirthEnter");
+        public static readonly int RebirthPhaseID       = Animator.StringToHash("RebirthPhase");
         public static readonly int RebirthProgressID    = Animator.StringToHash("RebirthProgress");
 
         // --- Events ---
@@ -134,7 +137,10 @@ namespace FlameOfTheLost
 
             if (this.FacingHandler != null)
             {
-                this.FacingHandler.SetFacingDuringRefresh(context.RefreshTarget.Facing);
+                if (context.RefreshOrigin != CharacterRefreshOrigin.Rebirth)
+                {
+                    this.FacingHandler.SetFacingDuringRefresh(context.RefreshTarget.Facing);
+                }
 
                 this.FacingHandler.SetSpeedImmediate(0f);
             }
@@ -150,34 +156,25 @@ namespace FlameOfTheLost
         {
             if (context.Character != this.CharacterRootController) return;
 
-            if (!this.IsRebirthing) return;
+            if (!this.IsInRebirthProcess) return;
 
-            // Cancel any obsolete Hit/Death sequence and release its associated input restriction.
             this.HitDeathAnimationHandler?.ResetSequenceState();
 
-            // Remove pending action triggers.
             this.ResetAllActionAnimationTriggers();
 
-            // Release obsolete combat-facing ownership.
             this.FacingHandler?.UnlockFacing();
-
-            // Rebirth must start with zero locomotion speed.
             this.FacingHandler?.SetSpeedImmediate(0f);
 
-            // Restore ordinary visual color.
             this.ResetVisualColor();
 
-            if (!this.IsRebirthing) return;
+            if (!this.IsInRebirthProcess) return;
 
-            // Rebirth is not permanent Death.
             this.SetDead(false);
 
-            // Ensure the latest Visual Config is represented.
             this.RebuildBaseAnimationOverride();
 
-            if (!this.IsRebirthing) return;
+            if (!this.IsInRebirthProcess) return;
 
-            // Begin the optional Rebirth animation.
             this.RebirthAnimationHandler?.BeginRebirthPresentation();
         }
         public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
@@ -207,13 +204,7 @@ namespace FlameOfTheLost
         {
             if (this.FacingHandler == null) return;
 
-            if (this.IsRebirthing)
-            {
-                this.FacingHandler.SetSpeedImmediate(0f);
-                return;
-            }
-
-            if (this.IsPermanentlyDead)
+            if (this.IsOrdinaryAnimationBlocked)
             {
                 this.FacingHandler.SetSpeedImmediate(0f);
                 return;
@@ -540,7 +531,7 @@ namespace FlameOfTheLost
 
             this.RebuildBaseAnimationOverride();
 
-            if (this.IsRebirthing)
+            if (this.IsInRebirthProcess)
             {
                 this.RebirthAnimationHandler?.BeginRebirthPresentation();
             }

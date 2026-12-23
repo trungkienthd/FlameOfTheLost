@@ -73,6 +73,15 @@ namespace FlameOfTheLost
         {
             if (this.IsDeathDisabled) return;
 
+            HPController hp = this.ResourcesController?.HP;
+            if (hp != null)
+            {
+                if (hp.HasRebirthReceivingProtection) return;
+
+                // During Pre-Rebirth, only HP periodic contributions are evaluated.
+                if (hp.IsPreRebirthing && this.Target != StatusEffectStatPeriodicTarget.HP) return;
+            }
+
             this.TickStatPeriodic(Time.deltaTime);
         }
 
@@ -91,6 +100,9 @@ namespace FlameOfTheLost
         public virtual void Restore(int amount)
         {
             if (this.IsDeathDisabled) return;
+
+            if (this.ResourcesController?.IsIncapacitated == true) return;
+
             if (amount <= 0) return;
 
             this.ApplyRawDelta(amount);
@@ -109,6 +121,9 @@ namespace FlameOfTheLost
         public virtual bool CanSpendEffectiveCost(int effectiveCostValue)
         {
             if (this.IsDeathDisabled) return false;
+
+            if (this.ResourcesController?.IsIncapacitated == true) return false;
+
             if (effectiveCostValue < 0) return false;
 
             return this.CurrentValue >= effectiveCostValue;
@@ -232,7 +247,8 @@ namespace FlameOfTheLost
 
             this.ClearPeriodicStreams();
 
-            this.SetCurrentValue(this.MaxValue);
+            // Internal refreshment must bypass the ordinary resource modification restrictions.
+            this.CurrentValue = this.MaxValue;
         }
 
         //  9. Character Death
@@ -269,6 +285,10 @@ namespace FlameOfTheLost
 
             if (_runtimeStatPeriodicStreams == null || this.RuntimeStatPeriodicStreams.Count == 0) return;
 
+            HPController hp = this.ResourcesController?.HP;
+
+            CharacterLifeState? initialLifeState = hp?.LifeState;
+
             uint streamVersion = _periodicStreamVersion;
 
             for (int i = 0; i < this.RuntimeStatPeriodicStreams.Count; i++)
@@ -289,10 +309,16 @@ namespace FlameOfTheLost
 
                     this.ApplyStatPeriodicTick(stream.StatPeriodicContribution, tickAmount, stream.Source);
 
-                    // A tick may cause death or stream recomputation.
+                    // A tick may cause permanent death.
                     if (this.IsDeathDisabled) return;
 
+                    // A tick may change the periodic stream collection.
                     if (_periodicStreamVersion != streamVersion) return;
+
+                    // Stop processing if the Character's life state changed.
+                    if (hp != null && hp.LifeState != initialLifeState) return;
+
+                    if (hp?.HasRebirthReceivingProtection == true) return;
                 }
             }
         }

@@ -58,7 +58,7 @@ namespace FlameOfTheLost
             set => this.IgnoreKnockbackReceived = value;
         }
 
-        protected override bool CanReceiveDuringRebirth => false;
+        protected override bool CanReceiveDuringPreRebirth => false;
 
         // --- Public APIs ---
         //  1. Apply Knockback

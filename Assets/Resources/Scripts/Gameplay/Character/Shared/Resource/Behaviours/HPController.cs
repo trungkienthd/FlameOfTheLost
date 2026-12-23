@@ -61,10 +61,16 @@ namespace FlameOfTheLost
         [SerializeField] private CharacterDeathCauseEntry _lastDeathCause;
         public CharacterDeathCauseEntry LastDeathCause => _lastDeathCause;
 
-        public bool IsAlive         => this.LifeState == CharacterLifeState.Alive;
-        public bool IsRebirthing    => this.LifeState == CharacterLifeState.Rebirthing;
-        public bool IsDead          => this.LifeState == CharacterLifeState.Dead;
-        public bool IsIncapacitated => this.LifeState != CharacterLifeState.Alive;
+        [SerializeField] private bool _isRebirthRefreshInProgress;
+        public bool IsRebirthRefreshInProgress => _isRebirthRefreshInProgress;
+
+        public bool IsAlive => this.LifeState == CharacterLifeState.Alive;
+        public bool IsPreRebirthing => this.LifeState == CharacterLifeState.PreRebirthing;
+        public bool IsRebirthing => this.LifeState == CharacterLifeState.Rebirthing;
+        public bool IsDead => this.LifeState == CharacterLifeState.Dead;
+        public bool IsInRebirthProcess => this.IsPreRebirthing || this.IsRebirthing;
+        public bool IsIncapacitated => !this.IsAlive || this.IsRebirthRefreshInProgress;
+        public bool HasRebirthReceivingProtection => this.IsRebirthing || this.IsRebirthRefreshInProgress;
 
         //  4. Character Faction
         public CharacterFaction CharacterFaction => this.CharacterRootController != null
@@ -93,7 +99,8 @@ namespace FlameOfTheLost
         //  2. Healing
         public void Heal(int healAmount)
         {
-            if (!this.IsAlive || this.IsDeathDisabled) return;
+            if (this.IsIncapacitated || this.IsDeathDisabled) return;
+
             if (healAmount <= 0) return;
 
             int previousValue = this.CurrentValue;
@@ -101,12 +108,16 @@ namespace FlameOfTheLost
             this.Restore(healAmount);
 
             int actualRestoration = this.CurrentValue - previousValue;
-            if (actualRestoration > 0) this.OnHealed?.Invoke(actualRestoration);
+
+            if (actualRestoration > 0)
+            {
+                this.OnHealed?.Invoke(actualRestoration);
+            }
         }
 
         public override void Restore(int amount)
         {
-            if (!this.IsAlive) return;
+            if (this.IsIncapacitated) return;
 
             base.Restore(amount);
         }
@@ -119,7 +130,6 @@ namespace FlameOfTheLost
             if (amount <= 0)
             {
                 this.Kill(CharacterDeathCauseGenerationUtility.Unknown("Direct HP depletion"));
-
                 return;
             }
 
@@ -212,7 +222,12 @@ namespace FlameOfTheLost
             base.RefreshPoolAfterPlace(context);
 
             this.PublishVirtualHPChanged();
-            this.PublishLifeStateChanged();
+
+            // The Rebirth Controller publishes the final Alive notification after all character systems are refreshed.
+            if (!this.IsRebirthRefreshInProgress)
+            {
+                this.PublishLifeStateChanged();
+            }
         }
 
         // --- Internal APIs ---
@@ -250,9 +265,9 @@ namespace FlameOfTheLost
             return this.LifeStateHandler.ResolveHPDepletion(deathCause, fallbackReason, allowRebirth);
         }
 
-        internal bool TryCompleteRebirth(int restoredHP)
+        internal bool TryEnterRebirth()
         {
-            return this.LifeStateHandler != null && this.LifeStateHandler.TryCompleteRebirth(restoredHP);
+            return this.LifeStateHandler != null && this.LifeStateHandler.TryEnterRebirth();
         }
 
         //  3. Raw HP State
@@ -319,13 +334,14 @@ namespace FlameOfTheLost
             switch (result)
             {
                 case CharacterHPDepletionResult.None:
-                    if (this.IsAlive)
+                    if (!this.IsIncapacitated)
                     {
                         this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: false);
                     }
+
                     break;
 
-                case CharacterHPDepletionResult.RebirthStarted:
+                case CharacterHPDepletionResult.PreRebirthStarted:
                     // Rebirth presentation is handled separately.
                     break;
 
@@ -334,8 +350,28 @@ namespace FlameOfTheLost
                     {
                         this.VisualController?.PlayHitSequence(shouldPlayDieAfterHit: true);
                     }
+
                     break;
             }
+        }
+
+        //  7. Refresh protection
+        internal bool TryBeginRebirthRefresh()
+        {
+            if (!this.IsRebirthing) return false;
+
+            if (this.IsDeathDisabled) return false;
+
+            if (this.IsRebirthRefreshInProgress) return false;
+
+            _isRebirthRefreshInProgress = true;
+
+            return true;
+        }
+
+        internal void EndRebirthRefresh()
+        {
+            _isRebirthRefreshInProgress = false;
         }
 
         // --- Helpers ---
@@ -412,6 +448,8 @@ namespace FlameOfTheLost
 
             _lifeState = CharacterLifeState.Alive;
             _lastDeathCause = null;
+
+            _isRebirthRefreshInProgress = false;
 
             _maxVirtualHP = Mathf.Clamp(_maxVirtualHP, 0, this.MaxValue);
             _currentVirtualHP = Mathf.Clamp(_currentVirtualHP, 0, _maxVirtualHP);

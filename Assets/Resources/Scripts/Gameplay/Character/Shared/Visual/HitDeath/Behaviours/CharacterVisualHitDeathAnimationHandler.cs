@@ -251,7 +251,7 @@ namespace FlameOfTheLost
 
             if (this.VisualController.Animator == null) return false;
 
-            if (this.IsRebirthing) return false;
+            if (this.IsInRebirthProcess) return false;
 
             if (this.IsPermanentlyDead && !allowPermanentDeath) return false;
 

@@ -57,7 +57,7 @@ namespace FlameOfTheLost
 
                 if (entry.Chance < 1f && Random.value >= entry.Chance) continue;
 
-                this.StatusEffectController.ApplyStatusEffect(entry.StatusEffect, source, entry.Potency);
+                this.StatusEffectController.ApplyInitialStatusEffect(entry.StatusEffect, source, entry.Potency);
             }
         }
 

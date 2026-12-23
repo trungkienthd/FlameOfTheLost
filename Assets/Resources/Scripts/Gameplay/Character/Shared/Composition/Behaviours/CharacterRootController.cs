@@ -109,10 +109,13 @@ namespace FlameOfTheLost
 
         // --- Runtime ---
         //  1. Character Life State
-        public bool IsAlive         => this.ResourcesController != null && this.ResourcesController.IsAlive;
-        public bool IsDead          => this.ResourcesController != null && this.ResourcesController.IsDead;
-        public bool IsRebirthing    => this.ResourcesController != null && this.ResourcesController.IsRebirthing;
-        public bool IsIncapacitated => this.ResourcesController != null && this.ResourcesController.IsIncapacitated;
+        public bool IsAlive                         => this.ResourcesController != null && this.ResourcesController.IsAlive;
+        public bool IsPreRebirthing                 => this.ResourcesController != null && this.ResourcesController.IsPreRebirthing;
+        public bool IsRebirthing                    => this.ResourcesController != null && this.ResourcesController.IsRebirthing;
+        public bool IsInRebirthProcess              => this.ResourcesController != null && this.ResourcesController.IsInRebirthProcess;
+        public bool IsDead                          => this.ResourcesController != null && this.ResourcesController.IsDead;
+        public bool IsIncapacitated                 => this.ResourcesController != null && this.ResourcesController.IsIncapacitated;
+        public bool HasRebirthReceivingProtection   => this.ResourcesController != null && this.ResourcesController.HasRebirthReceivingProtection;
 
         // --- Helpers ---
         protected virtual void CacheCharacterConfigs()

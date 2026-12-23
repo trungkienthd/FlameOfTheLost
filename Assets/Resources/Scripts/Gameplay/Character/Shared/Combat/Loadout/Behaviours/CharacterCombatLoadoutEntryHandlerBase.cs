@@ -309,6 +309,8 @@ namespace FlameOfTheLost
         {
             if (this.CombatLoadoutController == null) return false;
 
+            if (this.CombatLoadoutController.IsLoadoutActionBlocked) return true;
+
             if (this.CombatLoadoutController.IsInAttackWindow)
             {
                 Debug.Log($"[{this.CharacterName}.{this.GetType().Name}] {actionName} blocked: {this.EntryDisplayName} loadout change is locked during attack window.");
@@ -496,7 +498,7 @@ namespace FlameOfTheLost
                 if (this.IsEntryValid(this.EquippedEntries[i])) return true;
             }
 
-            Debug.LogWarning($"[{this.CharacterName}.{this.GetType().Name}] No valid equipped {this.EntryDisplayName} found.");
+            Debug.Log($"[{this.CharacterName}.{this.GetType().Name}] No valid equipped {this.EntryDisplayName} found.");
             return false;
         }
 

@@ -275,7 +275,7 @@ namespace FlameOfTheLost
         }
         protected override void UnbindInternalReferences()
         {
-            this.CombatLoadoutController?.Bind(this);
+            this.CombatLoadoutController?.Unbind(this);
             this.AttackExecutionHandler?.Unbind(this);
             this.HitReceivingHandler?.Unbind(this);
             this.KnockbackReceivingHandler?.Unbind(this);

@@ -8,11 +8,12 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(PlayerCraftingExecutionHandler))]
     public class PlayerCraftingController : PlayerBehaviourBase,
         ICharacterRefreshable,
-        ICharacterDeathDisableable
+        ICharacterDeathDisableable,
+        ICharacterIncapacitationHandler
     {
         // --- References ---
-        //  1. Sub-handlers
-        [Header("References")]
+        //  1. Sub-behaviours
+        [Header("References - Sub-behaviours")]
         [SerializeField] private PlayerCraftingValidationHandler _validationHandler;
         [SerializeField] private PlayerCraftingExecutionHandler _executionHandler;
         internal PlayerCraftingValidationHandler ValidationHandler => _validationHandler;
@@ -20,12 +21,12 @@ namespace FlameOfTheLost
 
         //  2. Player-related
         public PlayerRootController Player => this.GetCharacter() as PlayerRootController;
-        public InventoryController InventoryController => this.Player != null ? this.Player.InventoryController : null;
+        public InventoryController PlayerInventoryController => this.Player != null ? this.Player.InventoryController : null;
         public CharacterRewardWalletController RewardWalletController => this.Player != null ? this.Player.RewardWalletController : null;
 
         // --- Runtime ---
         //  0. Death Disable
-        [Header("Crafting State (Runtime)")]
+        [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
         public bool IsDeathDisabled
         {
@@ -43,9 +44,7 @@ namespace FlameOfTheLost
 
         public bool IsCrafting => this.IsValidRecipeProvider(this.CurrentRecipeProvider);
 
-        public bool CanProcessCrafting => !this.IsDeathDisabled &&
-            this.InventoryController != null &&
-            this.RewardWalletController != null;
+        public bool CanProcessCrafting => !this.IsDeathDisabled && this.CharacterRootController != null && !this.CharacterRootController.IsIncapacitated && this.PlayerInventoryController != null && this.RewardWalletController != null;
 
         // --- Events ---
         public event Action<ICraftingRecipeProvider> CraftingStarted;
@@ -68,6 +67,21 @@ namespace FlameOfTheLost
         {
             this.IsDeathDisabled = true;
             this.EndCrafting();
+        }
+
+        //  0.3. ICharacterIncapacitationHandler implementation
+        public int IncapacitationPriority => 30;
+        public void SuspendForIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            this.EndCrafting();
+        }
+        public void ResumeAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            if (context.Character != this.CharacterRootController) return;
+
+            // Do not automatically reopen the previous crafting session.
         }
 
         //  1. Crafting Session
@@ -140,7 +154,7 @@ namespace FlameOfTheLost
         //  4. Crafting Execution
         public bool TryCraft(CraftingRecipeProfile recipe, int craftCount = 1)
         {
-            if (this.ExecutionHandler == null)
+            if (!this.CanProcessCrafting || this.ExecutionHandler == null)
             {
                 this.NotifyCraftingFailed(recipe, CraftingFailureReason.CraftingUnavailable);
 
@@ -189,26 +203,26 @@ namespace FlameOfTheLost
 
             if (this.Player == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] " + $"requires a {nameof(PlayerRootController)}.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] requires a {nameof(PlayerRootController)}.", this);
                 return;
             }
 
             if (this.ExecutionHandler == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] " + $"{nameof(PlayerCraftingExecutionHandler)} reference is not assigned.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] {nameof(PlayerCraftingExecutionHandler)} reference is not assigned.", this);
             }
             if (this.ValidationHandler == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] " + $"{nameof(PlayerCraftingValidationHandler)} reference is not assigned.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] {nameof(PlayerCraftingValidationHandler)} reference is not assigned.", this);
             }
 
-            if (this.InventoryController == null)
+            if (this.PlayerInventoryController == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] " + $"{nameof(InventoryController)} reference is unavailable.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] {nameof(InventoryController)} reference is unavailable.", this);
             }
             if (this.RewardWalletController == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] " + $"{nameof(CharacterRewardWalletController)} reference is unavailable.", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(PlayerCraftingController)}] {nameof(CharacterRewardWalletController)} reference is unavailable.", this);
             }
         }
         protected override void BindInternalReferences()

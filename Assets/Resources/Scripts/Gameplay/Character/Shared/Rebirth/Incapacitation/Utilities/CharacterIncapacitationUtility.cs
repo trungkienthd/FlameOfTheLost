@@ -7,20 +7,22 @@ namespace FlameOfTheLost
     public static class CharacterIncapacitationUtility
     {
         // --- Public APIs ---
-        // 1. Suspend character systems.
+        // 1. Suspend Character Systems
         public static void SuspendCharacterSystems(CharacterRootController character)
         {
             if (character == null) return;
-            if (character.ResourcesController.HP == null) return;
-            if (!character.ResourcesController.HP.IsRebirthing) return;
 
-            CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, character.ResourcesController.HP.LifeState);
+            HPController hp = character.ResourcesController?.HP;
+            if (hp == null) return;
+            if (!hp.IsInRebirthProcess) return;
+
+            CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, hp.LifeState);
 
             var handlers = GetOrderedHandlers(character);
 
             foreach (var handler in handlers)
             {
-                if (!character.ResourcesController.HP.IsRebirthing) break;
+                if (!hp.IsInRebirthProcess) break;
 
                 if (handler is UnityEngine.Object obj && obj == null) continue;
 
@@ -35,23 +37,26 @@ namespace FlameOfTheLost
             }
         }
 
-        // 2. Resume character systems.
+        // 2. Resume Character Systems
         public static void ResumeCharacterSystems(CharacterRootController character)
         {
             if (character == null) return;
-            if (character.ResourcesController.HP == null) return;
-            if (!character.ResourcesController.HP.IsAlive) return;
+
+            HPController hp = character.ResourcesController?.HP;
+            if (hp == null) return;
+            if (hp.IsIncapacitated) return;
 
             CharacterIncapacitationContext context = new CharacterIncapacitationContext(character, CharacterLifeState.Alive);
 
             var handlers = GetOrderedHandlers(character);
 
-            // Resume in reverse order.
+            // Resume in reverse priority order.
             for (int i = handlers.Length - 1; i >= 0; i--)
             {
-                if (!character.ResourcesController.HP.IsAlive) break;
+                if (hp.IsIncapacitated) break;
 
                 var handler = handlers[i];
+
                 if (handler is UnityEngine.Object obj && obj == null) continue;
 
                 try

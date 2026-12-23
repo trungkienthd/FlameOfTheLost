@@ -5,24 +5,22 @@ namespace FlameOfTheLost
         // --- References ---
         protected CharacterVisualController VisualController => this.BrainBehaviour;
 
-        protected CharacterRootController CharacterRootController => this.VisualController != null
-            ? this.VisualController.GetCharacter()
-            : null;
+        protected CharacterRootController CharacterRootController => this.VisualController?.GetCharacter();
 
-        protected HPController HPController => this.CharacterRootController != null
-            ? this.CharacterRootController.ResourcesController.HP
-            : null;
+        protected HPController HPController => this.CharacterRootController?.ResourcesController?.HP;
 
         // --- Data / Configs ---
-        protected CharacterVisualConfig VisualConfig => this.VisualController != null
-            ? this.VisualController.VisualConfig
-            : null;
+        protected CharacterVisualConfig VisualConfig => this.VisualController?.VisualConfig;
 
         // --- Runtime ---
-        protected bool IsRebirthing => this.HPController != null && this.HPController.IsRebirthing;
+        protected bool IsPreRebirthing => this.VisualController?.IsPreRebirthing == true;
 
-        protected bool IsPermanentlyDead => this.HPController != null && this.HPController.IsDead;
+        protected bool IsRebirthing => this.VisualController?.IsRebirthing == true;
 
-        protected bool IsOrdinaryAnimationBlocked => this.IsRebirthing || this.IsPermanentlyDead;
+        protected bool IsInRebirthProcess => this.VisualController?.IsInRebirthProcess == true;
+
+        protected bool IsPermanentlyDead => this.VisualController?.IsPermanentlyDead == true;
+
+        protected bool IsOrdinaryAnimationBlocked => this.VisualController?.IsOrdinaryAnimationBlocked == true;
     }
 }

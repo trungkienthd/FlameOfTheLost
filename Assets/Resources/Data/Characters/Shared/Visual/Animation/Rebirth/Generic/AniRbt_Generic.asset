@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d3150079d905f24c90d15452ac4d1c5, type: 3}
   m_Name: AniRbt_Generic
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRebirthAnimationProfile
+  _preRebirthAnimationClipSet:
+    _down: {fileID: 7400000, guid: c4c6170b13a33ec479a1965f3870289e, type: 2}
+    _side: {fileID: 7400000, guid: f5f9e56161823e04eb801ce4de566260, type: 2}
+    _up: {fileID: 7400000, guid: b38834517567ff443ad4ecce7d47f7e4, type: 2}
   _rebirthAnimationClipSet:
     _down: {fileID: 7400000, guid: 4f84f6c9f84034f4ab1df38f4a239549, type: 2}
     _side: {fileID: 7400000, guid: 7dae66cc37e7e264cac2e4d85efc8eee, type: 2}

@@ -61,6 +61,9 @@ namespace FlameOfTheLost
         private bool _isCommitting;
         private bool _resetContributions;
 
+        //  4. Receiving protection
+        public bool IsStatusEffectReceivingProtected => this.CharacterRootController?.HasRebirthReceivingProtection == true;
+
         // --- Events ---
         public event Action OnRuntimeListChanged;
         public event Action OnRuntimeValuesChanged;
@@ -69,7 +72,11 @@ namespace FlameOfTheLost
         private void Update()
         {
             if (!_isReady) return;
+
             if (this.IsDeathDisabled) return;
+
+            // Freeze existing status effect durations during the protected phase.
+            if (this.IsStatusEffectReceivingProtected) return;
 
             this.BeginMutation();
 
@@ -84,49 +91,60 @@ namespace FlameOfTheLost
         }
 
         // --- Public APIs ---
-        // 1. Status Effect Application
-        public uint ApplyStatusEffect(StatusEffectProfile profile, GameObject source, float potency = 1f)
+        //  0. Interface Implementations
+        //      0.1. ICharacterRefreshable
+        public int RefreshmentConfigurePriority => 20;
+        public void RefreshCharacter(CharacterRefreshContext context)
         {
-            if (this.IsDeathDisabled) return 0;
-
-            if (profile == null) return 0;
-
-            if (float.IsNaN(potency) || float.IsInfinity(potency)) return 0;
-
-            if (this.ApplicationHandler == null || !this.ApplicationHandler.IsBound) return 0;
-
-            if (!this.CanApply(profile)) return 0;
-
-            RuntimeStatusEffect effect = null;
-
             this.BeginMutation();
 
             try
             {
-                effect = _applicationHandler.Apply(profile, source, potency);
+                _isDeathDisabled = false;
 
-                this.ImmunityHandler?.PurgeBlockedEffects();
+                this.ClearRuntime();
+
+                if (_isReady)
+                {
+                    this.ApplicationHandler?.ApplyInitialStatusEffects();
+                }
             }
             finally
             {
                 this.EndMutation();
             }
+        }
 
-            if (effect == null) return 0;
-            if (this.IsDeathDisabled) return 0;
-            if (!effect.IsActive) return 0;
+        //      0.2. ICharacterDeathDisableable
+        public int DeathDisablePriority => 50;
+        public void DisableAfterCharacterDeath(CharacterDeathContext context)
+        {
+            this.BeginMutation();
 
-            if (!this.RuntimeStatusEffects.Contains(effect)) return 0;
+            try
+            {
+                _isDeathDisabled = true;
 
-            return effect.RuntimeID;
+                this.ClearRuntime();
+            }
+            finally
+            {
+                this.EndMutation();
+            }
+        }
+
+        //  1. External Status Effect Application
+        public uint ApplyStatusEffect(StatusEffectProfile profile, GameObject source, float potency = 1f)
+        {
+            return this.ApplyStatusEffectInternal(profile, source, potency, isInitialApplication: false);
         }
 
         public bool CanApply(StatusEffectProfile profile)
         {
-            return !this.IsDeathDisabled && (this.ImmunityHandler != null && this.ImmunityHandler.IsBound && this.ImmunityHandler.CanApply(profile));
+            return this.CanApplyInternal(profile, isInitialApplication: false);
         }
 
-        // 2. Status Effect Queries
+        //  2. Status Effect Queries
         public bool HasStatusEffect(int statusEffectID)
         {
             return _runtimeStatusEffects.Exists
@@ -143,7 +161,7 @@ namespace FlameOfTheLost
             return this.FlagHandler != null && this.FlagHandler.HasFlag(flag);
         }
 
-        // 3. Status Effect Removal
+        //  3. Status Effect Removal
         public bool RemoveStatusEffect(uint runtimeID)
         {
             if (runtimeID == 0) return false;
@@ -177,7 +195,7 @@ namespace FlameOfTheLost
             );
         }
 
-        // 4. Consumer Discovery
+        //  4. Consumer Discovery
         public MonoBehaviour[] GetStatusEffectConsumerBehaviours()
         {
             Transform root = this.CharacterRootController != null
@@ -188,7 +206,7 @@ namespace FlameOfTheLost
         }
 
         // --- Internal APIs ---
-        // 1. Runtime Effect Search
+        //  1. Runtime Effect Search
         internal RuntimeStatusEffect FindActive(int profileID, GameObject source)
         {
             return _runtimeStatusEffects.Find
@@ -201,7 +219,7 @@ namespace FlameOfTheLost
             );
         }
 
-        // 2. Runtime Effect Creation
+        //  2. Runtime Effect Creation
         internal RuntimeStatusEffect CreateRuntimeEffect(StatusEffectProfile profile, GameObject source, float potency)
         {
             // Runtime ID 0 is reserved. IDs are not reset on refreshment or death.
@@ -229,7 +247,7 @@ namespace FlameOfTheLost
             return effect;
         }
 
-        // 3. Runtime Effect Removal
+        //  3. Runtime Effect Removal
         internal void RemoveRuntimeEffectAt(int index)
         {
             if (index < 0 || index >= this.RuntimeStatusEffects.Count) return;
@@ -239,14 +257,20 @@ namespace FlameOfTheLost
             _pendingChanges |= RuntimeChange.List;
         }
 
-        // 4. Runtime Value Changes
+        //  4. Runtime Value Changes
         internal void MarkRuntimeValuesChanged()
         {
             _pendingChanges |= RuntimeChange.Values;
         }
 
+        //  5. Initial Status Effect Application
+        internal uint ApplyInitialStatusEffect(StatusEffectProfile profile, GameObject source, float potency = 1f)
+        {
+            return this.ApplyStatusEffectInternal(profile, source, potency, isInitialApplication: true);
+        }
+
         // --- Helpers ---
-        // 1. Runtime Effect Removal
+        //  1. Runtime Effect Removal
         private bool RemoveMatching(Predicate<RuntimeStatusEffect> predicate)
         {
             bool removed = false;
@@ -282,7 +306,7 @@ namespace FlameOfTheLost
             _pendingChanges |= RuntimeChange.List;
         }
 
-        // 2. Runtime Mutation Coordination
+        //  2. Runtime Mutation Coordination
         private void BeginMutation()
         {
             ++_mutationDepth;
@@ -374,46 +398,53 @@ namespace FlameOfTheLost
             }
         }
 
-        // --- Interface Implementations ---
-        // 1. ICharacterRefreshable
-        public int RefreshmentConfigurePriority => 20;
-        public void RefreshCharacter(CharacterRefreshContext context)
+        //  3. Internal application
+        private bool CanApplyInternal(StatusEffectProfile profile, bool isInitialApplication)
         {
-            this.BeginMutation();
+            if (this.IsDeathDisabled) return false;
 
-            try
-            {
-                _isDeathDisabled = false;
+            if (profile == null) return false;
 
-                this.ClearRuntime();
+            // External applications are blocked while Rebirthing. Configured initial effects remain permitted during the internal refresh transaction.
+            if (this.IsStatusEffectReceivingProtected && !isInitialApplication) return false;
 
-                if (_isReady)
-                {
-                    this.ApplicationHandler?.ApplyInitialStatusEffects();
-                }
-            }
-            finally
-            {
-                this.EndMutation();
-            }
+            if (this.ImmunityHandler == null || !this.ImmunityHandler.IsBound) return false;
+
+            return this.ImmunityHandler.CanApply(profile);
         }
 
-        // 2. ICharacterDeathDisableable
-        public int DeathDisablePriority => 50;
-        public void DisableAfterCharacterDeath(CharacterDeathContext context)
+        private uint ApplyStatusEffectInternal(StatusEffectProfile profile, GameObject source, float potency, bool isInitialApplication)
         {
+            if (float.IsNaN(potency) || float.IsInfinity(potency)) return 0;
+
+            if (this.ApplicationHandler == null || !this.ApplicationHandler.IsBound) return 0;
+
+            if (!this.CanApplyInternal(profile, isInitialApplication)) return 0;
+
+            RuntimeStatusEffect effect = null;
+
             this.BeginMutation();
 
             try
             {
-                _isDeathDisabled = true;
+                effect = this.ApplicationHandler.Apply(profile, source, potency);
 
-                this.ClearRuntime();
+                this.ImmunityHandler?.PurgeBlockedEffects();
             }
             finally
             {
                 this.EndMutation();
             }
+
+            if (effect == null) return 0;
+
+            if (this.IsDeathDisabled) return 0;
+
+            if (!effect.IsActive) return 0;
+
+            if (!this.RuntimeStatusEffects.Contains(effect)) return 0;
+
+            return effect.RuntimeID;
         }
 
         // --- FOTLMonoBehaviour Overrides ---

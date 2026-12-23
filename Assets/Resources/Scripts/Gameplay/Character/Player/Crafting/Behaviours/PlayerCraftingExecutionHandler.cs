@@ -46,7 +46,7 @@ namespace FlameOfTheLost
                 return false;
             }
 
-            InventoryController inventoryController = this.CraftingController.InventoryController;
+            InventoryController inventoryController = this.CraftingController.PlayerInventoryController;
             CharacterRewardWalletController rewardWalletController = this.CraftingController.RewardWalletController;
 
             if (inventoryController == null || rewardWalletController == null)

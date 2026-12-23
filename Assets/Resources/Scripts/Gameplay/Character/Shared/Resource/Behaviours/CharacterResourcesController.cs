@@ -34,10 +34,13 @@ namespace FlameOfTheLost
             ? this.HP.LifeState
             : CharacterLifeState.Dead;
 
-        public bool IsAlive         => this.HP != null && this.HP.IsAlive;
-        public bool IsRebirthing    => this.HP != null && this.HP.IsRebirthing;
-        public bool IsDead          => this.HP != null && this.HP.IsDead;
-        public bool IsIncapacitated => this.HP != null && this.HP.IsIncapacitated;
+        public bool IsAlive                         => this.HP != null && this.HP.IsAlive;
+        public bool IsPreRebirthing                 => this.HP != null && this.HP.IsPreRebirthing;
+        public bool IsRebirthing                    => this.HP != null && this.HP.IsRebirthing;
+        public bool IsInRebirthProcess              => this.HP != null && this.HP.IsInRebirthProcess;
+        public bool IsDead                          => this.HP != null && this.HP.IsDead;
+        public bool IsIncapacitated                 => this.HP != null && this.HP.IsIncapacitated;
+        public bool HasRebirthReceivingProtection   => this.HP != null && this.HP.HasRebirthReceivingProtection;
 
         //  2. Death Disable State
         [Header("Runtime - Death Disable")]

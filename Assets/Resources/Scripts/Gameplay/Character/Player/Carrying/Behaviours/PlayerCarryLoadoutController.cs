@@ -8,13 +8,13 @@ namespace FlameOfTheLost
         ICharacterDeathDisableable,
         ISaveDataHandler<PlayerCarryLoadoutSaveData>
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
         private InventoryController InventoryController => this.CharacterRootController.InventoryController;
         private CharacterCombatLoadoutController PlayerCombatLoadoutController => this.CharacterRootController.CombatLoadoutController;
 
-        //  2. Equipped Slot
-        [Header("Equipped Carrying Entry (Runtime)")]
+        // --- Runtime ---
+        //  1. Equipped Slot
+        [Header("Runtime - Equipped Carrying Entry")]
         [SerializeField] private InventoryItemEntry _equippedCarriableEntry = null;
         public InventoryItemEntry EquippedCarriableItemEntry
         {
@@ -23,7 +23,7 @@ namespace FlameOfTheLost
         }
 
         //  3. Runtime Carrying State
-        [Header("Carrying State (Runtime)")]
+        [Header("Runtime - Carrying State")]
         [SerializeField] private bool _isCarryingCarriableItem;
         public bool IsCarryingCarriableItem
         {
@@ -36,13 +36,16 @@ namespace FlameOfTheLost
         public bool IsLoadoutSwapLocked => this.PlayerCombatLoadoutController.IsLoadoutSwapLocked;
 
         //  5. Death Disable State (Runtime)
-        [Header("Death Disable (Runtime)")]
+        [Header("Runtime - Death Disable")]
         [SerializeField] private bool _isDeathDisabled;
         public bool IsDeathDisabled
         {
             get => _isDeathDisabled;
             private set => _isDeathDisabled = value;
         }
+
+        //  6. Blocking
+        private bool IsCarryActionBlocked => this.IsDeathDisabled || this.CharacterRootController?.IsIncapacitated == true;
 
         // --- Events ---
         public event Action<InventoryItemEntry> OnEquippedCarriableItemChanged;
@@ -125,7 +128,7 @@ namespace FlameOfTheLost
         {
             removedCarriableEntry = null;
 
-            if (this.IsDeathDisabled) return false;
+            if (this.IsCarryActionBlocked) return false;
 
             if (this.IsInAttackWindow)
             {
@@ -157,7 +160,7 @@ namespace FlameOfTheLost
         //      2.2. Unequip Carriable Item
         public bool TryUnequipCarriableEntry()
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsCarryActionBlocked) return false;
 
             if (this.IsInAttackWindow)
             {
@@ -185,14 +188,14 @@ namespace FlameOfTheLost
         //      2.3. Set Carrying State
         public bool TrySetCarriableItemCarryingState(bool isCarrying)
         {
-            if (this.IsDeathDisabled)
+            if (this.IsCarryActionBlocked)
             {
                 if (this.IsCarryingCarriableItem)
                 {
                     this.SetCarriableItemCarryingStateInternal(false);
                 }
 
-                return false;
+                return !isCarrying;
             }
 
             if (isCarrying && !this.IsCarriableItemEntryValid(this.EquippedCarriableItemEntry)) return false;
@@ -203,6 +206,8 @@ namespace FlameOfTheLost
         //  2.4. Consume Actively Carried Item
         public bool TryConsumeActivelyCarriedItem(CarriableItemProfile requiredItem)
         {
+            if (this.IsCarryActionBlocked) return false;
+
             if (requiredItem == null) return false;
             if (this.InventoryController == null) return false;
 

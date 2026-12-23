@@ -48,8 +48,8 @@ namespace FlameOfTheLost
         }
 
         //  2. Interaction State (Runtime)
-        public bool IsPromptBlocked => this.PromptBlockerHandler != null && this.PromptBlockerHandler.IsPromptBlocked; 
-        public bool CanProcessInteraction => this.isActiveAndEnabled && !this.IsDeathDisabled && !this.IsPromptBlocked;
+        public bool IsPromptBlocked => this.PromptBlockerHandler != null && this.PromptBlockerHandler.IsPromptBlocked;
+        public bool CanProcessInteraction => this.isActiveAndEnabled && !this.IsDeathDisabled && this.CharacterRootController != null && !this.CharacterRootController.IsIncapacitated && !this.IsPromptBlocked;
         public bool IsHoldingInteraction => this.HoldHandler != null && this.HoldHandler.IsHolding;
 
         // --- Unity Callbacks ---
@@ -91,6 +91,16 @@ namespace FlameOfTheLost
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.IsDeathDisabled = false;
+
+            if (context.RefreshOrigin == CharacterRefreshOrigin.Rebirth)
+            {
+                // Rebirth occurs in place. Preserve nearby collider registrations because the colliders may remain overlapping throughout the entire process.
+                this.HoldHandler?.CancelHoldInteraction(refreshPrompt: false);
+
+                this.PromptHandler?.HidePrompt();
+
+                return;
+            }
 
             this.ClearInteractionState();
         }

@@ -185,7 +185,7 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
-        // 1. Incapacitation lifecycle hooks
+        //  1. Incapacitation lifecycle hooks
         protected virtual void OnInputSuspendedForIncapacitation(CharacterIncapacitationContext context)
         {
         }

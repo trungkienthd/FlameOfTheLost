@@ -8,7 +8,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(PlayerCarryLoadoutController))]
     public class PlayerInputHandler : CharacterInputHandler
     {
-        [Header("References (UI")]
+        [Header("References - UI")]
         [SerializeField] private PlayerMenuManager _playerMenuManager;
         [SerializeField] private PlayerInteractionPanelListManager _playerInteractionPanelListManager;
         private PlayerMenuManager PlayerMenuManager => _playerMenuManager;
@@ -30,7 +30,7 @@ namespace FlameOfTheLost
             }
         }
 
-        [Header("References (Player Input")]
+        [Header("References - Player Input")]
         [SerializeField] private PlayerInput _playerInput;
         private PlayerInput PlayerInput => _playerInput;
 
@@ -113,16 +113,21 @@ namespace FlameOfTheLost
         //          1.4.1. Player-only actions
         public void OnCarryCarriableItem(InputAction.CallbackContext ctx)
         {
-            if (this.IsDeathDisabled) return;
             if (this.PlayerCarryLoadoutController == null) return;
+
+            // Always permit release of the carry action.
+            if (ctx.canceled)
+            {
+                this.PlayerCarryLoadoutController.TrySetCarriableItemCarryingState(false);
+
+                return;
+            }
+
+            if (this.IsDeathDisabled || this.IsLifeStateInputBlocked) return;
 
             if (ctx.started)
             {
                 this.PlayerCarryLoadoutController.TrySetCarriableItemCarryingState(true);
-            }
-            else if (ctx.canceled)
-            {
-                this.PlayerCarryLoadoutController.TrySetCarriableItemCarryingState(false);
             }
         }
 
@@ -135,12 +140,13 @@ namespace FlameOfTheLost
                 return;
             }
 
-            if (this.IsDeathDisabled) return;
-            if (!context.performed) return;
-            if (!context.ReadValueAsButton()) return;
-            if (this.PlayerInteractionHandler == null) return;
+            if (this.IsDeathDisabled || this.IsLifeStateInputBlocked) return;
 
-            this.PlayerInteractionHandler.TryInteractNearest();
+            if (!context.performed) return;
+
+            if (!context.ReadValueAsButton()) return;
+
+            this.PlayerInteractionHandler?.TryInteractNearest();
         }
 
         //      1.6. Player-only Menu Actions
@@ -295,6 +301,24 @@ namespace FlameOfTheLost
             return direction;
         }
 
+        protected override void OnInputSuspendedForIncapacitation(CharacterIncapacitationContext context)
+        {
+            base.OnInputSuspendedForIncapacitation(context);
+
+            this.PlayerInteractionHandler?.CancelHoldInteraction();
+
+            this.PlayerCarryLoadoutController?.TrySetCarriableItemCarryingState(false);
+
+            this.PlayerInteractionHandler?.RefreshPrompt();
+        }
+        protected override void OnInputResumedAfterIncapacitation(CharacterIncapacitationContext context)
+        {
+            base.OnInputResumedAfterIncapacitation(context);
+
+            this.PlayerInteractionHandler?.RefreshPrompt();
+        }
+
+        // --- FOTLMonoBehaviour Overrides
         protected override void CacheInternalReferences()
         {
             base.CacheInternalReferences();

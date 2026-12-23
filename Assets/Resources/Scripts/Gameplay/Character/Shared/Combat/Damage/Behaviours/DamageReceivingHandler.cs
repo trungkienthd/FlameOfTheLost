@@ -19,8 +19,8 @@ namespace FlameOfTheLost
             set => _ignoreDamageReceived = value;
         }
 
-        // Damage may still affect a character during Rebirth.
-        protected override bool CanReceiveDuringRebirth => true;
+        // Positive damage can interrupt Pre-Rebirth.
+        protected override bool CanReceiveDuringPreRebirth => true;
 
         // --- Events ---
         public event Action<DamageAppliedContext> OnDamageApplied;

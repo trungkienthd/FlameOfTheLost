@@ -6,7 +6,11 @@ namespace FlameOfTheLost
 
         public bool TryPayImmediateCost(ResourceCostEntry resourceCost)
         {
-            if (!this.EnsureBound() || this.ResourcesController == null) return false;
+            if (!this.EnsureBound()) return false;
+
+            if (this.CombatController.IsCombatIncapacitated) return false;
+
+            if (this.ResourcesController == null) return false;
 
             if (!resourceCost.HasAnyCost) return true;
 

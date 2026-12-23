@@ -23,7 +23,7 @@ namespace FlameOfTheLost
         private PlayerCraftingController _playerCraftingController;
         public PlayerCraftingController PlayerCraftingController => _playerCraftingController;
 
-        public InventoryController InventoryController => this.PlayerCraftingController != null ? this.PlayerCraftingController.InventoryController : null;
+        public InventoryController InventoryController => this.PlayerCraftingController != null ? this.PlayerCraftingController.PlayerInventoryController : null;
 
         // --- Runtime ---
         public CraftingRecipeProfile CurrentSelectedRecipe  => this.SelectionHandler != null ? this.SelectionHandler.CurrentSelectedRecipe  : null;

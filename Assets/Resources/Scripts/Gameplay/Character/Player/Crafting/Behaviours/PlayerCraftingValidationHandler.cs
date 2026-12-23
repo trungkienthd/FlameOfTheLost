@@ -110,7 +110,7 @@ namespace FlameOfTheLost
         {
             if (!this.TryBuildMaterialRequirementTotals(recipe, craftCount, out Dictionary<MaterialProfile, int> requirements)) return false;
 
-            InventoryController inventoryController = this.CraftingController.InventoryController;
+            InventoryController inventoryController = this.CraftingController.PlayerInventoryController;
 
             if (inventoryController == null) return false;
 

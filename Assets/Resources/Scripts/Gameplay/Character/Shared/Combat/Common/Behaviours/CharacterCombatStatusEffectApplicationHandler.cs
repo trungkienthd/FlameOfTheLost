@@ -55,13 +55,21 @@ namespace FlameOfTheLost
         //  2. Self Effects on Attack Start / End
         public void ApplySkillStatusEffectsToSelf(RuntimeSkill runtimeSkill, SkillStatusEffectTriggerType trigger)
         {
+            if (!this.EnsureBound()) return;
+
+            if (this.CombatController.IsCombatIncapacitated) return;
+
             if (runtimeSkill == null) return;
+
             if (this.StatusEffectController == null) return;
 
             if (trigger != SkillStatusEffectTriggerType.OnAttackStart && trigger != SkillStatusEffectTriggerType.OnAttackEnd) return;
 
             foreach (var application in runtimeSkill.EnumerateStatusEffectApplications(trigger, SkillStatusEffectReceiverType.Self))
             {
+                // Previous applications may have synchronously interrupted combat or changed Life State.
+                if (this.CombatController.IsCombatIncapacitated) return;
+
                 if (application == null || !application.IsValid) continue;
 
                 float chance = Mathf.Clamp01(application.Chance);

@@ -10,103 +10,113 @@ namespace FlameOfTheLost
         [Header("Placeholder Animation Data")]
         [SerializeField] private CharacterRebirthAnimationProfile _placeholderProfile;
         private CharacterRebirthAnimationProfile PlaceholderProfile => _placeholderProfile;
-
-        private CharacterRebirthAnimationProfile ActiveProfile => this.VisualConfig != null
-            ? this.VisualConfig.RebirthAnimationProfile
-            : null;
+        private CharacterRebirthAnimationProfile ActiveProfile => this.VisualConfig?.RebirthAnimationProfile;
 
         // --- References ---
-        private Animator Animator => this.VisualController != null
-            ? this.VisualController.Animator
-            : null;
-
-        private CharacterRebirthController RebirthController => this.CharacterRootController != null
-            ? this.CharacterRootController.RebirthController
-            : null;
+        private Animator Animator => this.VisualController?.Animator;
+        private CharacterRebirthController RebirthController => this.CharacterRootController?.RebirthController;
 
         // --- Runtime ---
         [Header("Runtime - Rebirth Presentation")]
-        [SerializeField] private bool _isRebirthPresentationActive;
-        public bool IsRebirthPresentationActive
+        [SerializeField] private CharacterRebirthPhase _presentationPhase;
+        public CharacterRebirthPhase PresentationPhase
         {
-            get => _isRebirthPresentationActive;
-            private set => _isRebirthPresentationActive = value;
+            get => _presentationPhase;
+            private set => _presentationPhase = value;
         }
 
+        public bool IsRebirthPresentationActive => this.PresentationPhase != CharacterRebirthPhase.None;
+
+        private bool _hasWarnedInvalidProfile;
+        private bool _hasWarnedMissingParameters;
+
+        // --- Statics ---
+        private static readonly CharacterFacingStatus[] Facings =
+        {
+            CharacterFacingStatus.Down,
+            CharacterFacingStatus.Side,
+            CharacterFacingStatus.Up
+        };
+
+        private static readonly CharacterRebirthPhase[] Phases =
+        {
+            CharacterRebirthPhase.PreRebirth,
+            CharacterRebirthPhase.Rebirth
+        };
+
         // --- Public APIs ---
-        // 1. Animation override
+        //  1. Animation Overrides
         public void ApplyOverridesTo(AnimatorOverrideController overrideController)
         {
             if (!this.EnsureBound()) return;
+
             if (overrideController == null) return;
+
             if (this.PlaceholderProfile == null) return;
-            if (!this.PlaceholderProfile.IsValid) return;
 
-            CharacterFacingAnimationClipSetEntry placeholderSet = this.PlaceholderProfile.RebirthAnimationClipSet;
+            List<KeyValuePair<AnimationClip, AnimationClip>> overrides = new(overrideController.overridesCount);
 
-            CharacterFacingStatus[] facings =
+            overrideController.GetOverrides(overrides);
+
+            bool changed = false;
+
+            foreach (CharacterRebirthPhase phase in Phases)
             {
-                CharacterFacingStatus.Down,
-                CharacterFacingStatus.Side,
-                CharacterFacingStatus.Up
-            };
+                foreach (CharacterFacingStatus facing in Facings)
+                {
+                    AnimationClip placeholderClip = this.PlaceholderProfile.GetClip(phase, facing);
 
-            foreach (CharacterFacingStatus facing in facings)
+                    if (placeholderClip == null) continue;
+
+                    AnimationClip targetClip = this.ActiveProfile != null
+                        ? this.ActiveProfile.GetClip(phase, facing)
+                        : null;
+
+                    // Missing character-specific clips restore the corresponding generic placeholder.
+                    AnimationClip resolvedClip = targetClip != null
+                        ? targetClip
+                        : placeholderClip;
+
+                    for (int i = 0; i < overrides.Count; i++)
+                    {
+                        if (overrides[i].Key != placeholderClip) continue;
+
+                        if (overrides[i].Value != resolvedClip)
+                        {
+                            overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(placeholderClip, resolvedClip);
+
+                            changed = true;
+                        }
+
+                        break;
+                    }
+                }
+            }
+
+            if (changed)
             {
-                AnimationClip placeholderClip = placeholderSet.GetClip(facing);
-
-                if (placeholderClip == null) continue;
-
-                // The placeholder must belong to the base Animator Controller.
-                if (!ContainsOriginalClip(overrideController, placeholderClip)) continue;
-
-                AnimationClip targetClip = this.ActiveProfile != null
-                    ? this.ActiveProfile.GetRebirthClip(facing)
-                    : null;
-
-                // Clear previously applied overrides when the new Visual Config has no valid clip.
-                overrideController[placeholderClip] = targetClip != null
-                    ? targetClip
-                    : placeholderClip;
+                overrideController.ApplyOverrides(overrides);
             }
         }
 
-        // 2. Begin presentation
+        //  2. Begin Presentation
         public bool BeginRebirthPresentation()
         {
             if (!this.EnsureBound()) return false;
 
-            if (!this.IsRebirthing) return false;
+            if (!this.IsInRebirthProcess) return false;
 
             if (this.RebirthController == null) return false;
 
-            if (this.Animator == null) return false;
-
-            if (this.ActiveProfile == null || !this.ActiveProfile.IsValid)
-            {
-                Debug.LogWarning($"[{this.VisualController.CharacterName}.{this.GetType().Name}] No valid Rebirth Animation Profile assigned.", this);
-                return false;
-            }
-
-            if (!this.HasRequiredAnimatorParameters())
-            {
-                Debug.LogWarning($"[{this.name}.{this.GetType().Name}] Required Rebirth Animator parameters are missing.", this);
-                return false;
-            }
-
-            this.IsRebirthPresentationActive = true;
-
-            this.Animator.SetFloat(CharacterVisualController.RebirthProgressID, Mathf.Clamp01(this.RebirthController.RebirthProgress));
-
-            this.Animator.SetBool(CharacterVisualController.RebirthingID, true);
-
-            return true;
+            return this.SynchronizePresentation();
         }
 
-        // 3. Update presentation
+        //  3. Update Presentation
         public void UpdateRebirthPresentation()
         {
-            if (!this.IsRebirthing || this.RebirthController == null)
+            if (!this.IsBound) return;
+
+            if (!this.IsInRebirthProcess || this.RebirthController == null)
             {
                 if (this.IsRebirthPresentationActive)
                 {
@@ -116,40 +126,30 @@ namespace FlameOfTheLost
                 return;
             }
 
-            if (!this.IsRebirthPresentationActive)
-            {
-                this.BeginRebirthPresentation();
-                return;
-            }
-
-            if (this.Animator == null) return;
-
-            if (!this.HasRequiredAnimatorParameters())
-            {
-                this.IsRebirthPresentationActive = false;
-                return;
-            }
-
-            float progress = Mathf.Clamp01(this.RebirthController.RebirthProgress);
-
-            this.Animator.SetFloat(CharacterVisualController.RebirthProgressID, progress);
+            this.SynchronizePresentation();
         }
 
-        // 4. End presentation
+        //  4. End Presentation
         public void EndRebirthPresentation()
         {
-            this.IsRebirthPresentationActive = false;
+            this.PresentationPhase = CharacterRebirthPhase.None;
 
-            if (this.Animator == null) return;
+            Animator animator = this.Animator;
+            if (animator == null) return;
 
-            if (this.HasAnimatorParameter(CharacterVisualController.RebirthingID, AnimatorControllerParameterType.Bool))
+            if (this.HasAnimatorParameter(CharacterVisualController.RebirthEnterID, AnimatorControllerParameterType.Trigger))
             {
-                this.Animator.SetBool(CharacterVisualController.RebirthingID, false);
+                animator.ResetTrigger(CharacterVisualController.RebirthEnterID);
+            }
+
+            if (this.HasAnimatorParameter(CharacterVisualController.RebirthPhaseID, AnimatorControllerParameterType.Int))
+            {
+                animator.SetInteger(CharacterVisualController.RebirthPhaseID, (int)CharacterRebirthPhase.None);
             }
 
             if (this.HasAnimatorParameter(CharacterVisualController.RebirthProgressID, AnimatorControllerParameterType.Float))
             {
-                this.Animator.SetFloat(CharacterVisualController.RebirthProgressID, 0f);
+                animator.SetFloat(CharacterVisualController.RebirthProgressID, 0f);
             }
         }
 
@@ -160,10 +160,86 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
+        // 1. Synchronize Gameplay and Presentation
+        private bool SynchronizePresentation()
+        {
+            Animator animator = this.Animator;
+
+            if (animator == null || !animator.isActiveAndEnabled || this.RebirthController == null)
+            {
+                this.PresentationPhase = CharacterRebirthPhase.None;
+
+                return false;
+            }
+
+            CharacterRebirthPhase actualPhase = this.RebirthController.RebirthPhase;
+            if (actualPhase == CharacterRebirthPhase.None)
+            {
+                this.EndRebirthPresentation();
+                return false;
+            }
+
+            if (!this.HasRequiredAnimatorParameters())
+            {
+                if (!_hasWarnedMissingParameters)
+                {
+                    _hasWarnedMissingParameters = true;
+
+                    Debug.LogWarning($"[{this.name}.{this.GetType().Name}] Required Rebirth Animator parameters are missing.", this);
+                }
+
+                this.EndRebirthPresentation();
+
+                return false;
+            }
+
+            _hasWarnedMissingParameters = false;
+
+            this.ValidateActiveAnimationProfile();
+
+            bool enteringRebirthProcess = this.PresentationPhase == CharacterRebirthPhase.None;
+
+            float progress = Mathf.Clamp01(this.RebirthController.PhaseProgress);
+
+            // Update the selected phase and its motion time.
+            animator.SetFloat(CharacterVisualController.RebirthProgressID, progress);
+
+            animator.SetInteger(CharacterVisualController.RebirthPhaseID, (int)actualPhase);
+
+            this.PresentationPhase = actualPhase;
+
+            // Trigger entry only once. Subsequent phase changes are handled entirely within the Rebirth SSM.
+            if (enteringRebirthProcess)
+            {
+                animator.ResetTrigger(CharacterVisualController.RebirthEnterID);
+                animator.SetTrigger(CharacterVisualController.RebirthEnterID);
+            }
+
+            return true;
+        }
+
+        // 2. Profile Validation
+        private void ValidateActiveAnimationProfile()
+        {
+            if (this.ActiveProfile != null && this.ActiveProfile.IsValid)
+            {
+                _hasWarnedInvalidProfile = false;
+                return;
+            }
+
+            if (_hasWarnedInvalidProfile) return;
+
+            _hasWarnedInvalidProfile = true;
+
+            Debug.LogWarning($"[{this.name}.{this.GetType().Name}] Rebirth Animation Profile is incomplete. Generic placeholders will be used where available.", this);
+        }
+
+        // 3. Animator Parameter Validation
         private bool HasRequiredAnimatorParameters()
         {
-            return this.HasAnimatorParameter(CharacterVisualController.RebirthingID,        AnimatorControllerParameterType.Bool) &&
-                   this.HasAnimatorParameter(CharacterVisualController.RebirthProgressID,   AnimatorControllerParameterType.Float);
+            return this.HasAnimatorParameter(CharacterVisualController.RebirthEnterID, AnimatorControllerParameterType.Trigger) &&
+                   this.HasAnimatorParameter(CharacterVisualController.RebirthPhaseID, AnimatorControllerParameterType.Int) &&
+                   this.HasAnimatorParameter(CharacterVisualController.RebirthProgressID, AnimatorControllerParameterType.Float);
         }
 
         private bool HasAnimatorParameter(int parameterHash, AnimatorControllerParameterType parameterType)
@@ -178,26 +254,13 @@ namespace FlameOfTheLost
             return false;
         }
 
-        private static bool ContainsOriginalClip(AnimatorOverrideController overrideController, AnimationClip originalClip)
-        {
-            if (overrideController == null || originalClip == null) return false;
-
-            var overrides = new System.Collections.Generic.List<KeyValuePair<AnimationClip, AnimationClip>> (overrideController.overridesCount);
-
-            overrideController.GetOverrides(overrides);
-
-            foreach (var entry in overrides)
-            {
-                if (entry.Key == originalClip) return true;
-            }
-
-            return false;
-        }
-
         // --- FOTLSubBehaviour Overrides ---
         protected override void OnUnbinding(CharacterVisualController visualController)
         {
             this.ResetPresentationState();
+
+            _hasWarnedInvalidProfile = false;
+            _hasWarnedMissingParameters = false;
 
             base.OnUnbinding(visualController);
         }

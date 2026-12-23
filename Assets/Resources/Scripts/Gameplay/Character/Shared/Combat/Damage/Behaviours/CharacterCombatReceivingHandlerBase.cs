@@ -20,10 +20,10 @@ namespace FlameOfTheLost
             set;
         }
 
-        protected virtual bool CanReceiveDuringRebirth => false;
+        protected virtual bool CanReceiveDuringPreRebirth => false;
 
         // --- Public APIs ---
-        //  1. IStatusEffectFlagConsumer implementation
+        //  1. IStatusEffectFlagConsumer
         public void SetStatusEffectFlag(StatusEffectFlagTarget flagType, bool value)
         {
             if (flagType == this.IgnoreReceivingFlagTarget)
@@ -36,16 +36,16 @@ namespace FlameOfTheLost
         protected bool CanReceive()
         {
             if (!this.EnsureBound()) return false;
+
             if (this.IgnoreReceiving) return false;
+
             if (this.CombatController.IsDeathDisabled) return false;
 
-            HPController hpController = this.HPController;
-
-            if (hpController == null) return false;
-            if (hpController.IsDead) return false;
-            if (hpController.IsDeathDisabled) return false;
-
-            if (hpController.IsRebirthing && !this.CanReceiveDuringRebirth) return false;
+            HPController hp = this.HPController;
+            if (hp == null) return false;
+            if (hp.IsDead || hp.IsDeathDisabled) return false;
+            if (hp.HasRebirthReceivingProtection) return false;                     // Fully protected Rebirth and completion refresh.
+            if (hp.IsPreRebirthing && !this.CanReceiveDuringPreRebirth) return false;
 
             return true;
         }

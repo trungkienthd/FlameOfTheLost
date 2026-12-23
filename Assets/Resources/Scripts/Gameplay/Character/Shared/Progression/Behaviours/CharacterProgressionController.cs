@@ -51,7 +51,7 @@ namespace FlameOfTheLost
 
         // --- Public APIs ---
         //  0. ICharacterRefreshable implementation
-        public int RefreshmentConfigurePriority => 20;
+        public int RefreshmentConfigurePriority => 15;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
             this.RecalculateAndApplyDerivedStats();

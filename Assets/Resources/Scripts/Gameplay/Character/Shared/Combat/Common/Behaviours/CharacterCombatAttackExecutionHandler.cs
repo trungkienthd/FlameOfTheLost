@@ -162,6 +162,10 @@ namespace FlameOfTheLost
             _attackExpectedEndTime = _attackStartedTime + duration;
 
             this.CombatController.CombatAimingHandler?.ResolveOnAttackWindowStart();
+
+            // An aiming callback may have interrupted the attack or changed the Character's life state.
+            if (!this.IsExecuting(attack)) return;
+
             this.CombatController.CombatStatusEffectHandler?.ApplySkillStatusEffectsToSelf(attack.Skill, SkillStatusEffectTriggerType.OnAttackStart);
         }
 

@@ -6,52 +6,71 @@ namespace FlameOfTheLost
     public class HPDamageHandler : HPSubBehaviourBase
     {
         // --- Public APIs ---
-        //  1. Normal External Damage
+        // 1. Normal External Damage
         public void TakeDamage(int damageAmount, CharacterDeathCauseEntry deathCause)
         {
             if (!this.EnsureBound()) return;
-            if (this.HPController.IsDead) return;
-            if (this.HPController.IsDeathDisabled) return;
+
+            if (this.IsDamageBlocked()) return;
 
             int effectiveDamage = this.ComputeEffectiveDamageReceived(damageAmount);
             if (effectiveDamage <= 0) return;
 
-            this.ApplyExternalHPDamage(effectiveDamage, bypassVirtualHP: false, deathCause: deathCause, fallbackReason: "External damage");
+            this.ApplyExternalHPDamage
+            (
+                effectiveDamage,
+                bypassVirtualHP: false,
+                deathCause: deathCause,
+                fallbackReason: "External damage"
+            );
         }
 
-        //  2. Periodic Damage
+        // 2. Periodic Damage
         public void ApplyPeriodicDamage(int damageAmount, bool treatAsTrueDamage, bool bypassVirtualHP, RuntimeStatusEffect sourceStatusEffect)
         {
             if (!this.EnsureBound()) return;
-            if (this.HPController.IsDead) return;
-            if (this.HPController.IsDeathDisabled) return;
+
+            if (this.IsDamageBlocked()) return;
+
             if (damageAmount <= 0) return;
 
             CharacterDeathCauseEntry deathCause = this.CreateDeathCauseFromStatusEffectSource(sourceStatusEffect);
 
-            // Non-true periodic damage follows HP self-cost policy.
             if (!treatAsTrueDamage)
             {
-                if (!this.HPController.IsAlive) return;
-
+                // Preserve the existing HP-cost scaling rules, but allow periodic HP damage to interrupt Pre-Rebirth or initiate Rebirth on depletion.
                 int effectiveCost = this.HPController.ComputeEffectiveCostValue(damageAmount);
 
-                // Periodic drain is not an affordability-gated skill.
-                this.ApplySelfCost(effectiveCost, deathCause);
+                this.ApplyExternalHPDamage
+                (
+                    effectiveCost,
+                    bypassVirtualHP: true,
+                    deathCause: deathCause,
+                    fallbackReason: "Status effect periodic HP drain"
+                );
 
                 return;
             }
 
-            // True damage bypasses DamageReceived modifiers.
-            this.ApplyExternalHPDamage(damageAmount, bypassVirtualHP, deathCause, "Status effect periodic damage");
+            this.ApplyExternalHPDamage
+            (
+                damageAmount,
+                bypassVirtualHP,
+                deathCause,
+                "Status effect periodic damage"
+            );
         }
 
         // --- Internal APIs ---
+        // 1. Explicit HP Self-Cost
         internal void ApplySelfCost(int effectiveCost, CharacterDeathCauseEntry deathCause)
         {
             if (!this.EnsureBound()) return;
-            if (!this.HPController.IsAlive) return;
+
+            if (this.HPController.IsIncapacitated) return;
+
             if (this.HPController.IsDeathDisabled) return;
+
             if (effectiveCost <= 0) return;
 
             this.HPController.SetRealHPWithoutNotification(this.HPController.CurrentValue - effectiveCost);
@@ -60,7 +79,15 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
-        //  1. Damage Received Modifiers
+        // 1. Damage Protection
+        private bool IsDamageBlocked()
+        {
+            return this.HPController.IsDead ||
+                   this.HPController.IsDeathDisabled ||
+                   this.HPController.HasRebirthReceivingProtection;
+        }
+
+        // 2. Damage Received Modifiers
         private int ComputeEffectiveDamageReceived(int baseDamage)
         {
             if (baseDamage <= 0) return 0;
@@ -70,17 +97,19 @@ namespace FlameOfTheLost
             return Mathf.Max(0, Mathf.CeilToInt(rawDamage));
         }
 
-        //  2. External Damage Application
+        // 3. External Damage Application
         private void ApplyExternalHPDamage(int effectiveDamage, bool bypassVirtualHP, CharacterDeathCauseEntry deathCause, string fallbackReason)
         {
-            if (this.HPController.IsDead) return;
-            if (this.HPController.IsDeathDisabled) return;
+            if (this.IsDamageBlocked()) return;
+
             if (effectiveDamage <= 0) return;
 
-            // External damage during Rebirth confirms permanent death.
-            if (this.HPController.IsRebirthing)
+            // Positive damage during Pre-Rebirth confirms permanent death. Virtual HP does not save it.
+            if (this.HPController.IsPreRebirthing)
             {
-                this.HPController.Kill(deathCause ?? CharacterDeathCauseGenerationUtility.Unknown("Rebirth interrupted: " + fallbackReason));
+                CharacterDeathCauseEntry resolvedCause = deathCause ?? CharacterDeathCauseGenerationUtility.Unknown("Pre-Rebirth interrupted: " + fallbackReason);
+
+                this.HPController.Kill(resolvedCause);
 
                 return;
             }
@@ -89,7 +118,7 @@ namespace FlameOfTheLost
 
             int remainingDamage = effectiveDamage;
 
-            // a. Absorb damage using Virtual HP.
+            // a. Virtual HP absorption.
             if (!bypassVirtualHP)
             {
                 remainingDamage = this.HPController.AbsorbDamageWithVirtualHP(remainingDamage);
@@ -97,37 +126,42 @@ namespace FlameOfTheLost
 
             bool virtualHPChanged = previousVirtualHP != this.HPController.CurrentVirtualHP;
 
-            // b. Apply real HP damage.
+            // b. Real HP damage.
+            int previousRealHP = this.HPController.CurrentValue;
+
             bool realHPChanged = false;
 
             if (remainingDamage > 0)
             {
-                realHPChanged = this.HPController.SetRealHPWithoutNotification(this.HPController.CurrentValue - remainingDamage);
+                realHPChanged = this.HPController.SetRealHPWithoutNotification(previousRealHP - remainingDamage);
             }
 
-            // c. Resolve HP depletion before publishing notifications.
+            int actualDamage = previousRealHP - this.HPController.CurrentValue;
+
+            // c. Resolve HP depletion.
             CharacterHPDepletionResult result = this.HPController.ResolveHPDepletion(deathCause, fallbackReason, allowRebirth: true);
 
             // d. Publish resource changes.
-            if (virtualHPChanged) this.HPController.PublishVirtualHPChanged();
+            if (virtualHPChanged)
+            {
+                this.HPController.PublishVirtualHPChanged();
+            }
 
             if (realHPChanged)
             {
                 this.HPController.PublishRealHPChanged();
 
-                this.HPController.PublishDamageTaken(remainingDamage);
+                this.HPController.PublishDamageTaken(actualDamage);
             }
 
             // e. Resolve visual presentation.
             this.HPController.PlayDamageSequence(result);
         }
 
-        //  3. Status Effect Death Cause
+        // 4. Status Effect Death Cause
         private CharacterDeathCauseEntry CreateDeathCauseFromStatusEffectSource(RuntimeStatusEffect source)
         {
-            GameObject sourceObject = source != null
-                ? source.Source
-                : null;
+            GameObject sourceObject = source != null ? source.Source : null;
 
             CharacterRootController sourceCharacter = sourceObject != null
                 ? sourceObject.GetComponentInParent<CharacterRootController>()
@@ -135,10 +169,12 @@ namespace FlameOfTheLost
 
             return CharacterDeathCauseGenerationUtility.FromDamageSource
             (
-                victim:             this.CharacterRootController,
-                sourceCharacter:    sourceCharacter,
-                sourceObject:       sourceObject,
-                reason:             source?.Profile != null ? $"Status effect: {source.Profile.name}" : "Status effect periodic"
+                victim: this.CharacterRootController,
+                sourceCharacter: sourceCharacter,
+                sourceObject: sourceObject,
+                reason: source?.Profile != null
+                    ? $"Status effect: {source.Profile.name}"
+                    : "Status effect periodic"
             );
         }
     }

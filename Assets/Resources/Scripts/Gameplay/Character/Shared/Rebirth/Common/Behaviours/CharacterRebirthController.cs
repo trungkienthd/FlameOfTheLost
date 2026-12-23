@@ -11,17 +11,14 @@ namespace FlameOfTheLost
     {
         // --- References ---
         private CharacterResourcesController ResourcesController => this.CharacterRootController?.ResourcesController;
-        private HPController        HPController        => this.ResourcesController?.HP;
-        private FPController        FPController        => this.ResourcesController?.FP;
-        private StaminaController   StaminaController   => this.ResourcesController?.Stamina;
-
+        private HPController HPController => this.ResourcesController?.HP;
         private Rigidbody2D Rigidbody2D => this.CharacterRootController?.Rigidbody2D;
 
         // --- Data / Config ---
         public CharacterRebirthConfig RebirthConfig => this.Config;
 
         // --- Runtime ---
-        // 1. Status Effect Capability
+        //  1. Status Effect Capability
         [Header("Runtime - Status Effect Flags")]
         [SerializeField] private bool _isRebirthEnabled;
         public bool IsRebirthEnabled
@@ -30,61 +27,87 @@ namespace FlameOfTheLost
             private set => _isRebirthEnabled = value;
         }
 
-        //  2. Rebirth
+        //  2. Rebirth Count
         [Header("Runtime - Rebirth")]
-
-        //      2.1. Rebirth Count
         [SerializeField] private int _rebirthCount;
         public int RebirthCount => _rebirthCount;
 
-        //      2.2. Rebirth Timing
-        [SerializeField] private float _rebirthStartTime;
-        [SerializeField] private float _rebirthEndTime;
-        public float RebirthStartTime => _rebirthStartTime;
-        public float RebirthEndTime => _rebirthEndTime;
+        //  3. Phase Timing
+        [SerializeField] private float _phaseStartTime;
+        [SerializeField] private float _phaseEndTime;
+        public float PhaseStartTime => _phaseStartTime;
+        public float PhaseEndTime => _phaseEndTime;
 
+        //  4. Life State
+        public bool IsPreRebirthing => this.HPController != null && this.HPController.IsPreRebirthing;
         public bool IsRebirthing => this.HPController != null && this.HPController.IsRebirthing;
-        public float RebirthRemainingDuration => this.IsRebirthing
-            ? Mathf.Max(0f, this.RebirthEndTime - Time.time)
-            : 0f;
+        public bool IsInRebirthProcess => this.IsPreRebirthing || this.IsRebirthing;
 
-        public float RebirthProgress
+        public CharacterRebirthPhase RebirthPhase
         {
             get
             {
-                if (!this.IsRebirthing) return 0f;
+                if (this.IsPreRebirthing) return CharacterRebirthPhase.PreRebirth;
 
-                float duration = this.RebirthEndTime - this.RebirthStartTime;
+                if (this.IsRebirthing) return CharacterRebirthPhase.Rebirth;
 
-                if (duration <= 0f) return 1f;
-
-                return Mathf.Clamp01((Time.time - this.RebirthStartTime) / duration);
+                return CharacterRebirthPhase.None;
             }
         }
 
-        //  4. Initial Death Cause
-        private CharacterDeathCauseEntry _initialDeathCause;
+        //  5. Phase Progress
+        public float PhaseRemainingDuration => this.IsInRebirthProcess
+            ? Mathf.Max(0f, this.PhaseEndTime - Time.time)
+            : 0f;
 
-        //  5. Attempt Version
+        public float PhaseProgress
+        {
+            get
+            {
+                if (!this.IsInRebirthProcess) return 0f;
+
+                float duration = this.PhaseEndTime - this.PhaseStartTime;
+                if (duration <= 0f) return 1f;
+
+                return Mathf.Clamp01((Time.time - this.PhaseStartTime) / duration);
+            }
+        }
+
+        //  6. Attempt Runtime
+        private CharacterDeathCauseEntry _initialDeathCause;
         private uint _attemptVersion;
 
         // --- Events ---
+        public event Action OnPreRebirthStarted;
         public event Action OnRebirthStarted;
         public event Action OnRebirthCompleted;
         public event Action<CharacterDeathCauseEntry> OnRebirthInterrupted;
+
         public event Action<bool> OnRebirthCapabilityChanged;
 
         // --- Unity Callbacks ---
         private void Update()
         {
-            if (!this.IsRebirthing) return;
-            if (Time.time < this.RebirthEndTime) return;
+            if (!this.IsInRebirthProcess) return;
 
-            this.CompleteRebirth();
+            if (this.HPController.IsRebirthRefreshInProgress) return;
+
+            if (Time.time < this.PhaseEndTime) return;
+
+            if (this.IsPreRebirthing)
+            {
+                this.BeginRebirth();
+                return;
+            }
+
+            if (this.IsRebirthing)
+            {
+                this.CompleteRebirth();
+            }
         }
 
         // --- Public APIs ---
-        //  1. Eligibility
+        // 1. Eligibility
         public bool CanBeginRebirth()
         {
             if (!this.isActiveAndEnabled) return false;
@@ -96,16 +119,18 @@ namespace FlameOfTheLost
             if (this.RebirthConfig == null) return false;
 
             if (this.HPController == null) return false;
-            if (!this.HPController.IsAlive || this.HPController.IsDeathDisabled) return false;
+
+            if (this.HPController.IsIncapacitated || this.HPController.IsDeathDisabled) return false;
 
             return this.RebirthConfig.CanRebirth(this.RebirthCount);
         }
 
-        //  2. Begin Rebirth
-        public void BeginRebirth(CharacterDeathCauseEntry initialDeathCause)
+        // 2. Begin Pre-Rebirth
+        internal void BeginPreRebirth(CharacterDeathCauseEntry initialDeathCause)
         {
-            // HPController establishes Rebirthing before invoking this method.
-            if (!this.IsRebirthing) return;
+            // HPLifeStateHandler establishes PreRebirthing before invoking this method.
+
+            if (!this.IsPreRebirthing) return;
 
             if (this.RebirthConfig == null)
             {
@@ -121,13 +146,11 @@ namespace FlameOfTheLost
             uint attemptVersion = _attemptVersion;
 
             _rebirthCount++;
-
             _initialDeathCause = initialDeathCause;
 
-            _rebirthStartTime = Time.time;
+            this.StartPhase(this.RebirthConfig.PreRebirthDuration);
 
-            _rebirthEndTime = Time.time + this.RebirthConfig.RebirthDuration;
-
+            // Suspend character systems only once.
             CharacterIncapacitationUtility.SuspendCharacterSystems(this.CharacterRootController);
 
             if (!this.IsActiveAttempt(attemptVersion)) return;
@@ -136,10 +159,45 @@ namespace FlameOfTheLost
 
             if (!this.IsActiveAttempt(attemptVersion)) return;
 
+            this.OnPreRebirthStarted?.Invoke();
+        }
+
+        // 3. Begin Protected Rebirth
+        private void BeginRebirth()
+        {
+            if (!this.IsPreRebirthing) return;
+
+            if (this.RebirthConfig == null || this.HPController == null)
+            {
+                this.HPController?.Kill(_initialDeathCause);
+                return;
+            }
+
+            uint attemptVersion = _attemptVersion;
+
+            this.StartPhase(this.RebirthConfig.RebirthDuration);
+
+            // HP remains the authoritative Life State owner.
+            if (!this.HPController.TryEnterRebirth())
+            {
+                if (this.IsActiveAttempt(attemptVersion))
+                {
+                    this.HPController.Kill(_initialDeathCause);
+                }
+
+                return;
+            }
+
+            if (!this.IsActiveAttempt(attemptVersion)) return;
+
+            if (!this.IsRebirthing) return;
+
+            this.StopPhysicalMovement();
+
             this.OnRebirthStarted?.Invoke();
         }
 
-        //  3. Rebirth Interruption
+        // 4. Rebirth Interruption
         public void NotifyRebirthInterrupted(CharacterDeathCauseEntry deathCause)
         {
             this.ResetRebirthRuntime(resetCount: false);
@@ -147,7 +205,7 @@ namespace FlameOfTheLost
             this.OnRebirthInterrupted?.Invoke(deathCause);
         }
 
-        //  4. IStatusEffectFlagConsumer implementation
+        // 5. IStatusEffectFlagConsumer
         public void SetStatusEffectFlag(StatusEffectFlagTarget flagType, bool value)
         {
             if (flagType != StatusEffectFlagTarget.EnableRebirth) return;
@@ -159,68 +217,65 @@ namespace FlameOfTheLost
             this.OnRebirthCapabilityChanged?.Invoke(value);
         }
 
-        //  5. ICharacterRefreshable implementation
+        // 6. ICharacterRefreshable
         public int RefreshmentConfigurePriority => 5;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
-            this.ResetRebirthRuntime(resetCount: true);
+            // Preserve the current attempt during its own completion refreshment.
+            if (context.RefreshOrigin == CharacterRefreshOrigin.Rebirth && this.HPController != null && this.HPController.IsRebirthRefreshInProgress) return;
 
-            // Do not independently change IsRebirthEnabled. The Status Effect Flag Handler owns that value.
+            this.ResetRebirthRuntime(resetCount: context.RefreshOrigin != CharacterRefreshOrigin.Rebirth);
+
+            // EnableRebirth remains owned by Status Effects.
         }
 
-        // 6. ICharacterDeathDisableable implementation
+        // 7. ICharacterDeathDisableable
         public int DeathDisablePriority => 20;
         public void DisableAfterCharacterDeath(CharacterDeathContext context)
         {
             this.ResetRebirthRuntime(resetCount: false);
-
-            // StatusEffectController will clear the capability.
         }
 
         // --- Helpers ---
-        //  1. Complete Rebirth
+        // 1. Complete Rebirth
         private void CompleteRebirth()
         {
             if (!this.IsRebirthing) return;
 
-            CharacterRebirthConfig config = this.RebirthConfig;
-
-            uint attemptVersion = _attemptVersion;
+            HPController hp = this.HPController;
+            if (hp == null) return;
 
             CharacterDeathCauseEntry initialDeathCause = _initialDeathCause;
 
-            if (config == null || this.HPController == null)
+            uint attemptVersion = _attemptVersion;
+
+            if (!hp.TryBeginRebirthRefresh()) return;
+
+            bool refreshSucceeded = false;
+
+            try
             {
-                this.HPController?.Kill(initialDeathCause);
-                return;
+                refreshSucceeded = CharacterRefreshUtility.RefreshCharacterInPlace(this.CharacterRootController, CharacterRefreshOrigin.Rebirth);
             }
-
-            int restoredHP = config.GetRestoredHP(this.HPController.MaxValue);
-
-            // a. Restore secondary resources.
-            if (config.RestoreStamina && this.StaminaController != null)
+            catch (Exception exception)
             {
-                this.StaminaController.SetCurrentValue(this.StaminaController.MaxValue);
+                Debug.LogException(exception, this);
             }
-
-            if (!this.IsActiveAttempt(attemptVersion)) return;
-
-            if (config.RestoreFP && this.FPController != null)
+            finally
             {
-                this.FPController.SetCurrentValue(this.FPController.MaxValue);
-            }
-
-            if (!this.IsActiveAttempt(attemptVersion)) return;
-
-            // b. Restore authoritative Life State and HP.
-            bool completed = this.HPController.TryCompleteRebirth(restoredHP);
-            if (!completed)
-            {
-                if (this.IsActiveAttempt(attemptVersion))
+                if (hp != null)
                 {
-                    Debug.LogError($"[{this.CharacterName}.{this.GetType().Name}] Failed to complete Rebirth.", this);
+                    hp.EndRebirthRefresh();
+                }
+            }
 
-                    this.HPController.Kill(initialDeathCause);
+            if (hp == null) return;
+
+            if (!refreshSucceeded || !hp.IsAlive || hp.CurrentValue <= 0)
+            {
+                if (!hp.IsDead)
+                {
+                    hp.Kill(initialDeathCause);
                 }
 
                 return;
@@ -228,29 +283,37 @@ namespace FlameOfTheLost
 
             if (_attemptVersion != attemptVersion) return;
 
-            if (!this.HPController.IsAlive) return;
+            this.ResetRebirthRuntime(resetCount: false);
 
-            // c. Clear completed attempt information.
-            this.ClearAttemptTiming();
+            uint completedVersion = _attemptVersion;
 
-            // d. Resume Character systems.
+            // All refreshable systems have now been restored.
             CharacterIncapacitationUtility.ResumeCharacterSystems(this.CharacterRootController);
 
-            if (_attemptVersion != attemptVersion) return;
+            if (_attemptVersion != completedVersion || !hp.IsAlive) return;
 
-            if (!this.HPController.IsAlive) return;
+            // Publish Alive only after the complete refresh.
+            hp.PublishLifeStateChanged();
 
-            // e. Notify completion.
+            if (_attemptVersion != completedVersion || !hp.IsAlive) return;
+
             this.OnRebirthCompleted?.Invoke();
         }
 
-        //  2. Attempt Validation
-        private bool IsActiveAttempt(uint attemptVersion)
+        // 2. Timing
+        private void StartPhase(float duration)
         {
-            return _attemptVersion == attemptVersion && this.IsRebirthing;
+            _phaseStartTime = Time.time;
+            _phaseEndTime = _phaseStartTime + Mathf.Max(0.05f, duration);
         }
 
-        //  3. Physical Cleanup
+        // 3. Attempt Validation
+        private bool IsActiveAttempt(uint attemptVersion)
+        {
+            return _attemptVersion == attemptVersion && this.IsInRebirthProcess;
+        }
+
+        // 4. Physical Cleanup
         private void StopPhysicalMovement()
         {
             if (this.Rigidbody2D == null) return;
@@ -259,14 +322,7 @@ namespace FlameOfTheLost
             this.Rigidbody2D.angularVelocity = 0f;
         }
 
-        //  4. Reset Runtime
-        private void ClearAttemptTiming()
-        {
-            _rebirthStartTime = 0f;
-            _rebirthEndTime = 0f;
-
-            _initialDeathCause = default;
-        }
+        // 5. Reset Runtime
         private void ResetRebirthRuntime(bool resetCount)
         {
             unchecked
@@ -274,7 +330,9 @@ namespace FlameOfTheLost
                 _attemptVersion++;
             }
 
-            this.ClearAttemptTiming();
+            _phaseStartTime = 0f;
+            _phaseEndTime = 0f;
+            _initialDeathCause = null;
 
             if (resetCount)
             {

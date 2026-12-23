@@ -17,18 +17,32 @@ namespace FlameOfTheLost
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!this.IsBound || other == null) return;
-            var root = this.CharacterRootController;
-            var hp = root?.ResourcesController?.HP;
-            if (hp == null || hp.IsDead || hp.IsDeathDisabled || this.CombatController.IsDeathDisabled) return;
-            if (hp is not IDamageable target || !other.TryGetComponent<IDamager>(out var damager)) return;
-            if (damager is IHitFilter filter && !filter.CanHit(target)) return;
-            if (!hp.IsRebirthing && IsInvulnerable()) return;
 
+            var root = this.CharacterRootController;
+
+            var hp = root?.ResourcesController?.HP;
+            if (hp == null) return;
+            if (hp.IsDead || hp.IsDeathDisabled || this.CombatController.IsDeathDisabled) return;
+
+            // Reject protected targets before registering the hit or processing any successful-hit effects.
+            if (hp.HasRebirthReceivingProtection) return;
+
+            if (hp is not IDamageable target) return;
+
+            if (!other.TryGetComponent<IDamager>(out var damager)) return;
+
+            if (damager is IHitFilter filter && !filter.CanHit(target)) return;
+
+            // Dodge invulnerability does not protect Pre-Rebirth.
+            if (!hp.IsPreRebirthing && this.IsInvulnerable()) return;
+
+            // Per-frame duplicate hit protection.
             if (_lastHitFrame != Time.frameCount)
             {
                 _lastHitFrame = Time.frameCount;
                 _frameDamagers.Clear();
             }
+
             if (_frameDamagers.Contains(damager)) return;
 
             other.TryGetComponent<HitboxController>(out var hitbox);
@@ -37,32 +51,47 @@ namespace FlameOfTheLost
 
             _frameDamagers.Add(damager);
 
-            // Snapshot payload before callbacks can change either character's state.
+            // Snapshot the attack payload.
             var attacker = damager.SourceCharacter;
+
             int damage = damager.EffectiveDamageAmount;
+
             float knockback = damager.EffectiveKnockbackForce;
-            Vector2 direction = damager.OriginTransform != null 
-                ? (root.transform.position - damager.OriginTransform.position).normalized 
+
+            Vector2 direction = damager.OriginTransform != null
+                ? (root.transform.position - damager.OriginTransform.position).normalized
                 : Vector2.zero;
 
             if (hitbox is ProjectileHitboxController)
             {
                 var projectileBody = other.attachedRigidbody;
+
                 if (projectileBody != null && projectileBody.linearVelocity.sqrMagnitude > 0.000001f)
                 {
                     direction = projectileBody.linearVelocity.normalized;
                 }
             }
-            bool wasRebirthing = hp.IsRebirthing;
 
-            if (hp.IsAlive) this.CombatController.OnAttackWindowInterrupt();
+            bool wasInRebirthProcess = hp.IsInRebirthProcess;
+
+            if (!hp.IsIncapacitated)
+            {
+                this.CombatController.OnAttackWindowInterrupt();
+            }
+
+            // An interrupt callback could have changed Life State.
+            if (hp == null || hp.IsDead || hp.HasRebirthReceivingProtection) return;
 
             this.CombatController.DamageReceivingHandler?.ApplyDamage(target, attacker, other.gameObject, damage);
 
-            if (!wasRebirthing && !hp.IsRebirthing && !hp.IsDead)
+            if (hp == null) return;
+
+            if (!wasInRebirthProcess && !hp.IsIncapacitated)
             {
                 this.CombatController.KnockbackReceivingHandler?.ApplyKnockback(direction, knockback);
             }
+
+            if (hp.HasRebirthReceivingProtection) return;
 
             hitbox?.NotifyHitConfirmed(root, root);
 

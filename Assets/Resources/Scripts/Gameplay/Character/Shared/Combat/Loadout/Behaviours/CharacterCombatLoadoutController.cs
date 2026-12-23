@@ -68,6 +68,9 @@ namespace FlameOfTheLost
             private set => _isDeathDisabled = value;
         }
 
+        //  4. Blocking
+        internal bool IsLoadoutActionBlocked => this.IsDeathDisabled || this.CharacterRootController?.IsIncapacitated == true;
+
         // --- Events ---
         public event Action OnEquippedWeaponEntriesChanged;
         public event Action<InventoryItemEntry> OnActiveEquippedWeaponChanged;
@@ -105,13 +108,13 @@ namespace FlameOfTheLost
         //  5. Weapon Management
         public bool TryCycleWeaponEntry(int step)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.WeaponHandler.TryCycleEquippedEntry(step);
         }
         public bool TryReplaceEquippedWeaponEntry(int slotIndex, InventoryItemEntry newWeaponEntry, out InventoryItemEntry removedWeaponEntry)
         {
-            if (this.IsDeathDisabled)
+            if (this.IsLoadoutActionBlocked)
             {
                 removedWeaponEntry = null;
                 return false;
@@ -121,13 +124,13 @@ namespace FlameOfTheLost
         }
         public bool TryUnequipWeaponEntry(InventoryItemEntry weaponEntry)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.WeaponHandler.TryUnequipEntry(weaponEntry);
         }
         public bool TryQuickEquipWeapon()
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.WeaponHandler.TryQuickEquip();
         }
@@ -135,13 +138,13 @@ namespace FlameOfTheLost
         //  6. Projectile Management
         public bool TryCycleProjectileEntry(int step)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ProjectileHandler.TryCycleEquippedEntry(step);
         }
         public bool TryReplaceEquippedProjectileEntry(int slotIndex, InventoryItemEntry newProjectileEntry, out InventoryItemEntry removedProjectileEntry)
         {
-            if (this.IsDeathDisabled)
+            if (this.IsLoadoutActionBlocked)
             {
                 removedProjectileEntry = null;
                 return false;
@@ -151,27 +154,27 @@ namespace FlameOfTheLost
         }
         public bool TryUnequipEquippedProjectileEntry(InventoryItemEntry projectileEntry)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ProjectileHandler.TryUnequipEntry(projectileEntry);
         }
         public bool TryQuickEquipProjectile()
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ProjectileHandler.TryQuickEquip();
         }
         public bool TryResolveProjectileForRangedSkill(RangedSkillProfile rangedSkill, out ProjectileProfile projectileItem)
         {
             projectileItem = null;
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ProjectileHandler.TryResolveProjectileForRangedSkill(rangedSkill, out projectileItem);
         }
         public bool TryConsumeProjectileForRangedSkill(RangedSkillProfile rangedSkill, out ProjectileCostRecord projectileCostReceipt)
         {
             projectileCostReceipt = null;
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ProjectileHandler.TryConsumeProjectileForRangedSkill(rangedSkill, out projectileCostReceipt);
         }
@@ -183,19 +186,19 @@ namespace FlameOfTheLost
         //  7. Special Skill handling
         public bool TrySetEquippedWeaponActiveSpecialSkill(InventoryItemEntry weaponEntry, SkillProfile specialSkill)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.SpecialSkillHandler.TrySetEquippedWeaponActiveSpecialSkill(weaponEntry, specialSkill);
         }
         public bool TrySetActiveEquippedWeaponActiveSpecialSkill(SkillProfile specialSkill)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.SpecialSkillHandler.TrySetActiveEquippedWeaponActiveSpecialSkill(specialSkill);
         }
         public bool TryClearWeaponActiveSpecialSkill(InventoryItemEntry weaponEntry)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.SpecialSkillHandler.TryClearWeaponActiveSpecialSkill(weaponEntry);
         }
@@ -207,13 +210,13 @@ namespace FlameOfTheLost
         //  8. Consumable Item Management
         public bool TryCycleConsumableItemEntry(int step)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ConsumableItemHandler.TryCycleEquippedEntry(step);
         }
         public bool TryReplaceEquippedConsumableItemEntry(int slotIndex, InventoryItemEntry newConsumableEntry, out InventoryItemEntry removedConsumableEntry)
         {
-            if (this.IsDeathDisabled)
+            if (this.IsLoadoutActionBlocked)
             {
                 removedConsumableEntry = null;
                 return false;
@@ -223,13 +226,13 @@ namespace FlameOfTheLost
         }
         public bool TryUnequipEquippedConsumableItemEntry(InventoryItemEntry consumableEntry)
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ConsumableItemHandler.TryUnequipEntry(consumableEntry);
         }
         public bool TryConsumeConsumableItem()
         {
-            if (this.IsDeathDisabled) return false;
+            if (this.IsLoadoutActionBlocked) return false;
 
             return this.ConsumableItemHandler.TryConsume();
         }
