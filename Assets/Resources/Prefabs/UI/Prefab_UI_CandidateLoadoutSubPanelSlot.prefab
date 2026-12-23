@@ -361,7 +361,7 @@ GameObject:
   - component: {fileID: 4088121702938411886}
   - component: {fileID: 9177519460871532753}
   m_Layer: 5
-  m_Name: CandidateLoadoutSubPanelSlot
+  m_Name: Prefab_UI_CandidateLoadoutSubPanelSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

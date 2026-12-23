@@ -2,94 +2,92 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public class CandidateLoadoutSubPanelTitleHandler : MonoBehaviour
+    public class CandidateLoadoutSubPanelTitleHandler : CandidateLoadoutSubPanelSubBehaviourBase
     {
-        [Header("Titles")]
+        // --- References ---
+        [Header("References (Titles)")]
         [SerializeField] private GameObject _titleReplaceWeapon;
         [SerializeField] private GameObject _titleReplaceProjectile;
         [SerializeField] private GameObject _titleReplaceConsumableItem;
         [SerializeField] private GameObject _titleReplaceCarriableItem;
         [SerializeField] private GameObject _titleReplaceSpecialSkill;
-        private GameObject TitleReplaceWeapon => _titleReplaceWeapon;
-        private GameObject TitleReplaceProjectile => _titleReplaceProjectile;
-        private GameObject TitleReplaceConsumableItem => _titleReplaceConsumableItem;
-        private GameObject TitleReplaceCarriableItem => _titleReplaceCarriableItem;
-        private GameObject TitleReplaceSpecialSkill => _titleReplaceSpecialSkill;
+        private GameObject TitleReplaceWeapon           => _titleReplaceWeapon;
+        private GameObject TitleReplaceProjectile       => _titleReplaceProjectile;
+        private GameObject TitleReplaceConsumableItem   => _titleReplaceConsumableItem;
+        private GameObject TitleReplaceCarriableItem    => _titleReplaceCarriableItem;
+        private GameObject TitleReplaceSpecialSkill     => _titleReplaceSpecialSkill;
 
-        private void Awake()
-        {
-            this.CacheReferences();
-            this.HideAll();
-        }
 
+        // --- Public APIs ---
         public void Refresh(CandidateLoadoutSelectionModeType mode)
         {
-            if (this.TitleReplaceWeapon != null)
-            {
-                this.TitleReplaceWeapon.SetActive(mode == CandidateLoadoutSelectionModeType.ReplaceWeapon);
-            }
-
-            if (this.TitleReplaceProjectile != null)
-            {
-                this.TitleReplaceProjectile.SetActive(mode == CandidateLoadoutSelectionModeType.ReplaceProjectile);
-            }
-
-            if (this.TitleReplaceConsumableItem != null)
-            {
-                this.TitleReplaceConsumableItem.SetActive(mode == CandidateLoadoutSelectionModeType.ReplaceConsumableItem);
-            }
-
-            if (this.TitleReplaceCarriableItem != null)
-            {
-                this.TitleReplaceCarriableItem.SetActive(mode == CandidateLoadoutSelectionModeType.ReplaceCarriableItem);
-            }
-
-            if (this.TitleReplaceSpecialSkill != null)
-            {
-                this.TitleReplaceSpecialSkill.SetActive(mode == CandidateLoadoutSelectionModeType.ChangeWeaponSpecialSkill);
-            }
+            this.SetTitleActive(this.TitleReplaceWeapon,            mode == CandidateLoadoutSelectionModeType.ReplaceWeapon);
+            this.SetTitleActive(this.TitleReplaceProjectile,        mode == CandidateLoadoutSelectionModeType.ReplaceProjectile);
+            this.SetTitleActive(this.TitleReplaceConsumableItem,    mode == CandidateLoadoutSelectionModeType.ReplaceConsumableItem);
+            this.SetTitleActive(this.TitleReplaceCarriableItem,     mode == CandidateLoadoutSelectionModeType.ReplaceCarriableItem);
+            this.SetTitleActive(this.TitleReplaceSpecialSkill,      mode == CandidateLoadoutSelectionModeType.ChangeWeaponSpecialSkill);
         }
 
         public void HideAll()
         {
-            if (this.TitleReplaceWeapon         != null) this.TitleReplaceWeapon.SetActive(false);
-            if (this.TitleReplaceProjectile     != null) this.TitleReplaceProjectile.SetActive(false);
-            if (this.TitleReplaceConsumableItem != null) this.TitleReplaceConsumableItem.SetActive(false);
-            if (this.TitleReplaceCarriableItem  != null) this.TitleReplaceCarriableItem.SetActive(false);
-            if (this.TitleReplaceSpecialSkill   != null) this.TitleReplaceSpecialSkill.SetActive(false);
+            this.Refresh(CandidateLoadoutSelectionModeType.None);
         }
 
-        private void CacheReferences()
+        // --- Helpers ---
+        private void SetTitleActive(GameObject title, bool isActive)
         {
-            if (this.TitleReplaceWeapon == null)
-            {
-                Transform found = this.transform.Find("Title_ReplaceWeapon");
-                if (found != null) _titleReplaceWeapon = found.gameObject;
-            }
+            if (title == null) return;
 
-            if (this.TitleReplaceProjectile == null)
-            {
-                Transform found = this.transform.Find("Title_ReplaceProjectile");
-                if (found != null) _titleReplaceProjectile = found.gameObject;
-            }
+            title.SetActive(isActive);
+        }
 
-            if (this.TitleReplaceConsumableItem == null)
-            {
-                Transform found = this.transform.Find("Title_ReplaceConsumableItem");
-                if (found != null) _titleReplaceConsumableItem = found.gameObject;
-            }
+        private void CacheTitleReference(ref GameObject title, string objectName)
+        {
+            if (title != null) return;
 
-            if (this.TitleReplaceCarriableItem == null)
+            Transform found = this.transform.Find(objectName);
+            if (found != null)
             {
-                Transform found = this.transform.Find("Title_ReplaceCarriableItem");
-                if (found != null) _titleReplaceCarriableItem = found.gameObject;
+                title = found.gameObject;
             }
+        }
 
-            if (this.TitleReplaceSpecialSkill == null)
-            {
-                Transform found = this.transform.Find("Title_ReplaceSpecialSkill");
-                if (found != null) _titleReplaceSpecialSkill = found.gameObject;
-            }
+        private void ValidateTitleReference(GameObject title, string objectName)
+        {
+            if (title != null) return;
+
+            Debug.LogError($"{nameof(CandidateLoadoutSubPanelTitleHandler)} requires {objectName}.", this);
+        }
+
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
+        {
+            base.CacheInternalReferences();
+
+            this.CacheTitleReference(ref _titleReplaceWeapon,           "Title_ReplaceWeapon");
+            this.CacheTitleReference(ref _titleReplaceProjectile,       "Title_ReplaceProjectile");
+            this.CacheTitleReference(ref _titleReplaceConsumableItem,   "Title_ReplaceConsumableItem");
+            this.CacheTitleReference(ref _titleReplaceCarriableItem,    "Title_ReplaceCarriableItem");
+            this.CacheTitleReference(ref _titleReplaceSpecialSkill,     "Title_ReplaceSpecialSkill");
+        }
+
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            this.ValidateTitleReference(this.TitleReplaceWeapon,            "Title_ReplaceWeapon");
+            this.ValidateTitleReference(this.TitleReplaceProjectile,        "Title_ReplaceProjectile");
+            this.ValidateTitleReference(this.TitleReplaceConsumableItem,    "Title_ReplaceConsumableItem");
+            this.ValidateTitleReference(this.TitleReplaceCarriableItem,     "Title_ReplaceCarriableItem");
+            this.ValidateTitleReference(this.TitleReplaceSpecialSkill,      "Title_ReplaceSpecialSkill");
+        }
+
+        protected override void InitializeInternalState()
+        {
+            base.InitializeInternalState();
+
+            this.HideAll();
         }
     }
 }

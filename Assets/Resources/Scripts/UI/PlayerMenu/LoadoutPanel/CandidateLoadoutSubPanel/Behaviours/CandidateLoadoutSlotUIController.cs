@@ -4,15 +4,16 @@ using UnityEngine.UI;
 
 namespace FlameOfTheLost
 {
-    public class CandidateLoadoutSlotUIController : MonoBehaviour
+    public class CandidateLoadoutSlotUIController : FOTLMonoBehaviour
     {
-        // --- States ---
-        //  1. References
-        [Header("References (Main Slot)")]
+        // --- References ---
+        //  1. Main Slot
+        [Header("References - Main Slot")]
         [SerializeField] private Button _button;
         [SerializeField] private Image _icon;
 
-        [Header("References (Sub Slot)")]
+        //  2. Sub Slot
+        [Header("References - Sub Slot")]
         [SerializeField] private GameObject _subSlotRoot;
         [SerializeField] private Image _subSlotIcon;
         [SerializeField] private Image _subSlotIconBackup;
@@ -26,40 +27,19 @@ namespace FlameOfTheLost
         private RectTransform SubSlotIconRectTransform => _subSlotIconRect;
         private RectTransform SubSlotIconBackupRectTransform => _subSlotIconBackupRect;
 
-        //  2. Runtime States
-        //      2.1. Slot Type 
+        // --- Runtime ---
+        //  1. Slot Type 
         public LoadoutPanelSlotType SlotType { get; private set; }
 
-        //      2.2. Bound Content
+        //  2. Bound Content
         public InventoryItemEntry BoundWeaponEntry { get; private set; }
         public InventoryItemEntry BoundProjectileEntry { get; private set; }
         public InventoryItemEntry BoundConsumableEntry { get; private set; }
         public InventoryItemEntry BoundCarriableItem { get; private set; }
         public SkillProfile BoundSpecialSkill { get; private set; }
 
-        //  3. Events
+        // --- Events ---
         public event Action<CandidateLoadoutSlotUIController> OnClicked;
-
-        // --- Unity Callbacks ---
-        private void Awake()
-        {
-            this.CacheReferences();
-
-            if (this.Button != null)
-            {
-                this.Button.onClick.AddListener(this.HandleClick);
-            }
-
-            this.Clear();
-        }
-
-        private void OnDestroy()
-        {
-            if (this.Button != null)
-            {
-                this.Button.onClick.RemoveListener(this.HandleClick);
-            }
-        }
 
         // --- Public APIs ---
         public void BindWeapon(InventoryItemEntry weaponEntry)
@@ -151,6 +131,8 @@ namespace FlameOfTheLost
         // --- Helpers ---
         private void HandleClick()
         {
+            if (this.SlotType == LoadoutPanelSlotType.None) return;
+
             this.OnClicked?.Invoke(this);
         }
 
@@ -186,6 +168,12 @@ namespace FlameOfTheLost
 
         private void ConfigureConsumableQuantitySubSlot(int quantity, bool hasContent)
         {
+            if (this.SubSlotIcon == null)
+            {
+                this.ClearSubSlotIcons();
+                return;
+            }
+
             if (!hasContent)
             {
                 if (this.SubSlotIcon != null)
@@ -249,8 +237,11 @@ namespace FlameOfTheLost
             }
         }
 
-        private void CacheReferences()
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
         {
+            base.CacheInternalReferences();
+
             if (this.Button == null)
             {
                 _button = this.GetComponent<Button>();
@@ -289,6 +280,49 @@ namespace FlameOfTheLost
             {
                 _subSlotIconBackupRect = this.SubSlotIconBackup.rectTransform;
             }
+        }
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (this.Button == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSlotUIController)}] {nameof(CandidateLoadoutSlotUIController)} requires a Button.", this);
+            }
+
+            if (this.MainIcon == null)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSlotUIController)}] {nameof(CandidateLoadoutSlotUIController)} requires a MainIcon.", this);
+            }
+
+            if (this.SubSlotRoot == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSlotUIController)}] Missing SubSlot.", this);
+            if (this.SubSlotIcon == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSlotUIController)}] Missing SubSlot Icon.", this);
+            if (this.SubSlotIconBackup == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSlotUIController)}] Missing SubSlot Icon_Backup.", this);
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            if (this.Button != null)
+            {
+                this.Button.onClick.RemoveListener(this.HandleClick);
+                this.Button.onClick.AddListener(this.HandleClick);
+            }
+        }
+        protected override void InitializeInternalState()
+        {
+            base.InitializeInternalState();
+
+            this.Clear();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            if (this.Button != null)
+            {
+                this.Button.onClick.RemoveListener(this.HandleClick);
+            }
+
+            base.UnbindInternalReferences();
         }
     }
 }

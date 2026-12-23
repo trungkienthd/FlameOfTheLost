@@ -1,7 +1,11 @@
 namespace FlameOfTheLost
 {
-    public abstract class PlayerMenuPanelControllerBase : FOTLMonoBehaviour
+    public abstract class PlayerMenuPanelControllerBase : FOTLSubBehaviour<PlayerMenuManager>
     {
+        // --- References ---
+        protected PlayerMenuManager PlayerMenuManager
+            => this.BrainBehaviour;
+
         // --- Runtime ---
         public bool IsPanelShown => this.gameObject.activeSelf;
 
@@ -18,7 +22,7 @@ namespace FlameOfTheLost
 
         public virtual void TogglePanel()
         {
-            if (this.gameObject.activeSelf)
+            if (this.IsPanelShown)
             {
                 this.HidePanel();
             }

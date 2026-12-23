@@ -163,6 +163,17 @@ namespace FlameOfTheLost
             this.PlayerInput.SwitchCurrentActionMap(PlayerMenuManager.UI_ACTION_MAP);
         }
 
+        //  5. Validation
+        private void ValidatePanelReference(PlayerMenuPanelControllerBase panelController, string panelObjectName)
+        {
+            Transform panelTransform = this.transform.Find(panelObjectName);
+
+            if (panelTransform != null && panelController == null)
+            {
+                Debug.LogError($"{this.gameObject.name}.{nameof(PlayerMenuManager)} requires a {nameof(PlayerMenuPanelControllerBase)} on {panelObjectName}.", this);
+            }
+        }
+
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -193,6 +204,26 @@ namespace FlameOfTheLost
                 Transform mapPanelTransform = this.transform.Find("MapPanel");
                 if (mapPanelTransform != null) _mapPanel = mapPanelTransform.GetComponent<PlayerMenuPanelControllerBase>();
             }
+        }
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            this.ValidatePanelReference(this.SettingPanelController,    "SettingPanel");
+            this.ValidatePanelReference(this.InventoryPanelController,  "InventoryPanel");
+            this.ValidatePanelReference(this.LoadoutPanelController,    "LoadoutPanel");
+            this.ValidatePanelReference(this.QuestPanelController,      "QuestPanel");
+            this.ValidatePanelReference(this.MapPanelController,        "MapPanel");
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.SettingPanelController?.Bind(this);
+            this.InventoryPanelController?.Bind(this);
+            this.LoadoutPanelController?.Bind(this);
+            this.QuestPanelController?.Bind(this);
+            this.MapPanelController?.Bind(this);
         }
         protected override void InitializeInternalState()
         {
@@ -225,6 +256,16 @@ namespace FlameOfTheLost
 
             this.ResumeGameplay();
             this.SwitchToPlayerActionMap();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.MapPanelController?.Unbind(this);
+            this.QuestPanelController?.Unbind(this);
+            this.LoadoutPanelController?.Unbind(this);
+            this.InventoryPanelController?.Unbind(this);
+            this.SettingPanelController?.Unbind(this);
+
+            base.UnbindInternalReferences();
         }
         protected override void CleanupStates()
         {

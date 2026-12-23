@@ -40,11 +40,11 @@ namespace FlameOfTheLost
         public virtual int WorldRefreshPriority => 100;
         public void RefreshWorldContent(WorldRefreshContext context)
         {
-            this.ClearSpawnedCharacters();
-
             if (!this.ShouldSpawnCharactersAfterWorldRefresh(context)) return;
 
-            this.SpawnCharacters(spawnEntry => this.ShouldSpawnEntryAfterWorldRefresh(spawnEntry,context));
+            this.ClearSpawnedCharacters();
+
+            this.SpawnCharacters(spawnEntry => this.ShouldSpawnEntryAfterWorldRefresh(spawnEntry, context));
         }
 
         //  1. Spawn Entry Queries

@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 namespace FlameOfTheLost
 {
-    public class CandidateLoadoutSubPanelPaginationHandler : MonoBehaviour
+    public class CandidateLoadoutSubPanelPaginationHandler : CandidateLoadoutSubPanelSubBehaviourBase
     {
-        // --- States ---
-        //  1. References
+        // --- References ---
+        [Header("References")]
         [SerializeField] private Button _buttonPrevious;
         [SerializeField] private Button _buttonNext;
         [SerializeField] private TMP_Text _textPageCurrent;
@@ -18,50 +18,35 @@ namespace FlameOfTheLost
         private TMP_Text TextPageCurrent => _textPageCurrent;
         private TMP_Text TextPageMax => _textPageMax;
 
-        //  2. Configurations
-        [SerializeField] private int _slotsPerPage = 9;
-        [SerializeField] private int _maxSupportedPages = 99;
-        [SerializeField] private int _columnCount = 3;
-        public int SlotsPerPage => _slotsPerPage;
-        public int MaxSupportedPages => _maxSupportedPages;
-        public int ColumnCount => _columnCount;
+        // --- Configs ---
+        [Header("Configs")]
+        [SerializeField, Min(1)] private int _slotsPerPage = 9;
+        [SerializeField, Min(1)] private int _maxSupportedPages = 99;
+        public int SlotsPerPage => Mathf.Max(1, _slotsPerPage);
+        public int MaxSupportedPages => Mathf.Max(1, _maxSupportedPages);
 
-        //  3. Runtime States
+        // --- Runtime ---
         public int CurrentPageNumber { get; private set; } = 1;
+
         public int CurrentPageIndex => this.CurrentPageNumber - 1;
+
         public int MaxPageNumber { get; private set; } = 1;
 
-        //  4. Events
+        // --- Events ---
         public event Action<int> OnCurrentPageChanged;
-
-        // --- Unity Callbacks ---
-        private void Awake()
-        {
-            this.CacheReferences();
-            this.SubscribeEvents();
-            this.RefreshVisuals();
-        }
-        private void OnDestroy()
-        {
-            this.UnsubscribeEvents();
-        }
 
         // --- Public APIs ---
         public void SetTotalCountAndReset(int totalCount)
         {
             int pageCount = Mathf.CeilToInt(Mathf.Max(0, totalCount) / (float)this.SlotsPerPage);
 
-            if (pageCount <= 0)
-            {
-                pageCount = 1;
-            }
-
             if (pageCount > this.MaxSupportedPages)
             {
-                Debug.LogWarning($"[{this.gameObject.name}] Candidate pages exceeded supported limit ({this.MaxSupportedPages}). Some candidates will not be visible.", this);
+                Debug.LogWarning($"[{this.gameObject.name}.{nameof(CandidateLoadoutSubPanelPaginationHandler)}] Candidate pages exceeded the supported limit ({this.MaxSupportedPages}). Some candidates will not be visible.", this);
             }
 
             this.MaxPageNumber = Mathf.Clamp(pageCount, 1, this.MaxSupportedPages);
+
             this.CurrentPageNumber = 1;
 
             this.RefreshVisuals();
@@ -76,24 +61,34 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
+        //  1. Navigation
         private void HandlePreviousClicked()
         {
-            if (this.CurrentPageNumber <= 1) return;
+            if (!this.IsBound) return;
 
-            this.CurrentPageNumber--;
-            this.RefreshVisuals();
-            this.OnCurrentPageChanged?.Invoke(this.CurrentPageNumber);
+            this.TryChangePage(this.CurrentPageNumber - 1);
         }
-
         private void HandleNextClicked()
         {
-            if (this.CurrentPageNumber >= this.MaxPageNumber) return;
+            if (!this.IsBound) return;
 
-            this.CurrentPageNumber++;
+            this.TryChangePage(this.CurrentPageNumber + 1);
+        }
+
+        private void TryChangePage(int pageNumber)
+        {
+            if (pageNumber < 1) return;
+            if (pageNumber > this.MaxPageNumber) return;
+            if (pageNumber == this.CurrentPageNumber) return;
+
+            this.CurrentPageNumber = pageNumber;
+
             this.RefreshVisuals();
+
             this.OnCurrentPageChanged?.Invoke(this.CurrentPageNumber);
         }
 
+        //  2. Visuals
         private void RefreshVisuals()
         {
             if (this.TextPageCurrent != null)
@@ -117,8 +112,40 @@ namespace FlameOfTheLost
             }
         }
 
-        private void CacheReferences()
+        //  3. Event Binding
+        private void BindButtonEvents()
         {
+            if (this.ButtonPrevious != null)
+            {
+                this.ButtonPrevious.onClick.RemoveListener(this.HandlePreviousClicked);
+                this.ButtonPrevious.onClick.AddListener(this.HandlePreviousClicked);
+            }
+
+            if (this.ButtonNext != null)
+            {
+                this.ButtonNext.onClick.RemoveListener(this.HandleNextClicked);
+                this.ButtonNext.onClick.AddListener(this.HandleNextClicked);
+            }
+        }
+
+        private void UnbindButtonEvents()
+        {
+            if (this.ButtonPrevious != null)
+            {
+                this.ButtonPrevious.onClick.RemoveListener(this.HandlePreviousClicked);
+            }
+
+            if (this.ButtonNext != null)
+            {
+                this.ButtonNext.onClick.RemoveListener(this.HandleNextClicked);
+            }
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
+        {
+            base.CacheInternalReferences();
+
             if (this.ButtonPrevious == null)
             {
                 Transform found = this.transform.Find("ButtonPrevious");
@@ -143,29 +170,33 @@ namespace FlameOfTheLost
                 if (found != null) _textPageMax = found.GetComponent<TMP_Text>();
             }
         }
-        private void SubscribeEvents()
-        {
-            if (this.ButtonPrevious != null)
-            {
-                this.ButtonPrevious.onClick.AddListener(this.HandlePreviousClicked);
-            }
 
-            if (this.ButtonNext != null)
-            {
-                this.ButtonNext.onClick.AddListener(this.HandleNextClicked);
-            }
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (this.ButtonPrevious     == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSubPanelPaginationHandler)}] Missing ButtonPrevious.",    this);
+            if (this.ButtonNext         == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSubPanelPaginationHandler)}] Missing ButtonNext.",        this);
+            if (this.TextPageCurrent    == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSubPanelPaginationHandler)}] Missing TextPageCurrent.",   this);
+            if (this.TextPageMax        == null) Debug.LogError($"[{this.gameObject.name}.{nameof(CandidateLoadoutSubPanelPaginationHandler)}] Missing TextPageMax.",       this);
         }
-        private void UnsubscribeEvents()
+        protected override void BindInternalReferences()
         {
-            if (this.ButtonPrevious != null)
-            {
-                this.ButtonPrevious.onClick.RemoveListener(this.HandlePreviousClicked);
-            }
+            base.BindInternalReferences();
 
-            if (this.ButtonNext != null)
-            {
-                this.ButtonNext.onClick.RemoveListener(this.HandleNextClicked);
-            }
+            this.BindButtonEvents();
+        }
+        protected override void InitializeInternalState()
+        {
+            base.InitializeInternalState();
+
+            this.ResetPagination();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.UnbindButtonEvents();
+
+            base.UnbindInternalReferences();
         }
     }
 }

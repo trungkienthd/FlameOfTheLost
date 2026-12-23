@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3103788447158911092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 660, y: -35}
-  m_SizeDelta: {x: 1260, y: 26.01}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &287654165253096925
 CanvasRenderer:
@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 3034525237969714336}
   - component: {fileID: 2733119649017964956}
   m_Layer: 5
-  m_Name: Prefab_NPCDialogueChoiceButton
+  m_Name: Prefab_UI_NPCDialogueChoiceButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

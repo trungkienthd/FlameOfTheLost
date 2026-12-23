@@ -6,15 +6,17 @@ namespace FlameOfTheLost
     public partial class EquippedLoadoutSubPanelController : LoadoutPanelSubBehaviourBase
     {
         // --- References ---
-        //  1. Refs - Player
-        [Header("References (Player)")]
-        [SerializeField] private CharacterCombatLoadoutController _playerCombatLoadoutController;
-        [SerializeField] private PlayerCarryLoadoutController _playerCarryLoadoutController;
-        internal CharacterCombatLoadoutController PlayerCombatLoadoutController => _playerCombatLoadoutController;
-        internal PlayerCarryLoadoutController PlayerCarryLoadoutController => _playerCarryLoadoutController;
+        //  1. Player
+        internal CharacterCombatLoadoutController PlayerCombatLoadoutController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.PlayerCombatLoadoutController
+            : null;
+
+        internal PlayerCarryLoadoutController PlayerCarryLoadoutController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.PlayerCarryLoadoutController
+            : null;
 
         //  2. Refs - Sub-Behaviours
-        [Header("References (Sub-Behaviours)")]
+        [Header("References - Sub-Behaviours")]
         [SerializeField] private EquippedLoadoutSubPanelWeaponListSectionController _weaponListSection;
         [SerializeField] private EquippedLoadoutSubPanelProjectileListSectionController _projectileListSection;
         [SerializeField] private EquippedLoadoutSubPanelConsumableItemListSectionController _consumableItemListSection;
@@ -371,24 +373,6 @@ namespace FlameOfTheLost
 
             this.HideTooltip();
             this.HideCandidatePanel();
-        }
-        protected override void CacheExternalReferences()
-        {
-            base.CacheExternalReferences();
-
-            GameObject player = GameObject.Find("Player");
-            if (player != null)
-            {
-                if (this.PlayerCombatLoadoutController  == null) _playerCombatLoadoutController = player.GetComponent<CharacterCombatLoadoutController>();
-                if (this.PlayerCarryLoadoutController   == null) _playerCarryLoadoutController  = player.GetComponent<PlayerCarryLoadoutController>();
-            }
-        }
-        protected override void ValidateExternalReferences()
-        {
-            base.ValidateExternalReferences();
-
-            if (this.PlayerCombatLoadoutController  == null) Debug.LogError($"{nameof(EquippedLoadoutSubPanelController)} requires a " + $"{nameof(CharacterCombatLoadoutController)}.", this);
-            if (this.PlayerCarryLoadoutController   == null) Debug.LogError($"{nameof(EquippedLoadoutSubPanelController)} requires a " + $"{nameof(PlayerCarryLoadoutController)}.", this);
         }
         protected override void InitializePregameplayState()
         {

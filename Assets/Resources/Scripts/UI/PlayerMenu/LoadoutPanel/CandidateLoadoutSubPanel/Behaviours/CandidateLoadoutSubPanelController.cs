@@ -3,25 +3,29 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public partial class CandidateLoadoutSubPanelController : MonoBehaviour
+    public partial class CandidateLoadoutSubPanelController : LoadoutPanelSubBehaviourBase
     {
-        // --- States ---
-        //  1. References: Player-related
-        [Header("References (Player)")]
-        [SerializeField] private CharacterCombatLoadoutController _playerCombatLoadoutController;
-        [SerializeField] private PlayerCarryLoadoutController _playerInteractionLoadoutController;
-        [SerializeField] private InventoryController _playerInventoryController;
-        private CharacterCombatLoadoutController PlayerCombatLoadoutController => _playerCombatLoadoutController;
-        private PlayerCarryLoadoutController PlayerInteractionLoadoutController => _playerInteractionLoadoutController;
-        private InventoryController PlayerInventoryController => _playerInventoryController;
+        // --- References ---
+        //  1. Player
+        private CharacterCombatLoadoutController PlayerCombatLoadoutController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.PlayerCombatLoadoutController
+            : null;
 
-        //  2. References: Other Sub-Panels
-        [Header("References (Equipped Loadout Sub-Panel)")]
-        [SerializeField] private EquippedLoadoutSubPanelController _equippedLoadoutSubPanelController;
-        private EquippedLoadoutSubPanelController EquippedLoadoutSubPanelController => _equippedLoadoutSubPanelController;
+        private PlayerCarryLoadoutController PlayerInteractionLoadoutController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.PlayerCarryLoadoutController
+            : null;
 
-        //  3. References: Child Handlers
-        [Header("References (Child Handlers)")]
+        private InventoryController PlayerInventoryController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.PlayerInventoryController
+            : null;
+
+        //  2. Other Sub-Panels
+        private EquippedLoadoutSubPanelController EquippedLoadoutSubPanelController => this.LoadoutPanelController != null
+            ? this.LoadoutPanelController.EquippedLoadoutSubPanelController
+            : null;
+
+        //  3. Sub-Behaviours
+        [Header("References (Sub-Behaviours)")]
         [SerializeField] private CandidateLoadoutSubPanelTitleHandler _titleHandler;
         [SerializeField] private CandidateLoadoutSubPanelCandidateListHandler _candidateListHandler;
         [SerializeField] private CandidateLoadoutSubPanelPaginationHandler _paginationHandler;
@@ -29,12 +33,12 @@ namespace FlameOfTheLost
         private CandidateLoadoutSubPanelCandidateListHandler CandidateListHandler => _candidateListHandler;
         private CandidateLoadoutSubPanelPaginationHandler PaginationHandler => _paginationHandler;
 
-        //  4. Runtime States
-        //      4.1. Candidates (Current)
+        // --- Runtime ---
+        //  1. Candidates (Current)
         private readonly List<object> _currentCandidates = new();
         private IReadOnlyList<object> CurrentCandidates => _currentCandidates;
 
-        //      4.2. Target Slot (Controller)
+        //  2. Target Slot (Controller)
         private EquippedLoadoutSlotController _targetSlot;
         private EquippedLoadoutSlotController TargetSlot
         {
@@ -42,7 +46,7 @@ namespace FlameOfTheLost
             set => _targetSlot = value;
         }
 
-        //      4.3. Selection Mode
+        //  3. Selection Mode
         private CandidateLoadoutSelectionModeType _currentMode = CandidateLoadoutSelectionModeType.None;
         private CandidateLoadoutSelectionModeType CurrentMode
         {
@@ -50,25 +54,10 @@ namespace FlameOfTheLost
             set => _currentMode = value;
         }
 
-        // --- Unity Callbacks ---
-        private void Awake()
-        {
-            this.CacheReferences();
-            this.SubscribeEvents();
-        }
-
-        private void OnDestroy()
-        {
-            this.UnsubscribeEvents();
-        }
-
         // --- Public APIs ---
         public void HidePanel()
         {
-            this.TargetSlot = null;
-            this.CurrentMode = CandidateLoadoutSelectionModeType.None;
-
-            _currentCandidates.Clear();
+            this.ResetSelectionState();
 
             this.TitleHandler?.HideAll();
             this.CandidateListHandler?.ClearSpawnedSlots();
@@ -138,47 +127,22 @@ namespace FlameOfTheLost
         }
 
         // --- Helpers ---
-        //  1. Cache
-        private void CacheReferences()
-        {
-            this.CachePlayerReferences();
-            this.CacheSubPanelReferences();
-            this.CacheChildHandlers();
-        }
-        private void CachePlayerReferences()
-        {
-            GameObject player = GameObject.Find("Player");
-            if (player == null) return;
-
-            if (this.PlayerCombatLoadoutController == null) _playerCombatLoadoutController = player.GetComponentInChildren<CharacterCombatLoadoutController>();
-            if (this.PlayerInteractionLoadoutController == null) _playerInteractionLoadoutController = player.GetComponentInChildren<PlayerCarryLoadoutController>();
-            if (this.PlayerInventoryController == null) _playerInventoryController = player.GetComponentInChildren<InventoryController>();
-        }
-        private void CacheChildHandlers()
-        {
-            if (this.TitleHandler == null)          _titleHandler           = this.GetComponentInChildren<CandidateLoadoutSubPanelTitleHandler>(true);
-            if (this.CandidateListHandler == null)  _candidateListHandler   = this.GetComponentInChildren<CandidateLoadoutSubPanelCandidateListHandler>(true);
-            if (this.PaginationHandler == null)     _paginationHandler      = this.GetComponentInChildren<CandidateLoadoutSubPanelPaginationHandler>(true);
-        }
-        private void CacheSubPanelReferences()
-        {
-            if (this.EquippedLoadoutSubPanelController == null && this.transform.parent != null)
-            {
-                _equippedLoadoutSubPanelController = this.transform.parent.GetComponentInChildren<EquippedLoadoutSubPanelController>(true);
-            }
-        }
+        //  1. Event subscription
         private void SubscribeEvents()
         {
             if (this.PaginationHandler != null)
             {
+                this.PaginationHandler.OnCurrentPageChanged -= this.HandleCurrentPageChanged;
                 this.PaginationHandler.OnCurrentPageChanged += this.HandleCurrentPageChanged;
             }
 
             if (this.CandidateListHandler != null)
             {
+                this.CandidateListHandler.OnCandidateSlotClicked -= this.HandleCandidateSlotClicked;
                 this.CandidateListHandler.OnCandidateSlotClicked += this.HandleCandidateSlotClicked;
             }
         }
+
         private void UnsubscribeEvents()
         {
             if (this.PaginationHandler != null)
@@ -195,6 +159,19 @@ namespace FlameOfTheLost
         //  2. Display
         private void ShowCandidates<TCandidate>(EquippedLoadoutSlotController targetSlot, CandidateLoadoutSelectionModeType mode, IReadOnlyList<TCandidate> candidates)
         {
+            if (!this.EnsureBound()) return;
+
+            if (!this.LoadoutPanelController.isActiveAndEnabled) return;
+
+            if (targetSlot == null)
+            {
+                this.HidePanel();
+                return;
+            }
+
+            // Activate first so the internal Awake lifecycle completes before assigning the candidate state.
+            this.gameObject.SetActive(true);
+
             this.TargetSlot = targetSlot;
             this.CurrentMode = mode;
 
@@ -208,14 +185,9 @@ namespace FlameOfTheLost
                 }
             }
 
-            this.gameObject.SetActive(true);
-
             this.TitleHandler?.Refresh(this.CurrentMode);
 
-            if (this.PaginationHandler != null)
-            {
-                this.PaginationHandler.SetTotalCountAndReset(this.CurrentCandidates.Count);
-            }
+            this.PaginationHandler?.SetTotalCountAndReset(this.CurrentCandidates.Count);
 
             this.RefreshCurrentPage();
         }
@@ -232,10 +204,21 @@ namespace FlameOfTheLost
             this.RefreshCurrentPage();
         }
 
-        //  3. Actions
+        //  3. Reset Selection
+        private void ResetSelectionState()
+        {
+            this.TargetSlot = null;
+            this.CurrentMode = CandidateLoadoutSelectionModeType.None;
+
+            _currentCandidates.Clear();
+        }
+
+        //  4. Actions
         private void HandleCandidateSlotClicked(CandidateLoadoutSlotUIController slot)
         {
-            if (slot == null) return;
+            if (!this.EnsureBound()) return;
+            if (!this.isActiveAndEnabled) return;
+            if (slot == null || this.TargetSlot == null) return;
 
             bool success = this.TryApplyCandidate(slot);
             if (!success) return;
@@ -273,7 +256,6 @@ namespace FlameOfTheLost
 
             return false;
         }
-
         private bool TryApplyWeaponCandidate(InventoryItemEntry weaponEntry)
         {
             if (weaponEntry == null || this.TargetSlot == null || this.PlayerCombatLoadoutController == null) return false;
@@ -281,7 +263,6 @@ namespace FlameOfTheLost
 
             return this.PlayerCombatLoadoutController.TryReplaceEquippedWeaponEntry(this.TargetSlot.SlotIndex, weaponEntry, out _);
         }
-
         private bool TryApplyProjectileCandidate(InventoryItemEntry projectileEntry)
         {
             if (projectileEntry == null || this.TargetSlot == null || this.PlayerCombatLoadoutController == null) return false;
@@ -289,7 +270,6 @@ namespace FlameOfTheLost
 
             return this.PlayerCombatLoadoutController.TryReplaceEquippedProjectileEntry(this.TargetSlot.SlotIndex, projectileEntry, out _);
         }
-
         private bool TryApplyConsumableCandidate(InventoryItemEntry consumableEntry)
         {
             if (consumableEntry == null || this.TargetSlot == null || this.PlayerCombatLoadoutController == null) return false;
@@ -297,7 +277,6 @@ namespace FlameOfTheLost
 
             return this.PlayerCombatLoadoutController.TryReplaceEquippedConsumableItemEntry(this.TargetSlot.SlotIndex, consumableEntry, out _);
         }
-
         private bool TryApplyCarriableCandidate(InventoryItemEntry carriableEntry)
         {
             if (carriableEntry == null || this.TargetSlot == null || this.PlayerInteractionLoadoutController == null) return false;
@@ -305,7 +284,6 @@ namespace FlameOfTheLost
 
             return this.PlayerInteractionLoadoutController.TryReplaceEquippedCarriableItemEntry(carriableEntry, out _);
         }
-
         private bool TryApplySpecialSkillCandidate(SkillProfile skill)
         {
             if (skill == null || this.TargetSlot == null || this.PlayerCombatLoadoutController == null) return false;
@@ -323,6 +301,65 @@ namespace FlameOfTheLost
             }
 
             this.ShowSpecialSkillCandidates(this.TargetSlot);
+        }
+
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void CacheInternalReferences()
+        {
+            base.CacheInternalReferences();
+
+            if (this.TitleHandler           == null) _titleHandler          = this.GetComponentInChildren<CandidateLoadoutSubPanelTitleHandler>(true);
+            if (this.CandidateListHandler   == null) _candidateListHandler  = this.GetComponentInChildren<CandidateLoadoutSubPanelCandidateListHandler>(true);
+            if (this.PaginationHandler      == null) _paginationHandler     = this.GetComponentInChildren<CandidateLoadoutSubPanelPaginationHandler>(true);
+        }
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (this.TitleHandler == null)
+            {
+                Debug.LogError($"{nameof(CandidateLoadoutSubPanelController)} requires a {nameof(CandidateLoadoutSubPanelTitleHandler)}.", this);
+            }
+            if (this.CandidateListHandler == null)
+            {
+                Debug.LogError($"{nameof(CandidateLoadoutSubPanelController)} requires a {nameof(CandidateLoadoutSubPanelCandidateListHandler)}.", this);
+            }
+            if (this.PaginationHandler == null)
+            {
+                Debug.LogError($"{nameof(CandidateLoadoutSubPanelController)} requires a {nameof(CandidateLoadoutSubPanelPaginationHandler)}.", this);
+            }
+        }
+        protected override void BindInternalReferences()
+        {
+            base.BindInternalReferences();
+
+            this.TitleHandler?.Bind(this);
+            this.CandidateListHandler?.Bind(this);
+            this.PaginationHandler?.Bind(this);
+
+            this.SubscribeEvents();
+        }
+        protected override void InitializeInternalState()
+        {
+            base.InitializeInternalState();
+
+            this.ResetSelectionState();
+        }
+        protected override void CleanupStates()
+        {
+            this.ResetSelectionState();
+
+            base.CleanupStates();
+        }
+        protected override void UnbindInternalReferences()
+        {
+            this.UnsubscribeEvents();
+
+            this.PaginationHandler?.Unbind(this);
+            this.CandidateListHandler?.Unbind(this);
+            this.TitleHandler?.Unbind(this);
+
+            base.UnbindInternalReferences();
         }
     }
 }
