@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a666926d0ffebd64abec2b226649535d, type: 3}
+  m_Name: SE_Chr_AI_Enemy_Sks_Gravebound
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterStatusEffectConfig
+  _initialStatusEffects:
+  - _statusEffect: {fileID: 11400000, guid: dd983f7aca0180045a43b635ebfd7c2d, type: 2}
+    _chance: 1
+    _potency: 1
+  _statusEffectGuardConfig: {fileID: 11400000, guid: af619af4a1df1ff4b87877e5452c7a03, type: 2}

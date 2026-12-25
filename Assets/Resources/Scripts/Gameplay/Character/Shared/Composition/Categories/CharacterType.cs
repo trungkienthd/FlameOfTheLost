@@ -8,7 +8,7 @@ namespace FlameOfTheLost
         Feralshroom     = 12011,
         Aquabara        = 12021,
         Goblin          = 12201,
-        Rattleblade     = 4,
+        Gravebound      = 12202,
 
         Cow             = 13011,
         Sheep           = 13012,

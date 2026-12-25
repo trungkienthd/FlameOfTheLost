@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [CreateAssetMenu(fileName = "AniRbt_New", menuName = "Data/FlameOfTheLost/Character/Shared/Animation/RebirthAnimationProfile")]
+    [CreateAssetMenu(fileName = "AniRbt_New", menuName = "Data/FlameOfTheLost/Character/Shared/Visual/Animation/Rebirth/CharacterRebirthAnimationProfile")]
     public class CharacterRebirthAnimationProfile : CharacterData
     {
         // --- Data ---

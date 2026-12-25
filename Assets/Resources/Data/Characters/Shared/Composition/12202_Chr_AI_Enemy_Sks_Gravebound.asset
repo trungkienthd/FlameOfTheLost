@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c8803fbc3f20e4da52044a985c0fd2, type: 3}
+  m_Name: 12202_Chr_AI_Enemy_Sks_Gravebound
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyProfile
+  _id: 12202
+  _key: GRAVEBOUND
+  _displayName: Gravebound
+  _description: 
+  _icon: {fileID: 1629877647, guid: 3a7ebee0ce5969243b98175bed72e70c, type: 3}
+  _prefab: {fileID: 2810860427036246779, guid: 2532a0f34a355aa46bd2a815341ebcf8, type: 3}
+  _characterType: 12202
+  _faction: 3
+  _traversalType: 0
+  _movementConfig: {fileID: 11400000, guid: 37d99d71b1e335240b5fc1aad33782f8, type: 2}
+  _dodgeConfig: {fileID: 11400000, guid: c8c205336bbc80c4c820e4c00b8c8748, type: 2}
+  _defaultVisualConfig: {fileID: 11400000, guid: a2c710c2475a7a3479650bb2d16fc6a3, type: 2}
+  _combatConfig: {fileID: 11400000, guid: 6159b19bff3602543ab87c4564e4afa2, type: 2}
+  _statusEffectConfig: {fileID: 11400000, guid: a079de33847e1da4aa9be2b7b8e5d1f4, type: 2}
+  _progressionConfig: {fileID: 11400000, guid: d9a8621dd38a04744ba68329cfca1ee3, type: 2}
+  _rebirthConfig: {fileID: 11400000, guid: a26bbb9b4318f8d42a6946bc759c8dbe, type: 2}
+  _targetDetectionConfig: {fileID: 11400000, guid: 3a83bd50ec7823742b1770e3477f0195, type: 2}
+  _rewardDropProfile: {fileID: 11400000, guid: 6c8b15249a159c44b8ad3b700b452b16, type: 2}
