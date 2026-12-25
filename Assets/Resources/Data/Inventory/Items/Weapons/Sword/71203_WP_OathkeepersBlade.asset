@@ -24,4 +24,8 @@ MonoBehaviour:
   _type: 0
   _normalSkill: {fileID: 11400000, guid: 82220b095154c774eb1e51fa61cdee4d, type: 2}
   _innateSpecialSkill: {fileID: 11400000, guid: 779ea573f1e883e46a144671514121a2, type: 2}
-  _requirements: []
+  _requirements:
+  - _attributeType: 0
+    _requiredValue: 5
+  - _attributeType: 2
+    _requiredValue: 5

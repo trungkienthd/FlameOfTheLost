@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 507b2b395c74c5c42b09448764d6e972, type: 3}
-  m_Name: Prg_Chr_SirAldric
+  m_Name: Prg_Chr_NPC_SirAldric
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionConfig
   _attributeDisplayEntries:
   - _attributeType: 0
@@ -40,16 +40,16 @@ MonoBehaviour:
       each current Attribute level.'
   _baseAttributeEntries:
   - _attributeType: 0
-    _baseValue: 1
+    _baseValue: 8
   - _attributeType: 1
-    _baseValue: 1
+    _baseValue: 5
   - _attributeType: 2
-    _baseValue: 1
+    _baseValue: 9
   - _attributeType: 3
-    _baseValue: 1
+    _baseValue: 3
   _derivedStatEntries:
   - _derivedStatType: 0
-    _baseValue: 50
+    _baseValue: 150
     _hasMaximumValue: 0
     _maximumValue: 0
     _contributions:
@@ -60,7 +60,7 @@ MonoBehaviour:
       _valuePerStep: 0
       _attributePointsPerStep: 1
   - _derivedStatType: 1
-    _baseValue: 0
+    _baseValue: 75
     _hasMaximumValue: 0
     _maximumValue: 0
     _contributions:
@@ -71,7 +71,7 @@ MonoBehaviour:
       _valuePerStep: 0
       _attributePointsPerStep: 1
   - _derivedStatType: 2
-    _baseValue: 100
+    _baseValue: 150
     _hasMaximumValue: 0
     _maximumValue: 0
     _contributions:

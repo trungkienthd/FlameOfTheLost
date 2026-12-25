@@ -20,7 +20,13 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _defaultProvisionType: 2
   _attachableWeaponTypes: 000000000100000002000000030000000400000008000000
-  _requirements: []
+  _requirements:
+  - _attributeType: 1
+    _requiredValue: 5
+  - _attributeType: 2
+    _requiredValue: 7
+  - _attributeType: 3
+    _requiredValue: 3
   _damageAmount: 3
   _knockbackForce: 15
   _harvestDamage:
