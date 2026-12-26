@@ -17,7 +17,7 @@ MonoBehaviour:
   _displayName: Radiant Bolt
   _description: 
   _icon: {fileID: 21300000, guid: 239d6bf243f66914aaef83720f8a73fb, type: 3}
-  _defaultProvisionType: 2
+  _defaultProvisionType: 1
   _attachableWeaponTypes: 07000000
   _requirements:
   - _attributeType: 1
@@ -44,7 +44,7 @@ MonoBehaviour:
     _blockedBySilence: 1
     _allowSelfKillWithHPCost: 0
   _statusEffectApplications: []
-  _requiredProjectileType: 103
+  _requiredProjectileType: 111
   _costProjectile: 0
   _defaultProjectile: {fileID: 11400000, guid: 9ac6a7fc78f9a9440bded73e46bd0d81, type: 2}
   _projectileSpeed: 12

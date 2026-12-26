@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc1fbdd3fd47a146b22544a6eae4a7d, type: 3}
+  m_Name: 82104_SKR_WitheringBolt
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.RangedSkillProfile
+  _id: 82104
+  _key: SKILL_RANGED_WITHERING_BOLT
+  _displayName: Withering Bolt
+  _description: 
+  _icon: {fileID: 0}
+  _defaultProvisionType: 1
+  _attachableWeaponTypes: 08000000
+  _requirements:
+  - _attributeType: 1
+    _requiredValue: 3
+  - _attributeType: 3
+    _requiredValue: 2
+  _damageAmount: 30
+  _knockbackForce: 3
+  _harvestDamage:
+    _isEnabled: 0
+    _impactType: 0
+    _combatDamageMultiplier: 0
+    _flatHarvestDamage: 1
+    _minimumHarvestDamage: 1
+    _triggerSelfOnHitStatusEffects: 0
+  _resourceCost:
+    _hp: 0
+    _fp: 15
+    _stamina: 16
+    _hpPercentOfMax: 0
+    _fpPercentOfMax: 0
+    _staminaPercentOfMax: 0
+    _costType: 0
+    _blockedBySilence: 1
+    _allowSelfKillWithHPCost: 0
+  _statusEffectApplications:
+  - _statusEffect: {fileID: 11400000, guid: f06f496a270ec19429d24aec67663063, type: 2}
+    _chance: 0.5
+    _potency: 1
+    _receiver: 0
+    _trigger: 1
+    _limit: 2
+  _requiredProjectileType: 201
+  _costProjectile: 0
+  _defaultProjectile: {fileID: 11400000, guid: 81e841f5500e2c945ab7924976dbf946, type: 2}
+  _projectileSpeed: 12
+  _projectileLifetime: 3
+  _destroyProjectileOnHit: 1
+  _projectileCount: 1
+  _projectileAngleStep: 0

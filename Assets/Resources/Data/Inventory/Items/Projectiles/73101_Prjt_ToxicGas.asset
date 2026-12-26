@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.ProjectileProfile
   _id: 73101
   _key: PROJECTILE_TOXIC_GAS
-  _displayName: Toxic Gas
+  _displayName: 'Proijectile: Toxic Gas'
   _description: 
   _icon: {fileID: 0}
   _isStackable: 0

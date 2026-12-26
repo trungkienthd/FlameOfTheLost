@@ -15,11 +15,11 @@ MonoBehaviour:
   _attributeDisplayEntries: []
   _baseAttributeEntries:
   - _attributeType: 0
-    _baseValue: 1
+    _baseValue: 5
   - _attributeType: 1
     _baseValue: 1
   - _attributeType: 2
-    _baseValue: 3
+    _baseValue: 4
   - _attributeType: 3
     _baseValue: 1
   _derivedStatEntries:

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1731339921200444562}
   - component: {fileID: 5454329711124102394}
   - component: {fileID: 2035615031154836419}
+  - component: {fileID: 3986725265592109938}
   m_Layer: 0
   m_Name: Prefab_Prjt_DawnlightSpark
   m_TagString: Projectile
@@ -123,12 +124,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _damageConfiguratorSource: {fileID: 0}
-  _attackerCombatController: {fileID: 0}
-  _activeRuntimeSkill:
-    _profile: {fileID: 0}
-    _provisionType: 0
-  _harvestDamageSourceProvider: {fileID: 0}
+  _damageDealingHandler: {fileID: 5454329711124102394}
+  _knockbackDealingHandler: {fileID: 3986725265592109938}
+  _harvestDamageSourceProvider: {fileID: 2035615031154836419}
   _isActive: 1
   _hasConfirmedHit: 0
   _hasDisabledWithoutHit: 0
@@ -148,18 +146,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
+  _respectFactionTargetMatrix: 1
   _baseDamageAmount: 0
-  _baseKnockbackForce: 0
-  _damageAmount: 0
-  _knockbackForce: 0
   _damageDealtMultiplier: 1
   _damageDealtAddFlat: 0
-  _knockbackDealtMultiplier: 1
-  _knockbackDealtAddFlat: 0
-  _sourceCharacterFaction: 0
-  _originTransform: {fileID: 0}
-  _sourceCharacterRootController: {fileID: 0}
-  _ignoresSameFaction: 1
+  _damageAmount: 0
 --- !u!114 &2035615031154836419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,6 +164,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.HarvestDamageSourceProvider
   _enableDebugLogs: 0
+--- !u!114 &3986725265592109938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3043559614890823337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ca5c045b1a8984c96465e0f68d31f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.KnockbackDealingHandler
+  _enableDebugLogs: 0
+  _baseKnockbackForce: 0
+  _knockbackDealtMultiplier: 1
+  _knockbackDealtAddFlat: 0
+  _knockbackForce: 0
 --- !u!1 &8674926287107048069
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,3 +15,4 @@ MonoBehaviour:
   _characterType: 12202
   _elements:
   - {fileID: 11400000, guid: 9afae9f22888d44419259f6588f64158, type: 2}
+  - {fileID: 11400000, guid: c299abed8885b8840b31296bc2e3d502, type: 2}

@@ -117,7 +117,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bow_Stages_0
+      name: CFRPG16_Bow_Stages_0
       rect:
         serializedVersion: 2
         x: 10
@@ -139,7 +139,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow_Stages_1
+      name: CFRPG16_Bow_Stages_1
       rect:
         serializedVersion: 2
         x: 17
@@ -161,7 +161,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow_Stages_2
+      name: CFRPG16_Bow_Stages_2
       rect:
         serializedVersion: 2
         x: 30
@@ -183,7 +183,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow_Stages_3
+      name: CFRPG16_Bow_Stages_3
       rect:
         serializedVersion: 2
         x: 40
@@ -205,7 +205,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow
+      name: CFRPG16_Bow
       rect:
         serializedVersion: 2
         x: 48
@@ -227,7 +227,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow_DownArrow
+      name: CFRPG16_Bow_DownArrow
       rect:
         serializedVersion: 2
         x: 61
@@ -249,7 +249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bow_SideArrow
+      name: CFRPG16_Bow_SideArrow
       rect:
         serializedVersion: 2
         x: 48
@@ -284,13 +284,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Bow: -995651927
-      Bow_DownArrow: -480392263
-      Bow_SideArrow: 634078785
-      Bow_Stages_0: -1271569364
-      Bow_Stages_1: 675037745
-      Bow_Stages_2: -282928052
-      Bow_Stages_3: -858532766
+      CFRPG16_Bow: -995651927
+      CFRPG16_Bow_DownArrow: -480392263
+      CFRPG16_Bow_SideArrow: 634078785
+      CFRPG16_Bow_Stages_0: -1271569364
+      CFRPG16_Bow_Stages_1: 675037745
+      CFRPG16_Bow_Stages_2: -282928052
+      CFRPG16_Bow_Stages_3: -858532766
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
