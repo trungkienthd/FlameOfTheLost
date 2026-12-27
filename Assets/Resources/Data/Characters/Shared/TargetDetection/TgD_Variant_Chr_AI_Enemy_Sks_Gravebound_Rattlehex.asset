@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5409c96b242683b4494e3ee4a3d270f3, type: 3}
+  m_Name: TgD_Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlehex
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionConfig
+  _triggerConfigs:
+  - {fileID: 11400000, guid: 5903c5f0f422bcc45b07e653a4ae7827, type: 2}
+  - {fileID: 11400000, guid: 9a10ef2a7d6d5fe4f974beefe0f3713e, type: 2}
+  _synchronizationInterval: 0.25

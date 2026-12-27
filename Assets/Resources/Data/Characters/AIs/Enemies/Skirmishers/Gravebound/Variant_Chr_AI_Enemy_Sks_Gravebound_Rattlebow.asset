@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlebow
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyVariantProfile
   _visualConfig: {fileID: 0}
-  _targetDetectionConfig: {fileID: 0}
-  _initialInventoryEntries: []
+  _targetDetectionConfig: {fileID: 11400000, guid: f0f9fdbe833211d48954e0ef94de7215, type: 2}
+  _initialInventoryEntries:
+  - _runtimeId: 
+    _item: {fileID: 11400000, guid: 14642c080541c914e88a8f9289ab9cc8, type: 2}
+    _quantity: 1
+    _equipped: 0
   _characterProfile: {fileID: 11400000, guid: 57f06cf88a17c4042b9801f71349cbca, type: 2}
   _defaultRoamingConfig: {fileID: 11400000, guid: 91ce439589a53f74791811a094bdc677, type: 2}
   _engagementConfig: {fileID: 11400000, guid: f516e3149efcd6b4497c86ebf8a63b2a, type: 2}
