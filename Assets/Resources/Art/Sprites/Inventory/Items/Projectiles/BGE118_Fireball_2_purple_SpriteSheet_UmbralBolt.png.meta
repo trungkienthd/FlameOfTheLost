@@ -104,7 +104,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BGE118_Fireball_2_purple_SpriteSheet_0
+      name: BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,7 +126,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BGE118_Fireball_2_purple_SpriteSheet_1
+      name: BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_1
       rect:
         serializedVersion: 2
         x: 512
@@ -148,7 +148,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BGE118_Fireball_2_purple_SpriteSheet_2
+      name: BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_2
       rect:
         serializedVersion: 2
         x: 0
@@ -170,7 +170,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BGE118_Fireball_2_purple_SpriteSheet_3
+      name: BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_3
       rect:
         serializedVersion: 2
         x: 512
@@ -207,10 +207,10 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      BGE118_Fireball_2_purple_SpriteSheet_0: 1553086784
-      BGE118_Fireball_2_purple_SpriteSheet_1: 1160960755
-      BGE118_Fireball_2_purple_SpriteSheet_2: 1052981194
-      BGE118_Fireball_2_purple_SpriteSheet_3: 1634130817
+      BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_0: 1553086784
+      BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_1: 1160960755
+      BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_2: 1052981194
+      BGE118_Fireball_2_purple_SpriteSheet_UmbralBolt_3: 1634130817
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
