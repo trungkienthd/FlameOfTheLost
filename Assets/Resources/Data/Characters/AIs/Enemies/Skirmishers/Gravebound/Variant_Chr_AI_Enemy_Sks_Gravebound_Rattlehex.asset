@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d03f4af0aaa9bf49885caedc59ab321, type: 3}
   m_Name: Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlehex
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyVariantProfile
-  _visualConfig: {fileID: 0}
+  _visualConfig: {fileID: 11400000, guid: cfbcdcff2cc1622448381d7338c654d1, type: 2}
   _targetDetectionConfig: {fileID: 11400000, guid: 84c75fd6fa41bd94e928635465ad2d62, type: 2}
   _initialInventoryEntries:
   - _runtimeId: 
