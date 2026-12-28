@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardDropProfile
   _amount: 60
   _itemDropEntries:
-  - _source: 0
+  - _source: 1
     _collectiblePrefab: {fileID: 5317155162895292581, guid: bc7dc228723a9a649bba2d6e59c7a3c9, type: 3}
     _minimumQuantity: 1
     _maximumQuantity: 1

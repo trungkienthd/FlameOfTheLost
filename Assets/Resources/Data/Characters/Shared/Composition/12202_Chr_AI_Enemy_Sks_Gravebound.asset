@@ -17,7 +17,7 @@ MonoBehaviour:
   _displayName: Gravebound
   _description: 
   _icon: {fileID: 1629877647, guid: 3a7ebee0ce5969243b98175bed72e70c, type: 3}
-  _prefab: {fileID: 2810860427036246779, guid: 2532a0f34a355aa46bd2a815341ebcf8, type: 3}
+  _prefab: {fileID: 2810860427036246779, guid: 12509c20b310b204586f1914ac21240b, type: 3}
   _characterType: 12202
   _faction: 3
   _traversalType: 0
@@ -29,4 +29,4 @@ MonoBehaviour:
   _progressionConfig: {fileID: 11400000, guid: d9a8621dd38a04744ba68329cfca1ee3, type: 2}
   _rebirthConfig: {fileID: 11400000, guid: a26bbb9b4318f8d42a6946bc759c8dbe, type: 2}
   _targetDetectionConfig: {fileID: 11400000, guid: 8c4cc33ab31cc0149af3393461df2661, type: 2}
-  _rewardDropProfile: {fileID: 11400000, guid: 6c8b15249a159c44b8ad3b700b452b16, type: 2}
+  _rewardDropProfile: {fileID: 11400000, guid: 17b29bea60c8b5d42aa050e58080301f, type: 2}
