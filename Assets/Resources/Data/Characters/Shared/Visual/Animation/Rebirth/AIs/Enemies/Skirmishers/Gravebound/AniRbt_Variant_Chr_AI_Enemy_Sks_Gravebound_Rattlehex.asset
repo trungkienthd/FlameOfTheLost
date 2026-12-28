@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: AniRbt_Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlehex
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRebirthAnimationProfile
   _preRebirthAnimationClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: 73bb894e2a6bb4f4a9b510ddc4edb115, type: 2}
+    _side: {fileID: 7400000, guid: ea9b9a07ab739cb4f8b5be30512e8805, type: 2}
+    _up: {fileID: 7400000, guid: f4fe5a60c40d9be4f8050801f2be49ed, type: 2}
   _rebirthAnimationClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: 3c28904fd9f5daf47ac585d8bfc785cc, type: 2}
+    _side: {fileID: 7400000, guid: 860373f8967462c4ab2daad6e84c5cdc, type: 2}
+    _up: {fileID: 7400000, guid: c640896105e168a429e878be805e6fd8, type: 2}

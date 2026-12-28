@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af94ae79a7b556d4ba94ea40f2f70883, type: 3}
+  m_Name: AniHD_Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlehex
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterHitDeathAnimationProfile
+  _characterType: 12202
+  _hitAnimationClipSet:
+    _down: {fileID: 7400000, guid: 762a3663f4ef0d54693bd5d22c1ec18c, type: 2}
+    _side: {fileID: 7400000, guid: ee33a6667568c434387af0b96cfd2016, type: 2}
+    _up: {fileID: 7400000, guid: 292a4839f0e416341935dfc5cd3fad99, type: 2}
+  _deathAnimationClipSet:
+    _down: {fileID: 7400000, guid: bc8bbf0339a2ca74e8ca1c1eb838746b, type: 2}
+    _side: {fileID: 7400000, guid: f7e402cd559b3c541bcf56ed7fcdae30, type: 2}
+    _up: {fileID: 7400000, guid: 84e3505c46a182c43bde949ec7461c7a, type: 2}

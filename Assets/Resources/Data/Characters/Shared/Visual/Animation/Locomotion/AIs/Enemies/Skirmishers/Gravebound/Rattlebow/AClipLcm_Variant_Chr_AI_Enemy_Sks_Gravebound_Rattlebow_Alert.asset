@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65163b05174bdc4694637d6b2cc914f, type: 3}
+  m_Name: AClipLcm_Variant_Chr_AI_Enemy_Sks_Gravebound_Rattlebow_Alert
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterLocomotionClipSetProfile
+  _locomotionMode: 2
+  _carryItemType: 0
+  _lightSourceType: 0
+  _idleClipSet:
+    _down: {fileID: 7400000, guid: e43d8275123cdbc41a805bd043e95231, type: 2}
+    _side: {fileID: 7400000, guid: 66d039edb94c06b4eb25d2929ec668e5, type: 2}
+    _up: {fileID: 7400000, guid: 3ab589c863bc9ca41925a64cb7a909ed, type: 2}
+  _walkClipSet:
+    _down: {fileID: 7400000, guid: d8c9156a2dac9ed42b6b7ceba3a80a00, type: 2}
+    _side: {fileID: 7400000, guid: b0dc300cf0a79ad418fc931d638ac302, type: 2}
+    _up: {fileID: 7400000, guid: 36879222f0016794083237964ace93e4, type: 2}

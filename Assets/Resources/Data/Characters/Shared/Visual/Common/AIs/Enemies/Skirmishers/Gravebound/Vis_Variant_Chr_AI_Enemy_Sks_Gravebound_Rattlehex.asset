@@ -15,9 +15,9 @@ MonoBehaviour:
   _normalColor: {r: 1, g: 1, b: 1, a: 1}
   _speedForOne: 10
   _speedDampTime: 0.05
-  _locomotionAnimationProfile: {fileID: 11400000, guid: 7fd04fb031aa13145958276ec5b2e235, type: 2}
-  _attackAnimationProfile: {fileID: 11400000, guid: db72b7663f73f1c47b684bb7a0217cbf, type: 2}
-  _hitDeathAnimationProfile: {fileID: 11400000, guid: 3bff5e97722c4f54bb8ecc2caf92222b, type: 2}
+  _locomotionAnimationProfile: {fileID: 11400000, guid: bea8db63b3ddec94f9f0c26c2176e14e, type: 2}
+  _attackAnimationProfile: {fileID: 11400000, guid: 7fd3106bc4399944a8ada05ddbe4c27a, type: 2}
+  _hitDeathAnimationProfile: {fileID: 11400000, guid: 02b6ee376c30b4f4e9bbb5252aa12404, type: 2}
   _dodgeAnimationProfile: {fileID: 11400000, guid: d3c9def74de29114caf6a136191d92ca, type: 2}
   _rebirthAnimationProfile: {fileID: 11400000, guid: 844873254d259b448bf1a7c866563182, type: 2}
   _hitCompletionFallbackDelay: 0.3
