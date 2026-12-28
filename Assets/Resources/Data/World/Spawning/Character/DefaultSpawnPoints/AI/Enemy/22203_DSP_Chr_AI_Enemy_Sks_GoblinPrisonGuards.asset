@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72f0720ede938b0409fca9f069b56cf3, type: 3}
-  m_Name: 22008_DSP_Chr_AI_Enemy_Sks_GoblinAmbushPatrol
+  m_Name: 22203_DSP_Chr_AI_Enemy_Sks_GoblinPrisonGuards
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SkirmisherEnemyDefaultSpawnPointProfile
-  _id: 22008
-  _key: DSP_GOBLIN_AMBUSH_PATROL
-  _displayName: Goblin Ambush Patrol
+  _id: 22203
+  _key: DSP_GOBLIN_PRISON_GUARDs
+  _displayName: Goblin Prison Guards
   _description: 
   _icon: {fileID: 0}
   _configureInitialTransformAtStart: 1
-  _initialPosition: {x: -2, y: -2, z: 0}
+  _initialPosition: {x: 8, y: 10.5, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}
   _initialLocalScale: {x: 1, y: 1, z: 1}
   _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
@@ -30,24 +30,25 @@ MonoBehaviour:
   _initialSpawnAnchorLocalPosition: {x: 0, y: 0, z: 0}
   _initialSpawnAnchorLocalEulerAngles: {x: 0, y: 0, z: 0}
   _initialSpawnAnchorLocalScale: {x: 1, y: 1, z: 1}
+  _progressionIndex: 0
   _characterAISpawnEntries:
   - _spawnCount: 2
     _spawnOnStart: 1
     _spawnWhenPlayerRespawns: 1
-    _randomSpawnOffsetRadius: 0.5
-    _enemyVariant: {fileID: 11400000, guid: 8b791437f912a5d40aa4ddd4c3623edf, type: 2}
+    _randomSpawnOffsetRadius: 0.75
+    _enemyVariant: {fileID: 11400000, guid: 316ea5d29b58a3d4a8ea89c35168e6ea, type: 2}
     _homeAreaEntry:
-      _bottomLeftPosition: {x: -10, y: -3.5}
-      _topRightPosition: {x: 5, y: 0}
+      _bottomLeftPosition: {x: 2.5, y: 8}
+      _topRightPosition: {x: 16, y: 13}
       _returnReachDistance: 0.35
     _roamingConfigOverride: {fileID: 0}
   - _spawnCount: 1
     _spawnOnStart: 1
     _spawnWhenPlayerRespawns: 1
-    _randomSpawnOffsetRadius: 0.3
-    _enemyVariant: {fileID: 11400000, guid: 316ea5d29b58a3d4a8ea89c35168e6ea, type: 2}
+    _randomSpawnOffsetRadius: 0.25
+    _enemyVariant: {fileID: 11400000, guid: 8ed8a1c80a8be2b458aff7ced296a2b4, type: 2}
     _homeAreaEntry:
-      _bottomLeftPosition: {x: -9, y: -3.5}
-      _topRightPosition: {x: 3, y: 0}
+      _bottomLeftPosition: {x: 0.5, y: 8.5}
+      _topRightPosition: {x: 16.5, y: 13.5}
       _returnReachDistance: 0.4
     _roamingConfigOverride: {fileID: 0}
