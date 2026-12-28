@@ -1,9 +1,17 @@
 fileFormatVersion: 2
 guid: af69c6dc52427f044be955126e41ef62
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302080
+  packageName: Cute Fantasy Characters - 16x16 top down pixel art asset pack
+  packageVersion: 1.0
+  assetPath: Assets/Kenmi/Cute Fantasy Characters - 16x16 top down pixel art asset
+    pack/Sprites/Angels/Angel_2.png
+  uploadId: 707264
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -20,11 +28,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -63,9 +72,10 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -75,9 +85,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -87,9 +98,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -99,13 +111,14 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Angel_2_0
+      name: CFCHR16_Aurelian_Idle_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -113,8 +126,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -126,7 +140,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_1
+      name: CFCHR16_Aurelian_Idle_Default_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -134,8 +148,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -147,7 +162,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_2
+      name: CFCHR16_Aurelian_Idle_Default_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -155,8 +170,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -168,7 +184,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_3
+      name: CFCHR16_Aurelian_Idle_Default_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -176,8 +192,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -189,7 +206,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_4
+      name: CFCHR16_Aurelian_Idle_Default_Down_4
       rect:
         serializedVersion: 2
         x: 256
@@ -197,8 +214,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -210,7 +228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_5
+      name: CFCHR16_Aurelian_Idle_Default_Down_5
       rect:
         serializedVersion: 2
         x: 320
@@ -218,8 +236,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -231,7 +250,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_6
+      name: CFCHR16_Aurelian_Idle_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -239,8 +258,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -252,7 +272,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_7
+      name: CFCHR16_Aurelian_Idle_Default_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -260,8 +280,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -273,7 +294,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_8
+      name: CFCHR16_Aurelian_Idle_Default_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -281,8 +302,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -294,7 +316,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_9
+      name: CFCHR16_Aurelian_Idle_Default_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -302,8 +324,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -315,7 +338,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_10
+      name: CFCHR16_Aurelian_Idle_Default_Side_4
       rect:
         serializedVersion: 2
         x: 256
@@ -323,8 +346,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -336,7 +360,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_11
+      name: CFCHR16_Aurelian_Idle_Default_Side_5
       rect:
         serializedVersion: 2
         x: 320
@@ -344,8 +368,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,7 +382,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_12
+      name: CFCHR16_Aurelian_Idle_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -365,8 +390,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -378,7 +404,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_13
+      name: CFCHR16_Aurelian_Idle_Default_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -386,8 +412,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -399,7 +426,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_14
+      name: CFCHR16_Aurelian_Idle_Default_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -407,8 +434,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -420,7 +448,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_15
+      name: CFCHR16_Aurelian_Idle_Default_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -428,8 +456,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -441,7 +470,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_16
+      name: CFCHR16_Aurelian_Idle_Default_Up_4
       rect:
         serializedVersion: 2
         x: 256
@@ -449,8 +478,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -462,7 +492,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_17
+      name: CFCHR16_Aurelian_Idle_Default_Up_5
       rect:
         serializedVersion: 2
         x: 320
@@ -470,8 +500,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -483,7 +514,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_18
+      name: CFCHR16_Aurelian_Walk_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -491,8 +522,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -504,7 +536,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_19
+      name: CFCHR16_Aurelian_Walk_Default_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -512,8 +544,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -525,7 +558,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_20
+      name: CFCHR16_Aurelian_Walk_Default_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -533,8 +566,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -546,7 +580,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_21
+      name: CFCHR16_Aurelian_Walk_Default_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -554,8 +588,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -567,7 +602,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_22
+      name: CFCHR16_Aurelian_Walk_Default_Down_4
       rect:
         serializedVersion: 2
         x: 256
@@ -575,8 +610,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -588,7 +624,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_23
+      name: CFCHR16_Aurelian_Walk_Default_Down_5
       rect:
         serializedVersion: 2
         x: 320
@@ -596,8 +632,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -609,7 +646,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_24
+      name: CFCHR16_Aurelian_Walk_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -617,8 +654,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -630,7 +668,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_25
+      name: CFCHR16_Aurelian_Walk_Default_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -638,8 +676,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -651,7 +690,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_26
+      name: CFCHR16_Aurelian_Walk_Default_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -659,8 +698,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -672,7 +712,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_27
+      name: CFCHR16_Aurelian_Walk_Default_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -680,8 +720,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -693,7 +734,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_28
+      name: CFCHR16_Aurelian_Walk_Default_Side_4
       rect:
         serializedVersion: 2
         x: 256
@@ -701,8 +742,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -714,7 +756,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_29
+      name: CFCHR16_Aurelian_Walk_Default_Side_5
       rect:
         serializedVersion: 2
         x: 320
@@ -722,8 +764,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -735,7 +778,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_30
+      name: CFCHR16_Aurelian_Walk_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -743,8 +786,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -756,7 +800,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_31
+      name: CFCHR16_Aurelian_Walk_Default_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -764,8 +808,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -777,7 +822,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_32
+      name: CFCHR16_Aurelian_Walk_Default_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -785,8 +830,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -798,7 +844,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_33
+      name: CFCHR16_Aurelian_Walk_Default_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -806,8 +852,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -819,7 +866,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_34
+      name: CFCHR16_Aurelian_Walk_Default_Up_4
       rect:
         serializedVersion: 2
         x: 256
@@ -827,8 +874,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -840,7 +888,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_35
+      name: CFCHR16_Aurelian_Walk_Default_Up_5
       rect:
         serializedVersion: 2
         x: 320
@@ -848,8 +896,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -861,7 +910,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_36
+      name: CFCHR16_Aurelian_Attack_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -869,8 +918,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -882,7 +932,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_37
+      name: CFCHR16_Aurelian_Attack_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -890,8 +940,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -903,7 +954,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_38
+      name: CFCHR16_Aurelian_Attack_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -911,8 +962,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -924,7 +976,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_39
+      name: CFCHR16_Aurelian_Attack_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -932,8 +984,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -945,7 +998,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_40
+      name: CFCHR16_Aurelian_Attack_Down_4
       rect:
         serializedVersion: 2
         x: 256
@@ -953,8 +1006,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -966,7 +1020,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_41
+      name: CFCHR16_Aurelian_Attack_Down_5
       rect:
         serializedVersion: 2
         x: 320
@@ -974,8 +1028,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -987,7 +1042,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_42
+      name: CFCHR16_Aurelian_Attack_Down_6
       rect:
         serializedVersion: 2
         x: 384
@@ -995,8 +1050,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1008,7 +1064,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_43
+      name: CFCHR16_Aurelian_Attack_Down_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1016,8 +1072,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1029,7 +1086,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_44
+      name: CFCHR16_Aurelian_Attack_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1037,8 +1094,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1050,7 +1108,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_45
+      name: CFCHR16_Aurelian_Attack_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1058,8 +1116,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1071,7 +1130,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_46
+      name: CFCHR16_Aurelian_Attack_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1079,8 +1138,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1092,7 +1152,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_47
+      name: CFCHR16_Aurelian_Attack_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1100,8 +1160,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1113,7 +1174,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_48
+      name: CFCHR16_Aurelian_Attack_Side_4
       rect:
         serializedVersion: 2
         x: 256
@@ -1121,8 +1182,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1134,7 +1196,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_49
+      name: CFCHR16_Aurelian_Attack_Side_5
       rect:
         serializedVersion: 2
         x: 320
@@ -1142,8 +1204,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1155,7 +1218,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_50
+      name: CFCHR16_Aurelian_Attack_Side_6
       rect:
         serializedVersion: 2
         x: 384
@@ -1163,8 +1226,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1176,7 +1240,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_51
+      name: CFCHR16_Aurelian_Attack_Side_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1184,8 +1248,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1197,7 +1262,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_52
+      name: CFCHR16_Aurelian_Attack_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1205,8 +1270,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1218,7 +1284,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_53
+      name: CFCHR16_Aurelian_Attack_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1226,8 +1292,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1239,7 +1306,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_54
+      name: CFCHR16_Aurelian_Attack_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1247,8 +1314,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1260,7 +1328,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_55
+      name: CFCHR16_Aurelian_Attack_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1268,8 +1336,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1281,7 +1350,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_56
+      name: CFCHR16_Aurelian_Attack_Up_4
       rect:
         serializedVersion: 2
         x: 256
@@ -1289,8 +1358,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1302,7 +1372,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_57
+      name: CFCHR16_Aurelian_Attack_Up_5
       rect:
         serializedVersion: 2
         x: 320
@@ -1310,8 +1380,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1323,7 +1394,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_58
+      name: CFCHR16_Aurelian_Attack_Up_6
       rect:
         serializedVersion: 2
         x: 384
@@ -1331,8 +1402,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1344,7 +1416,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_59
+      name: CFCHR16_Aurelian_Attack_Up_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1352,8 +1424,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1365,7 +1438,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_60
+      name: CFCHR16_Aurelian_Hit_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1373,8 +1446,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1386,7 +1460,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_61
+      name: CFCHR16_Aurelian_Hit_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1394,8 +1468,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1407,7 +1482,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_62
+      name: CFCHR16_Aurelian_Hit_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1415,8 +1490,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1428,7 +1504,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_63
+      name: CFCHR16_Aurelian_Hit_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1436,8 +1512,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1449,7 +1526,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_64
+      name: CFCHR16_Aurelian_Hit_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1457,8 +1534,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1470,7 +1548,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_65
+      name: CFCHR16_Aurelian_Hit_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1478,8 +1556,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1491,7 +1570,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_66
+      name: CFCHR16_Aurelian_Hit_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1499,8 +1578,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1512,7 +1592,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_67
+      name: CFCHR16_Aurelian_Hit_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1520,8 +1600,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1533,7 +1614,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_68
+      name: CFCHR16_Aurelian_Hit_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1541,8 +1622,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1554,7 +1636,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_69
+      name: CFCHR16_Aurelian_Hit_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1562,8 +1644,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1575,7 +1658,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_70
+      name: CFCHR16_Aurelian_Hit_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1583,8 +1666,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1596,7 +1680,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_71
+      name: CFCHR16_Aurelian_Hit_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1604,8 +1688,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1617,7 +1702,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_72
+      name: CFCHR16_Aurelian_Die_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1625,8 +1710,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1638,7 +1724,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_73
+      name: CFCHR16_Aurelian_Die_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1646,8 +1732,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1659,7 +1746,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_74
+      name: CFCHR16_Aurelian_Die_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1667,8 +1754,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1680,7 +1768,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Angel_2_75
+      name: CFCHR16_Aurelian_Die_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1688,8 +1776,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1701,6 +1790,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -1710,94 +1800,87 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
-      Angel_2_0: -431305156
-      Angel_2_1: -209381147
-      Angel_2_10: 1323128638
-      Angel_2_11: -2016961794
-      Angel_2_12: 1894520775
-      Angel_2_13: 340460311
-      Angel_2_14: -1297653347
-      Angel_2_15: 583107381
-      Angel_2_16: -226740208
-      Angel_2_17: 284430043
-      Angel_2_18: -1388473653
-      Angel_2_19: 543540717
-      Angel_2_2: -61509463
-      Angel_2_20: -599863008
-      Angel_2_21: 1805408184
-      Angel_2_22: -1183246819
-      Angel_2_23: -105152796
-      Angel_2_24: 1145388580
-      Angel_2_25: -418651735
-      Angel_2_26: 1253701454
-      Angel_2_27: 2020165003
-      Angel_2_28: 309660807
-      Angel_2_29: 1811938326
-      Angel_2_3: -1509306087
-      Angel_2_30: 1879022572
-      Angel_2_31: 1039909374
-      Angel_2_32: 1707982608
-      Angel_2_33: 1670082777
-      Angel_2_34: -1581883578
-      Angel_2_35: -1110604126
-      Angel_2_36: -1409227751
-      Angel_2_37: -1011345554
-      Angel_2_38: 2003165023
-      Angel_2_39: 1909244119
-      Angel_2_4: 2144791245
-      Angel_2_40: -1143336779
-      Angel_2_41: -1587033098
-      Angel_2_42: -1325704449
-      Angel_2_43: 785411437
-      Angel_2_44: 2057889242
-      Angel_2_45: 63707047
-      Angel_2_46: -1269116101
-      Angel_2_47: 777511410
-      Angel_2_48: 204895786
-      Angel_2_49: 1148327771
-      Angel_2_5: 975435611
-      Angel_2_50: -534630192
-      Angel_2_51: 104892014
-      Angel_2_52: 648597204
-      Angel_2_53: -483838001
-      Angel_2_54: -204953205
-      Angel_2_55: 1508493139
-      Angel_2_56: 1957356470
-      Angel_2_57: 2057624179
-      Angel_2_58: 1849135137
-      Angel_2_59: -1622361023
-      Angel_2_6: 108594033
-      Angel_2_60: 886011775
-      Angel_2_61: 137265712
-      Angel_2_62: 1218636179
-      Angel_2_63: 1976186892
-      Angel_2_64: -1981876244
-      Angel_2_65: 1133645886
-      Angel_2_66: 1735355890
-      Angel_2_67: 1438594316
-      Angel_2_68: -1069395534
-      Angel_2_69: -597037642
-      Angel_2_7: 1042165775
-      Angel_2_70: 1494163008
-      Angel_2_71: -1809655475
-      Angel_2_72: 1816005579
-      Angel_2_73: -329696254
-      Angel_2_74: -126979112
-      Angel_2_75: 256633103
-      Angel_2_8: 648675660
-      Angel_2_9: -1497348214
-  spritePackingTag: 
+      CFCHR16_Aurelian_Attack_Down_0: -1409227751
+      CFCHR16_Aurelian_Attack_Down_1: -1011345554
+      CFCHR16_Aurelian_Attack_Down_2: 2003165023
+      CFCHR16_Aurelian_Attack_Down_3: 1909244119
+      CFCHR16_Aurelian_Attack_Down_4: -1143336779
+      CFCHR16_Aurelian_Attack_Down_5: -1587033098
+      CFCHR16_Aurelian_Attack_Down_6: -1325704449
+      CFCHR16_Aurelian_Attack_Down_7: 785411437
+      CFCHR16_Aurelian_Attack_Side_0: 2057889242
+      CFCHR16_Aurelian_Attack_Side_1: 63707047
+      CFCHR16_Aurelian_Attack_Side_2: -1269116101
+      CFCHR16_Aurelian_Attack_Side_3: 777511410
+      CFCHR16_Aurelian_Attack_Side_4: 204895786
+      CFCHR16_Aurelian_Attack_Side_5: 1148327771
+      CFCHR16_Aurelian_Attack_Side_6: -534630192
+      CFCHR16_Aurelian_Attack_Side_7: 104892014
+      CFCHR16_Aurelian_Attack_Up_0: 648597204
+      CFCHR16_Aurelian_Attack_Up_1: -483838001
+      CFCHR16_Aurelian_Attack_Up_2: -204953205
+      CFCHR16_Aurelian_Attack_Up_3: 1508493139
+      CFCHR16_Aurelian_Attack_Up_4: 1957356470
+      CFCHR16_Aurelian_Attack_Up_5: 2057624179
+      CFCHR16_Aurelian_Attack_Up_6: 1849135137
+      CFCHR16_Aurelian_Attack_Up_7: -1622361023
+      CFCHR16_Aurelian_Die_Side_0: 1816005579
+      CFCHR16_Aurelian_Die_Side_1: -329696254
+      CFCHR16_Aurelian_Die_Side_2: -126979112
+      CFCHR16_Aurelian_Die_Side_3: 256633103
+      CFCHR16_Aurelian_Hit_Down_0: 886011775
+      CFCHR16_Aurelian_Hit_Down_1: 137265712
+      CFCHR16_Aurelian_Hit_Down_2: 1218636179
+      CFCHR16_Aurelian_Hit_Down_3: 1976186892
+      CFCHR16_Aurelian_Hit_Side_0: -1981876244
+      CFCHR16_Aurelian_Hit_Side_1: 1133645886
+      CFCHR16_Aurelian_Hit_Side_2: 1735355890
+      CFCHR16_Aurelian_Hit_Side_3: 1438594316
+      CFCHR16_Aurelian_Hit_Up_0: -1069395534
+      CFCHR16_Aurelian_Hit_Up_1: -597037642
+      CFCHR16_Aurelian_Hit_Up_2: 1494163008
+      CFCHR16_Aurelian_Hit_Up_3: -1809655475
+      CFCHR16_Aurelian_Idle_Default_Down_0: -431305156
+      CFCHR16_Aurelian_Idle_Default_Down_1: -209381147
+      CFCHR16_Aurelian_Idle_Default_Down_2: -61509463
+      CFCHR16_Aurelian_Idle_Default_Down_3: -1509306087
+      CFCHR16_Aurelian_Idle_Default_Down_4: 2144791245
+      CFCHR16_Aurelian_Idle_Default_Down_5: 975435611
+      CFCHR16_Aurelian_Idle_Default_Side_0: 108594033
+      CFCHR16_Aurelian_Idle_Default_Side_1: 1042165775
+      CFCHR16_Aurelian_Idle_Default_Side_2: 648675660
+      CFCHR16_Aurelian_Idle_Default_Side_3: -1497348214
+      CFCHR16_Aurelian_Idle_Default_Side_4: 1323128638
+      CFCHR16_Aurelian_Idle_Default_Side_5: -2016961794
+      CFCHR16_Aurelian_Idle_Default_Up_0: 1894520775
+      CFCHR16_Aurelian_Idle_Default_Up_1: 340460311
+      CFCHR16_Aurelian_Idle_Default_Up_2: -1297653347
+      CFCHR16_Aurelian_Idle_Default_Up_3: 583107381
+      CFCHR16_Aurelian_Idle_Default_Up_4: -226740208
+      CFCHR16_Aurelian_Idle_Default_Up_5: 284430043
+      CFCHR16_Aurelian_Walk_Default_Down_0: -1388473653
+      CFCHR16_Aurelian_Walk_Default_Down_1: 543540717
+      CFCHR16_Aurelian_Walk_Default_Down_2: -599863008
+      CFCHR16_Aurelian_Walk_Default_Down_3: 1805408184
+      CFCHR16_Aurelian_Walk_Default_Down_4: -1183246819
+      CFCHR16_Aurelian_Walk_Default_Down_5: -105152796
+      CFCHR16_Aurelian_Walk_Default_Side_0: 1145388580
+      CFCHR16_Aurelian_Walk_Default_Side_1: -418651735
+      CFCHR16_Aurelian_Walk_Default_Side_2: 1253701454
+      CFCHR16_Aurelian_Walk_Default_Side_3: 2020165003
+      CFCHR16_Aurelian_Walk_Default_Side_4: 309660807
+      CFCHR16_Aurelian_Walk_Default_Side_5: 1811938326
+      CFCHR16_Aurelian_Walk_Default_Up_0: 1879022572
+      CFCHR16_Aurelian_Walk_Default_Up_1: 1039909374
+      CFCHR16_Aurelian_Walk_Default_Up_2: 1707982608
+      CFCHR16_Aurelian_Walk_Default_Up_3: 1670082777
+      CFCHR16_Aurelian_Walk_Default_Up_4: -1581883578
+      CFCHR16_Aurelian_Walk_Default_Up_5: -1110604126
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 302080
-  packageName: Cute Fantasy Characters - 16x16 top down pixel art asset pack
-  packageVersion: 1.0
-  assetPath: Assets/Kenmi/Cute Fantasy Characters - 16x16 top down pixel art asset
-    pack/Sprites/Angels/Angel_2.png
-  uploadId: 707264

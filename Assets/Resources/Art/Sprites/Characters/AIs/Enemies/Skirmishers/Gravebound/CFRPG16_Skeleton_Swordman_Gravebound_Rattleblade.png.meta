@@ -117,7 +117,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_0
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -139,7 +139,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_1
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -161,7 +161,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_2
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -183,7 +183,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_3
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -205,7 +205,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_4
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -227,7 +227,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Down_5
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -249,7 +249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_0
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -271,7 +271,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_1
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -293,7 +293,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_2
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -315,7 +315,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_3
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -337,7 +337,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_4
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -359,7 +359,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Side_5
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -381,7 +381,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_0
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -403,7 +403,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_1
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -425,7 +425,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_2
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -447,7 +447,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_3
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -469,7 +469,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_4
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -491,7 +491,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Idle_Default_Up_5
+      name: CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -513,7 +513,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_0
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -535,7 +535,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_1
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -557,7 +557,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_2
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -579,7 +579,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_3
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -601,7 +601,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_4
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -623,7 +623,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Down_5
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -645,7 +645,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_0
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -667,7 +667,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_1
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -689,7 +689,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_2
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -711,7 +711,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_3
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -733,7 +733,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_4
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -755,7 +755,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Side_5
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -777,7 +777,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_0
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -799,7 +799,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_1
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_1
       rect:
         serializedVersion: 2
         x: 33
@@ -821,7 +821,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_2
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -843,7 +843,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_3
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -865,7 +865,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_4
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -887,7 +887,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Walk_Default_Up_5
+      name: CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -909,7 +909,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Die_Side_0
+      name: CFRPG16_Gravebound_Rattleblade_Die_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -931,7 +931,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Die_Side_1
+      name: CFRPG16_Gravebound_Rattleblade_Die_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -953,7 +953,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Die_Side_2
+      name: CFRPG16_Gravebound_Rattleblade_Die_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -975,7 +975,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Die_Side_3
+      name: CFRPG16_Gravebound_Rattleblade_Die_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -997,7 +997,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_0
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1019,7 +1019,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_1
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1041,7 +1041,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_2
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1063,7 +1063,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_3
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1085,7 +1085,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_0
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1107,7 +1107,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_1
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1129,7 +1129,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_2
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1151,7 +1151,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_3
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1173,7 +1173,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_0
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1195,7 +1195,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_1
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1217,7 +1217,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_2
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1239,7 +1239,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_3
+      name: CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1261,7 +1261,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Down_0
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1283,7 +1283,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Down_1
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1305,7 +1305,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Down_2
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1327,7 +1327,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Down_3
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1349,7 +1349,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Side_0
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1371,7 +1371,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Side_1
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1393,7 +1393,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Side_2
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1415,7 +1415,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Side_3
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1437,7 +1437,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Up_0
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1459,7 +1459,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Up_1
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1481,7 +1481,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Up_2
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1503,7 +1503,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_Rattleblade_Hit_Up_3
+      name: CFRPG16_Gravebound_Rattleblade_Hit_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1538,70 +1538,70 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CFRPG16_Rattleblade_Die_Side_0: 1629877647
-      CFRPG16_Rattleblade_Die_Side_1: -1484448220
-      CFRPG16_Rattleblade_Die_Side_2: 1262551743
-      CFRPG16_Rattleblade_Die_Side_3: 2029098361
-      CFRPG16_Rattleblade_Hit_Down_0: 1863580567
-      CFRPG16_Rattleblade_Hit_Down_1: -1402167711
-      CFRPG16_Rattleblade_Hit_Down_2: 1648756089
-      CFRPG16_Rattleblade_Hit_Down_3: -511403399
-      CFRPG16_Rattleblade_Hit_Side_0: -1924199484
-      CFRPG16_Rattleblade_Hit_Side_1: 669090451
-      CFRPG16_Rattleblade_Hit_Side_2: 1157683867
-      CFRPG16_Rattleblade_Hit_Side_3: -368635933
-      CFRPG16_Rattleblade_Hit_Up_0: -343422291
-      CFRPG16_Rattleblade_Hit_Up_1: -1004780815
-      CFRPG16_Rattleblade_Hit_Up_2: 456659759
-      CFRPG16_Rattleblade_Hit_Up_3: -1257698491
-      CFRPG16_Rattleblade_Idle_Default_Down_0: 2071556907
-      CFRPG16_Rattleblade_Idle_Default_Down_1: 134037451
-      CFRPG16_Rattleblade_Idle_Default_Down_2: 494092474
-      CFRPG16_Rattleblade_Idle_Default_Down_3: 1263931403
-      CFRPG16_Rattleblade_Idle_Default_Down_4: 1189858323
-      CFRPG16_Rattleblade_Idle_Default_Down_5: -1904759265
-      CFRPG16_Rattleblade_Idle_Default_Side_0: -711665874
-      CFRPG16_Rattleblade_Idle_Default_Side_1: -1222260208
-      CFRPG16_Rattleblade_Idle_Default_Side_2: 1735588782
-      CFRPG16_Rattleblade_Idle_Default_Side_3: -265826629
-      CFRPG16_Rattleblade_Idle_Default_Side_4: -920892788
-      CFRPG16_Rattleblade_Idle_Default_Side_5: -2143170885
-      CFRPG16_Rattleblade_Idle_Default_Up_0: 1445529209
-      CFRPG16_Rattleblade_Idle_Default_Up_1: -705512364
-      CFRPG16_Rattleblade_Idle_Default_Up_2: 703060993
-      CFRPG16_Rattleblade_Idle_Default_Up_3: 892123780
-      CFRPG16_Rattleblade_Idle_Default_Up_4: -551284450
-      CFRPG16_Rattleblade_Idle_Default_Up_5: -829136100
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_0: -1235689166
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_1: 264984723
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_2: 1116904809
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Down_3: 1008620346
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_0: 1999773859
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_1: 1481768650
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_2: 2120293985
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Left_Up_3: 419791373
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_0: 190037787
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_1: 1953928513
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_2: -1675629144
-      CFRPG16_Rattleblade_WP_Longsword_SKM_Slash_Right_Side_3: 819123888
-      CFRPG16_Rattleblade_Walk_Default_Down_0: -2032277499
-      CFRPG16_Rattleblade_Walk_Default_Down_1: 804581405
-      CFRPG16_Rattleblade_Walk_Default_Down_2: -1866748592
-      CFRPG16_Rattleblade_Walk_Default_Down_3: -1860783669
-      CFRPG16_Rattleblade_Walk_Default_Down_4: 1579675956
-      CFRPG16_Rattleblade_Walk_Default_Down_5: -1034436196
-      CFRPG16_Rattleblade_Walk_Default_Side_0: -224111788
-      CFRPG16_Rattleblade_Walk_Default_Side_1: -896304077
-      CFRPG16_Rattleblade_Walk_Default_Side_2: -2014798077
-      CFRPG16_Rattleblade_Walk_Default_Side_3: -1995838795
-      CFRPG16_Rattleblade_Walk_Default_Side_4: -1306426663
-      CFRPG16_Rattleblade_Walk_Default_Side_5: -350474450
-      CFRPG16_Rattleblade_Walk_Default_Up_0: 981026618
-      CFRPG16_Rattleblade_Walk_Default_Up_1: -312754932
-      CFRPG16_Rattleblade_Walk_Default_Up_2: -778907025
-      CFRPG16_Rattleblade_Walk_Default_Up_3: 826605354
-      CFRPG16_Rattleblade_Walk_Default_Up_4: -1278246309
-      CFRPG16_Rattleblade_Walk_Default_Up_5: 1939692661
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_0: -1235689166
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_1: 264984723
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_2: 1116904809
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Down_3: 1008620346
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_0: 1999773859
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_1: 1481768650
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_2: 2120293985
+      CFRPG16_Gravebound_Rattleblade_Attack_Left_Up_3: 419791373
+      CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_0: 190037787
+      CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_1: 1953928513
+      CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_2: -1675629144
+      CFRPG16_Gravebound_Rattleblade_Attack_Right_Side_3: 819123888
+      CFRPG16_Gravebound_Rattleblade_Die_Side_0: 1629877647
+      CFRPG16_Gravebound_Rattleblade_Die_Side_1: -1484448220
+      CFRPG16_Gravebound_Rattleblade_Die_Side_2: 1262551743
+      CFRPG16_Gravebound_Rattleblade_Die_Side_3: 2029098361
+      CFRPG16_Gravebound_Rattleblade_Hit_Down_0: 1863580567
+      CFRPG16_Gravebound_Rattleblade_Hit_Down_1: -1402167711
+      CFRPG16_Gravebound_Rattleblade_Hit_Down_2: 1648756089
+      CFRPG16_Gravebound_Rattleblade_Hit_Down_3: -511403399
+      CFRPG16_Gravebound_Rattleblade_Hit_Side_0: -1924199484
+      CFRPG16_Gravebound_Rattleblade_Hit_Side_1: 669090451
+      CFRPG16_Gravebound_Rattleblade_Hit_Side_2: 1157683867
+      CFRPG16_Gravebound_Rattleblade_Hit_Side_3: -368635933
+      CFRPG16_Gravebound_Rattleblade_Hit_Up_0: -343422291
+      CFRPG16_Gravebound_Rattleblade_Hit_Up_1: -1004780815
+      CFRPG16_Gravebound_Rattleblade_Hit_Up_2: 456659759
+      CFRPG16_Gravebound_Rattleblade_Hit_Up_3: -1257698491
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_0: 2071556907
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_1: 134037451
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_2: 494092474
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_3: 1263931403
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_4: 1189858323
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Down_5: -1904759265
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_0: -711665874
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_1: -1222260208
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_2: 1735588782
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_3: -265826629
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_4: -920892788
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Side_5: -2143170885
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_0: 1445529209
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_1: -705512364
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_2: 703060993
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_3: 892123780
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_4: -551284450
+      CFRPG16_Gravebound_Rattleblade_Idle_Default_Up_5: -829136100
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_0: -2032277499
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_1: 804581405
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_2: -1866748592
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_3: -1860783669
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_4: 1579675956
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Down_5: -1034436196
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_0: -224111788
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_1: -896304077
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_2: -2014798077
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_3: -1995838795
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_4: -1306426663
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Side_5: -350474450
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_0: 981026618
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_1: -312754932
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_2: -778907025
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_3: 826605354
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_4: -1278246309
+      CFRPG16_Gravebound_Rattleblade_Walk_Default_Up_5: 1939692661
       Rattleblade_0: -395354390
       Skeleton_Swordman_40: -291384472
       Skeleton_Swordman_41: -776133658

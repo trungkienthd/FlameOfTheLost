@@ -1,9 +1,17 @@
 fileFormatVersion: 2
 guid: bba34b8f6c6b47d4a83317ae9a0b3b02
+AssetOrigin:
+  serializedVersion: 1
+  productId: 302080
+  packageName: Cute Fantasy Characters - 16x16 top down pixel art asset pack
+  packageVersion: 1.0
+  assetPath: Assets/Kenmi/Cute Fantasy Characters - 16x16 top down pixel art asset
+    pack/Sprites/Orcs/Orc_Chief.png
+  uploadId: 707264
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -20,11 +28,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -63,9 +72,10 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -75,9 +85,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -87,9 +98,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -99,13 +111,14 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Orc_Chief_0
+      name: CFCHR16_GorVakh_Idle_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -113,8 +126,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -126,7 +140,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_1
+      name: CFCHR16_GorVakh_Idle_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -134,8 +148,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -147,7 +162,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_2
+      name: CFCHR16_GorVakh_Idle_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -155,8 +170,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -168,7 +184,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_3
+      name: CFCHR16_GorVakh_Idle_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -176,8 +192,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -189,7 +206,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_4
+      name: CFCHR16_GorVakh_Idle_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -197,8 +214,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -210,7 +228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_5
+      name: CFCHR16_GorVakh_Idle_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -218,8 +236,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -231,7 +250,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_6
+      name: CFCHR16_GorVakh_Idle_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -239,8 +258,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -252,7 +272,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_7
+      name: CFCHR16_GorVakh_Idle_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -260,8 +280,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -273,7 +294,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_8
+      name: CFCHR16_GorVakh_Idle_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -281,8 +302,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -294,7 +316,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_9
+      name: CFCHR16_GorVakh_Idle_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -302,8 +324,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -315,7 +338,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_10
+      name: CFCHR16_GorVakh_Idle_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -323,8 +346,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -336,7 +360,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_11
+      name: CFCHR16_GorVakh_Idle_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -344,8 +368,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,7 +382,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_12
+      name: CFCHR16_GorVakh_Idle_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -365,8 +390,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -378,7 +404,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_13
+      name: CFCHR16_GorVakh_Idle_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -386,8 +412,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -399,7 +426,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_14
+      name: CFCHR16_GorVakh_Idle_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -407,8 +434,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -420,7 +448,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_15
+      name: CFCHR16_GorVakh_Idle_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -428,8 +456,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -441,7 +470,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_16
+      name: CFCHR16_GorVakh_Idle_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -449,8 +478,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -462,7 +492,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_17
+      name: CFCHR16_GorVakh_Idle_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -470,8 +500,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -483,7 +514,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_18
+      name: CFCHR16_GorVakh_Walk_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -491,8 +522,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -504,7 +536,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_19
+      name: CFCHR16_GorVakh_Walk_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -512,8 +544,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -525,7 +558,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_20
+      name: CFCHR16_GorVakh_Walk_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -533,8 +566,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -546,7 +580,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_21
+      name: CFCHR16_GorVakh_Walk_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -554,8 +588,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -567,7 +602,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_22
+      name: CFCHR16_GorVakh_Walk_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -575,8 +610,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -588,7 +624,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_23
+      name: CFCHR16_GorVakh_Walk_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -596,8 +632,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -609,7 +646,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_24
+      name: CFCHR16_GorVakh_Walk_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -617,8 +654,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -630,7 +668,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_25
+      name: CFCHR16_GorVakh_Walk_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -638,8 +676,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -651,7 +690,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_26
+      name: CFCHR16_GorVakh_Walk_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -659,8 +698,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -672,7 +712,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_27
+      name: CFCHR16_GorVakh_Walk_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -680,8 +720,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -693,7 +734,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_28
+      name: CFCHR16_GorVakh_Walk_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -701,8 +742,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -714,7 +756,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_29
+      name: CFCHR16_GorVakh_Walk_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -722,8 +764,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -735,7 +778,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_30
+      name: CFCHR16_GorVakh_Walk_Default_U_0
       rect:
         serializedVersion: 2
         x: 0
@@ -743,8 +786,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -756,7 +800,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_31
+      name: CFCHR16_GorVakh_Walk_Default_Up_
       rect:
         serializedVersion: 2
         x: 32
@@ -764,8 +808,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -785,8 +830,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -806,8 +852,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -827,8 +874,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -848,8 +896,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -861,7 +910,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_36
+      name: CFCHR16_GorVakh_Attack_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -869,8 +918,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -882,7 +932,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_38
+      name: CFCHR16_GorVakh_Attack_Down_1
       rect:
         serializedVersion: 2
         x: 64
@@ -890,8 +940,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -903,7 +954,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_40
+      name: CFCHR16_GorVakh_Attack_Down_2
       rect:
         serializedVersion: 2
         x: 128
@@ -911,8 +962,9 @@ TextureImporter:
         width: 63
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -924,7 +976,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_42
+      name: CFCHR16_GorVakh_Attack_Down_3
       rect:
         serializedVersion: 2
         x: 192
@@ -932,8 +984,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -945,7 +998,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_44
+      name: CFCHR16_GorVakh_Attack_Down_4
       rect:
         serializedVersion: 2
         x: 256
@@ -953,8 +1006,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -966,7 +1020,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_46
+      name: CFCHR16_GorVakh_Attack_Down_5
       rect:
         serializedVersion: 2
         x: 320
@@ -974,8 +1028,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -987,7 +1042,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_48
+      name: CFCHR16_GorVakh_Attack_Down_6
       rect:
         serializedVersion: 2
         x: 384
@@ -995,8 +1050,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1008,7 +1064,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_50
+      name: CFCHR16_GorVakh_Attack_Down_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1016,8 +1072,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1029,7 +1086,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_68
+      name: CFCHR16_GorVakh_Attack_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1037,8 +1094,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1050,7 +1108,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_70
+      name: CFCHR16_GorVakh_Attack_Side_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1058,8 +1116,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1071,7 +1130,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_72
+      name: CFCHR16_GorVakh_Attack_Side_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1079,8 +1138,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1092,7 +1152,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_74
+      name: CFCHR16_GorVakh_Attack_Side_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1100,8 +1160,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1113,7 +1174,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_76
+      name: CFCHR16_GorVakh_Attack_Side_4
       rect:
         serializedVersion: 2
         x: 256
@@ -1121,8 +1182,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1134,7 +1196,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_78
+      name: CFCHR16_GorVakh_Attack_Side_5
       rect:
         serializedVersion: 2
         x: 320
@@ -1142,8 +1204,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1155,7 +1218,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_80
+      name: CFCHR16_GorVakh_Attack_Side_6
       rect:
         serializedVersion: 2
         x: 384
@@ -1163,8 +1226,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1176,7 +1240,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_82
+      name: CFCHR16_GorVakh_Attack_Side_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1184,8 +1248,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1197,7 +1262,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_100
+      name: CFCHR16_GorVakh_Attack_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1205,8 +1270,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1218,7 +1284,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_102
+      name: CFCHR16_GorVakh_Attack_Up_1
       rect:
         serializedVersion: 2
         x: 64
@@ -1226,8 +1292,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1239,7 +1306,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_104
+      name: CFCHR16_GorVakh_Attack_Up_2
       rect:
         serializedVersion: 2
         x: 128
@@ -1247,8 +1314,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1260,7 +1328,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_106
+      name: CFCHR16_GorVakh_Attack_Up_3
       rect:
         serializedVersion: 2
         x: 192
@@ -1268,8 +1336,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1281,7 +1350,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_108
+      name: CFCHR16_GorVakh_Attack_Up_4
       rect:
         serializedVersion: 2
         x: 256
@@ -1289,8 +1358,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1302,7 +1372,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_110
+      name: CFCHR16_GorVakh_Attack_Up_5
       rect:
         serializedVersion: 2
         x: 320
@@ -1310,8 +1380,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1323,7 +1394,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_112
+      name: CFCHR16_GorVakh_Attack_Up_6
       rect:
         serializedVersion: 2
         x: 384
@@ -1331,8 +1402,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1344,7 +1416,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_114
+      name: CFCHR16_GorVakh_Attack_Up_7
       rect:
         serializedVersion: 2
         x: 448
@@ -1352,8 +1424,9 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1365,7 +1438,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_132
+      name: CFCHR16_GorVakh_Die_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1373,8 +1446,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1386,7 +1460,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_133
+      name: CFCHR16_GorVakh_Die_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1394,8 +1468,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1407,7 +1482,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_134
+      name: CFCHR16_GorVakh_Die_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1415,8 +1490,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1428,7 +1504,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_135
+      name: CFCHR16_GorVakh_Die_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1436,8 +1512,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1449,7 +1526,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_136
+      name: CFCHR16_GorVakh_Hit_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1457,8 +1534,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1470,7 +1548,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_137
+      name: CFCHR16_GorVakh_Hit_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1478,8 +1556,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1491,7 +1570,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_138
+      name: CFCHR16_GorVakh_Hit_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1499,8 +1578,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1512,7 +1592,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_139
+      name: CFCHR16_GorVakh_Hit_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1520,8 +1600,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1533,7 +1614,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_140
+      name: CFCHR16_GorVakh_Hit_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1541,8 +1622,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1554,7 +1636,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_141
+      name: CFCHR16_GorVakh_Hit_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1562,8 +1644,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1575,7 +1658,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_142
+      name: CFCHR16_GorVakh_Hit_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1583,8 +1666,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1596,7 +1680,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_143
+      name: CFCHR16_GorVakh_Hit_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1604,8 +1688,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1617,7 +1702,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_144
+      name: CFCHR16_GorVakh_Hit_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1625,8 +1710,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1638,7 +1724,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_145
+      name: CFCHR16_GorVakh_Hit_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1646,8 +1732,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1659,7 +1746,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_146
+      name: CFCHR16_GorVakh_Hit_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1667,8 +1754,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1680,7 +1768,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_147
+      name: CFCHR16_GorVakh_Hit_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1688,8 +1776,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1701,6 +1790,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -1710,32 +1800,93 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
-      Orc_Chief_0: 589264519
-      Orc_Chief_1: -443291340
-      Orc_Chief_10: 1068062946
-      Orc_Chief_100: -1442572050
+      CFCHR16_GorVakh_Attack_Down_0: -1030841540
+      CFCHR16_GorVakh_Attack_Down_1: -1445040083
+      CFCHR16_GorVakh_Attack_Down_2: 1812374110
+      CFCHR16_GorVakh_Attack_Down_3: 715048264
+      CFCHR16_GorVakh_Attack_Down_4: 635098159
+      CFCHR16_GorVakh_Attack_Down_5: 1746886136
+      CFCHR16_GorVakh_Attack_Down_6: -1093811832
+      CFCHR16_GorVakh_Attack_Down_7: -1239622347
+      CFCHR16_GorVakh_Attack_Side_0: 2032437467
+      CFCHR16_GorVakh_Attack_Side_1: 1880001405
+      CFCHR16_GorVakh_Attack_Side_2: 79561278
+      CFCHR16_GorVakh_Attack_Side_3: 1504261203
+      CFCHR16_GorVakh_Attack_Side_4: 430679919
+      CFCHR16_GorVakh_Attack_Side_5: -1148597604
+      CFCHR16_GorVakh_Attack_Side_6: -927737573
+      CFCHR16_GorVakh_Attack_Side_7: 1401323836
+      CFCHR16_GorVakh_Attack_Up_0: -1442572050
+      CFCHR16_GorVakh_Attack_Up_1: 126906620
+      CFCHR16_GorVakh_Attack_Up_2: -62402463
+      CFCHR16_GorVakh_Attack_Up_3: -951016564
+      CFCHR16_GorVakh_Attack_Up_4: -1418795144
+      CFCHR16_GorVakh_Attack_Up_5: -1675080421
+      CFCHR16_GorVakh_Attack_Up_6: 938712032
+      CFCHR16_GorVakh_Attack_Up_7: -503114727
+      CFCHR16_GorVakh_Die_Side_0: -1448381939
+      CFCHR16_GorVakh_Die_Side_1: 1237674929
+      CFCHR16_GorVakh_Die_Side_2: 1678867416
+      CFCHR16_GorVakh_Die_Side_3: -189122627
+      CFCHR16_GorVakh_Hit_Down_0: 848133666
+      CFCHR16_GorVakh_Hit_Down_1: 1599997400
+      CFCHR16_GorVakh_Hit_Down_2: 262505030
+      CFCHR16_GorVakh_Hit_Down_3: -1594643603
+      CFCHR16_GorVakh_Hit_Side_0: -1963637752
+      CFCHR16_GorVakh_Hit_Side_1: -1810371678
+      CFCHR16_GorVakh_Hit_Side_2: 3940666
+      CFCHR16_GorVakh_Hit_Side_3: -558433803
+      CFCHR16_GorVakh_Hit_Up_0: 297936821
+      CFCHR16_GorVakh_Hit_Up_1: 1938514110
+      CFCHR16_GorVakh_Hit_Up_2: 185175799
+      CFCHR16_GorVakh_Hit_Up_3: 1796091969
+      CFCHR16_GorVakh_Idle_Default_Down_0: 589264519
+      CFCHR16_GorVakh_Idle_Default_Down_1: -443291340
+      CFCHR16_GorVakh_Idle_Default_Down_2: 880387222
+      CFCHR16_GorVakh_Idle_Default_Down_3: -2099288435
+      CFCHR16_GorVakh_Idle_Default_Down_4: 2125909765
+      CFCHR16_GorVakh_Idle_Default_Down_5: -1497067607
+      CFCHR16_GorVakh_Idle_Default_Side_0: 421676997
+      CFCHR16_GorVakh_Idle_Default_Side_1: 609054530
+      CFCHR16_GorVakh_Idle_Default_Side_2: -1187146920
+      CFCHR16_GorVakh_Idle_Default_Side_3: -336272657
+      CFCHR16_GorVakh_Idle_Default_Side_4: 1068062946
+      CFCHR16_GorVakh_Idle_Default_Side_5: 2136618516
+      CFCHR16_GorVakh_Idle_Default_Up_0: 2000658509
+      CFCHR16_GorVakh_Idle_Default_Up_1: 1153086481
+      CFCHR16_GorVakh_Idle_Default_Up_2: -266893642
+      CFCHR16_GorVakh_Idle_Default_Up_3: -268811468
+      CFCHR16_GorVakh_Idle_Default_Up_4: -313532893
+      CFCHR16_GorVakh_Idle_Default_Up_5: 1087372351
+      CFCHR16_GorVakh_Walk_Default_Side_0: -2020511742
+      CFCHR16_GorVakh_Walk_Default_Side_1: 228095066
+      CFCHR16_GorVakh_Walk_Default_Side_2: 47716114
+      CFCHR16_GorVakh_Walk_Default_Side_3: -1859317039
+      CFCHR16_GorVakh_Walk_Default_Side_4: 339058832
+      CFCHR16_GorVakh_Walk_Default_Side_5: 2117788720
+      CFCHR16_GorVakh_Walk_Default_U_0: -642261373
+      CFCHR16_GorVakh_Walk_Default_Up_: 1222389374
+      CFCHR16_GorVakh_Walk_Default_Up_0: 1979727224
+      CFCHR16_GorVakh_Walk_Default_Up_1: 1362801641
+      CFCHR16_GorVakh_Walk_Default_Up_2: -1212565888
+      CFCHR16_GorVakh_Walk_Default_Up_3: 1803621755
+      CFCHR16_GorVakh_Walk_Default_Up_4: 846349494
+      CFCHR16_GorVakh_Walk_Default_Up_5: 714284547
       Orc_Chief_101: -1317885845
-      Orc_Chief_102: 126906620
       Orc_Chief_103: 1149543695
-      Orc_Chief_104: -62402463
       Orc_Chief_105: 355216548
-      Orc_Chief_106: -951016564
       Orc_Chief_107: -795746665
-      Orc_Chief_108: -1418795144
       Orc_Chief_109: -1723973915
-      Orc_Chief_11: 2136618516
-      Orc_Chief_110: -1675080421
       Orc_Chief_111: -144563686
-      Orc_Chief_112: 938712032
       Orc_Chief_113: -745381045
-      Orc_Chief_114: -503114727
       Orc_Chief_115: 295634541
       Orc_Chief_116: -1504017123
       Orc_Chief_117: 234446396
       Orc_Chief_118: -1361446995
       Orc_Chief_119: 897425602
-      Orc_Chief_12: 2000658509
       Orc_Chief_120: 1325381541
       Orc_Chief_121: -303277227
       Orc_Chief_122: -1534606657
@@ -1746,66 +1897,19 @@ TextureImporter:
       Orc_Chief_127: -1120540003
       Orc_Chief_128: -1391458513
       Orc_Chief_129: 856869199
-      Orc_Chief_13: 1153086481
       Orc_Chief_130: 1665291725
       Orc_Chief_131: -1888541092
-      Orc_Chief_132: -1448381939
-      Orc_Chief_133: 1237674929
-      Orc_Chief_134: 1678867416
-      Orc_Chief_135: -189122627
-      Orc_Chief_136: 848133666
-      Orc_Chief_137: 1599997400
-      Orc_Chief_138: 262505030
-      Orc_Chief_139: -1594643603
-      Orc_Chief_14: -266893642
-      Orc_Chief_140: -1963637752
-      Orc_Chief_141: -1810371678
-      Orc_Chief_142: 3940666
-      Orc_Chief_143: -558433803
-      Orc_Chief_144: 297936821
-      Orc_Chief_145: 1938514110
-      Orc_Chief_146: 185175799
-      Orc_Chief_147: 1796091969
-      Orc_Chief_15: -268811468
-      Orc_Chief_16: -313532893
-      Orc_Chief_17: 1087372351
-      Orc_Chief_18: 1979727224
-      Orc_Chief_19: 1362801641
-      Orc_Chief_2: 880387222
-      Orc_Chief_20: -1212565888
-      Orc_Chief_21: 1803621755
-      Orc_Chief_22: 846349494
-      Orc_Chief_23: 714284547
-      Orc_Chief_24: -2020511742
-      Orc_Chief_25: 228095066
-      Orc_Chief_26: 47716114
-      Orc_Chief_27: -1859317039
-      Orc_Chief_28: 339058832
-      Orc_Chief_29: 2117788720
-      Orc_Chief_3: -2099288435
-      Orc_Chief_30: -642261373
-      Orc_Chief_31: 1222389374
       Orc_Chief_32: 1075683411
       Orc_Chief_33: -1277221251
       Orc_Chief_34: 779020334
       Orc_Chief_35: -311771189
-      Orc_Chief_36: -1030841540
       Orc_Chief_37: -2109294219
-      Orc_Chief_38: -1445040083
       Orc_Chief_39: -1777414908
-      Orc_Chief_4: 2125909765
-      Orc_Chief_40: 1812374110
       Orc_Chief_41: -2039968103
-      Orc_Chief_42: 715048264
       Orc_Chief_43: -192860231
-      Orc_Chief_44: 635098159
       Orc_Chief_45: 326009790
-      Orc_Chief_46: 1746886136
       Orc_Chief_47: 1370898248
-      Orc_Chief_48: -1093811832
       Orc_Chief_49: 2115709249
-      Orc_Chief_5: -1497067607
-      Orc_Chief_50: -1239622347
       Orc_Chief_51: 1834552341
       Orc_Chief_52: 1886653911
       Orc_Chief_53: 90800066
@@ -1815,7 +1919,6 @@ TextureImporter:
       Orc_Chief_57: 770908279
       Orc_Chief_58: 235188242
       Orc_Chief_59: -923063597
-      Orc_Chief_6: 421676997
       Orc_Chief_60: -1398231726
       Orc_Chief_61: -134292221
       Orc_Chief_62: 353618052
@@ -1824,23 +1927,13 @@ TextureImporter:
       Orc_Chief_65: -4503366
       Orc_Chief_66: 966604892
       Orc_Chief_67: -1563319662
-      Orc_Chief_68: 2032437467
       Orc_Chief_69: 247730257
-      Orc_Chief_7: 609054530
-      Orc_Chief_70: 1880001405
       Orc_Chief_71: -787953302
-      Orc_Chief_72: 79561278
       Orc_Chief_73: -1154047283
-      Orc_Chief_74: 1504261203
       Orc_Chief_75: 1274566467
-      Orc_Chief_76: 430679919
       Orc_Chief_77: -1088855603
-      Orc_Chief_78: -1148597604
       Orc_Chief_79: 1892123105
-      Orc_Chief_8: -1187146920
-      Orc_Chief_80: -927737573
       Orc_Chief_81: 1430931418
-      Orc_Chief_82: 1401323836
       Orc_Chief_83: -1739261604
       Orc_Chief_84: 1480100559
       Orc_Chief_85: 1220273257
@@ -1848,7 +1941,6 @@ TextureImporter:
       Orc_Chief_87: 1332850998
       Orc_Chief_88: -1821508629
       Orc_Chief_89: -673001922
-      Orc_Chief_9: -336272657
       Orc_Chief_90: -425111468
       Orc_Chief_91: -1268798334
       Orc_Chief_92: 528925406
@@ -1859,17 +1951,8 @@ TextureImporter:
       Orc_Chief_97: -2136354422
       Orc_Chief_98: -1526416365
       Orc_Chief_99: 2144939837
-  spritePackingTag: 
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 302080
-  packageName: Cute Fantasy Characters - 16x16 top down pixel art asset pack
-  packageVersion: 1.0
-  assetPath: Assets/Kenmi/Cute Fantasy Characters - 16x16 top down pixel art asset
-    pack/Sprites/Orcs/Orc_Chief.png
-  uploadId: 707264

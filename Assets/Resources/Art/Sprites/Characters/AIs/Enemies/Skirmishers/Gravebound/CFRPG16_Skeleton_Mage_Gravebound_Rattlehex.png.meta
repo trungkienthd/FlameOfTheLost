@@ -1,9 +1,16 @@
 fileFormatVersion: 2
 guid: fa6bda2ad6cde2e4dbe7a00c7646ef86
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295726
+  packageName: Cute Fantasy RPG - 16x16 top down pixel art asset pack
+  packageVersion: 1.0
+  assetPath: Assets/Kenmi/Cute Fantasy RPG - 16x16 top down pixel art asset pack/Sprites/Enemies/Skeleton/Skeleton_Mage.png
+  uploadId: 694123
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -20,11 +27,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -63,9 +71,10 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -75,9 +84,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -87,9 +97,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
+  - serializedVersion: 4
     buildTarget: Server
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -99,13 +110,14 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Skeleton_Mage_0
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -113,8 +125,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -126,7 +139,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_1
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -134,8 +147,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -147,7 +161,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_2
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -155,8 +169,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -168,7 +183,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_3
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -176,8 +191,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -189,7 +205,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_4
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -197,8 +213,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -210,7 +227,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_5
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -218,8 +235,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -231,7 +249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_6
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -239,8 +257,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -252,7 +271,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_7
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -260,8 +279,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -273,7 +293,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_8
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -281,8 +301,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -294,7 +315,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_9
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -302,8 +323,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -315,7 +337,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_10
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -323,8 +345,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -336,7 +359,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_11
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -344,8 +367,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -357,7 +381,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_12
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -365,8 +389,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -378,7 +403,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_13
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -386,8 +411,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -399,7 +425,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_14
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -407,8 +433,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -420,7 +447,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_15
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -428,8 +455,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -441,7 +469,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_16
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -449,8 +477,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -462,7 +491,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_17
+      name: CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -470,8 +499,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -483,7 +513,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_18
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -491,8 +521,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -504,7 +535,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_19
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -512,8 +543,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -525,7 +557,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_20
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -533,8 +565,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -546,7 +579,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_21
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -554,8 +587,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -567,7 +601,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_22
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -575,8 +609,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -588,7 +623,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_23
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -596,8 +631,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -609,7 +645,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_24
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -617,8 +653,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -630,7 +667,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_25
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -638,8 +675,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -651,7 +689,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_26
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -659,8 +697,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -672,7 +711,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_27
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -680,8 +719,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -693,7 +733,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_28
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -701,8 +741,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -714,7 +755,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_29
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -722,8 +763,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -735,7 +777,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_30
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -743,8 +785,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -756,7 +799,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_31
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -764,8 +807,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -777,7 +821,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_32
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -785,8 +829,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -798,7 +843,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_33
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -806,8 +851,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -819,7 +865,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_34
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -827,8 +873,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -840,7 +887,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_35
+      name: CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -848,8 +895,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -861,7 +909,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_36
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -869,8 +917,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -882,7 +931,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_37
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -890,8 +939,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -903,7 +953,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_38
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -911,8 +961,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -924,7 +975,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_39
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -932,8 +983,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -945,7 +997,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_40
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -953,8 +1005,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -966,7 +1019,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_41
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -974,8 +1027,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -987,7 +1041,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_42
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_6
       rect:
         serializedVersion: 2
         x: 192
@@ -995,8 +1049,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1008,7 +1063,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_43
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Down_7
       rect:
         serializedVersion: 2
         x: 224
@@ -1016,8 +1071,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1029,7 +1085,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_44
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1037,8 +1093,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1050,7 +1107,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_45
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1058,8 +1115,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1071,7 +1129,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_46
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1079,8 +1137,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1092,7 +1151,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_47
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1100,8 +1159,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1113,7 +1173,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_48
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_4
       rect:
         serializedVersion: 2
         x: 128
@@ -1121,8 +1181,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1134,7 +1195,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_49
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_5
       rect:
         serializedVersion: 2
         x: 160
@@ -1142,8 +1203,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1155,7 +1217,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_50
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_6
       rect:
         serializedVersion: 2
         x: 192
@@ -1163,8 +1225,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1176,7 +1239,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_51
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Side_7
       rect:
         serializedVersion: 2
         x: 224
@@ -1184,8 +1247,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1197,7 +1261,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_52
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1205,8 +1269,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1218,7 +1283,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_53
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1226,8 +1291,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1239,7 +1305,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_54
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1247,8 +1313,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1260,7 +1327,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_55
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1268,8 +1335,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1281,7 +1349,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_56
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -1289,8 +1357,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1302,7 +1371,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_57
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -1310,8 +1379,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1323,7 +1393,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_58
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_6
       rect:
         serializedVersion: 2
         x: 192
@@ -1331,8 +1401,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1344,7 +1415,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_59
+      name: CFRPG16_Gravebound_Rattlehex_Attack_Up_7
       rect:
         serializedVersion: 2
         x: 224
@@ -1352,8 +1423,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1365,7 +1437,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_60
+      name: CFRPG16_Gravebound_Rattlehex_Die_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1373,8 +1445,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1386,7 +1459,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_61
+      name: CFRPG16_Gravebound_Rattlehex_Die_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1394,8 +1467,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1407,7 +1481,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_62
+      name: CFRPG16_Gravebound_Rattlehex_Die_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1415,8 +1489,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1428,7 +1503,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_63
+      name: CFRPG16_Gravebound_Rattlehex_Die_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1436,8 +1511,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1449,7 +1525,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_64
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1457,8 +1533,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1470,7 +1547,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_65
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1478,8 +1555,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1491,7 +1569,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_66
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1499,8 +1577,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1512,7 +1591,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_67
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1520,8 +1599,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1533,7 +1613,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_68
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Side_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1541,8 +1621,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1554,7 +1635,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_69
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Side_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1562,8 +1643,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1575,7 +1657,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_70
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Side_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1583,8 +1665,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1596,7 +1679,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_71
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Side_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1604,8 +1687,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1617,7 +1701,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_72
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -1625,8 +1709,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1638,7 +1723,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_73
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -1646,8 +1731,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1659,7 +1745,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_74
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -1667,8 +1753,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1680,7 +1767,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Skeleton_Mage_75
+      name: CFRPG16_Gravebound_Rattlehex_Hit_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -1688,8 +1775,9 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1701,6 +1789,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
@@ -1710,93 +1799,87 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
     nameFileIdTable:
-      Skeleton_Mage_0: -1760868267
-      Skeleton_Mage_1: 670809890
-      Skeleton_Mage_10: -386106295
-      Skeleton_Mage_11: 130718038
-      Skeleton_Mage_12: -536058243
-      Skeleton_Mage_13: -200482738
-      Skeleton_Mage_14: -1854575902
-      Skeleton_Mage_15: 383977681
-      Skeleton_Mage_16: 1721672356
-      Skeleton_Mage_17: -615929062
-      Skeleton_Mage_18: -1727261762
-      Skeleton_Mage_19: 1565442220
-      Skeleton_Mage_2: -980162933
-      Skeleton_Mage_20: 322335243
-      Skeleton_Mage_21: 1863515039
-      Skeleton_Mage_22: -1838673508
-      Skeleton_Mage_23: 861251487
-      Skeleton_Mage_24: -90509937
-      Skeleton_Mage_25: -1488652563
-      Skeleton_Mage_26: 887477729
-      Skeleton_Mage_27: -547731914
-      Skeleton_Mage_28: -1823842325
-      Skeleton_Mage_29: 966520964
-      Skeleton_Mage_3: 67665089
-      Skeleton_Mage_30: -1509261859
-      Skeleton_Mage_31: 1417989283
-      Skeleton_Mage_32: 94836345
-      Skeleton_Mage_33: -2109137245
-      Skeleton_Mage_34: -1360656562
-      Skeleton_Mage_35: 2137203789
-      Skeleton_Mage_36: -1242041547
-      Skeleton_Mage_37: 56417996
-      Skeleton_Mage_38: 15990577
-      Skeleton_Mage_39: -52402620
-      Skeleton_Mage_4: -364690903
-      Skeleton_Mage_40: 1843946258
-      Skeleton_Mage_41: -900529439
-      Skeleton_Mage_42: -1445181770
-      Skeleton_Mage_43: -1044264161
-      Skeleton_Mage_44: -257814498
-      Skeleton_Mage_45: 957631167
-      Skeleton_Mage_46: -1829001916
-      Skeleton_Mage_47: 1064700067
-      Skeleton_Mage_48: 1754190705
-      Skeleton_Mage_49: 361926077
-      Skeleton_Mage_5: -1519908597
-      Skeleton_Mage_50: 209336978
-      Skeleton_Mage_51: -1203648532
-      Skeleton_Mage_52: 511866716
-      Skeleton_Mage_53: 1151936509
-      Skeleton_Mage_54: -1850311965
-      Skeleton_Mage_55: 1554249188
-      Skeleton_Mage_56: 866761254
-      Skeleton_Mage_57: -1663169759
-      Skeleton_Mage_58: -1921838383
-      Skeleton_Mage_59: -1776941779
-      Skeleton_Mage_6: 828437667
-      Skeleton_Mage_60: 1766379305
-      Skeleton_Mage_61: 547815970
-      Skeleton_Mage_62: -517064895
-      Skeleton_Mage_63: 1343709320
-      Skeleton_Mage_64: -190800780
-      Skeleton_Mage_65: 776417498
-      Skeleton_Mage_66: -1972485650
-      Skeleton_Mage_67: 1537933250
-      Skeleton_Mage_68: 1295844187
-      Skeleton_Mage_69: -849699356
-      Skeleton_Mage_7: 339623641
-      Skeleton_Mage_70: -1482344925
-      Skeleton_Mage_71: -1185551926
-      Skeleton_Mage_72: 179040401
-      Skeleton_Mage_73: -1718744622
-      Skeleton_Mage_74: 218876254
-      Skeleton_Mage_75: 610123122
-      Skeleton_Mage_8: 39391721
-      Skeleton_Mage_9: -170208558
-  spritePackingTag: 
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_0: -1242041547
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_1: 56417996
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_2: 15990577
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_3: -52402620
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_4: 1843946258
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_5: -900529439
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_6: -1445181770
+      CFRPG16_Gravebound_Rattlehex_Attack_Down_7: -1044264161
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_0: -257814498
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_1: 957631167
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_2: -1829001916
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_3: 1064700067
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_4: 1754190705
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_5: 361926077
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_6: 209336978
+      CFRPG16_Gravebound_Rattlehex_Attack_Side_7: -1203648532
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_0: 511866716
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_1: 1151936509
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_2: -1850311965
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_3: 1554249188
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_4: 866761254
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_5: -1663169759
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_6: -1921838383
+      CFRPG16_Gravebound_Rattlehex_Attack_Up_7: -1776941779
+      CFRPG16_Gravebound_Rattlehex_Die_Side_0: 1766379305
+      CFRPG16_Gravebound_Rattlehex_Die_Side_1: 547815970
+      CFRPG16_Gravebound_Rattlehex_Die_Side_2: -517064895
+      CFRPG16_Gravebound_Rattlehex_Die_Side_3: 1343709320
+      CFRPG16_Gravebound_Rattlehex_Hit_Down_0: -190800780
+      CFRPG16_Gravebound_Rattlehex_Hit_Down_1: 776417498
+      CFRPG16_Gravebound_Rattlehex_Hit_Down_2: -1972485650
+      CFRPG16_Gravebound_Rattlehex_Hit_Down_3: 1537933250
+      CFRPG16_Gravebound_Rattlehex_Hit_Side_0: 1295844187
+      CFRPG16_Gravebound_Rattlehex_Hit_Side_1: -849699356
+      CFRPG16_Gravebound_Rattlehex_Hit_Side_2: -1482344925
+      CFRPG16_Gravebound_Rattlehex_Hit_Side_3: -1185551926
+      CFRPG16_Gravebound_Rattlehex_Hit_Up_0: 179040401
+      CFRPG16_Gravebound_Rattlehex_Hit_Up_1: -1718744622
+      CFRPG16_Gravebound_Rattlehex_Hit_Up_2: 218876254
+      CFRPG16_Gravebound_Rattlehex_Hit_Up_3: 610123122
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_0: -1760868267
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_1: 670809890
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_2: -980162933
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_3: 67665089
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_4: -364690903
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Down_5: -1519908597
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_0: 828437667
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_1: 339623641
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_2: 39391721
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_3: -170208558
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_4: -386106295
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Side_5: 130718038
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_0: -536058243
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_1: -200482738
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_2: -1854575902
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_3: 383977681
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_4: 1721672356
+      CFRPG16_Gravebound_Rattlehex_Idle_Default_Up_5: -615929062
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_0: -1727261762
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_1: 1565442220
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_2: 322335243
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_3: 1863515039
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_4: -1838673508
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Down_5: 861251487
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_0: -90509937
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_1: -1488652563
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_2: 887477729
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_3: -547731914
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_4: -1823842325
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Side_5: 966520964
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_0: -1509261859
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_1: 1417989283
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_2: 94836345
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_3: -2109137245
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_4: -1360656562
+      CFRPG16_Gravebound_Rattlehex_Walk_Default_Up_5: 2137203789
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 295726
-  packageName: Cute Fantasy RPG - 16x16 top down pixel art asset pack
-  packageVersion: 1.0
-  assetPath: Assets/Kenmi/Cute Fantasy RPG - 16x16 top down pixel art asset pack/Sprites/Enemies/Skeleton/Skeleton_Mage.png
-  uploadId: 694123
