@@ -218,6 +218,15 @@ AnimationClip:
     classID: 212
     script: {fileID: 0}
     flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 0}
+    attribute: m_Sprite
+    path: RebirthVFX
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
   m_SampleRate: 60
   m_WrapMode: 0
   m_Bounds:
@@ -263,6 +272,15 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 3049777979
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 3690398326
       attribute: 0
       script: {fileID: 0}
       typeID: 212
@@ -320,6 +338,7 @@ AnimationClip:
     - {fileID: 1248276869, guid: 64942fe96cda14a4ebdd9ac77cfd2a00, type: 3}
     - {fileID: 713550137, guid: 64942fe96cda14a4ebdd9ac77cfd2a00, type: 3}
     - {fileID: 186172583, guid: 64942fe96cda14a4ebdd9ac77cfd2a00, type: 3}
+    - {fileID: 0}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

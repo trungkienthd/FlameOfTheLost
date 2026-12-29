@@ -105,7 +105,7 @@ namespace FlameOfTheLost
 
             if (source is null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatHitReceivingHandler)}] {(nameof(ICharacterHitInvulnerabilityProvider))} is missing.", this);
+                //Debug.LogWarning($"[{this.CharacterName}.{nameof(CharacterCombatHitReceivingHandler)}] {(nameof(ICharacterHitInvulnerabilityProvider))} is missing.", this);
             }
 
             if (source is ICharacterHitInvulnerabilityProvider provider) return provider.IsHitInvulnerable;
