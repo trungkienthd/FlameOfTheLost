@@ -6,6 +6,7 @@ namespace FlameOfTheLost
     [RequireComponent(typeof(DamageDealingHandler), typeof(KnockbackDealingHandler))]
     public abstract class HitboxController : FOTLMonoBehaviour, IDamager, IDamageConfigurator, IHitFilter, IHitPostProcessor
     {
+        // --- References ---
         [Header("References (HitboxController) - Sub-Behaviours")]
         [SerializeField] private DamageDealingHandler _damageDealingHandler;
         [SerializeField] private KnockbackDealingHandler _knockbackDealingHandler;
@@ -16,6 +17,7 @@ namespace FlameOfTheLost
         [SerializeField] private HarvestDamageSourceProvider _harvestDamageSourceProvider;
         protected HarvestDamageSourceProvider HarvestDamageSourceProvider => _harvestDamageSourceProvider;
 
+        // --- Runtime ---
         [Header("Runtime (HitboxController) - States")]
         [SerializeField] private bool _isActive;
         [SerializeField] private bool _hasConfirmedHit;
@@ -50,6 +52,7 @@ namespace FlameOfTheLost
         public bool IsConfigured => this.DamageDealingHandler != null && this.KnockbackDealingHandler != null && this.DamageDealingHandler.IsBound && this.KnockbackDealingHandler.IsBound;
         public int EffectiveDamageAmount => this.DamageDealingHandler != null ? this.DamageDealingHandler.EffectiveDamageAmount : 0;
         public float EffectiveKnockbackForce => this.KnockbackDealingHandler != null ? this.KnockbackDealingHandler.EffectiveKnockbackForce : 0f;
+
         public CharacterFaction SourceCharacterFaction 
         {
             get; 
@@ -64,6 +67,12 @@ namespace FlameOfTheLost
         {
             get;
             private set; 
+        }
+
+        public Vector2? KnockbackDirectionOverride
+        {
+            get;
+            private set;
         }
 
         // --- Public APIs ---
@@ -140,6 +149,7 @@ namespace FlameOfTheLost
             this.SetOrigin(payload.AttackOrigin);
             this.SetSourceCharacterFaction(payload.SourceFaction);
             this.SetSourceCharacterRootController(_attackerCombatController != null ? _attackerCombatController.GetCharacter() : null);
+            this.KnockbackDirectionOverride = payload.KnockbackDirectionOverride;
 
             this.IsActive = true;
 
@@ -147,6 +157,15 @@ namespace FlameOfTheLost
             {
                 _attackerCombatController.OnHitboxActivated(_attack);
             }
+        }
+
+        public virtual Vector2 ResolveKnockbackDirection(Vector2 targetPosition, Rigidbody2D sourceBody)
+        {
+            if (this.KnockbackDirectionOverride.HasValue) return this.KnockbackDirectionOverride.Value.normalized;
+
+            if (this.OriginTransform == null) return Vector2.zero;
+
+            return (targetPosition - (Vector2)this.OriginTransform.position).normalized;
         }
 
         public virtual void DisableHitbox()

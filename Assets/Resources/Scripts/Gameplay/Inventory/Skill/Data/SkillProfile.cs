@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    public abstract class SkillProfile : ScriptableObject, IIdentityProvider, IIconProvider
+    public abstract class SkillProfile : FOTLData, IIdentityProvider, IIconProvider
     {
         // --- Data ---
         //  1. Identity

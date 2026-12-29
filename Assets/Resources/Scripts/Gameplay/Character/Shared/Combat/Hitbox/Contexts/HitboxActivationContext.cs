@@ -50,5 +50,11 @@ namespace FlameOfTheLost
             get; 
             set;
         }
+
+        public Vector2? KnockbackDirectionOverride
+        {
+            get;
+            set;
+        }
     }
 }

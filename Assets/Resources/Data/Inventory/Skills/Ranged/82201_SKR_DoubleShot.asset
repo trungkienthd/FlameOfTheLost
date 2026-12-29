@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 82201_SKR_DoubleShot
   m_EditorClassIdentifier: 
   _id: 82201
-  _key: DOUBLE_SHOT
+  _key: SKILL_RANGED_DOUBLE_SHOT
   _displayName: Double Shot
   _description: 
   _icon: {fileID: 21300000, guid: d45fd7b28cb3d404a94f1eb721fbec6a, type: 3}

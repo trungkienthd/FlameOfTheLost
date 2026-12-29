@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 81011_SKM_FeralshroomCapBash
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.MeleeSkillProfile
   _id: 81011
-  _key: CAP_BASH
+  _key: SKILL_MELEE_CAP_BASH
   _displayName: Feralshroom's Cap Bash
   _description: 
   _icon: {fileID: 0}

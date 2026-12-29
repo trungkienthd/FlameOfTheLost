@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 namespace FlameOfTheLost
@@ -6,50 +5,45 @@ namespace FlameOfTheLost
     public class CharacterVisualAttackAnimationHandler : CharacterVisualSubBehaviourBase
     {
         // --- Data ---
-        [Header("Placeholder Animation Data")]
+        [Header("Data - Placeholder Animation")]
         [SerializeField] private CharacterAttackAnimationProfile _placeholderProfile;
         private CharacterAttackAnimationProfile PlaceholderProfile => _placeholderProfile;
 
-        private CharacterAttackAnimationProfile ActiveProfile => this.VisualConfig != null
-            ? this.VisualConfig.AttackAnimationProfile
-            : null;
-
         // --- Public APIs ---
+        public bool CanApplyAttackOverrides(RuntimeSkill skill, AttackSide side)
+        {
+            if (!this.IsBound || skill == null) return false;
+
+            if (this.PlaceholderProfile == null || this.PlaceholderProfile.Elements == null || this.PlaceholderProfile.Elements.Count == 0)
+            {
+                return false;
+            }
+
+            var placeholder = this.PlaceholderProfile.Elements[0];
+            if (placeholder == null || !placeholder.GetFacingAnimationClipSet().IsValid) return false;
+
+            var element = skill.AttackAnimationClipHitboxSetProfile;
+
+            return element != null && element.GetFacingAnimationClipSet(side).IsValid;
+        }
+
         public void ApplyAttackOverridesTo(AnimatorOverrideController overrideController, RuntimeSkill runtimeSkill, WeaponProfile weapon, AttackSide attackSideType)
         {
             if (!this.EnsureBound()) return;
+
             if (overrideController == null) return;
-            if (runtimeSkill == null) return;
-            if (this.PlaceholderProfile == null) return;
-            if (this.ActiveProfile == null) return;
 
-            if (!this.ActiveProfile.TryGetElement(runtimeSkill.Profile, weapon, out CharacterAttackAnimationClipHitboxSetProfile element) || element == null)
-            {
-                string skillName = runtimeSkill.Profile != null ? runtimeSkill.Profile.name : "NULL";
-                string weaponName = weapon != null ? weapon.name : "NULL";
-                Debug.LogWarning($"[{this.name}.{nameof(CharacterVisualAttackAnimationHandler)}] No combat animation entry found for skill '{skillName}' and weapon '{weaponName}'.", this);
-                return;
-            }
+            if (!this.CanApplyAttackOverrides(runtimeSkill, attackSideType)) return;
 
-            CharacterFacingAnimationClipSetEntry animationClipSet = element.GetFacingAnimationClipSet(attackSideType);
-            if (!animationClipSet.IsValid)
-            {
-                string skillName = runtimeSkill.Profile != null ? runtimeSkill.Profile.name : "NULL";
-                string weaponName = weapon != null ? weapon.name : "NULL";
-                Debug.LogWarning($"[{this.name}.{nameof(CharacterVisualAttackAnimationHandler)}] Combat animation clip set is invalid for skill '{skillName}' and weapon '{weaponName}'.", this);
-                return;
-            }
+            CharacterAttackAnimationClipHitboxSetProfile element = runtimeSkill.AttackAnimationClipHitboxSetProfile;
 
-            if (this.PlaceholderProfile.Elements == null || this.PlaceholderProfile.Elements.Count == 0) return;
-
-            CharacterAttackAnimationClipHitboxSetProfile placeholderElement = this.PlaceholderProfile.Elements.FirstOrDefault();
-            if (placeholderElement == null) return;
+            CharacterAttackAnimationClipHitboxSetProfile placeholderElement = this.PlaceholderProfile.Elements[0];
 
             CharacterAnimationOverrideUtility.ApplyFacingClipSetOverride
             (
                 overrideController: overrideController,
                 placeholderSet: placeholderElement.GetFacingAnimationClipSet(),
-                targetSet: animationClipSet
+                targetSet: element.GetFacingAnimationClipSet(attackSideType)
             );
         }
 

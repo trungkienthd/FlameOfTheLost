@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 81002_SKM_Dig
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.MeleeSkillProfile
   _id: 81002
-  _key: DIG
+  _key: SKILL_MELEE_DIG
   _displayName: Dig
   _description: 
   _icon: {fileID: 21300000, guid: bce12c058e1c52247ad9ded1590f3c9e, type: 3}

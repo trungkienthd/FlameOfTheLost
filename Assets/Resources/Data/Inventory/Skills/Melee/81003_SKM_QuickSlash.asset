@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 81003_SKM_QuickSlash
   m_EditorClassIdentifier: 
   _id: 81003
-  _key: QUICK_SLASH
+  _key: SKILL_MELEE_QUICK_SLASH
   _displayName: Quick Slash
   _description: 
   _icon: {fileID: 21300000, guid: 2aecc5a2a324ee94caf1bf8ecd1bb432, type: 3}

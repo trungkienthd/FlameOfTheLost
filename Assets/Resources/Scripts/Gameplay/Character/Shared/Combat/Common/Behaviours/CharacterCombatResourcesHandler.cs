@@ -84,33 +84,48 @@ namespace FlameOfTheLost
         {
             if (!this.TryGetTrigger(attack, out var trigger)) return;
 
-            if (trigger != ResourceCostTriggerType.OnHitConfirmed || attack.Skill.Style != SkillStyle.Ranged)
+            if (trigger == ResourceCostTriggerType.OnHitConfirmed && attack.UsesIndependentHitboxDelivery)
             {
-                this.Resolve(attack, false);
+                // Wait for hit confirmation or the final hitbox to end.
+                return;
             }
+
+            this.Resolve(attack, false);
         }
 
         internal void ResolveInterrupted(RuntimeCombatAttack attack)
         {
             if (!this.TryGetTrigger(attack, out var trigger)) return;
-            if (attack.ReleasedProjectile)
+
+            if (attack.UsesIndependentHitboxDelivery)
             {
-                if (trigger != ResourceCostTriggerType.OnHitConfirmed)
+                if (attack.HasCommittedDelivery)
                 {
-                    this.Resolve(attack, false);
+                    if (trigger != ResourceCostTriggerType.OnHitConfirmed)
+                    {
+                        this.Resolve(attack, false);
+                    }
+
+                    return;
                 }
+
+                // Interrupted before independent hitbox delivery.
+                this.Resolve(attack, true);
+
                 return;
             }
 
-            // Preserve existing melee-after-start consume policy, ranged-before-release refund.
-            this.Resolve(attack, !attack.WindowStarted || attack.Skill.Style == SkillStyle.Ranged);
+            // Preserve existing Melee behaviour.
+            // Self follows the same cost policy.
+            this.Resolve(attack, refund: !attack.WindowStarted);
         }
 
         internal void ResolveFinalOutcome(RuntimeCombatAttack attack)
         {
             if (!this.TryGetTrigger(attack, out var trigger)) return;
 
-            bool refund = trigger == ResourceCostTriggerType.OnHitConfirmed && attack.Skill.Style == SkillStyle.Ranged && !attack.HasConfirmedHit;
+            bool refund = trigger == ResourceCostTriggerType.OnHitConfirmed && attack.UsesIndependentHitboxDelivery && !attack.HasConfirmedHit;
+
             this.Resolve(attack, refund);
         }
 

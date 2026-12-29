@@ -17,21 +17,36 @@ namespace FlameOfTheLost
         public ColliderType ColliderType => _colliderType;
 
         // --- Public APIs ---
+        public bool IsValid
+        {
+            get
+            {
+                ColliderConfigurationRecord configuration = this.ResolveConfiguration();
+
+                return configuration != null && this.IsConfigurationValid(configuration);
+            }
+        }
+
         public Collider2D ConfigureCollider(GameObject targetGameObject)
         {
-            return this.ConfigureCollider(targetGameObject, null);
+            return this.ConfigureCollider(targetGameObject, null, enableOnCompletion: true);
         }
 
         public Collider2D ConfigureCollider(GameObject targetGameObject, bool? forceTrigger)
         {
+            return this.ConfigureCollider(targetGameObject, forceTrigger, enableOnCompletion: true);
+        }
+        public Collider2D ConfigureCollider(GameObject targetGameObject, bool? forceTrigger, bool enableOnCompletion)
+        {
             if (targetGameObject == null) return null;
 
             ColliderConfigurationRecord configuration = this.ResolveConfiguration();
+
             if (configuration == null) return null;
 
             if (!this.IsConfigurationValid(configuration))
             {
-                Debug.LogError($"[{targetGameObject.name}.{nameof(ColliderConfigurationEntry)}] Invalid Collider Configuration.", targetGameObject);
+                Debug.LogError($"[{targetGameObject.name}] Invalid Collider Configuration.", targetGameObject);
                 return null;
             }
 
@@ -47,7 +62,7 @@ namespace FlameOfTheLost
 
             this.DestroyUnexpectedColliders(targetGameObject, collider);
 
-            collider.enabled = true;
+            collider.enabled = enableOnCompletion;
 
             return collider;
         }

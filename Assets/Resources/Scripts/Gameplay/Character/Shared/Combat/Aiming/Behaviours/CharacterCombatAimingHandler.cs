@@ -5,7 +5,7 @@ namespace FlameOfTheLost
     public class CharacterCombatAimingHandler : CharacterCombatSubBehaviourBase
     {
         // --- References ---
-        [Header("References")]
+        [Header("References - Aiming Provider")]
         [SerializeField] private MonoBehaviour _aimingProviderBehaviour;
         private MonoBehaviour AimingProviderBehaviour => _aimingProviderBehaviour;
         private ICombatAimingProvider AimingProvider => this.AimingProviderBehaviour as ICombatAimingProvider;
@@ -15,6 +15,10 @@ namespace FlameOfTheLost
         private Transform AimingOrigin => this.CharacterRootController != null
             ? this.CharacterRootController.transform
             : this.transform;
+
+        [Header("References - Target Position")]
+        [SerializeField] private MonoBehaviour _targetPositionProviderBehaviour;
+        private ICombatTargetPositionProvider TargetPositionProvider => _targetPositionProviderBehaviour as ICombatTargetPositionProvider;
 
         // --- Runtime ---
         private bool _isFacingLocked = false;                 // Runtime aim/facing
@@ -87,6 +91,67 @@ namespace FlameOfTheLost
 
             // Lock immediately after applying the attack direction. This happens before TriggerAttack(), so movement cannot replace the facing on the attack animation's first frame.
             this.LockFacing();
+        }
+        public void PrepareAimingForAttack(RuntimeCombatAttack attack)
+        {
+            if (attack == null) return;
+
+            switch (attack.Skill.Style)
+            {
+                case SkillStyle.Self:
+
+                    this.ClearAttackSnapshotDirection();
+
+                    // Retain current facing.
+                    this.LockFacing();
+
+                    return;
+
+                case SkillStyle.Area:
+
+                    this.ClearAttackSnapshotDirection();
+
+                    if (attack.TargetPosition.HasValue)
+                    {
+                        Vector2 direction = attack.TargetPosition.Value - (Vector2)this.AimingOrigin.position;
+
+                        if (direction.sqrMagnitude > Mathf.Epsilon)
+                        {
+                            this.SnapshotAttackDirection(direction);
+
+                            this.ApplyFacingFromAimDirection(direction);
+                        }
+                    }
+
+                    this.LockFacing();
+
+                    return;
+
+                default:
+
+                    // Preserve existing Melee and Ranged behaviour.
+                    this.PrepareAimingForAttack();
+
+                    return;
+            }
+        }
+
+        //  4. Target Position Resolver
+        public bool TryResolveTargetPosition(Vector2? explicitTargetPosition, out Vector2 targetPosition)
+        {
+            targetPosition = Vector2.zero;
+
+            if (explicitTargetPosition.HasValue)
+            {
+                targetPosition = explicitTargetPosition.Value;
+
+                return CharacterCombatAimingHandler.IsValidTargetPosition(targetPosition);
+            }
+
+            if (this.TargetPositionProvider == null) return false;
+            if (!this.TargetPositionProvider.TryGetTargetPosition(this.AimingOrigin, out targetPosition)) return false;
+
+            return CharacterCombatAimingHandler.IsValidTargetPosition(targetPosition);
         }
 
         //  5. Refresh Character
@@ -191,14 +256,28 @@ namespace FlameOfTheLost
             }
         }
 
-        // --- FOTLMonoBehaviour Overrides ---
-        protected override void CacheInternalReferences()
+        // --- Statics ---
+        private static bool IsValidTargetPosition(Vector2 position)
         {
-            base.CacheInternalReferences();
+            return !float.IsNaN(position.x)
+                && !float.IsNaN(position.y)
+                && !float.IsInfinity(position.x)
+                && !float.IsInfinity(position.y);
+        }
 
-            if (this.AimingProvider == null)
+        // --- FOTLMonoBehaviour Overrides ---
+        protected override void ValidateInternalReferences()
+        {
+            base.ValidateInternalReferences();
+
+            if (_aimingProviderBehaviour != null && this.AimingProvider == null)
             {
-                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatAimingHandler)}] No {nameof(ICombatAimingProvider)} assigned, aiming will not work!", this);
+                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatAimingHandler)}] Assigned aiming provider does not implement {nameof(ICombatAimingProvider)}.", this);
+            }
+
+            if (_targetPositionProviderBehaviour != null && this.TargetPositionProvider == null)
+            {
+                Debug.LogError($"[{this.CharacterName}.{nameof(CharacterCombatAimingHandler)}] Assigned target position provider does not implement {nameof(ICombatTargetPositionProvider)}.", this);
             }
         }
     }

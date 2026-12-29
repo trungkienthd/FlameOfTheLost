@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 82012_SKR_AquabaraWaterGlob
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.RangedSkillProfile
   _id: 82012
-  _key: AQUABARA_WATER_GLOB
+  _key: SKILL_RANGED_AQUABARA_WATER_GLOB
   _displayName: Water Glob
   _description: 
   _icon: {fileID: 0}

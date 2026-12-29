@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 81001_SKM_Slash
   m_EditorClassIdentifier: 
   _id: 81001
-  _key: SLASH
+  _key: SKILL_MELEE_SLASH
   _displayName: Slash
   _description: 
   _icon: {fileID: 21300000, guid: 2aecc5a2a324ee94caf1bf8ecd1bb432, type: 3}

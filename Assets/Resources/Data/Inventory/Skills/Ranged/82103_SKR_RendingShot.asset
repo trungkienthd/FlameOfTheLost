@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.RangedSkillProfile
   _id: 82103
   _key: SKILL_RANGED_RENDING_SHOT
-  _displayName: "\tRending Shot"
+  _displayName: Rending Shot
   _description: 
   _icon: {fileID: 0}
   _defaultProvisionType: 1

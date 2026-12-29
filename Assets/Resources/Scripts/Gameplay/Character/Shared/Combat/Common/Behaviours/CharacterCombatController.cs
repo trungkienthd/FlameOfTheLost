@@ -56,7 +56,7 @@ namespace FlameOfTheLost
         public float AttackStartedTime => this.AttackExecutionHandler != null ? this.AttackExecutionHandler.AttackStartedTime : 0f;
         public float AttackHitboxActivationTime => this.AttackExecutionHandler != null ? this.AttackExecutionHandler.AttackHitboxActivationTime : 0f;
         public float AttackExpectedEndTime => this.AttackExecutionHandler != null ? this.AttackExecutionHandler.AttackExpectedEndTime : 0f;
-        public bool HasObservableAttack => !this.IsCombatIncapacitated && this.IsInAttackWindow;
+        public bool HasObservableAttack => !this.IsCombatIncapacitated && this.IsInAttackWindow && this.ObservableAttackStyle != SkillStyle.Self;
         public SkillStyle ObservableAttackStyle => this.AttackExecutionHandler != null ? this.AttackExecutionHandler.ObservableAttackStyle : SkillStyle.Default;
         public float TimeUntilExpectedHitboxActivation => this.HasObservableAttack ? Mathf.Max(0f, this.AttackHitboxActivationTime - Time.time) : 0f;
 
@@ -78,18 +78,39 @@ namespace FlameOfTheLost
         public float ComboTurnAllowanceDegree => this.Config != null ? this.Config.ComboTurnAllowanceDegree : 50f;
         public float MaxAimVectorLength => this.Config != null ? this.Config.MaxAimVectorLength : 0f;
 
+        // --- Public & Internal APIs ---
         public bool TryDoNormalAttack(AttackSide attackSideType = AttackSide.Left)
         {
             if (this.IsAttackLocked || this.AttackExecutionHandler == null) return false;
-            var weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
+            RuntimeWeapon weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
             return this.AttackExecutionHandler.TryExecute(weapon, weapon?.NormalSkill, attackSideType);
+        }
+        public bool TryDoNormalAttack(Vector2 targetPosition, AttackSide attackSideType = AttackSide.Left)
+        {
+            if (this.IsAttackLocked || this.AttackExecutionHandler == null) return false;
+
+            RuntimeWeapon weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
+            return this.AttackExecutionHandler.TryExecute(weapon, weapon?.NormalSkill, attackSideType, targetPosition);
         }
 
         public bool TryDoSpecialAttack(AttackSide attackSideType = AttackSide.Left)
         {
             if (this.IsSpecialAttackLocked || this.AttackExecutionHandler == null) return false;
-            var weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
+            RuntimeWeapon weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
             return this.AttackExecutionHandler.TryExecute(weapon, weapon?.ActiveSpecialSkill, attackSideType);
+        }
+        public bool TryDoSpecialAttack(Vector2 targetPosition, AttackSide attackSideType = AttackSide.Left)
+        {
+            if (this.IsSpecialAttackLocked || this.AttackExecutionHandler == null) return false;
+
+            RuntimeWeapon weapon = this.CombatLoadoutController?.ActiveEquippedRuntimeWeapon;
+
+            return this.AttackExecutionHandler.TryExecute(weapon, weapon?.ActiveSpecialSkill, attackSideType, targetPosition);
         }
 
         public void OnAttackWindowStart() => this.AttackExecutionHandler?.StartWindow();

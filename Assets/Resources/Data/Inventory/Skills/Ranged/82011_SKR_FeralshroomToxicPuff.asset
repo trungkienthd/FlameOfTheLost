@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 82011_SKR_FeralshroomToxicPuff
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.RangedSkillProfile
   _id: 82011
-  _key: FERALSHROOM_TOXIC_PUFF
+  _key: SKILL_RANGED_FERALSHROOM_TOXIC_PUFF
   _displayName: Toxic Puff
   _description: 
   _icon: {fileID: 0}

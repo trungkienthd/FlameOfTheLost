@@ -30,7 +30,7 @@ namespace FlameOfTheLost
             if (hp is not IDamageable target) return;
 
             if (!other.TryGetComponent<IDamager>(out var damager)) return;
-
+            if (damager.SourceCharacter == root) return;
             if (damager is IHitFilter filter && !filter.CanHit(target)) return;
 
             // Dodge invulnerability does not protect Pre-Rebirth.
@@ -58,18 +58,17 @@ namespace FlameOfTheLost
 
             float knockback = damager.EffectiveKnockbackForce;
 
-            Vector2 direction = damager.OriginTransform != null
-                ? (root.transform.position - damager.OriginTransform.position).normalized
-                : Vector2.zero;
+            Vector2 direction;
 
-            if (hitbox is ProjectileHitboxController)
+            if (hitbox != null)
             {
-                var projectileBody = other.attachedRigidbody;
-
-                if (projectileBody != null && projectileBody.linearVelocity.sqrMagnitude > 0.000001f)
-                {
-                    direction = projectileBody.linearVelocity.normalized;
-                }
+                direction = hitbox.ResolveKnockbackDirection(root.transform.position, other.attachedRigidbody);
+            }
+            else
+            {
+                direction = damager.OriginTransform != null
+                    ? (root.transform.position - damager.OriginTransform.position).normalized
+                    : Vector2.zero;
             }
 
             bool wasInRebirthProcess = hp.IsInRebirthProcess;
@@ -90,8 +89,6 @@ namespace FlameOfTheLost
             {
                 this.CombatController.KnockbackReceivingHandler?.ApplyKnockback(direction, knockback);
             }
-
-            if (hp.HasRebirthReceivingProtection) return;
 
             hitbox?.NotifyHitConfirmed(root, root);
 

@@ -4,8 +4,8 @@ namespace FlameOfTheLost
 {
     public class ProjectileHitboxController : HitboxController
     {
-        // --- States ---
-        [Header("State")]
+        // --- Runtime ---
+        [Header("Runtime (ProjectileHitboxController)")]
         [SerializeField] private float _lifetime = 1.5f;                    // in seconds
         [SerializeField] private bool _useUnscaledTime = false;
         [SerializeField] private bool _destroyOnHit = false;
@@ -46,6 +46,18 @@ namespace FlameOfTheLost
         }
 
         // --- Public APIs ---
+        public override void NotifyHitConfirmed(UnityEngine.Object target, CharacterRootController characterTarget)
+        {
+            if (!this.IsActive) return;
+
+            base.NotifyHitConfirmed(target, characterTarget);
+
+            if (!this.DestroyOnHit) return;
+
+            this.DisableHitbox();
+            UnityEngine.Object.Destroy(this.gameObject);
+        }
+
         public override void EnableHitbox(HitboxActivationContext payload, AttackSide attackSideType)
         {
             base.EnableHitbox(payload, attackSideType);
@@ -61,16 +73,19 @@ namespace FlameOfTheLost
             }
         }
 
-        public override void NotifyHitConfirmed(UnityEngine.Object target, CharacterRootController characterTarget)
+        public override Vector2 ResolveKnockbackDirection(Vector2 targetPosition, Rigidbody2D sourceBody)
         {
-            if (!this.IsActive) return;
+            if (this.KnockbackDirectionOverride.HasValue)
+            {
+                return base.ResolveKnockbackDirection(targetPosition, sourceBody);
+            }
 
-            base.NotifyHitConfirmed(target, characterTarget);
+            if (sourceBody != null && sourceBody.linearVelocity.sqrMagnitude > 0.000001f)
+            {
+                return sourceBody.linearVelocity.normalized;
+            }
 
-            if (!this.DestroyOnHit) return;
-
-            this.DisableHitbox();
-            UnityEngine.Object.Destroy(this.gameObject);
+            return base.ResolveKnockbackDirection(targetPosition, sourceBody);
         }
 
         // --- FOTLMonoBehaviour Overrides ---

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 82101_SKR_QuickShot
   m_EditorClassIdentifier: 
   _id: 82101
-  _key: QUICK_SHOT
+  _key: SKILL_RANGED_QUICK_SHOT
   _displayName: Quick Shot
   _description: Fires a swift, powerful arrow that can temporarily hinder the target's
     movement.

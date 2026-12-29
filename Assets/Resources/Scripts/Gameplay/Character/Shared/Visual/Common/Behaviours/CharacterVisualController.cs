@@ -43,7 +43,6 @@ namespace FlameOfTheLost
 
         // --- Data & Configs ---
         public CharacterVisualConfig VisualConfig => this.Config;
-
         private Color NormalColor => this.VisualConfig != null
             ? this.VisualConfig.NormalColor
             : Color.white;
@@ -62,7 +61,7 @@ namespace FlameOfTheLost
             private set => _runtimeOverrideController = value;
         }
 
-        // 2. Character Life State
+        //  2. Character Life State
         public bool IsPreRebirthing => this.CharacterRootController?.IsPreRebirthing == true;
         public bool IsRebirthing => this.CharacterRootController?.IsRebirthing == true;
 
@@ -262,19 +261,27 @@ namespace FlameOfTheLost
         }
 
         //  5. Attack-related
+        public bool CanPrepareAttackAnimation(RuntimeSkill skill, AttackSide side)
+        {
+            return !this.IsOrdinaryAnimationBlocked && this.Animator != null && this.Animator.isActiveAndEnabled && this.BaseAnimationController != null && this.AttackAnimationHandler != null && this.AttackAnimationHandler.CanApplyAttackOverrides(skill, side);
+        }
         public void TriggerAttack(RuntimeSkill runtimeSkill, WeaponProfile weapon, AttackSide attackSideType)
         {
-            if (this.IsOrdinaryAnimationBlocked) return;
+            this.TryTriggerAttack(runtimeSkill, weapon, attackSideType);
+        }
 
-            if (runtimeSkill == null) return;
-            if (this.Animator == null) return;
+        public bool TryTriggerAttack(RuntimeSkill runtimeSkill, WeaponProfile weapon, AttackSide attackSideType)
+        {
+            if (!this.CanPrepareAttackAnimation(runtimeSkill, attackSideType)) return false;
 
             this.ApplyAttackAnimationOverride(runtimeSkill, weapon, attackSideType);
 
-            // Defensive validation after override application.
-            if (this.IsOrdinaryAnimationBlocked) return;
+            // Override processing may have changed character state.
+            if (!this.CanPrepareAttackAnimation(runtimeSkill, attackSideType)) return false;
 
             this.Animator.SetTrigger(CharacterVisualController.AttackID);
+
+            return true;
         }
 
         //  6. Hit/Death-related

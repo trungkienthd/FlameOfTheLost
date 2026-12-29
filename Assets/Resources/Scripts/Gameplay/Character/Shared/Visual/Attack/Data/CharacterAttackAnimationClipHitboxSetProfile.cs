@@ -172,9 +172,26 @@ namespace FlameOfTheLost
         }
         private void ValidatePolygonShapePair(PolygonColliderShapeEntry leftShape, PolygonColliderShapeEntry rightShape, string label)
         {
-            if (!leftShape.IsValid && !rightShape.IsValid && this.Skills[0] is MeleeSkillProfile)
+            bool requiresMeleeHitbox = false;
+
+            if (this.Skills != null)
             {
-                Debug.LogWarning($"[{this.name}.{nameof(CharacterAttackAnimationClipHitboxSetProfile)}] Both Left and Right '{label}' are null. At least one must be assigned.", this);
+                foreach (SkillProfile skill in this.Skills)
+                {
+                    if (skill != null && skill.Style == SkillStyle.Melee)
+                    {
+                        requiresMeleeHitbox = true;
+
+                        break;
+                    }
+                }
+            }
+
+            if (!requiresMeleeHitbox) return;
+
+            if (!leftShape.IsValid && !rightShape.IsValid)
+            {
+                Debug.LogWarning($"[{this.name}] Both Left and Right '{label}' are invalid. At least one must be configured for Melee Skills.", this);
             }
         }
 
