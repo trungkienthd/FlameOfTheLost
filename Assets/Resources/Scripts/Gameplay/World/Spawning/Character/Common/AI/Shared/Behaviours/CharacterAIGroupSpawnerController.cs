@@ -144,7 +144,7 @@ namespace FlameOfTheLost
         }
 
         //  1. General Spawning
-        private void SpawnCharacters(Predicate<CharacterAISpawnEntry> predicate)
+        protected void SpawnCharacters(Predicate<CharacterAISpawnEntry> predicate)
         {
             if (this.CharacterAIGroupRoot == null)
             {
