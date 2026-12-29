@@ -242,7 +242,23 @@ namespace FlameOfTheLost
             return true;
         }
 
-        //  3. ICharacterRefreshable implementation
+        //  3. Actively Carried Light Source Getter
+        public bool TryGetActivelyCarriedLightSource(out LightSourceProfile lightSource)
+        {
+            lightSource = null;
+
+            if (!this.TryGetActivelyCarriedItem(out CarriableItemProfile carriedItem)) return false;
+
+            if (carriedItem is not LightSourceProfile profile) return false;
+
+            if (profile.LightSourceType == LightSourceType.None) return false;
+
+            lightSource = profile;
+
+            return true;
+        }
+
+        //  4. ICharacterRefreshable implementation
         public int RefreshmentConfigurePriority => 45;
         public void RefreshCharacter(CharacterRefreshContext context)
         {
@@ -260,7 +276,7 @@ namespace FlameOfTheLost
             this.OnEquippedCarriableItemChanged?.Invoke(this.EquippedCarriableItemEntry);
         }
 
-        //  4. ICharacterDeathDisableable implementation
+        //  5. ICharacterDeathDisableable implementation
         public int DeathDisablePriority => 35;
         public void DisableAfterCharacterDeath(CharacterDeathContext context)
         {
@@ -270,7 +286,7 @@ namespace FlameOfTheLost
             this.SetCarriableItemCarryingStateInternal(false);
         }
 
-        //  5. ISaveDataHandler implementation
+        //  6. ISaveDataHandler implementation
         public PlayerCarryLoadoutSaveData CaptureSaveData()
         {
             PlayerCarryLoadoutSaveData saveData = new();

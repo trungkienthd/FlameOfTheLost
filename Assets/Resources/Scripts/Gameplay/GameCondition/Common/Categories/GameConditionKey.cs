@@ -22,6 +22,11 @@ namespace FlameOfTheLost
         ForgottenSanctumGorVakhDefeated = 140411121,
         ForgottenSanctumEmberboundSigilAcquired = 140411122,
 
+        // Individual Activation Objects
+        ForgottenSanctumActivationObject01Activated = 140411123,
+        ForgottenSanctumActivationObject02Activated = 140411124,
+        ForgottenSanctumActivationObject03Activated = 140411125,
+
         //      1.2. Reward Claims
         QuestTheForgottenFlameTorchClaimed = 140411131,
         QuestTheForgottenFlameCompletionRewardClaimed = 140411132,
