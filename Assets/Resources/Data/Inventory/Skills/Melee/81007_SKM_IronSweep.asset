@@ -15,13 +15,17 @@ MonoBehaviour:
   _id: 81007
   _key: SKILL_MELEE_IRON_SWEEP
   _displayName: Iron Sweep
-  _description: "A conventional sweeping mace attack. The foundation of Gor\u2019vakh's
-    attack combinations."
+  _description: Sweeps a heavy maul through a wide arc, striking nearby enemies with
+    overwhelming physical force.
   _icon: {fileID: 0}
   _defaultProvisionType: 0
   _attachableWeaponTypes: 04000000
-  _requirements: []
-  _damageAmount: 10
+  _requirements:
+  - _attributeType: 0
+    _requiredValue: 10
+  - _attributeType: 2
+    _requiredValue: 8
+  _damageAmount: 20
   _knockbackForce: 5
   _harvestDamage:
     _isEnabled: 0
@@ -33,7 +37,7 @@ MonoBehaviour:
   _resourceCost:
     _hp: 0
     _fp: 0
-    _stamina: 0
+    _stamina: 12
     _hpPercentOfMax: 0
     _fpPercentOfMax: 0
     _staminaPercentOfMax: 0

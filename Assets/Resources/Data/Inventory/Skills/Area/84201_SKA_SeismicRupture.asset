@@ -15,14 +15,22 @@ MonoBehaviour:
   _id: 84201
   _key: SKILL_AREA_SEISMIC_RUPTURE
   _displayName: Seismic Rupture
-  _description: "Gor\u2019vakh strikes the ground, causing a delayed eruption at
-    a selected opponent's position."
+  _description: Channels tremendous force into the ground, causing a violent rupture
+    at a targeted location that damages and repels nearby enemies.
   _icon: {fileID: 0}
   _defaultProvisionType: 2
   _attachableWeaponTypes: 04000000
-  _requirements: []
-  _damageAmount: 10
-  _knockbackForce: 5
+  _requirements:
+  - _attributeType: 0
+    _requiredValue: 12
+  - _attributeType: 1
+    _requiredValue: 8
+  - _attributeType: 2
+    _requiredValue: 10
+  - _attributeType: 3
+    _requiredValue: 5
+  _damageAmount: 28
+  _knockbackForce: 8
   _harvestDamage:
     _isEnabled: 0
     _impactType: 0
@@ -32,16 +40,22 @@ MonoBehaviour:
     _triggerSelfOnHitStatusEffects: 0
   _resourceCost:
     _hp: 0
-    _fp: 0
-    _stamina: 0
+    _fp: 20
+    _stamina: 16
     _hpPercentOfMax: 0
     _fpPercentOfMax: 0
-    _staminaPercentOfMax: 0
+    _staminaPercentOfMax: 0.03
     _costType: 0
     _blockedBySilence: 1
     _allowSelfKillWithHPCost: 0
-  _statusEffectApplications: []
-  _areaHitboxPrefab: {fileID: 0}
+  _statusEffectApplications:
+  - _statusEffect: {fileID: 11400000, guid: f863f655e261a8047bc7de4ae3a55ecc, type: 2}
+    _chance: 1
+    _potency: 1
+    _receiver: 0
+    _trigger: 1
+    _limit: 2
+  _areaHitboxPrefab: {fileID: 545972318334009408, guid: 6d3425b81acfd0e4b880efd5365c1b44, type: 3}
   _colliderConfiguration:
     _colliderType: 0
     _boxConfiguration:

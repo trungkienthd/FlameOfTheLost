@@ -15,14 +15,20 @@ MonoBehaviour:
   _id: 81108
   _key: SKILL_MELEE_TYRANTS_CRUSH
   _displayName: Tyrant's Crush
-  _description: A powerful overhead strike featuring significant damage and knockback.
-    Primarily used as a combo finisher.
+  _description: Brings a heavy maul crashing down with tremendous force, dealing
+    devastating damage and knocking enemies away.
   _icon: {fileID: 0}
   _defaultProvisionType: 1
   _attachableWeaponTypes: 04000000
-  _requirements: []
-  _damageAmount: 10
-  _knockbackForce: 5
+  _requirements:
+  - _attributeType: 0
+    _requiredValue: 14
+  - _attributeType: 1
+    _requiredValue: 6
+  - _attributeType: 2
+    _requiredValue: 10
+  _damageAmount: 34
+  _knockbackForce: 11
   _harvestDamage:
     _isEnabled: 0
     _impactType: 0
@@ -32,11 +38,11 @@ MonoBehaviour:
     _triggerSelfOnHitStatusEffects: 0
   _resourceCost:
     _hp: 0
-    _fp: 0
-    _stamina: 0
+    _fp: 15
+    _stamina: 20
     _hpPercentOfMax: 0
     _fpPercentOfMax: 0
-    _staminaPercentOfMax: 0
+    _staminaPercentOfMax: 0.03
     _costType: 0
     _blockedBySilence: 1
     _allowSelfKillWithHPCost: 0

@@ -23,7 +23,7 @@ MonoBehaviour:
   _requirements:
   - _attributeType: 0
     _requiredValue: 5
-  - _attributeType: 0
+  - _attributeType: 2
     _requiredValue: 3
   _damageAmount: 16
   _knockbackForce: 7

@@ -12,15 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7287a1f981554f14f988778fed0a6c5c, type: 3}
   m_Name: 71602_WP_IronreignMaul
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.WeaponProfile
-  _id: 71601
+  _id: 71602
   _key: WEAPON_IRONREIGN_MAUL
   _displayName: Ironreign Maul
-  _description: "A brutal iron weapon wielded by Gor\u2019vakh, designed to overpower
-    opponents through devastating physical strikes."
+  _description: A massive iron maul wielded by Gor'vakh, the warlord of the Forgotten
+    Sanctum. Its immense weight delivers crushing strikes capable of overwhelming
+    even seasoned warriors.
   _icon: {fileID: 0}
   _isStackable: 0
   _maxStackSize: 1
   _type: 4
   _normalSkill: {fileID: 11400000, guid: f417b1a2ce627f540954dbac8c029f93, type: 2}
   _innateSpecialSkill: {fileID: 11400000, guid: 6a25b1cd952d535439e24e3e9842ba66, type: 2}
-  _requirements: []
+  _requirements:
+  - _attributeType: 0
+    _requiredValue: 12
+  - _attributeType: 2
+    _requiredValue: 8

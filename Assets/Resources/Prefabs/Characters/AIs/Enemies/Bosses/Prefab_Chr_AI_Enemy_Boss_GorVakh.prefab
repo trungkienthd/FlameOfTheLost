@@ -2168,7 +2168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterProgressionController
   _enableDebugLogs: 0
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: e1a70fd9b19da4b4c9d1a21eaffe6906, type: 2}
   _runtimeAttributeEntries: []
   _derivedStatValueMap:
     _keys: 
