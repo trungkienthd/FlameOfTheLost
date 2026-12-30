@@ -7,14 +7,19 @@ namespace FlameOfTheLost
     public class LightSourceActivationObjectProfile : FOTLWorldObjectProfile
     {
         // --- Data / Configs ---
-        //  1. Light Source Requirements
+        //  1. Activation Condition
+        [Header("Activation Condition")]
+        [SerializeField] private GameConditionKey _activationConditionKey = GameConditionKey.None;
+        public GameConditionKey ActivationConditionKey => _activationConditionKey;
+
+        //  2. Light Source Requirements
         [Header("Light Source Requirements")]
         [SerializeField] private bool _acceptAnyLightSource = true;
         [SerializeField] private List<LightSourceType> _acceptedLightSourceTypes = new();
         public bool AcceptAnyLightSource => _acceptAnyLightSource;
         public IReadOnlyList<LightSourceType> AcceptedLightSourceTypes => _acceptedLightSourceTypes;
 
-        //  2. Interaction
+        //  3. Interaction
         [Header("Interaction")]
         [SerializeField] private PlayerInteractionType _interactionType = PlayerInteractionType.Hold;
         [SerializeField, Min(0.1f)] private float _holdDuration = 1.5f;
@@ -23,11 +28,20 @@ namespace FlameOfTheLost
         public float HoldDuration => Mathf.Max(0.1f, _holdDuration);
         public int InteractionPromptPriority => _interactionPromptPriority;
 
+        //  4. Animation
+        [Header("Animation")]
+        [SerializeField] private AnimationClip _inactiveAnimationClip;
+        [SerializeField] private AnimationClip _activatedAnimationClip;
+        public AnimationClip InactiveAnimationClip => _inactiveAnimationClip;
+        public AnimationClip ActivatedAnimationClip => _activatedAnimationClip;
+
         // --- Public APIs ---
         //  1. Light Source Validation
         public bool IsLightSourceAccepted(LightSourceType lightSourceType)
         {
             if (lightSourceType == LightSourceType.None) return false;
+
+            if (!System.Enum.IsDefined(typeof(LightSourceType), lightSourceType)) return false;
 
             if (this.AcceptAnyLightSource) return true;
 
@@ -54,11 +68,14 @@ namespace FlameOfTheLost
                 foreach (LightSourceType type in this.AcceptedLightSourceTypes)
                 {
                     if (type == LightSourceType.None) return false;
+
                     if (!System.Enum.IsDefined(typeof(LightSourceType), type)) return false;
                 }
 
                 return true;
             }
         }
+
+        public bool HasValidAnimationClips => this.InactiveAnimationClip != null && this.ActivatedAnimationClip != null;
     }
 }

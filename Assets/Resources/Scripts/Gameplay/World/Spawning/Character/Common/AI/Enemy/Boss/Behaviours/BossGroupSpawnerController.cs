@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FlameOfTheLost
@@ -13,29 +14,25 @@ namespace FlameOfTheLost
 
         // --- Runtime ---
         private bool _hasReconciledWorld;
-        private bool _spawnEvaluationRequested;
+
+        private readonly HashSet<BossSpawnEntry> _pendingSpawnEntries = new();
 
         // --- Unity Callbacks ---
         private void LateUpdate()
         {
             if (!_hasReconciledWorld) return;
-            if (!_spawnEvaluationRequested) return;
 
-            _spawnEvaluationRequested = false;
+            if (_pendingSpawnEntries.Count == 0) return;
 
-            this.EvaluateBossSpawns();
+            HashSet<BossSpawnEntry> pendingEntries = new(_pendingSpawnEntries);
+
+            _pendingSpawnEntries.Clear();
+
+            this.SpawnCharacters(spawnEntry => spawnEntry is BossSpawnEntry bossEntry && pendingEntries.Contains(bossEntry));
         }
 
         // --- Helpers ---
-        //  1. Runtime Spawn Evaluation
-        private void EvaluateBossSpawns()
-        {
-            if (this.GameConditions == null) return;
-
-            this.SpawnCharacters( spawnEntry =>spawnEntry is BossSpawnEntry bossEntry && bossEntry.CanSpawn(this.GameConditions));
-        }
-
-        //  2. Entry Spawning
+        //  1. Entry Spawning
         protected override void SpawnFromEntry(CharacterAIDefaultSpawnPointController spawnPoint, CharacterAISpawnEntry spawnEntry)
         {
             // Prevent spawning before authoritative world restoration.
@@ -57,14 +54,14 @@ namespace FlameOfTheLost
             base.SpawnFromEntry(spawnPoint, spawnEntry);
         }
 
-        //  3. World Refresh Policy
+        //  2. World Refresh Policy
         protected override bool ShouldSpawnCharactersAfterWorldRefresh(WorldRefreshContext context)
         {
             this.GameConditions = GameConditionController.Instance;
 
             _hasReconciledWorld = this.GameConditions != null && this.GameConditions.HasValidConfiguration;
 
-            _spawnEvaluationRequested = false;
+            _pendingSpawnEntries.Clear();
 
             return _hasReconciledWorld;
         }
@@ -80,11 +77,26 @@ namespace FlameOfTheLost
             return bossEntry.CanSpawn(this.GameConditions);
         }
 
-        //  4. GameCondition Events
+        //  3. GameCondition Events
         private void HandleConditionStateChanged(GameConditionKey conditionKey, bool value)
         {
-            // Defer execution until synchronous condition restoration and world refresh operations have completed.
-            _spawnEvaluationRequested = true;
+            if (!_hasReconciledWorld) return;
+
+            if (this.EnemyDefaultSpawnPointControllers == null) return;
+
+            foreach (var spawnPoint in this.EnemyDefaultSpawnPointControllers)
+            {
+                if (spawnPoint == null) continue;
+
+                foreach (var spawnEntry in this.GetSpawnEntries(spawnPoint))
+                {
+                    if (spawnEntry is not BossSpawnEntry bossEntry) continue;
+
+                    if (!bossEntry.IsAffectedByCondition(conditionKey)) continue;
+
+                    _pendingSpawnEntries.Add(bossEntry);
+                }
+            }
         }
 
         // --- FOTLMonoBehaviour Overrides ---
@@ -92,8 +104,8 @@ namespace FlameOfTheLost
         {
             base.InitializeInternalState();
 
-            this._hasReconciledWorld = false;
-            this._spawnEvaluationRequested = false;
+            _hasReconciledWorld = false;
+            _pendingSpawnEntries.Clear();
         }
         protected override void CacheExternalReferences()
         {

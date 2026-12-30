@@ -54,5 +54,24 @@ namespace FlameOfTheLost
 
             return GameConditionEvaluator.AreConditionsSatisfied(this.SpawnRequirements, this.ConditionCombinationType, gameConditions);
         }
+
+        //  3. Condition Relevance
+        public bool IsAffectedByCondition(GameConditionKey conditionKey)
+        {
+            if (conditionKey == GameConditionKey.None) return false;
+
+            if (conditionKey == this.DefeatConditionKey) return true;
+
+            if (this.SpawnRequirements == null) return false;
+
+            foreach (var requirement in this.SpawnRequirements)
+            {
+                if (requirement == null) continue;
+
+                if (requirement.ConditionKey == conditionKey) return true;
+            }
+
+            return false;
+        }
     }
 }
