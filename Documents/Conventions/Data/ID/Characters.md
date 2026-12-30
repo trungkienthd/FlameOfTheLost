@@ -154,8 +154,8 @@ When Ally sub-classes are introduced, the third digit will identify the Ally-spe
 
 120xx   Territorial Enemy
 121xx   Boss
+122xx   Skirmisher Enemy
 
-122xx   Reserved
 123xx   Reserved
 124xx   Reserved
 125xx   Reserved

@@ -26,7 +26,7 @@ MonoBehaviour:
   _defaultVisualConfig: {fileID: 11400000, guid: a2c710c2475a7a3479650bb2d16fc6a3, type: 2}
   _combatConfig: {fileID: 11400000, guid: 6159b19bff3602543ab87c4564e4afa2, type: 2}
   _statusEffectConfig: {fileID: 11400000, guid: a079de33847e1da4aa9be2b7b8e5d1f4, type: 2}
-  _progressionConfig: {fileID: 11400000, guid: d9a8621dd38a04744ba68329cfca1ee3, type: 2}
+  _progressionConfig: {fileID: 11400000, guid: 13da2561205a1dc4bac3c344b8abf94e, type: 2}
   _rebirthConfig: {fileID: 11400000, guid: a26bbb9b4318f8d42a6946bc759c8dbe, type: 2}
   _targetDetectionConfig: {fileID: 11400000, guid: 8c4cc33ab31cc0149af3393461df2661, type: 2}
   _rewardDropProfile: {fileID: 11400000, guid: 17b29bea60c8b5d42aa050e58080301f, type: 2}

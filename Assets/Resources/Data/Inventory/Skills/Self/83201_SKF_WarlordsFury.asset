@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80dacd16aeef901438ab182317a1706c, type: 3}
+  m_Name: 83201_SKF_WarlordsFury
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.SelfSkillProfile
+  _id: 83201
+  _key: SKILL_SELF_WARLORDS_FURY
+  _displayName: Warlord's Fury
+  _description: "Gor\u2019vakh empowers himself temporarily, increasing his outgoing
+    damage and knockback."
+  _icon: {fileID: 0}
+  _defaultProvisionType: 2
+  _attachableWeaponTypes: 000000000100000002000000030000000400000005000000060000000700000008000000
+  _requirements: []
+  _damageAmount: 10
+  _knockbackForce: 5
+  _harvestDamage:
+    _isEnabled: 0
+    _impactType: 0
+    _combatDamageMultiplier: 0
+    _flatHarvestDamage: 1
+    _minimumHarvestDamage: 1
+    _triggerSelfOnHitStatusEffects: 0
+  _resourceCost:
+    _hp: 0
+    _fp: 0
+    _stamina: 0
+    _hpPercentOfMax: 0
+    _fpPercentOfMax: 0
+    _staminaPercentOfMax: 0
+    _costType: 0
+    _blockedBySilence: 1
+    _allowSelfKillWithHPCost: 0
+  _statusEffectApplications: []

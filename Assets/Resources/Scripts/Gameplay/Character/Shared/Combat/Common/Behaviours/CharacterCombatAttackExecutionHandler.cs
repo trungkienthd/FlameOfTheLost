@@ -25,6 +25,10 @@ namespace FlameOfTheLost
         public AttackSide LastAttackSide { get; private set; }
         public SkillStyle ObservableAttackStyle => _activeAttack?.Skill.Style ?? SkillStyle.Default;
 
+        [SerializeField] private bool _didLastAttackWindowComplete;
+        public bool DidLastAttackWindowComplete => _didLastAttackWindowComplete;
+
+        // --- Internal APIs ---
         internal bool TryExecute(RuntimeWeapon weapon, SkillProfile profile, AttackSide side, Vector2? explicitTargetPosition = null)
         {
             if (!this.EnsureBound()) return false;
@@ -316,6 +320,8 @@ namespace FlameOfTheLost
 
             _isInAttackWindow = true;
 
+            _didLastAttackWindowComplete = false;
+
             unchecked 
             {
                 _attackSequence++; 
@@ -398,6 +404,8 @@ namespace FlameOfTheLost
                 if (this.IsExecuting(attack))
                 {
                     this.CombatController.CombatStatusEffectHandler?.ApplySkillStatusEffectsToSelf(attack.Skill, SkillStatusEffectTriggerType.OnAttackEnd);
+
+                    _didLastAttackWindowComplete = this.IsExecuting(attack);
                 }
             }
             finally
@@ -476,6 +484,9 @@ namespace FlameOfTheLost
         internal void ResetExecution()
         {
             this.StopRunningCoroutine();
+
+            _didLastAttackWindowComplete = false;
+
             if (_activeAttack != null)
             {
                 _activeAttack.Retired = true;

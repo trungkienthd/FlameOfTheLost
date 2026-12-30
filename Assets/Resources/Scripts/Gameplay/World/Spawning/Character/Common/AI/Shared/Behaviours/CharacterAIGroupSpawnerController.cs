@@ -345,6 +345,24 @@ namespace FlameOfTheLost
             if (variant == null) return;
 
             inventoryController.InitializeInventoryEntries(variant.InitialInventoryEntries);
+
+            if (variant.InitialLearnedSpecialSkills != null)
+            {
+                foreach (SkillProfile skill in variant.InitialLearnedSpecialSkills)
+                {
+                    if (skill == null) continue;
+
+                    if (skill.DefaultProvisionType != SkillProvisionType.CharacterLearned)
+                    {
+                        Debug.LogWarning($"[{spawnedCharacter.name}.{this.GetType().Name}] Skill '{skill.name}' is not a character-learned special skill.", spawnedCharacter);
+                        continue;
+                    }
+
+                    if (inventoryController.HasLearnedSpecialSkill(skill)) continue;
+
+                    inventoryController.TryAddLearnedSpecialSkill(skill);
+                }
+            }
         }
 
         //  4. Notification

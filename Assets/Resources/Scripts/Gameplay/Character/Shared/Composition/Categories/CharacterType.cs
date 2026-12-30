@@ -7,6 +7,7 @@ namespace FlameOfTheLost
 
         Feralshroom     = 12011,
         Aquabara        = 12021,
+        GorVakh         = 12101,
         Goblin          = 12201,
         Gravebound      = 12202,
 

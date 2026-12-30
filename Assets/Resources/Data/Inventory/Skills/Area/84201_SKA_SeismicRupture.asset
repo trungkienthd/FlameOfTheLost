@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab65b2c1b1b444848b9d72f25ea56d85, type: 3}
+  m_Name: 84201_SKA_SeismicRupture
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.AreaSkillProfile
+  _id: 84201
+  _key: SKILL_AREA_SEISMIC_RUPTURE
+  _displayName: Seismic Rupture
+  _description: "Gor\u2019vakh strikes the ground, causing a delayed eruption at
+    a selected opponent's position."
+  _icon: {fileID: 0}
+  _defaultProvisionType: 2
+  _attachableWeaponTypes: 04000000
+  _requirements: []
+  _damageAmount: 10
+  _knockbackForce: 5
+  _harvestDamage:
+    _isEnabled: 0
+    _impactType: 0
+    _combatDamageMultiplier: 0
+    _flatHarvestDamage: 1
+    _minimumHarvestDamage: 1
+    _triggerSelfOnHitStatusEffects: 0
+  _resourceCost:
+    _hp: 0
+    _fp: 0
+    _stamina: 0
+    _hpPercentOfMax: 0
+    _fpPercentOfMax: 0
+    _staminaPercentOfMax: 0
+    _costType: 0
+    _blockedBySilence: 1
+    _allowSelfKillWithHPCost: 0
+  _statusEffectApplications: []
+  _areaHitboxPrefab: {fileID: 0}
+  _colliderConfiguration:
+    _colliderType: 0
+    _boxConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _size: {x: 1, y: 1}
+      _edgeRadius: 0
+      _autoTiling: 0
+    _circleConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _radius: 0.5
+    _capsuleConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _size: {x: 1, y: 1}
+      _direction: 0
+    _polygonConfiguration:
+      _offset: {x: 0, y: 0}
+      _isTrigger: 0
+      _paths: []
+  _hitboxLifetime: 0.2

@@ -29,6 +29,11 @@ namespace FlameOfTheLost
         [SerializeField] private List<InventoryItemEntry> _initialInventoryEntries = new();
         public IReadOnlyList<InventoryItemEntry> InitialInventoryEntries => _initialInventoryEntries;
 
+        //  5. Initial Character-Learned Special Skills
+        [Header("Initial Character-Learned Special Skills")]
+        [SerializeField] private List<SkillProfile> _initialLearnedSpecialSkills = new();
+        public IReadOnlyList<SkillProfile> InitialLearnedSpecialSkills => _initialLearnedSpecialSkills;
+
         // --- Validation ---
         public virtual bool IsValid => this.CharacterProfile != null;
     }

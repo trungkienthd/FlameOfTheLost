@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c8803fbc3f20e4da52044a985c0fd2, type: 3}
+  m_Name: 12101_Chr_AI_Enemy_Boss_GorVakh
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyProfile
+  _id: 12101
+  _key: GORVAKH
+  _displayName: Gor'Vakh
+  _description: 
+  _icon: {fileID: 421676997, guid: bba34b8f6c6b47d4a83317ae9a0b3b02, type: 3}
+  _prefab: {fileID: 2810860427036246779, guid: 599c5ab808714264aac6825a9a236dbb, type: 3}
+  _characterType: 12101
+  _faction: 3
+  _traversalType: 0
+  _movementConfig: {fileID: 0}
+  _dodgeConfig: {fileID: 0}
+  _defaultVisualConfig: {fileID: 0}
+  _combatConfig: {fileID: 0}
+  _statusEffectConfig: {fileID: 0}
+  _progressionConfig: {fileID: 0}
+  _rebirthConfig: {fileID: 0}
+  _targetDetectionConfig: {fileID: 0}
+  _rewardDropProfile: {fileID: 0}

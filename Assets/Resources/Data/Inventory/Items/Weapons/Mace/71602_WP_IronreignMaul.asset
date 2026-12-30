@@ -10,21 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7287a1f981554f14f988778fed0a6c5c, type: 3}
-  m_Name: 71602_WP_IronboundMace
+  m_Name: 71602_WP_IronreignMaul
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.WeaponProfile
-  _id: 71602
-  _key: WEAPON_IRONBOUND_MACE
-  _displayName: Ironbound Mace
-  _description: A crude iron-headed mace built for powerful crushing strikes rather
-    than finesse.
+  _id: 71601
+  _key: WEAPON_IRONREIGN_MAUL
+  _displayName: Ironreign Maul
+  _description: "A brutal iron weapon wielded by Gor\u2019vakh, designed to overpower
+    opponents through devastating physical strikes."
   _icon: {fileID: 0}
   _isStackable: 0
   _maxStackSize: 1
   _type: 4
-  _normalSkill: {fileID: 11400000, guid: a273834921a58ed4e9c870d1601e1d9b, type: 2}
-  _innateSpecialSkill: {fileID: 11400000, guid: 7be9408eb91ec004b86ea3571aa91900, type: 2}
-  _requirements:
-  - _attributeType: 0
-    _requiredValue: 5
-  - _attributeType: 2
-    _requiredValue: 3
+  _normalSkill: {fileID: 11400000, guid: f417b1a2ce627f540954dbac8c029f93, type: 2}
+  _innateSpecialSkill: {fileID: 11400000, guid: 6a25b1cd952d535439e24e3e9842ba66, type: 2}
+  _requirements: []

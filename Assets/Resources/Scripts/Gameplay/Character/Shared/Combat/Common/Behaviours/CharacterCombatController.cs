@@ -60,6 +60,8 @@ namespace FlameOfTheLost
         public SkillStyle ObservableAttackStyle => this.AttackExecutionHandler != null ? this.AttackExecutionHandler.ObservableAttackStyle : SkillStyle.Default;
         public float TimeUntilExpectedHitboxActivation => this.HasObservableAttack ? Mathf.Max(0f, this.AttackHitboxActivationTime - Time.time) : 0f;
 
+        public bool DidLastAttackWindowComplete => this.AttackExecutionHandler != null && this.AttackExecutionHandler.DidLastAttackWindowComplete;
+
         // Snapshot the attacker's current offensive aggregates at hitbox activation.
         internal float DamageMultiplier { get; private set; } = 1f;
         internal float DamageAdditive { get; private set; }
