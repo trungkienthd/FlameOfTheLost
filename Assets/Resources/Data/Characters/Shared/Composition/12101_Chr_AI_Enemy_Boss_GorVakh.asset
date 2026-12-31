@@ -21,8 +21,8 @@ MonoBehaviour:
   _characterType: 12101
   _faction: 3
   _traversalType: 0
-  _movementConfig: {fileID: 0}
-  _dodgeConfig: {fileID: 0}
+  _movementConfig: {fileID: 11400000, guid: 06002643ceec1864e9235210e23566b4, type: 2}
+  _dodgeConfig: {fileID: 11400000, guid: 69e2c85a92d91a247bef02eb295b9368, type: 2}
   _defaultVisualConfig: {fileID: 0}
   _combatConfig: {fileID: 0}
   _statusEffectConfig: {fileID: 0}

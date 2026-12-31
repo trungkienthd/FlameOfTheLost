@@ -391,6 +391,7 @@ MonoBehaviour:
   _attackStartedTime: 0
   _attackHitboxActivationTime: 0
   _attackExpectedEndTime: 0
+  _didLastAttackWindowComplete: 0
 --- !u!1 &1228058599722666116
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,6 +439,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterCombatAimingHandler
   _enableDebugLogs: 0
   _aimingProviderBehaviour: {fileID: 6783745557910923288}
+  _targetPositionProviderBehaviour: {fileID: 0}
 --- !u!114 &6783745557910923288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,7 +807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _config: {fileID: 11400000, guid: bd8c7be98123e494fa07cc7045d5240a, type: 2}
+  _config: {fileID: 11400000, guid: 0a63dd28990a08b46bdf6a95f567459f, type: 2}
   _isDeathDisabled: 0
   _cannotMove: 0
   _ignoreMovementLock: 0
@@ -824,7 +826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDodgeController
   _enableDebugLogs: 0
-  _config: {fileID: 11400000, guid: c8c205336bbc80c4c820e4c00b8c8748, type: 2}
+  _config: {fileID: 11400000, guid: dc5e800e42fd8024ab08c60afaf2bf81, type: 2}
   _dodgeState: 0
   _currentDodgeDirection: {x: 0, y: 0}
   _isMainColliderDisabledByDodge: 0

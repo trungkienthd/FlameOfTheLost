@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FlameOfTheLost
 {
-    [CreateAssetMenu(fileName = "AtkDdg_New", menuName = "Data/FlameOfTheLost/Character/AI/Shared/Dodge/AttackDodgeConfig")]
+    [CreateAssetMenu(fileName = "DdgAtk_New", menuName = "Data/FlameOfTheLost/Character/AI/Shared/Dodge/AttackDodgeConfig")]
     public class CharacterAIAttackDodgeConfig : CharacterData
     {
         // --- Observation ---

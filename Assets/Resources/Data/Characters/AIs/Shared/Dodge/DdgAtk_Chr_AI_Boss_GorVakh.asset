@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d6ab7ada35654d04ea7c2ae37932be5e, type: 3}
-  m_Name: AtkDdg_SirAldric
+  m_Name: DdgAtk_Chr_AI_Boss_GorVakh
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAIAttackDodgeConfig
-  _maximumObservedTargets: 1
-  _observationDistance: 2.8
-  _threatDistance: 1.8
-  _minimumFacingDot: 0.35
-  _recognitionChance: 0.6
-  _minimumReactionDelay: 0.12
-  _maximumReactionDelay: 0.28
-  _maximumTimingError: 0.1
-  _desiredDodgeLeadTime: 0.05
-  _lateReactionTolerance: 0.1
+  _maximumObservedTargets: 2
+  _observationDistance: 3.5
+  _threatDistance: 2.1
+  _minimumFacingDot: 0.3
+  _recognitionChance: 0.75
+  _minimumReactionDelay: 0.08
+  _maximumReactionDelay: 0.2
+  _maximumTimingError: 0.075
+  _desiredDodgeLeadTime: 0.075
+  _lateReactionTolerance: 0.08
   _dodgeCooldown: 4
   _obstacleLayers:
     serializedVersion: 2
-    m_Bits: 0
-  _safetyRadius: 0.3
+    m_Bits: 128
+  _safetyRadius: 0.4

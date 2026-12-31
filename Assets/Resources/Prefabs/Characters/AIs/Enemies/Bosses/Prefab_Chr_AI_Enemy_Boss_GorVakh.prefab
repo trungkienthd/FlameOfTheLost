@@ -383,7 +383,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1143616359, guid: 9d942db3a02f87d4b9082a49fede0e8e, type: 3}
+  m_Sprite: {fileID: 421676997, guid: bba34b8f6c6b47d4a83317ae9a0b3b02, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1940,7 +1940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _config: {fileID: 11400000, guid: cb1210d5a79ce094984f4bad624e97cc, type: 2}
+  _config: {fileID: 11400000, guid: 06002643ceec1864e9235210e23566b4, type: 2}
   _isDeathDisabled: 0
   _cannotMove: 0
   _ignoreMovementLock: 0
@@ -1959,7 +1959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDodgeController
   _enableDebugLogs: 0
-  _config: {fileID: 11400000, guid: c8c205336bbc80c4c820e4c00b8c8748, type: 2}
+  _config: {fileID: 11400000, guid: 69e2c85a92d91a247bef02eb295b9368, type: 2}
   _dodgeState: 0
   _currentDodgeDirection: {x: 0, y: 0}
   _isMainColliderDisabledByDodge: 0
