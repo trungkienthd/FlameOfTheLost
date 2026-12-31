@@ -32,5 +32,5 @@ MonoBehaviour:
     _value: 1.2
   _combinationType: 0
   _statPeriodics: []
-  _vfxClip: {fileID: 0}
+  _vfxClip: {fileID: 7400000, guid: 1f4ee5f12cbdef74fb9c0b8c7b5bb86c, type: 2}
   _vfxSortingOrderOffset: 5
