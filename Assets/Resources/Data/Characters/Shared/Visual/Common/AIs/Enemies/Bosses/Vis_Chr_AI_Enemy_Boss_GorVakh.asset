@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcbea86a660b86948919f07eedb1be9c, type: 3}
+  m_Name: Vis_Chr_AI_Enemy_Boss_GorVakh
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterVisualConfig
+  _normalColor: {r: 1, g: 1, b: 1, a: 1}
+  _speedForOne: 10
+  _speedDampTime: 0.05
+  _locomotionAnimationProfile: {fileID: 11400000, guid: 601a4c0aeece7874c8f88728fd2889b5, type: 2}
+  _attackAnimationProfile: {fileID: 11400000, guid: 8af74ab94f43e474a8125a7cb383b625, type: 2}
+  _hitDeathAnimationProfile: {fileID: 11400000, guid: 87004942f088ef448b40730f994b8cb3, type: 2}
+  _dodgeAnimationProfile: {fileID: 11400000, guid: 8f85bdd1c6d22774391430a8788bbc77, type: 2}
+  _rebirthAnimationProfile: {fileID: 11400000, guid: 2a5dc11520bcb3849826cdd72612d80f, type: 2}
+  _hitCompletionFallbackDelay: 0.3
+  _hitCompletionPadding: 0.03
+  _hitToDeathDelay: 0.15
+  _deathCompletionFallbackDelay: 1
+  _deathCompletionPadding: 0.03

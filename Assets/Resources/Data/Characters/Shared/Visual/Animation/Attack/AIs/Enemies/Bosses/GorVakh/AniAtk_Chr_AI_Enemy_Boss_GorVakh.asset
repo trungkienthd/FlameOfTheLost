@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ae294ba8c27c224b9ae5de55b824480, type: 3}
+  m_Name: AniAtk_Chr_AI_Enemy_Boss_GorVakh
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterAttackAnimationProfile
+  _characterType: 12101
+  _elements:
+  - {fileID: 11400000, guid: 186707b3ef565eb4ba4e9aecad3111cd, type: 2}
+  - {fileID: 11400000, guid: b8e9bc9a880af3647a8be4a67f841bfb, type: 2}
+  - {fileID: 11400000, guid: 495583895f8147f4184d03298c0c5197, type: 2}
+  - {fileID: 11400000, guid: cee39317a2ba7f0458851e347445859e, type: 2}

@@ -418,7 +418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _enableDebugLogs: 0
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: afb672b5b6b7b134fa46a0c3798f833a, type: 2}
   _spriteRenderer: {fileID: 6084845536400234014}
   _animator: {fileID: 100178451394550758}
   _characterFlipGroup: {fileID: 9065100916030918952}
