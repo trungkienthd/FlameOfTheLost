@@ -20,7 +20,7 @@ namespace FlameOfTheLost
         {
             if (this.EnemyProfile == null) return;
 
-            this.RewardDropProvider?.CacheConfigIfNull(this.EnemyProfile.RewardDropProfile);
+            this.RewardDropProvider?.CacheConfigIfNull(this.EnemyProfile.DefaultRewardDropProfile);
         }
 
         // --- FOTLMonoBehaviour Overrides ---

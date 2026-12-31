@@ -1,12 +1,14 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace FlameOfTheLost
 {
-    public abstract class NeutralCharacterProfile : CharacterAIProfile
+    public abstract class NeutralCharacterProfile : CharacterAIProfile, ICharacterRewardDropProfileSource
     {
         // 1. Reward
         [Header("Reward")]
-        [SerializeField] private CharacterRewardDropProfile _rewardDropProfile;
-        public CharacterRewardDropProfile RewardDropProfile => _rewardDropProfile;
+        [FormerlySerializedAs("_rewardDropProfile")]
+        [SerializeField] private CharacterRewardDropProfile _defaultRewardDropProfile;
+        public CharacterRewardDropProfile DefaultRewardDropProfile => _defaultRewardDropProfile;
     }
 }

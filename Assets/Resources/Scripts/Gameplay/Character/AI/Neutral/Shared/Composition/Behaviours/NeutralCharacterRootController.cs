@@ -11,6 +11,7 @@ namespace FlameOfTheLost
         [Header("References (Neutral Character-only)")]
         [SerializeField] private CharacterRewardDropProvider _rewardDropProvider;
         public CharacterRewardDropProvider RewardDropProvider => _rewardDropProvider;
+
         public NeutralCharacterInputHandler NeutralCharacterInputHandler => this.AIInputHandler as NeutralCharacterInputHandler;
         public NeutralCharacterBrainController NeutralCharacterBrainController => this.BrainController as NeutralCharacterBrainController;
 
@@ -19,7 +20,7 @@ namespace FlameOfTheLost
         {
             if (this.NeutralCharacterProfile == null) return;
 
-            this.RewardDropProvider?.CacheConfigIfNull(this.NeutralCharacterProfile.RewardDropProfile);
+            this.RewardDropProvider?.CacheConfigIfNull(this.NeutralCharacterProfile.DefaultRewardDropProfile);
         }
 
         // --- FOTLMonoBehaviour Overrides ---
