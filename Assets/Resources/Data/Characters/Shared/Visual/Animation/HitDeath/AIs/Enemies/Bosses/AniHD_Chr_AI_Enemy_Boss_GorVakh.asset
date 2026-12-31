@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af94ae79a7b556d4ba94ea40f2f70883, type: 3}
   m_Name: AniHD_Chr_AI_Enemy_Boss_GorVakh
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterHitDeathAnimationProfile
-  _characterType: 0
+  _characterType: 12101
   _hitAnimationClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: cd885dc548725ce49b87e9873632dbc4, type: 2}
+    _side: {fileID: 7400000, guid: 5a267eff9edd66d498728d2a8cb0ae9f, type: 2}
+    _up: {fileID: 7400000, guid: 978390c84ec83bc4588cbd7d2a072444, type: 2}
   _deathAnimationClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: e70eeb1e582123e4987b40607b0e4ada, type: 2}
+    _side: {fileID: 7400000, guid: 6600aa91758584f4d816bd0e5eaa01ff, type: 2}
+    _up: {fileID: 7400000, guid: 2f6f1b20bd3b96a47baecfa3a434f30c, type: 2}

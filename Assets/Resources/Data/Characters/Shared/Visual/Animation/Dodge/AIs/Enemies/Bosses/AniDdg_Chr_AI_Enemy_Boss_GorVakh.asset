@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterDodgeAnimationProfile
   _characterType: 12101
   _dodgeAnimationClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: abcfcf2365042c34faf5e2c6385ff1b4, type: 2}
+    _side: {fileID: 7400000, guid: ab7a25f226c417649a806db303cd8995, type: 2}
+    _up: {fileID: 7400000, guid: b671e300e43ebea4c8238545b950a2c2, type: 2}

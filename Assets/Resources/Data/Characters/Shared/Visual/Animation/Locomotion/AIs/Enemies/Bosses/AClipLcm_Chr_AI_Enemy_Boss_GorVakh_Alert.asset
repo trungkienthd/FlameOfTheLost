@@ -16,10 +16,10 @@ MonoBehaviour:
   _carryItemType: 0
   _lightSourceType: 0
   _idleClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: ed9b44391aef10b43a0854a4ff546945, type: 2}
+    _side: {fileID: 7400000, guid: 3b4e184292aebcf4291167c1085a6c9c, type: 2}
+    _up: {fileID: 7400000, guid: a0ae6d171672dba4f89506ce67706c94, type: 2}
   _walkClipSet:
-    _down: {fileID: 0}
-    _side: {fileID: 0}
-    _up: {fileID: 0}
+    _down: {fileID: 7400000, guid: 60830f8ebffc1834ca2984c2ae503724, type: 2}
+    _side: {fileID: 7400000, guid: 19d891a6b8052c943973dbea3bb0311b, type: 2}
+    _up: {fileID: 7400000, guid: 7483a7b611f8d274baac0c821b076106, type: 2}

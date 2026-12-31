@@ -514,7 +514,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_0
+      name: CFCHR16_GorVakh_Walk_Default_Down_0
       rect:
         serializedVersion: 2
         x: 0
@@ -536,7 +536,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_1
+      name: CFCHR16_GorVakh_Walk_Default_Down_1
       rect:
         serializedVersion: 2
         x: 32
@@ -558,7 +558,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_2
+      name: CFCHR16_GorVakh_Walk_Default_Down_2
       rect:
         serializedVersion: 2
         x: 64
@@ -580,7 +580,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_3
+      name: CFCHR16_GorVakh_Walk_Default_Down_3
       rect:
         serializedVersion: 2
         x: 96
@@ -602,7 +602,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_4
+      name: CFCHR16_GorVakh_Walk_Default_Down_4
       rect:
         serializedVersion: 2
         x: 128
@@ -624,7 +624,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_5
+      name: CFCHR16_GorVakh_Walk_Default_Down_5
       rect:
         serializedVersion: 2
         x: 160
@@ -778,7 +778,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_U_0
+      name: CFCHR16_GorVakh_Walk_Default_Up_0
       rect:
         serializedVersion: 2
         x: 0
@@ -800,7 +800,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFCHR16_GorVakh_Walk_Default_Up_
+      name: CFCHR16_GorVakh_Walk_Default_Up_1
       rect:
         serializedVersion: 2
         x: 32
@@ -822,7 +822,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_32
+      name: CFCHR16_GorVakh_Walk_Default_Up_2
       rect:
         serializedVersion: 2
         x: 64
@@ -844,7 +844,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_33
+      name: CFCHR16_GorVakh_Walk_Default_Up_3
       rect:
         serializedVersion: 2
         x: 96
@@ -866,7 +866,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_34
+      name: CFCHR16_GorVakh_Walk_Default_Up_4
       rect:
         serializedVersion: 2
         x: 128
@@ -888,7 +888,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Orc_Chief_35
+      name: CFCHR16_GorVakh_Walk_Default_Up_5
       rect:
         serializedVersion: 2
         x: 160
@@ -1861,20 +1861,24 @@ TextureImporter:
       CFCHR16_GorVakh_Idle_Default_Up_3: -268811468
       CFCHR16_GorVakh_Idle_Default_Up_4: -313532893
       CFCHR16_GorVakh_Idle_Default_Up_5: 1087372351
+      CFCHR16_GorVakh_Walk_Default_Down_0: 1979727224
+      CFCHR16_GorVakh_Walk_Default_Down_1: 1362801641
+      CFCHR16_GorVakh_Walk_Default_Down_2: -1212565888
+      CFCHR16_GorVakh_Walk_Default_Down_3: 1803621755
+      CFCHR16_GorVakh_Walk_Default_Down_4: 846349494
+      CFCHR16_GorVakh_Walk_Default_Down_5: 714284547
       CFCHR16_GorVakh_Walk_Default_Side_0: -2020511742
       CFCHR16_GorVakh_Walk_Default_Side_1: 228095066
       CFCHR16_GorVakh_Walk_Default_Side_2: 47716114
       CFCHR16_GorVakh_Walk_Default_Side_3: -1859317039
       CFCHR16_GorVakh_Walk_Default_Side_4: 339058832
       CFCHR16_GorVakh_Walk_Default_Side_5: 2117788720
-      CFCHR16_GorVakh_Walk_Default_U_0: -642261373
-      CFCHR16_GorVakh_Walk_Default_Up_: 1222389374
-      CFCHR16_GorVakh_Walk_Default_Up_0: 1979727224
-      CFCHR16_GorVakh_Walk_Default_Up_1: 1362801641
-      CFCHR16_GorVakh_Walk_Default_Up_2: -1212565888
-      CFCHR16_GorVakh_Walk_Default_Up_3: 1803621755
-      CFCHR16_GorVakh_Walk_Default_Up_4: 846349494
-      CFCHR16_GorVakh_Walk_Default_Up_5: 714284547
+      CFCHR16_GorVakh_Walk_Default_Up_0: -642261373
+      CFCHR16_GorVakh_Walk_Default_Up_1: 1222389374
+      CFCHR16_GorVakh_Walk_Default_Up_2: 1075683411
+      CFCHR16_GorVakh_Walk_Default_Up_3: -1277221251
+      CFCHR16_GorVakh_Walk_Default_Up_4: 779020334
+      CFCHR16_GorVakh_Walk_Default_Up_5: -311771189
       Orc_Chief_101: -1317885845
       Orc_Chief_103: 1149543695
       Orc_Chief_105: 355216548
@@ -1899,10 +1903,6 @@ TextureImporter:
       Orc_Chief_129: 856869199
       Orc_Chief_130: 1665291725
       Orc_Chief_131: -1888541092
-      Orc_Chief_32: 1075683411
-      Orc_Chief_33: -1277221251
-      Orc_Chief_34: 779020334
-      Orc_Chief_35: -311771189
       Orc_Chief_37: -2109294219
       Orc_Chief_39: -1777414908
       Orc_Chief_41: -2039968103

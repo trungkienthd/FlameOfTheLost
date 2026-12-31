@@ -34,19 +34,22 @@ MonoBehaviour:
         _offset: {x: 0, y: 0}
   _right:
     _down:
-      _animationClip: {fileID: 0}
+      _animationClip: {fileID: 7400000, guid: ed46c4893a3f172478df9eccb6b64a3a, type: 2}
       _hitboxShape:
-        _points: []
+        _points:
+        - {x: 0, y: 0}
         _offset: {x: 0, y: 0}
     _side:
-      _animationClip: {fileID: 0}
+      _animationClip: {fileID: 7400000, guid: 3cf73f083b4a11440b4465f8e84c933a, type: 2}
       _hitboxShape:
-        _points: []
+        _points:
+        - {x: 0, y: 0}
         _offset: {x: 0, y: 0}
     _up:
-      _animationClip: {fileID: 0}
+      _animationClip: {fileID: 7400000, guid: 71222f9612d690a4fa88aeeebae5f974, type: 2}
       _hitboxShape:
-        _points: []
+        _points:
+        - {x: 0, y: 0}
         _offset: {x: 0, y: 0}
-  _attackWindowDuration: 0.5
+  _attackWindowDuration: 0.8
   _hitboxActivationDelay: 0
