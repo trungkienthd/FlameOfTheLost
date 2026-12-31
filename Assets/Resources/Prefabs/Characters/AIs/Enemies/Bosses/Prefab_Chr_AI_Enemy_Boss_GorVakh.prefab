@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2509999952911459157}
-  - component: {fileID: 7296007160329736246}
+  - component: {fileID: 1019882578927665101}
   - component: {fileID: 3893837229445316491}
   m_Layer: 9
   m_Name: AttackRangeDetectionTrigger
@@ -33,8 +33,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5122006617524987743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &7296007160329736246
-BoxCollider2D:
+--- !u!58 &1019882578927665101
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -68,17 +68,7 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4, y: 4}
-  m_EdgeRadius: 0
+  m_Radius: 4.5
 --- !u!114 &3893837229445316491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,7 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
-  _triggerCollider: {fileID: 7296007160329736246}
+  _triggerCollider: {fileID: 1019882578927665101}
   _rangeType: 1
   _isColliderConfigured: 0
 --- !u!1 &326665471017654876
@@ -1540,7 +1530,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8587348362449259113}
-  - component: {fileID: 2824026965855872081}
+  - component: {fileID: 1852622435328162500}
   - component: {fileID: 3697527495176951019}
   m_Layer: 9
   m_Name: AlertRangeDetectionTrigger
@@ -1564,8 +1554,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5122006617524987743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &2824026965855872081
-BoxCollider2D:
+--- !u!58 &1852622435328162500
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1599,17 +1589,7 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 10, y: 9}
-  m_EdgeRadius: 0
+  m_Radius: 7
 --- !u!114 &3697527495176951019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1623,7 +1603,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnemyTargetDetectionTriggerController
   _enableDebugLogs: 0
-  _triggerCollider: {fileID: 2824026965855872081}
+  _triggerCollider: {fileID: 1852622435328162500}
   _rangeType: 0
   _isColliderConfigured: 0
 --- !u!1 &2662986609208132897
@@ -1676,7 +1656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterTargetDetectionHandler
   _enableDebugLogs: 0
-  _config: {fileID: 11400000, guid: fc5cc4f5c3d8afe47b74b4f00d288cfc, type: 2}
+  _config: {fileID: 11400000, guid: b235224f9c30c86468499ad034dba916, type: 2}
   _compositionHandler: {fileID: 4433659273392286759}
   _queryHandler: {fileID: 7165290462368649736}
   _synchronizationHandler: {fileID: 5052129860589076273}
@@ -2407,7 +2387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardDropProvider
   _enableDebugLogs: 0
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: e0e026fe6f1c7644eb74be3b239b576e, type: 2}
   _defaultDropOrigin: {fileID: 5799098014862224348}
   _dropAnchors:
   - {fileID: 7271032496330904339}
