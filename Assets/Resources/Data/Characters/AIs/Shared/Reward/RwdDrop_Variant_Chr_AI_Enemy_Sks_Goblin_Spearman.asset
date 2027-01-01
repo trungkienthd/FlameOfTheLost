@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2812254d0d807e749881171bb53f469a, type: 3}
-  m_Name: RwdDrop_Chr_AI_Enemy_Sks_Goblin
+  m_Name: RwdDrop_Variant_Chr_AI_Enemy_Sks_Goblin_Spearman
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CharacterRewardDropProfile
   _amount: 60
   _itemDropEntries:
   - _source: 1
-    _collectiblePrefab: {fileID: 5317155162895292581, guid: bc7dc228723a9a649bba2d6e59c7a3c9, type: 3}
+    _collectiblePrefab: {fileID: 5317155162895292581, guid: 4457a2c9936f209478930bd3ce87f657, type: 3}
     _minimumQuantity: 1
     _maximumQuantity: 1
     _dropChance: 0.15

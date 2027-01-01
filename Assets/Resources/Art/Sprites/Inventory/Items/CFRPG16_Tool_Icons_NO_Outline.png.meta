@@ -118,7 +118,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CFRPG16_WP_Bow
+      name: CFRPG16_Bow_NO_Outline
       rect:
         serializedVersion: 2
         x: 0
@@ -206,7 +206,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CFRPG16_WP_Longsword
+      name: CFRPG16_Sword_NO_Outline
       rect:
         serializedVersion: 2
         x: 64
@@ -351,11 +351,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      CFRPG16_Bow_NO_Outline: -2050282769
       CFRPG16_LightS_Lantern: 268725976
       CFRPG16_LightS_Torch: 593919293
+      CFRPG16_Sword_NO_Outline: -635009911
       CFRPG16_WP_Axe: 381413843
-      CFRPG16_WP_Bow: -2050282769
-      CFRPG16_WP_Longsword: -635009911
       CFRPG16_WP_Pickaxe: -1969920548
       Tool_Icons_NO_Outline_1: -509095171
       Tool_Icons_NO_Outline_5: 1513256545

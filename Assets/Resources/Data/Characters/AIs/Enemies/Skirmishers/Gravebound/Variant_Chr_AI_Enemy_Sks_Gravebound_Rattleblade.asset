@@ -19,7 +19,9 @@ MonoBehaviour:
     _item: {fileID: 11400000, guid: 0713837974097a74bb8ff3aa8aaed9b9, type: 2}
     _quantity: 1
     _equipped: 0
+  _initialLearnedSpecialSkills: []
   _characterProfile: {fileID: 11400000, guid: 57f06cf88a17c4042b9801f71349cbca, type: 2}
+  _rewardDropProfile: {fileID: 11400000, guid: 4af45c39b382c1546adacd570d66c3a7, type: 2}
   _defaultRoamingConfig: {fileID: 11400000, guid: 2cd40fee14ee051499e2050285ef516d, type: 2}
   _engagementConfig: {fileID: 11400000, guid: a309ae4b667167247836f1cca75a5ae9, type: 2}
   _positioningConfig: {fileID: 11400000, guid: fd331ad3ffaf199449d3047ecd7c8bcf, type: 2}

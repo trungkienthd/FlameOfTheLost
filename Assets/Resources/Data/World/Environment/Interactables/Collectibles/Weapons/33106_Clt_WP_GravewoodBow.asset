@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa222bc5d1d0f446af2b5e2f0104ea3, type: 3}
+  m_Name: 33106_Clt_WP_GravewoodBow
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.CollectibleObjectProfile
+  _id: 33106
+  _key: COLLECTIBLE_WEAPON_GRAVEWOOD_BOW
+  _displayName: Collectible - Gravewood Bow
+  _description: 
+  _icon: {fileID: 1696137041, guid: d96238aedd3f22c43a162b8f78ebc1e3, type: 3}
+  _configureInitialTransformAtStart: 0
+  _initialPosition: {x: 0, y: 0, z: 0}
+  _initialEulerAngles: {x: 0, y: 0, z: 0}
+  _initialLocalScale: {x: 1, y: 1, z: 1}
+  _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
+  _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  _initialVisualLocalScale: {x: 1, y: 1, z: 1}
+  _configureIconAtStart: 1
+  _item: {fileID: 11400000, guid: 14642c080541c914e88a8f9289ab9cc8, type: 2}
+  _interactionPromptPriority: 100
+  _destroyAfterCollection: 1

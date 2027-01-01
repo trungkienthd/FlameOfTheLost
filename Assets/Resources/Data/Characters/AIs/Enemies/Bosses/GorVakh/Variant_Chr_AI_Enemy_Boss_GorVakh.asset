@@ -23,3 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4598ccabd69689840a8fd8c6537246ee, type: 2}
   - {fileID: 11400000, guid: 1d7f4839cb08f57459d5bc91925746eb, type: 2}
   _characterProfile: {fileID: 11400000, guid: 920ac0d4fcafa534192124ba09ef358e, type: 2}
+  _rewardDropProfile: {fileID: 11400000, guid: e0e026fe6f1c7644eb74be3b239b576e, type: 2}
