@@ -10,23 +10,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bdcd8006a4c64c647875ae869a5fdc06, type: 3}
-  m_Name: 39001_LSActObj_AncientBrazier
+  m_Name: 39002_LSActObj_AncientBrazier02
   m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.LightSourceActivationObjectProfile
-  _id: 39001
-  _key: LIGHT_SOURCE_ACTIVATION_OBJECT_ANCIENT_BRAZIER
-  _displayName: Ancient Brazier
+  _id: 39002
+  _key: LIGHT_SOURCE_ACTIVATION_OBJECT_ANCIENT_BRAZIER_02
+  _displayName: Ancient Brazier 02
   _description: 
   _icon: {fileID: 0}
   _configureInitialTransformAtStart: 1
-  _initialPosition: {x: 0, y: 0, z: 0}
+  _initialPosition: {x: -23, y: 95, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}
   _initialLocalScale: {x: 1, y: 1, z: 1}
   _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
   _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
   _initialVisualLocalScale: {x: 1, y: 1, z: 1}
   _configureIconAtStart: 0
+  _activationConditionKey: 0
   _acceptAnyLightSource: 1
   _acceptedLightSourceTypes: 
   _interactionType: 1
   _holdDuration: 1.5
   _interactionPromptPriority: 100
+  _inactiveAnimationClip: {fileID: 0}
+  _activatedAnimationClip: {fileID: 0}

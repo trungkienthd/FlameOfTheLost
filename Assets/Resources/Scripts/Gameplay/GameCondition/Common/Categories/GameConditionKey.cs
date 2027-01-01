@@ -27,6 +27,9 @@ namespace FlameOfTheLost
         ForgottenSanctumActivationObject02Activated = 140411124,
         ForgottenSanctumActivationObject03Activated = 140411125,
 
+        // Boss Encounter
+        ForgottenSanctumGorVakhEncounterTriggered = 140411126,
+
         //      1.2. Reward Claims
         QuestTheForgottenFlameTorchClaimed = 140411131,
         QuestTheForgottenFlameCompletionRewardClaimed = 140411132,

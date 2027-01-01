@@ -85,6 +85,11 @@ MonoBehaviour:
   - _conditionKey: 14201901
     _initialValue: 0
     _persistenceType: 0
-  _sceneConfigs: []
+  _sceneConfigs:
+  - _sceneName: 
+    _initialStateEntries:
+    - _conditionKey: 140411126
+      _initialValue: 0
+      _persistenceType: 1
   _tutorialSceneName: GreenvaleBorderPath
   _firstEnemyDefaultSpawnPointId: 22001
