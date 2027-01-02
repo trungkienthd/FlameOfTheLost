@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c08a30cd32cbd341822b80eeecd744a, type: 3}
+  m_Name: 37002_Door_WardensPassage
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnvironmentDoorProfile
+  _id: 37002
+  _key: DOOR_WARDENS_PASSAGE
+  _displayName: Warden's Passage Door
+  _description: 
+  _icon: {fileID: 0}
+  _configureInitialTransformAtStart: 0
+  _initialPosition: {x: 0, y: 0, z: 0}
+  _initialEulerAngles: {x: 0, y: 0, z: 0}
+  _initialLocalScale: {x: 1, y: 1, z: 1}
+  _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
+  _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  _initialVisualLocalScale: {x: 1, y: 1, z: 1}
+  _configureIconAtStart: 0
+  _initiallyOpen: 0
+  _tileEntries:
+  - _cellPosition: {x: 18, y: 19, z: 0}
+    _closedTile: {fileID: 11400000, guid: d31228ce451d02e4797464df45310171, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: ddf7d14582972ca42802888ca5008bb8, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: 19, y: 19, z: 0}
+    _closedTile: {fileID: 11400000, guid: d31228ce451d02e4797464df45310171, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: ddf7d14582972ca42802888ca5008bb8, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: 18, y: 18, z: 0}
+    _closedTile: {fileID: 11400000, guid: 1292930dc7d16fb4c97571042fc416bc, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 309ae869a4674ad458b20e53aed525ab, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: 19, y: 18, z: 0}
+    _closedTile: {fileID: 11400000, guid: b150730499ab83348b3ec70d1cba8909, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 3b91f035876b84f4ea5aac6f6eeddc78, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: 18, y: 17, z: 0}
+    _closedTile: {fileID: 11400000, guid: dac96183ce9a753409a41873ff60ff73, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 8d2d577844f0a80408639575409179df, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: 19, y: 17, z: 0}
+    _closedTile: {fileID: 11400000, guid: 52c61f62473712442af01259d52946b7, type: 2}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: c8dcc3e8113b1d24fbf3caa7803488ab, type: 2}
+    _openSorting: 1
+  _gateDirection: 2

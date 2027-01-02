@@ -16,7 +16,7 @@ MonoBehaviour:
   _key: LIGHT_SOURCE_ACTIVATION_OBJECT_ANCIENT_BRAZIER_02
   _displayName: Ancient Brazier 02
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: -2703343565200387858, guid: 63dc3d2a0bb958d4f829c9eeffb47562, type: 3}
   _configureInitialTransformAtStart: 1
   _initialPosition: {x: -23, y: 95, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}

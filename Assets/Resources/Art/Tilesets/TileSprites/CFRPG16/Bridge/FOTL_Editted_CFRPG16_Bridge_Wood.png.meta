@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FOTL_Editted_Bridge_Wood_21
+      name: FOTL_Edited_Bridge_Wood_21
       rect:
         serializedVersion: 2
         x: 0
@@ -132,7 +132,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FOTL_Editted_Bridge_Wood_23
+      name: FOTL_Edited_Bridge_Wood_23
       rect:
         serializedVersion: 2
         x: 32
@@ -196,8 +196,8 @@ TextureImporter:
       Bridge_Wood_9: 2110570044
       Editted_Bridge_Wood_0: 1763052392
       Editted_Bridge_Wood_1: 2076406100
-      FOTL_Editted_Bridge_Wood_21: -313529754
-      FOTL_Editted_Bridge_Wood_23: 1816220087
+      FOTL_Edited_Bridge_Wood_21: -313529754
+      FOTL_Edited_Bridge_Wood_23: 1816220087
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -16,9 +16,9 @@ MonoBehaviour:
   _key: DSP_GOR_VAKH
   _displayName: Gor'Vakh
   _description: "Default spawn point for Gor\u2019vakh within the Forgotten Sanctum."
-  _icon: {fileID: 0}
+  _icon: {fileID: -1047295758, guid: 843b411185eff4843b3ff2dd87870e86, type: 3}
   _configureInitialTransformAtStart: 1
-  _initialPosition: {x: 6.5, y: 98, z: 0}
+  _initialPosition: {x: 6.5, y: 106, z: 0}
   _initialEulerAngles: {x: 0, y: 0, z: 0}
   _initialLocalScale: {x: 1, y: 1, z: 1}
   _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
@@ -27,7 +27,7 @@ MonoBehaviour:
   _configureIconAtStart: 1
   _defaultFacing: 0
   _configureSpawnAnchorTransformAtStart: 1
-  _initialSpawnAnchorLocalPosition: {x: 0, y: 0, z: 0}
+  _initialSpawnAnchorLocalPosition: {x: 0, y: -1.8, z: 0}
   _initialSpawnAnchorLocalEulerAngles: {x: 0, y: 0, z: 0}
   _initialSpawnAnchorLocalScale: {x: 1, y: 1, z: 1}
   _progressionIndex: 0
