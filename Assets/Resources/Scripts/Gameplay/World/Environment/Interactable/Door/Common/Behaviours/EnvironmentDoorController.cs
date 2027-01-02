@@ -6,12 +6,22 @@ using UnityEngine.Tilemaps;
 namespace FlameOfTheLost
 {
     [RequireComponent(typeof(EnvironmentDoorCeilingVisibilityController))]
-    public class EnvironmentDoorController : FOTLWorldObjectProfileBehaviour<EnvironmentDoorProfile>
+    public class EnvironmentDoorController : FOTLWorldObjectProfileBehaviour<EnvironmentDoorProfile>,
+        IPlayerInteractable,
+        IPlayerInteractionPromptSource,
+        IPlayerInteractionPromptRefreshNotifier
     {
         // --- Data / Configs ---
         public IReadOnlyList<EnvironmentDoorTileEntry> TileEntries => this.Profile != null
             ? this.Profile.TileEntries
             : Array.Empty<EnvironmentDoorTileEntry>();
+
+        public EnvironmentDoorType DoorType => this.Profile != null
+            ? this.Profile.DoorType
+            : EnvironmentDoorType.SwitchControlled;
+
+        public bool IsAlwaysOpen => this.Profile != null && this.Profile.IsAlwaysOpen;
+        public bool CanChangeState => this.Profile != null && this.Profile.CanChangeState;
 
         // --- References ---
         //  1. Tilemaps
@@ -40,37 +50,81 @@ namespace FlameOfTheLost
         [SerializeField] private EnvironmentDoorCeilingVisibilityController _ceilingVisibilityController;
         private EnvironmentDoorCeilingVisibilityController CeilingVisibilityController => _ceilingVisibilityController;
 
-        // --- Runtime ---
-        private bool _isOpen;
+        //  5. Game Conditions
+        private GameConditionController GameConditions => GameConditionController.Instance;
 
+        private GameConditionController _boundConditionController;
+
+        // --- Runtime ---
+        private bool _isReady;
+        public bool IsReady => _isReady;
+
+        private bool _isLocked = true;
+        public bool IsLocked => _isLocked;
+        public bool IsUnlocked => !_isLocked;
+
+        // Represents the requested state independently of the lock.
+        private bool _requestedOpen;
+
+        private bool _isOpen;
         public bool IsOpen => _isOpen;
         public bool IsClosed => !_isOpen;
 
         // --- Events ---
         public event Action<bool> OnDoorStateChanged;
+        public event Action<bool> OnDoorLockStateChanged;
+
+        public event Action PromptRefreshRequested;
 
         // --- Public APIs ---
-        //  1. Door State
+        // 1. Door State
         public void Open()
         {
-            this.SetOpen(true);
+            this.TrySetOpen(true);
         }
         public void Close()
         {
-            this.SetOpen(false);
+            this.TrySetOpen(false);
         }
 
         public void Toggle()
         {
-            this.SetOpen(!this.IsOpen);
+            this.TryToggle();
         }
 
         public void SetOpen(bool isOpen)
         {
-            if (this.Profile == null) return;
-            if (this.IsOpen == isOpen) return;
+            this.TrySetOpen(isOpen);
+        }
 
-            this.SetOpenInternal(isOpen, true);
+        public bool TrySetOpen(bool isOpen)
+        {
+            if (!this.IsReady) return false;
+            if (this.Profile == null) return false;
+            if (!this.CanChangeState) return false;
+
+            // Re-evaluate before accepting a state change.
+            this.RefreshDoorState();
+
+            if (this.IsLocked) return false;
+
+            _requestedOpen = isOpen;
+
+            this.RefreshDoorState();
+
+            return true;
+        }
+
+        public bool TryToggle()
+        {
+            if (!this.IsReady) return false;
+            if (!this.CanChangeState) return false;
+
+            this.RefreshDoorState();
+
+            if (this.IsLocked) return false;
+
+            return this.TrySetOpen(!this.IsOpen);
         }
 
         //  2. Gate Position
@@ -126,18 +180,95 @@ namespace FlameOfTheLost
             this.CeilingVisibilityController?.RefreshCeilingVisibility();
         }
 
+        //  4. Direct Door Interaction
+        public int InteractionPromptPriority => this.Profile != null
+            ? this.Profile.InteractionPromptPriority
+            : 0;
+        public bool CanInteract(GameObject interactor)
+        {
+            if (!this.isActiveAndEnabled) return false;
+            if (!this.IsReady) return false;
+            if (this.Profile == null) return false;
+            if (interactor == null) return false;
+
+            // SwitchControlled doors receive interactions through their corresponding Door Switches.
+            if (!this.IsAlwaysOpen) return false;
+
+            return this.IsLocked;
+        }
+        public bool TryInteract(GameObject interactor)
+        {
+            if (!this.CanInteract(interactor)) return false;
+
+            this.ShowLockedMessage();
+
+            // Inspection provides feedback but does not open the door.
+            return false;
+        }
+
+        public bool CanShowInteractionPrompt(GameObject interactor)
+        {
+            return this.CanInteract(interactor);
+        }
+        public string GetInteractionPromptText(GameObject interactor)
+        {
+            if (!this.CanShowInteractionPrompt(interactor)) return string.Empty;
+
+            return this.Profile.LockedPromptText;
+        }
+
+        public void ShowLockedMessage()
+        {
+            if (this.Profile == null) return;
+
+            PlayerWorldMessagePanelController panel = PlayerWorldMessagePanelController.Instance;
+
+            if (panel == null)
+            {
+                Debug.LogWarning($"[{this.name}.{nameof(EnvironmentDoorController)}] World Message Panel is unavailable.", this);
+                return;
+            }
+
+            panel.Show(this.Profile.LockedMessageText);
+        }
+
         // --- Helpers ---
         //  1. Door State
-        private void SetOpenInternal(bool isOpen, bool notify)
+        private void RefreshDoorState(bool forceRefresh = false)
         {
-            _isOpen = isOpen;
+            if (!this.IsReady) return;
+            if (this.Profile == null) return;
 
-            this.RefreshDoorTiles();
-            this.RefreshDoorCollision();
+            bool previousLocked = this.IsLocked;
+            bool previousOpen = this.IsOpen;
 
-            this.LogDebug($"Door state changed: {(this.IsOpen ? "Open" : "Closed")}");
+            // a. Evaluate the authoritative Game Conditions.
+            _isLocked = !this.AreOpeningConditionsSatisfied();
 
-            if (notify) this.OnDoorStateChanged?.Invoke(this.IsOpen);
+            // b. Resolve the effective open state.
+            _isOpen = !this.IsLocked && (this.IsAlwaysOpen || _requestedOpen);
+
+            bool lockStateChanged = previousLocked != this.IsLocked;
+            bool openStateChanged = previousOpen != this.IsOpen;
+
+            // c. Synchronize the world representation.
+            if (forceRefresh || openStateChanged)
+            {
+                this.RefreshDoorTiles();
+                this.RefreshDoorCollision();
+            }
+
+            // d. Publish state changes.
+            if (openStateChanged)
+            {
+                this.OnDoorStateChanged?.Invoke(this.IsOpen);
+            }
+
+            if (lockStateChanged)
+            {
+                this.OnDoorLockStateChanged?.Invoke(this.IsLocked);
+                this.PromptRefreshRequested?.Invoke();
+            }
         }
 
         //  2. Door Tiles
@@ -146,7 +277,10 @@ namespace FlameOfTheLost
             if (this.BackgroundTilemap == null) return;
             if (this.ForegroundTilemap == null) return;
 
-            // Clear only cells managed by this door.
+            // AlwaysOpen doors retain their open visual appearance.
+            bool useOpenTiles = this.IsAlwaysOpen || this.IsOpen;
+
+            // a. Clear managed cells.
             foreach (EnvironmentDoorTileEntry entry in this.TileEntries)
             {
                 if (entry == null) continue;
@@ -157,15 +291,18 @@ namespace FlameOfTheLost
                 this.ForegroundTilemap.SetTile(cellPosition, null);
             }
 
-            // Repaint cells according to the current door state.
+            // b. Repaint managed cells.
             foreach (EnvironmentDoorTileEntry entry in this.TileEntries)
             {
                 if (entry == null) continue;
 
-                TileBase targetTile = entry.GetTile(this.IsOpen);
+                TileBase targetTile = entry.GetTile(useOpenTiles);
                 if (targetTile == null) continue;
 
-                Tilemap targetTilemap = this.GetTargetTilemap(entry.GetSorting(this.IsOpen));
+                EnvironmentDoorTileSorting sorting = entry.GetSorting(useOpenTiles);
+
+                Tilemap targetTilemap = this.GetTargetTilemap(sorting);
+
                 if (targetTilemap == null) continue;
 
                 targetTilemap.SetTile(entry.CellPosition, targetTile);
@@ -236,6 +373,74 @@ namespace FlameOfTheLost
             return null;
         }
 
+        //  5. Opening Conditions
+        private bool AreOpeningConditionsSatisfied()
+        {
+            if (this.Profile == null) return false;
+
+            if (!this.Profile.HasOpeningConditions) return true;
+
+            if (this.GameConditions == null) return false;
+            if (!this.GameConditions.HasValidConfiguration) return false;
+
+            // Prevent invalid or unregistered keys from unlocking the door.
+            foreach (GameConditionRequirementEntry requirement in this.Profile.OpeningConditions)
+            {
+                if (requirement == null) return false;
+                if (requirement.ConditionKey == GameConditionKey.None) return false;
+
+                if (!this.GameConditions.ConditionStates.ContainsKey(requirement.ConditionKey)) return false;
+            }
+
+            return GameConditionEvaluator.AreConditionsSatisfied
+            (
+                requirements:           this.Profile.OpeningConditions,
+                combinationType:        GameConditionCombinationType.All,
+                conditionController:    this.GameConditions
+            );
+        }
+
+        //  6. Game Condition Event Handling
+        private void HandleConditionStateChanged(GameConditionKey conditionKey, bool value)
+        {
+            if (!this.IsReady) return;
+            if (this.Profile == null) return;
+            if (!this.Profile.HasOpeningConditions) return;
+
+            foreach (GameConditionRequirementEntry requirement in this.Profile.OpeningConditions)
+            {
+                if (requirement == null) continue;
+                if (requirement.ConditionKey != conditionKey) continue;
+
+                this.RefreshDoorState();
+                return;
+            }
+        }
+        private void BindGameConditionController()
+        {
+            GameConditionController controller = this.GameConditions;
+
+            if (_boundConditionController == controller) return;
+
+            this.UnbindGameConditionController();
+
+            _boundConditionController = controller;
+
+            if (_boundConditionController != null)
+            {
+                _boundConditionController.ConditionStateChanged += this.HandleConditionStateChanged;
+            }
+        }
+        private void UnbindGameConditionController()
+        {
+            if (_boundConditionController != null)
+            {
+                _boundConditionController.ConditionStateChanged -= this.HandleConditionStateChanged;
+            }
+
+            _boundConditionController = null;
+        }
+
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -247,38 +452,33 @@ namespace FlameOfTheLost
         {
             base.ValidateInternalReferences();
 
-            if (this.BackgroundTilemap == null) Debug.LogError($"[{this.name}] Background Tilemap is missing.", this);
-            if (this.ForegroundTilemap == null) Debug.LogError($"[{this.name}] Foreground Tilemap is missing.", this);
+            if (this.BackgroundTilemap == null) Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Background Tilemap is missing.", this);
+            if (this.ForegroundTilemap == null) Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Foreground Tilemap is missing.", this);
 
             if (this.BackgroundTilemap != null && this.BackgroundTilemap == this.ForegroundTilemap)
             {
-                Debug.LogError($"[{this.name}] Background and Foreground Tilemaps must be different.", this);
-            }
-
-            if (this.BlockingColliders.Count == 0)
-            {
-                Debug.LogWarning($"[{this.name}] No blocking colliders configured.", this);
+                Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Background and Foreground Tilemaps must be different.", this);
             }
 
             foreach (Collider2D blockingCollider in this.BlockingColliders)
             {
                 if (blockingCollider == null)
                 {
-                    Debug.LogWarning($"[{this.name}] A blocking collider reference is missing.", this);
+                    Debug.LogWarning($"[{this.name}.{nameof(EnvironmentDoorController)}] A blocking collider reference is missing.", this);
                 }
             }
 
             if (this.GateAreaCollider == null)
             {
-                Debug.LogError($"[{this.name}] Gate Area Collider is missing.", this);
+                Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Gate Area Collider is missing.", this);
                 return;
             }
-            if (!this.GateAreaCollider.isTrigger)   Debug.LogError($"[{this.name}] Gate Area Collider must be a trigger.", this);
-            if (!this.GateAreaCollider.enabled)     Debug.LogError($"[{this.name}] Gate Area Collider must remain enabled.", this);
+            if (!this.GateAreaCollider.isTrigger)   Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Gate Area Collider must be a trigger.", this);
+            if (!this.GateAreaCollider.enabled)     Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Gate Area Collider must remain enabled.", this);
 
             if (this.CeilingVisibilityController != null && this.CeilingVisibilityController.gameObject != this.gameObject)
             {
-                Debug.LogError($"[{this.name}] Ceiling Visibility Sub-Behaviour must be attached to the Door GameObject.", this);
+                Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Ceiling Visibility Sub-Behaviour must be attached to the Door GameObject.", this);
             }
         }
         protected override void BindInternalReferences()
@@ -293,9 +493,26 @@ namespace FlameOfTheLost
 
             if (this.Profile == null) return;
 
+            bool requiresBlockingColliders = this.CanChangeState || this.Profile.HasOpeningConditions;
+            if (requiresBlockingColliders && this.BlockingColliders.Count == 0)
+            {
+                Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Blocking Colliders are required.", this);
+            }
+
+            if (this.Profile.HasOpeningConditions)
+            {
+                foreach (GameConditionRequirementEntry requirement in this.Profile.OpeningConditions)
+                {
+                    if (requirement == null || requirement.ConditionKey == GameConditionKey.None)
+                    {
+                        Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Invalid Opening Condition.", this);
+                    }
+                }
+            }
+
             if (this.TileEntries.Count == 0)
             {
-                Debug.LogWarning($"[{this.name}] No door tile entries configured in profile '{this.Profile.name}'.", this);
+                Debug.LogWarning($"[{this.name}.{nameof(EnvironmentDoorController)}] No door tile entries configured in profile '{this.Profile.name}'.", this);
                 return;
             }
 
@@ -305,13 +522,13 @@ namespace FlameOfTheLost
             {
                 if (entry == null)
                 {
-                    Debug.LogWarning($"[{this.name}] A door tile entry is null.", this);
+                    Debug.LogWarning($"[{this.name}.{nameof(EnvironmentDoorController)}] A door tile entry is null.", this);
                     continue;
                 }
 
                 if (!configuredCells.Add(entry.CellPosition))
                 {
-                    Debug.LogError($"[{this.name}] Duplicate door cell: {entry.CellPosition}.", this);
+                    Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Duplicate door cell: {entry.CellPosition}.", this);
                 }
             }
         }
@@ -319,7 +536,19 @@ namespace FlameOfTheLost
         {
             base.InitializeInternalState();
 
-            _isOpen = this.Profile != null && this.Profile.InitiallyOpen;
+            _isReady = false;
+
+            _requestedOpen = this.Profile != null && this.Profile.InitiallyOpen;
+
+            _isLocked = !this.AreOpeningConditionsSatisfied();
+
+            _isOpen = !this.IsLocked && (this.IsAlwaysOpen || _requestedOpen);
+        }
+        protected override void BindExternalReferences()
+        {
+            base.BindExternalReferences();
+
+            this.BindGameConditionController();
         }
         protected override void InitializePregameplayState()
         {
@@ -327,17 +556,32 @@ namespace FlameOfTheLost
 
             if (this.Profile == null) return;
 
-            this.SetOpenInternal(this.Profile.InitiallyOpen, false);
-        }
-        protected override void UnbindInternalReferences()
-        {
-            this.CeilingVisibilityController?.Unbind(this);
+            this.BindGameConditionController();
 
-            base.UnbindInternalReferences();
+            _isReady = true;
+
+            this.RefreshDoorState(forceRefresh: true);
+        }
+        protected override void InitializeGameplay()
+        {
+            base.InitializeGameplay();
+
+            this.BindGameConditionController();
+            this.RefreshDoorState();
+        }
+        protected override void UnbindExternalReferences()
+        {
+            this.UnbindGameConditionController();
+
+            base.UnbindExternalReferences();
         }
         protected override void CleanupStates()
         {
+            _isReady = false;
+
             this.OnDoorStateChanged = null;
+            this.OnDoorLockStateChanged = null;
+            this.PromptRefreshRequested = null;
 
             base.CleanupStates();
         }

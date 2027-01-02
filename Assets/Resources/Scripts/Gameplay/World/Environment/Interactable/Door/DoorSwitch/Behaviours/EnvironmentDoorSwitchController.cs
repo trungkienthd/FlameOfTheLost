@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -40,8 +39,11 @@ namespace FlameOfTheLost
 
             if (this.TargetDoorController == null) return false;
             if (!this.TargetDoorController.isActiveAndEnabled) return false;
-
             if (this.TargetDoorController.Profile == null) return false;
+            if (!this.TargetDoorController.IsReady) return false;
+
+            // Door Type safeguard.
+            if (!this.TargetDoorController.CanChangeState) return false;
 
             // Gate position safeguard.
             if (!this.IsInteractorGatePositionAllowed(interactor)) return false;
@@ -53,11 +55,19 @@ namespace FlameOfTheLost
         {
             if (!this.CanInteract(interactor)) return false;
 
-            this.TargetDoorController.Toggle();
+            if (this.TargetDoorController.IsLocked)
+            {
+                this.TargetDoorController.ShowLockedMessage();
+                return false;
+            }
 
-            //this.LogDebug($"Door switch activated by {this.GetObjectName(interactor)}.");
+            bool didToggle = this.TargetDoorController.TryToggle();
+            if (!didToggle && this.TargetDoorController.IsLocked)
+            {
+                this.TargetDoorController.ShowLockedMessage();
+            }
 
-            return true;
+            return didToggle;
         }
 
         //  2. IPlayerInteractionPromptSource Implementation
@@ -68,6 +78,8 @@ namespace FlameOfTheLost
         public string GetInteractionPromptText(GameObject interactor)
         {
             if (!this.CanShowInteractionPrompt(interactor)) return string.Empty;
+
+            if (this.TargetDoorController.IsLocked) return this.TargetDoorController.Profile.LockedPromptText;
 
             return this.TargetDoorController.IsOpen
                 ? this.Profile.ClosePromptText
@@ -116,6 +128,10 @@ namespace FlameOfTheLost
             this.RefreshSwitchVisual();
             this.RequestPromptRefresh();
         }
+        private void HandleDoorLockStateChanged(bool isLocked)
+        {
+            this.RequestPromptRefresh();
+        }
 
         private void RequestPromptRefresh()
         {
@@ -142,17 +158,31 @@ namespace FlameOfTheLost
             if (this.TargetDoorController == null)
             {
                 Debug.LogError($"[{this.gameObject.name}.{nameof(EnvironmentDoorSwitchController)}] {nameof(EnvironmentDoorController)} reference is missing.", this);
+                return;
+            }
+
+            if (this.TargetDoorController.Profile != null && !this.TargetDoorController.CanChangeState)
+            {
+                Debug.LogError($"[{this.gameObject.name}.{nameof(EnvironmentDoorSwitchController)}] The target door does not support state changes.", this);
             }
         }
         protected override void BindExternalReferences()
         {
             base.BindExternalReferences();
 
-            if (this.TargetDoorController != null) this.TargetDoorController.OnDoorStateChanged += this.HandleDoorStateChanged;
+            if (this.TargetDoorController != null)
+            {
+                this.TargetDoorController.OnDoorStateChanged += this.HandleDoorStateChanged;
+                this.TargetDoorController.OnDoorLockStateChanged += this.HandleDoorLockStateChanged;
+            }
         }
         protected override void UnbindExternalReferences()
         {
-            if (this.TargetDoorController != null) this.TargetDoorController.OnDoorStateChanged -= this.HandleDoorStateChanged;
+            if (this.TargetDoorController != null)
+            {
+                this.TargetDoorController.OnDoorStateChanged -= this.HandleDoorStateChanged;
+                this.TargetDoorController.OnDoorLockStateChanged -= this.HandleDoorLockStateChanged;
+            }
 
             base.UnbindExternalReferences();
         }

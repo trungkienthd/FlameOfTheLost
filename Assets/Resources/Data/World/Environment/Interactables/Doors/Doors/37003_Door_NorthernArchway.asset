@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c08a30cd32cbd341822b80eeecd744a, type: 3}
+  m_Name: 37003_Door_NorthernArchway
+  m_EditorClassIdentifier: Assembly-CSharp::FlameOfTheLost.EnvironmentDoorProfile
+  _id: 37003
+  _key: DOOR_NORTHERN_ARCHWAY
+  _displayName: Northern Archway
+  _description: 
+  _icon: {fileID: 0}
+  _configureInitialTransformAtStart: 0
+  _initialPosition: {x: 0, y: 0, z: 0}
+  _initialEulerAngles: {x: 0, y: 0, z: 0}
+  _initialLocalScale: {x: 1, y: 1, z: 1}
+  _initialVisualLocalPosition: {x: 0, y: 0, z: 0}
+  _initialVisualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  _initialVisualLocalScale: {x: 1, y: 1, z: 1}
+  _configureIconAtStart: 0
+  _doorType: 1
+  _initiallyOpen: 0
+  _tileEntries:
+  - _cellPosition: {x: -11, y: 38, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: ddf7d14582972ca42802888ca5008bb8, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: -10, y: 38, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: ddf7d14582972ca42802888ca5008bb8, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: -11, y: 37, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 385627204bac5e646b5563f27059b31b, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: -10, y: 37, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: a243d0dc3203fbf47a626115352d38a2, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: -11, y: 36, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 90ae0a7d776196e43a826895969f9749, type: 2}
+    _openSorting: 1
+  - _cellPosition: {x: -10, y: 36, z: 0}
+    _closedTile: {fileID: 0}
+    _closedSorting: 1
+    _openTile: {fileID: 11400000, guid: 53df7c7424835b74bb01f62eddb7b916, type: 2}
+    _openSorting: 1
+  _gateDirection: 2
