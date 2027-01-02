@@ -43,5 +43,8 @@ namespace FlameOfTheLost
         [Header("Gate Direction")]
         [SerializeField] private EnvironmentDoorGateDirection _gateDirection = EnvironmentDoorGateDirection.LeftToRight;
         public EnvironmentDoorGateDirection GateDirection => _gateDirection;
+
+        //  7. Blocking Colliders
+        public bool RequiresBlockingColliders => this.CanChangeState || this.HasOpeningConditions;
     }
 }

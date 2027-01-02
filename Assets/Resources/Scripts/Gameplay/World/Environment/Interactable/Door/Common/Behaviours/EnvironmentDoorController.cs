@@ -23,6 +23,8 @@ namespace FlameOfTheLost
         public bool IsAlwaysOpen => this.Profile != null && this.Profile.IsAlwaysOpen;
         public bool CanChangeState => this.Profile != null && this.Profile.CanChangeState;
 
+        public bool RequiresBlockingColliders => this.Profile != null && this.Profile.RequiresBlockingColliders;
+
         // --- References ---
         //  1. Tilemaps
         [Header("Tilemaps")]
@@ -329,7 +331,7 @@ namespace FlameOfTheLost
         {
             foreach (Collider2D blockingCollider in this.BlockingColliders)
             {
-                if (blockingCollider == null) continue;
+                if (!this.IsValidBlockingCollider(blockingCollider)) continue;
 
                 blockingCollider.isTrigger = false;
                 blockingCollider.enabled = this.IsClosed;
@@ -441,6 +443,16 @@ namespace FlameOfTheLost
             _boundConditionController = null;
         }
 
+        //  7. Validation
+        private bool IsValidBlockingCollider(Collider2D collider)
+        {
+            if (collider == null) return false;
+            if (collider == this.GateAreaCollider) return false;
+            if (collider.isTrigger) return false;
+
+            return true;
+        }
+
         // --- FOTLMonoBehaviour Overrides ---
         protected override void CacheInternalReferences()
         {
@@ -460,11 +472,21 @@ namespace FlameOfTheLost
                 Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] Background and Foreground Tilemaps must be different.", this);
             }
 
-            foreach (Collider2D blockingCollider in this.BlockingColliders)
+            if (this.RequiresBlockingColliders)
             {
-                if (blockingCollider == null)
+                bool hasValidBlockingCollider = false;
+
+                foreach (Collider2D blockingCollider in this.BlockingColliders)
                 {
-                    Debug.LogWarning($"[{this.name}.{nameof(EnvironmentDoorController)}] A blocking collider reference is missing.", this);
+                    if (!this.IsValidBlockingCollider(blockingCollider)) continue;
+
+                    hasValidBlockingCollider = true;
+                    break;
+                }
+
+                if (!hasValidBlockingCollider)
+                {
+                    Debug.LogError($"[{this.name}.{nameof(EnvironmentDoorController)}] At least one valid Blocking Collider is required for this Door configuration.", this);
                 }
             }
 
